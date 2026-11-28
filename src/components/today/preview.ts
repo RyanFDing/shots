@@ -1,4 +1,5 @@
 import { Asset } from "expo-asset";
+import { demoById } from "../rooms/demo";
 import manifest from "../../../demo-screenshots/manifest.json";
 import type { TodayData } from "./model";
 import type { ShotInfo, TodoItem } from "./todoRows";
@@ -31,7 +32,8 @@ export function previewToday(kind: string, tz: number): { data: TodayData | unde
       lineKey: null,
       imageUrl: Asset.fromModule(IMAGES[file]).uri,
       importance: e.importance,
-      takenAt: local(2026, 11, savedDay, 12, 0, tz),
+      // The saved time Rooms and the screenshot page show for this sample, so Today agrees with them.
+      takenAt: demoById(`demo-${file.slice(4, 6)}`)?.takenAt ?? local(2026, 11, savedDay, 12, 0, tz),
       date,
       reminder: null,
       actions: date ? { primary: "remind", secondary: "done" } : { primary: "keep", secondary: "delete" },

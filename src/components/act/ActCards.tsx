@@ -5,6 +5,7 @@ import { KEEPERS, space, text, usePalette } from "@/design/psst";
 import { Row } from "@/components/today/Row";
 import { Thumb } from "@/components/today/Thumb";
 import { DEMO_ACTS } from "@/lib/act/scenarios";
+import { EU261_CLAIM_ACT_ID } from "@/lib/act/scenarios/flightStatus";
 import { dismissAct, resetActs, setReminderMoved, useActState } from "@/lib/act/store";
 import type { ActScenario } from "@/lib/act/types";
 import { useDetectedActs } from "@/lib/act/useDetectedActs";
@@ -49,7 +50,9 @@ function ActRow({ scenario, undone }: { scenario: ActScenario; undone: boolean }
 function useActLists() {
   const { dismissed, completed, undone } = useActState();
   const detected = useDetectedActs();
-  const acts = (FIXTURES ? DEMO_ACTS : detected).filter((x) => x.steps.length > 0);
+  // The sample claim says the flight already landed 6 hours late, while Today's NW 88 card says it's running late:
+  // it's only reached from the end of that flight's story, never as its own Today card (QA-5 #3).
+  const acts = (FIXTURES ? DEMO_ACTS.filter((a) => a.id !== EU261_CLAIM_ACT_ID) : detected).filter((x) => x.steps.length > 0);
   const [first, ...rest] = acts.filter((x) => !dismissed.has(x.id) && !completed.has(x.id));
   const moved = acts.flatMap((x) => {
     const step = x.steps.find(isReminderStep);
