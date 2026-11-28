@@ -15,6 +15,8 @@ This session could not open the live site, so these three are unchecked there. T
 
 If any fails, don't share the link or scan the QR; show deck slide 4 instead.
 
+Or run every scripted beat in one go from a laptop: `node launch/tools/dryrun.js` (needs Playwright). It opens the live site in sample mode, checks each link returns 200, walks the 90-second script's sample beats (Ask, Today, Rooms, the calendar sheet, the pizza flow) for every string the scripts quote, and confirms nothing tried to open Messages or Mail. It ends with "all ok" or the list of misses. It passed against a local build of `bf5ec5c`.
+
 ## Read these
 
 | File | What it is |
