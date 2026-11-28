@@ -4,7 +4,8 @@
 # The 60-second deck's <head> (styles) is always taken from the 12-slide deck, so edit styles there only;
 # in 60/index.src.html only the <main> block is used.
 # Run from the repo root: python3 launch/tools/build-deck.py
-import subprocess, os
+import subprocess, os, importlib.util
+subprocess.run(["python3", "launch/tools/sync-tokens.py"], check=False)
 qr = subprocess.check_output(["python3", "launch/tools/qr.py", "https://www.rding.dev/shots/"], text=True).strip()
 shots = sorted(f for f in os.listdir("launch/site/assets/shots") if f[:2].isdigit() and int(f[:2]) <= 24)
 main_src = open("launch/site/deck/index.src.html").read()

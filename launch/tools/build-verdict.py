@@ -1,6 +1,7 @@
 # Builds launch/site/verdict/index.html from the scorecard data below (kept in step with launch/VERDICT.md by hand).
 # Run from the repo root: python3 launch/tools/build-verdict.py
-import html
+import html, subprocess
+subprocess.run(["python3", "launch/tools/sync-tokens.py"], check=False)
 D = "Day, bullet"
 COLS = ["Shots, as submitted", "Shots, finished", "Terrarium (won)", "Dreamsy (placed)"]
 ROWS = [

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shots</title>
-<meta name="description" content="You screenshot it. Shots remembers it. Try it with sample screenshots, no account, no install.">
+<meta name="description" content="You screenshot it. Shots remembers it. Try it with sample screenshots: no sign-up, no install.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17151D" media="(prefers-color-scheme: dark)">
@@ -16,92 +16,180 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/keepers/murmur-avatar.svg" type="image/svg+xml">
 <style>
+/* tokens:start */
+/* Shots design tokens for launch/site, from docs/PRO-BAR.md Part 2 (type, spacing, radii, shadows, colour roles, motion).
+   Source of truth for every page under launch/site/. Each page carries an inlined copy between the tokens:start/end markers;
+   run `python3 launch/tools/sync-tokens.py` after editing this file. */
 @font-face { font-family: "Fraunces"; src: url(assets/fonts/Fraunces_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url(assets/fonts/Figtree_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url(assets/fonts/Figtree_700Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(assets/fonts/Figtree_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Shantell Sans"; src: url(assets/fonts/ShantellSans_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 :root {
-  --paper: #FBFAF7; --card: #FFFFFF; --ink: #211D2B; --ink2: rgba(33,29,43,.74); --ink3: rgba(33,29,43,.7); --hair: rgba(33,29,43,.14);
-  --mote: #9FA8F7; --penny-t: #E0F3EA; --penny-d: #215940;
-  --shadow: 0 1px 2px rgba(33,29,43,.06), 0 10px 30px rgba(33,29,43,.10);
+  /* colour roles (light) */
+  --paper: #FBFAF7; --surface: #FFFFFF; --fill: rgba(33,29,43,.05); --fill-2: rgba(33,29,43,.09);
+  --ink: #211D2B; --ink-2: rgba(33,29,43,.68); --ink-3: rgba(33,29,43,.42);
+  --hair: rgba(33,29,43,.13); --hair-2: rgba(33,29,43,.28); --danger: #A3162B;
+  --tock: #F6B23C; --tock-tint: #FDF0D8; --tock-deep: #704905;
+  --murmur: #F58CA5; --murmur-tint: #FDE8ED; --murmur-deep: #8E1F3D;
+  --penny: #63C598; --penny-tint: #E0F3EA; --penny-deep: #215940;
+  --mote: #9FA8F7; --mote-tint: #ECEEFD; --mote-deep: #2C3794;
+  --focus: rgba(33,29,43,.6);
+  /* spacing (4-based) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+  --gutter: 16px;
+  /* radii */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;
+  /* shadows (ink-tinted, warm) */
+  --sh-hair: 0 0 0 1px rgba(33,29,43,.08);
+  --sh-low: 0 1px 2px rgba(33,29,43,.06), 0 2px 8px rgba(33,29,43,.06);
+  --sh-high: 0 0 0 1px rgba(33,29,43,.06), 0 12px 32px rgba(33,29,43,.14);
+  --ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus);
+  /* motion */
+  --d-press: 100ms; --d-fade: 150ms; --d-layout: 300ms;
+  --e-enter: cubic-bezier(.16,1,.3,1); --e-exit: cubic-bezier(.7,0,.84,0); --e-sheet: cubic-bezier(.32,.72,0,1);
+  /* type (phone) */
+  --fs-display: 40px; --lh-display: 44px; --tr-display: -0.02em;
+  --fs-headline: 28px; --lh-headline: 32px; --tr-headline: -0.015em;
+  --fs-title: 20px; --lh-title: 26px;
+  --fs-body: 16px; --lh-body: 24px;
+  --fs-keeper: 16px; --lh-keeper: 22px;
+  --fs-label: 13px; --lh-label: 18px;
+  --fs-caption: 13px; --lh-caption: 18px;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.76); --ink3: rgba(242,239,233,.68); --hair: rgba(242,239,233,.15); --penny-t: #263836; --penny-d: #8CD4B3; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.4);
+@media (min-width: 640px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root {
+  --gutter: 32px;
+  --fs-display: 56px; --lh-display: 60px; --tr-display: -0.022em;
+  --fs-headline: 34px; --lh-headline: 38px; --tr-headline: -0.02em;
+  --fs-body: 15px; --lh-body: 22px; --fs-caption: 12px; --lh-caption: 16px;
 } }
-:root[data-theme="dark"] { --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.76); --ink3: rgba(242,239,233,.68); --hair: rgba(242,239,233,.15); --penny-t: #263836; --penny-d: #8CD4B3; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.4); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #17151D; --surface: #211E29; --fill: rgba(242,239,233,.06); --fill-2: rgba(242,239,233,.10);
+  --ink: #F2EFE9; --ink-2: rgba(242,239,233,.68); --ink-3: rgba(242,239,233,.42);
+  --hair: rgba(242,239,233,.13); --hair-2: rgba(242,239,233,.28); --danger: #FF8A9A;
+  --tock-tint: #443423; --tock-deep: #F8BF5D; --murmur-tint: #432D38; --murmur-deep: #F8B0C1;
+  --penny-tint: #263836; --penny-deep: #8CD4B3; --mote-tint: #323249; --mote-deep: #BBC1F9;
+  --focus: rgba(242,239,233,.6);
+  --sh-hair: 0 0 0 1px rgba(242,239,233,.10);
+  --sh-low: 0 1px 2px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.30);
+  --sh-high: 0 0 0 1px rgba(242,239,233,.08), 0 12px 32px rgba(0,0,0,.45);
+} }
+:root[data-theme="dark"] {
+  --paper: #17151D; --surface: #211E29; --fill: rgba(242,239,233,.06); --fill-2: rgba(242,239,233,.10);
+  --ink: #F2EFE9; --ink-2: rgba(242,239,233,.68); --ink-3: rgba(242,239,233,.42);
+  --hair: rgba(242,239,233,.13); --hair-2: rgba(242,239,233,.28); --danger: #FF8A9A;
+  --tock-tint: #443423; --tock-deep: #F8BF5D; --murmur-tint: #432D38; --murmur-deep: #F8B0C1;
+  --penny-tint: #263836; --penny-deep: #8CD4B3; --mote-tint: #323249; --mote-deep: #BBC1F9;
+  --focus: rgba(242,239,233,.6);
+  --sh-hair: 0 0 0 1px rgba(242,239,233,.10);
+  --sh-low: 0 1px 2px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.30);
+  --sh-high: 0 0 0 1px rgba(242,239,233,.08), 0 12px 32px rgba(0,0,0,.45);
+}
+/* type roles: one .t-display or .t-headline (Fraunces) per page or slide; everything else is Figtree */
+.t-display { font: 600 var(--fs-display)/var(--lh-display) Fraunces, Georgia, serif; letter-spacing: var(--tr-display); }
+.t-headline { font: 600 var(--fs-headline)/var(--lh-headline) Fraunces, Georgia, serif; letter-spacing: var(--tr-headline); }
+.t-title { font: 600 var(--fs-title)/var(--lh-title) Figtree, system-ui, sans-serif; letter-spacing: -0.01em; }
+.t-body-strong { font: 600 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; }
+.t-body { font: 500 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; }
+.t-keeper { font: 500 var(--fs-keeper)/var(--lh-keeper) "Shantell Sans", Figtree, sans-serif; }
+.t-label { font: 600 var(--fs-label)/var(--lh-label) Figtree, system-ui, sans-serif; letter-spacing: 0.01em; color: var(--ink-2); }
+.t-caption { font: 500 var(--fs-caption)/var(--lh-caption) Figtree, system-ui, sans-serif; color: var(--ink-2); }
+/* buttons: ink primary, fill secondary; 48px tall, radius sm; press 100ms, hover in 0 / out 150 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-5); border-radius: var(--r-sm); border: 0; font: 600 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background-color var(--d-fade) ease-out, transform var(--d-press) ease-out; -webkit-tap-highlight-color: transparent; }
+.btn:hover { transition-duration: 0ms, var(--d-press); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
+.btn-secondary { background: var(--fill); color: var(--ink); }
+.btn-secondary:hover { background: var(--fill-2); }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
+.btn:focus-visible { border-radius: var(--r-sm); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: var(--d-fade) !important; animation-duration: var(--d-fade) !important; animation-iteration-count: 1 !important; } .btn:active { transform: none; } }
+/* tokens:end */
 * { box-sizing: border-box; }
 html { background: var(--paper); }
-body { margin: 0; min-height: 100svh; background: var(--paper); color: var(--ink); font: 500 17px/1.5 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: grid; }
+body { margin: 0; min-height: 100svh; background: var(--paper); color: var(--ink); font: 500 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-a:focus-visible { outline: 3px solid var(--mote); outline-offset: 3px; }
-main { width: 100%; max-width: 1040px; margin: 0 auto; padding: max(env(safe-area-inset-top), 22px) 16px max(env(safe-area-inset-bottom), 20px); display: grid; grid-template-columns: 1fr; gap: 18px; align-content: center; }
-.keepers { display: flex; gap: 2px; margin-left: -6px; }
-.keepers img { width: 62px; height: 62px; }
-.word { font: 600 22px/1 Fraunces, Georgia, serif; letter-spacing: -0.02em; margin: 0; }
-h1 { font: 600 clamp(36px, 10vw, 64px)/1.03 Fraunces, Georgia, serif; letter-spacing: -0.025em; margin: 6px 0 0; text-wrap: balance; }
-.sub { font-size: clamp(17px, 4.4vw, 21px); line-height: 1.4; color: var(--ink2); margin: 0; max-width: 30em; text-wrap: pretty; }
-.ctas { display: grid; gap: 10px; max-width: 420px; }
-.btn { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none; text-align: center; }
-.btn.primary { background: var(--ink); color: var(--paper); }
-.btn.secondary { border: 1.5px solid var(--hair); background: var(--card); }
-.note { font-size: 14px; color: var(--ink3); margin: 0; }
-.privacy { background: var(--penny-t); border-radius: 18px; padding: 14px 16px; max-width: 420px; }
-.privacy h2 { font: 700 13px Figtree, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--penny-d); margin: 0 0 6px; }
-.privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15.5px; }
-.privacy li { display: grid; grid-template-columns: 16px 1fr; }
-.privacy li::before { content: "•"; color: var(--penny-d); font-weight: 700; }
-.more { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; margin: 0; padding: 0; list-style: none; }
-.more a { color: var(--ink2); text-underline-offset: 3px; }
-.team { font-size: 13px; color: var(--ink3); margin: 0; }
+h1, h2, p { margin: 0; }
+main { max-width: 1120px; margin: 0 auto; padding: max(env(safe-area-inset-top), var(--s-6)) var(--gutter) max(env(safe-area-inset-bottom), var(--s-8)); display: grid; gap: var(--s-6); }
+.brand { display: flex; align-items: center; gap: var(--s-3); }
+.brand .mark { font: 600 20px/24px Fraunces, Georgia, serif; letter-spacing: -0.02em; }
+.brand .keepers { display: flex; gap: var(--s-1); margin-left: auto; }
+.brand .keepers img { width: 32px; height: 32px; }
+.copy { display: grid; gap: var(--s-4); max-width: 480px; }
+h1 { text-wrap: balance; }
+.lead { color: var(--ink-2); text-wrap: pretty; }
+.product { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-high); background: var(--surface); }
+.product img { display: block; width: 100%; height: auto; }
+.product.phone-crop { max-width: 400px; }
+.ctas { display: grid; gap: var(--s-2); max-width: 400px; }
+.ctas .btn { width: 100%; }
+.ctas .t-caption { margin-top: var(--s-1); }
+.privacy { display: grid; gap: var(--s-2); max-width: 400px; padding-top: var(--s-4); border-top: 1px solid var(--hair); }
+.privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); }
+.more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0; padding: 0; list-style: none; }
+.more a { color: var(--ink-2); text-underline-offset: 3px; transition: color var(--d-fade) ease-out; }
+.more a:hover { color: var(--ink); transition-duration: 0ms; }
+.team { max-width: 480px; }
 .art { display: none; }
-@media (min-width: 900px) {
-  main { grid-template-columns: 1.15fr .85fr; column-gap: 56px; }
-  .col { display: grid; gap: 18px; align-content: center; }
-  .art { display: block; align-self: center; border-radius: 34px; border: 10px solid #211D2B; overflow: hidden; box-shadow: var(--shadow); background: #fff; max-width: 360px; justify-self: end; }
-  .art img { display: block; width: 100%; height: auto; }
+@media (min-width: 1024px) {
+  main { min-height: 100svh; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); column-gap: var(--s-16); align-content: center; }
+  .left { display: grid; gap: var(--s-6); align-content: center; }
+  .phone-crop { display: none; }
+  .art { display: block; justify-self: center; position: relative; width: 360px; isolation: isolate; margin-left: 120px; }
+  .art .phone { border-radius: 44px; border: 10px solid #211D2B; overflow: hidden; box-shadow: var(--sh-high); background: #fff; }
+  .art .phone img { display: block; width: 100%; height: auto; }
+  .art .back { position: absolute; width: 300px; left: -150px; top: 64px; transform: rotate(-4deg); z-index: -1; }
 }
-@media (max-width: 899px) { .col { display: contents; } }
-@media (max-height: 760px) and (max-width: 899px) { .keepers img { width: 48px; height: 48px; } main { gap: 14px; } h1 { font-size: 34px; } }
+@media (max-width: 1023px) { .left { display: contents; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="col">
-    <div class="keepers" aria-hidden="true">
-      <img src="assets/keepers/tock-avatar.svg" alt=""><img src="assets/keepers/murmur-avatar.svg" alt=""><img src="assets/keepers/penny-avatar.svg" alt=""><img src="assets/keepers/mote-avatar.svg" alt="">
+  <div class="left">
+    <div class="brand">
+      <span class="mark">shots.</span>
+      <span class="keepers" aria-hidden="true"><img src="assets/keepers/tock-avatar.svg" alt=""><img src="assets/keepers/murmur-avatar.svg" alt=""><img src="assets/keepers/penny-avatar.svg" alt=""><img src="assets/keepers/mote-avatar.svg" alt=""></span>
     </div>
-    <div>
-      <p class="word">shots.</p>
-      <h1>You screenshot it. Shots remembers it.</h1>
+    <div class="copy">
+      <h1 class="t-display">You screenshot it. Shots remembers it.</h1>
+      <p class="t-body lead">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
     </div>
-    <p class="sub">Ever scrolled forever for a screenshot you know you took? Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
+    <figure class="product phone-crop" style="margin:0">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/ask-crop-dark.png"><img src="assets/screens/ask-crop-light.png" alt="Shots answering 'When does the pottery sign-up close?' with 'Pottery class sign-up closes Fri, Nov 20' and the flyer screenshot it came from."></picture>
+    </figure>
     <div class="ctas">
-      <a class="btn primary" id="sample" href="../?sample=1">Try it with sample screenshots</a>
-      <a class="btn secondary" href="../">Use my own screenshots</a>
-      <p class="note">The sample opens right here: no sign-up, no install. It’s 24 made-up screenshots, so nothing of yours is read.</p>
+      <a class="btn btn-primary" id="sample" href="../?sample=1">Try it with sample screenshots</a>
+      <a class="btn btn-secondary" href="../">Use my own screenshots</a>
+      <p class="t-caption">The sample opens right here: no sign-up, no install. It’s 24 made-up screenshots, so nothing of yours is read.</p>
     </div>
     <section class="privacy" aria-labelledby="pv">
-      <h2 id="pv">With your own screenshots</h2>
-      <ul>
+      <h2 class="t-label" id="pv">With your own screenshots</h2>
+      <ul class="t-body">
         <li>Screenshots go to our server and an AI model to be read.</li>
         <li>We don’t sell your data.</li>
         <li>Delete everything anytime.</li>
       </ul>
     </section>
     <nav aria-label="More about Shots">
-      <ul class="more">
+      <ul class="more t-body">
         <li><a href="deck/">The pitch deck</a> (<a href="deck/shots-deck.pdf">PDF</a>)</li>
         <li><a href="walkthrough/">The demo, frame by frame</a></li>
         <li><a href="verdict/">Would it have won?</a></li>
         <li><a href="https://github.com/RyanFDing/shots">Code</a></li>
       </ul>
     </nav>
-    <p class="team">Built in a day at the YC Consumer Mobile Hackathon by Ryan Ding, Derek Sun and Bradley Tsou, then finished so friends can use it.</p>
+    <p class="t-caption team">Built in a day at the YC Consumer Mobile Hackathon by Ryan Ding, Derek Sun and Bradley Tsou, then finished so friends can use it.</p>
   </div>
-  <div class="art"><img src="assets/app/rooms.jpg" alt="The Rooms screen in Shots: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket and Ideas with Mote."></div>
+  <div class="art" aria-hidden="true">
+    <div class="phone back"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/today-phone-dark.png"><img src="assets/screens/today-phone-light.png" alt=""></picture></div>
+    <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/ask-answer-phone-dark.png"><img src="assets/screens/ask-answer-phone-light.png" alt=""></picture></div>
+  </div>
 </main>
 <script>
 // Remember the sample choice the same way the app's own "Try it with sample screenshots" does (src/lib/sample-mode.web.ts,
 // key "shots.sample"), so a reload keeps sample mode. The ?sample=1 in the link still covers browsers that block storage.
+// Both buttons point at the app's root (/shots/), which returns 200 on GitHub Pages; deep links do not yet (docs/PRO-BAR.md gap 5).
 document.getElementById('sample').addEventListener('click', () => { try { localStorage.setItem('shots.sample', '1'); } catch (e) {} });
 </script>
 </body>

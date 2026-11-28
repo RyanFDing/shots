@@ -1,0 +1,88 @@
+/* Shots design tokens for launch/site, from docs/PRO-BAR.md Part 2 (type, spacing, radii, shadows, colour roles, motion).
+   Source of truth for every page under launch/site/. Each page carries an inlined copy between the tokens:start/end markers;
+   run `python3 launch/tools/sync-tokens.py` after editing this file. */
+@font-face { font-family: "Fraunces"; src: url({{ASSETS}}fonts/Fraunces_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url({{ASSETS}}fonts/Figtree_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url({{ASSETS}}fonts/Figtree_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Shantell Sans"; src: url({{ASSETS}}fonts/ShantellSans_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  /* colour roles (light) */
+  --paper: #FBFAF7; --surface: #FFFFFF; --fill: rgba(33,29,43,.05); --fill-2: rgba(33,29,43,.09);
+  --ink: #211D2B; --ink-2: rgba(33,29,43,.68); --ink-3: rgba(33,29,43,.42);
+  --hair: rgba(33,29,43,.13); --hair-2: rgba(33,29,43,.28); --danger: #A3162B;
+  --tock: #F6B23C; --tock-tint: #FDF0D8; --tock-deep: #704905;
+  --murmur: #F58CA5; --murmur-tint: #FDE8ED; --murmur-deep: #8E1F3D;
+  --penny: #63C598; --penny-tint: #E0F3EA; --penny-deep: #215940;
+  --mote: #9FA8F7; --mote-tint: #ECEEFD; --mote-deep: #2C3794;
+  --focus: rgba(33,29,43,.6);
+  /* spacing (4-based) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+  --gutter: 16px;
+  /* radii */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;
+  /* shadows (ink-tinted, warm) */
+  --sh-hair: 0 0 0 1px rgba(33,29,43,.08);
+  --sh-low: 0 1px 2px rgba(33,29,43,.06), 0 2px 8px rgba(33,29,43,.06);
+  --sh-high: 0 0 0 1px rgba(33,29,43,.06), 0 12px 32px rgba(33,29,43,.14);
+  --ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus);
+  /* motion */
+  --d-press: 100ms; --d-fade: 150ms; --d-layout: 300ms;
+  --e-enter: cubic-bezier(.16,1,.3,1); --e-exit: cubic-bezier(.7,0,.84,0); --e-sheet: cubic-bezier(.32,.72,0,1);
+  /* type (phone) */
+  --fs-display: 40px; --lh-display: 44px; --tr-display: -0.02em;
+  --fs-headline: 28px; --lh-headline: 32px; --tr-headline: -0.015em;
+  --fs-title: 20px; --lh-title: 26px;
+  --fs-body: 16px; --lh-body: 24px;
+  --fs-keeper: 16px; --lh-keeper: 22px;
+  --fs-label: 13px; --lh-label: 18px;
+  --fs-caption: 13px; --lh-caption: 18px;
+}
+@media (min-width: 640px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root {
+  --gutter: 32px;
+  --fs-display: 56px; --lh-display: 60px; --tr-display: -0.022em;
+  --fs-headline: 34px; --lh-headline: 38px; --tr-headline: -0.02em;
+  --fs-body: 15px; --lh-body: 22px; --fs-caption: 12px; --lh-caption: 16px;
+} }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #17151D; --surface: #211E29; --fill: rgba(242,239,233,.06); --fill-2: rgba(242,239,233,.10);
+  --ink: #F2EFE9; --ink-2: rgba(242,239,233,.68); --ink-3: rgba(242,239,233,.42);
+  --hair: rgba(242,239,233,.13); --hair-2: rgba(242,239,233,.28); --danger: #FF8A9A;
+  --tock-tint: #443423; --tock-deep: #F8BF5D; --murmur-tint: #432D38; --murmur-deep: #F8B0C1;
+  --penny-tint: #263836; --penny-deep: #8CD4B3; --mote-tint: #323249; --mote-deep: #BBC1F9;
+  --focus: rgba(242,239,233,.6);
+  --sh-hair: 0 0 0 1px rgba(242,239,233,.10);
+  --sh-low: 0 1px 2px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.30);
+  --sh-high: 0 0 0 1px rgba(242,239,233,.08), 0 12px 32px rgba(0,0,0,.45);
+} }
+:root[data-theme="dark"] {
+  --paper: #17151D; --surface: #211E29; --fill: rgba(242,239,233,.06); --fill-2: rgba(242,239,233,.10);
+  --ink: #F2EFE9; --ink-2: rgba(242,239,233,.68); --ink-3: rgba(242,239,233,.42);
+  --hair: rgba(242,239,233,.13); --hair-2: rgba(242,239,233,.28); --danger: #FF8A9A;
+  --tock-tint: #443423; --tock-deep: #F8BF5D; --murmur-tint: #432D38; --murmur-deep: #F8B0C1;
+  --penny-tint: #263836; --penny-deep: #8CD4B3; --mote-tint: #323249; --mote-deep: #BBC1F9;
+  --focus: rgba(242,239,233,.6);
+  --sh-hair: 0 0 0 1px rgba(242,239,233,.10);
+  --sh-low: 0 1px 2px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.30);
+  --sh-high: 0 0 0 1px rgba(242,239,233,.08), 0 12px 32px rgba(0,0,0,.45);
+}
+/* type roles: one .t-display or .t-headline (Fraunces) per page or slide; everything else is Figtree */
+.t-display { font: 600 var(--fs-display)/var(--lh-display) Fraunces, Georgia, serif; letter-spacing: var(--tr-display); }
+.t-headline { font: 600 var(--fs-headline)/var(--lh-headline) Fraunces, Georgia, serif; letter-spacing: var(--tr-headline); }
+.t-title { font: 600 var(--fs-title)/var(--lh-title) Figtree, system-ui, sans-serif; letter-spacing: -0.01em; }
+.t-body-strong { font: 600 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; }
+.t-body { font: 500 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; }
+.t-keeper { font: 500 var(--fs-keeper)/var(--lh-keeper) "Shantell Sans", Figtree, sans-serif; }
+.t-label { font: 600 var(--fs-label)/var(--lh-label) Figtree, system-ui, sans-serif; letter-spacing: 0.01em; color: var(--ink-2); }
+.t-caption { font: 500 var(--fs-caption)/var(--lh-caption) Figtree, system-ui, sans-serif; color: var(--ink-2); }
+/* buttons: ink primary, fill secondary; 48px tall, radius sm; press 100ms, hover in 0 / out 150 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-5); border-radius: var(--r-sm); border: 0; font: 600 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background-color var(--d-fade) ease-out, transform var(--d-press) ease-out; -webkit-tap-highlight-color: transparent; }
+.btn:hover { transition-duration: 0ms, var(--d-press); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
+.btn-secondary { background: var(--fill); color: var(--ink); }
+.btn-secondary:hover { background: var(--fill-2); }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
+.btn:focus-visible { border-radius: var(--r-sm); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: var(--d-fade) !important; animation-duration: var(--d-fade) !important; animation-iteration-count: 1 !important; } .btn:active { transform: none; } }
