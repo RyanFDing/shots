@@ -117,7 +117,7 @@ async function usableUpload(ctx: MutationCtx, storageId: Id<"_storage">) {
 export async function addScreenshot(
   ctx: MutationCtx,
   userId: Id<"users">,
-  { deviceAssetId, storageId, takenAt }: { deviceAssetId: string; storageId: Id<"_storage">; takenAt: number },
+  { deviceAssetId, storageId, takenAt, takenAtUnknown }: { deviceAssetId: string; storageId: Id<"_storage">; takenAt: number; takenAtUnknown?: boolean },
 ): Promise<AddResult> {
   const existing = await ctx.db
     .query("screenshots")
@@ -153,6 +153,7 @@ export async function addScreenshot(
     deviceAssetId,
     storageId,
     takenAt,
+    ...(takenAtUnknown ? { takenAtUnknown } : {}),
     status: "uploaded",
   });
   await ctx.scheduler.runAfter(0, internal.extract.kick, {});
@@ -165,6 +166,7 @@ export const create = mutation({
     deviceAssetId: v.string(),
     storageId: v.id("_storage"),
     takenAt: v.number(),
+    takenAtUnknown: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
     const userId = await requireUserId(ctx);
@@ -180,6 +182,7 @@ export const add = mutation({
     deviceAssetId: v.string(),
     storageId: v.id("_storage"),
     takenAt: v.number(),
+    takenAtUnknown: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
     const userId = await requireUserId(ctx);

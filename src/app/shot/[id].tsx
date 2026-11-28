@@ -84,10 +84,10 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
 }
 
 // When the screenshot was saved, on the sample clock for a sample one, and that the picture opens in full.
-function SavedLine({ takenAt, demo }: { takenAt: number; demo: boolean }) {
+function SavedLine({ takenAt, demo, unknown }: { takenAt: number; demo: boolean; unknown?: boolean }) {
   const p = usePalette();
   const [now] = useState(() => (demo ? demoNow(new Date().getTimezoneOffset()) : Date.now()));
-  return <Text style={[text.caption, { color: p.ink2 }]}>{`Saved ${filedWhen(takenAt, now, new Date().getTimezoneOffset())} · Tap to see it all`}</Text>;
+  return <Text style={[text.caption, { color: p.ink2 }]}>{`${unknown ? "Brought in" : "Saved"} ${filedWhen(takenAt, now, new Date().getTimezoneOffset())} · Tap to see it all`}</Text>;
 }
 
 export default function Detail() {
@@ -234,7 +234,7 @@ export default function Detail() {
         <View style={{ gap: space.xs }}>
           <ShotImage uri={shot.imageUrl} title={shot.title || "Screenshot"} onOpen={() => setZoomOpen(true)} />
           {shot.imageUrl ? (
-            <SavedLine takenAt={shot.takenAt} demo={isDemo} />
+            <SavedLine takenAt={shot.takenAt} demo={isDemo} unknown={"takenAtUnknown" in shot ? shot.takenAtUnknown : false} />
           ) : null}
         </View>
 

@@ -38,3 +38,15 @@ export function useImportStarted() {
   );
   return { started, markStarted: markImportStarted };
 }
+
+// Set when picks are queued for upload and cleared once one has gone up (or none were left to send). The queue is
+// in memory only, so a flag still set on the next visit means a pick was lost with a closed tab.
+const PICK_PENDING_KEY = "psst.pickPending";
+
+export const setPickPending = (pending: boolean) =>
+  (pending ? SecureStore.setItemAsync(PICK_PENDING_KEY, "1") : SecureStore.deleteItemAsync(PICK_PENDING_KEY)).catch(() => undefined);
+
+export const getPickPending = () =>
+  SecureStore.getItemAsync(PICK_PENDING_KEY)
+    .then((v) => v === "1")
+    .catch(() => false);

@@ -1,20 +1,28 @@
 // Choosing screenshots in a browser: read the picked files, hash them, and shrink each one before upload.
 // Only web code imports this file (bring.web.tsx, sync.web.ts); it uses browser APIs.
-import { fitWithin, hex, QUALITIES, TARGET_BYTES, type Picked } from "./web-import-plan";
+import { fitWithin, hex, pickedDate, QUALITIES, TARGET_BYTES, type Picked } from "./web-import-plan";
 
 export type PickedFile = Picked & { file: File };
 
 const isImage = (f: File) => f.type.startsWith("image/") || /\.(png|jpe?g|webp|heic|heif|gif)$/i.test(f.name);
 
 // SHA-256 of the original bytes: the same screenshot picked twice, or picked again next week, has the same key.
-export async function readPicked(files: Iterable<File>): Promise<PickedFile[]> {
+export async function readPicked(files: Iterable<File>, now = Date.now()): Promise<PickedFile[]> {
   const out: PickedFile[] = [];
   for (const file of files) {
     if (!isImage(file)) continue;
     const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
-    out.push({ file, key: hex(digest), modified: file.lastModified || Date.now() });
+    out.push({ file, key: hex(digest), ...pickedDate(file.lastModified, now) });
   }
   return out;
+}
+
+// This browser cannot open the file as an image (HEIC outside Safari, a damaged file). Retrying never helps.
+export class DecodeError extends Error {
+  constructor(name: string) {
+    super(`Could not open ${name}`);
+    this.name = "DecodeError";
+  }
 }
 
 async function decode(file: File): Promise<{ source: CanvasImageSource; width: number; height: number; done: () => void }> {
@@ -29,7 +37,12 @@ async function decode(file: File): Promise<{ source: CanvasImageSource; width: n
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.src = url;
-  await img.decode();
+  try {
+    await img.decode();
+  } catch {
+    URL.revokeObjectURL(url);
+    throw new DecodeError(file.name);
+  }
   return { source: img, width: img.naturalWidth, height: img.naturalHeight, done: () => URL.revokeObjectURL(url) };
 }
 
@@ -72,6 +85,7 @@ let queue: PickedFile[] = [];
 export function queuePicked(files: PickedFile[]) {
   queue = [...queue, ...files];
 }
+export const queuedCount = () => queue.length;
 export function takeQueued(): PickedFile[] {
   const out = queue;
   queue = [];

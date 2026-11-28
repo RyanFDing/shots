@@ -8,11 +8,16 @@ import { api } from "../../convex/_generated/api";
 import { convex } from "./convex";
 import { screenshotIdFromData, shotRoute } from "./notification-plan";
 import { syncReminderNotifications } from "./notifications";
+import { shouldCallAppOpened } from "./lifecycle-plan";
 import { getAutoRead } from "./auto-read";
 import { getPhotoAccess, hasPhotoAccess } from "./photos";
 import { getImportStarted, runSync } from "./sync";
 
 const LIBRARY_CHANGE_DEBOUNCE_MS = 1500;
+
+// Web only: when appOpened last ran in this page load, and when the tab was last hidden.
+let lastAppOpened: number | null = null;
+let hiddenAt: number | null = null;
 
 export const upcomingReminders = () => convex.query(api.reminders.upcoming, { after: Date.now() });
 
@@ -50,7 +55,14 @@ export function AppLifecycle() {
       }
     };
     const onActive = () => {
-      appOpened({ tzOffsetMinutes: new Date().getTimezoneOffset(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }).catch(() => undefined);
+      // On the web, going to another tab and back must not move lastOpenedAt (it would empty "Just in"): call once per
+      // page load, then again only after the tab was hidden for 30 minutes (or 12 hours have passed).
+      const now = Date.now();
+      if (Platform.OS !== "web" || shouldCallAppOpened(now, lastAppOpened, hiddenAt)) {
+        lastAppOpened = now;
+        appOpened({ tzOffsetMinutes: new Date().getTimezoneOffset(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }).catch(() => undefined);
+      }
+      hiddenAt = null;
       syncReminderNotifications(upcomingReminders).catch(() => undefined);
       void syncIfStarted();
       void listenToLibrary();
@@ -58,8 +70,10 @@ export function AppLifecycle() {
     onActive();
     const appState = AppState.addEventListener("change", (s) => {
       if (s === "active") onActive();
+      else hiddenAt ??= Date.now();
     });
     return () => {
+      lastAppOpened = null;
       disposed = true;
       appState.remove();
       library?.remove();

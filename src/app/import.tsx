@@ -17,6 +17,8 @@ import { FailedLine } from "@/components/today/States";
 import { whenLabel } from "@/lib/web-import-plan";
 
 
+const unopenableLine = (n: number) => `${n} couldn't be opened in this browser.`;
+
 // On the web, screenshots are chosen by hand (bring.web.tsx), so "take a screenshot" is not the way in.
 const WEB = process.env.EXPO_OS === "web";
 
@@ -53,6 +55,8 @@ export default function BringIn() {
   const [result, setResult] = useState<BringInResult | null>(null);
   const [error, setError] = useState(false);
   const started = useRef(false);
+  // Web only: picks this browser could not open (sync.web.ts), dropped from the queue.
+  const unopenable = WEB ? ((result as { unopenable?: number } | null)?.unopenable ?? 0) : 0;
 
   const run = useCallback(() => {
     setResult(null);
@@ -115,6 +119,21 @@ export default function BringIn() {
         </View>
         <View style={styles.footer}>
           <PsstButton kind="filled" label="Try again" onPress={run} />
+          <PsstButton kind="text" label="Go to Today" onPress={() => router.replace("/today")} />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (state.kind === "done" && unopenable > 0 && result !== null && result.uploaded === 0) {
+    return (
+      <SafeAreaView style={[styles.screen, { backgroundColor: p.paper }]}>
+        <View style={styles.center}>
+          <Text maxFontSizeMultiplier={1.67} style={[text.headline, { color: p.ink }]}>{unopenableLine(unopenable)}</Text>
+          <Text style={[text.body, { color: p.ink2 }]}>Try a screenshot saved as PNG or JPEG.</Text>
+        </View>
+        <View style={styles.footer}>
+          <PsstButton kind="filled" label="Choose screenshots" onPress={() => router.replace("/bring")} />
           <PsstButton kind="text" label="Go to Today" onPress={() => router.replace("/today")} />
         </View>
       </SafeAreaView>
@@ -195,6 +214,7 @@ export default function BringIn() {
       </ScrollView>
       <View style={styles.footer}>
         {done && failedReads > 0 ? <FailedLine count={failedReads} onRetry={() => retryAll({})} /> : null}
+        {done && unopenable > 0 ? <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{unopenableLine(unopenable)}</Text> : null}
         {done && result?.capped ? (
           <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
             {`${result.capped} weren't added. That's all for today. More after ${whenLabel(result.resetsAt ?? now, now)}.`}

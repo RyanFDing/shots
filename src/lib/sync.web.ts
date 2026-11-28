@@ -3,8 +3,9 @@ import { api } from "../../convex/_generated/api";
 import { whenAuthReady } from "./auth-ready";
 import { convex } from "./convex";
 import { chunk, type SyncResult } from "./sync-plan";
-import { queuePicked, shrink, takeQueued, type PickedFile } from "./web-import";
+import { DecodeError, queuePicked, shrink, takeQueued, type PickedFile } from "./web-import";
 import { assetIdFor } from "./web-import-plan";
+import { setPickPending } from "./import-started";
 
 export { getImportStarted, markImportStarted, useImportStarted } from "./import-started";
 
@@ -12,6 +13,8 @@ export { getImportStarted, markImportStarted, useImportStarted } from "./import-
 // (bring.web.tsx queues them). Same shape as sync.ts, so the import screen and pull-to-refresh work unchanged.
 
 export type SyncStatus = "idle" | "syncing" | "error";
+// unopenable: picks this browser could not open as an image (HEIC outside Safari). They are dropped, not retried.
+export type WebSyncResult = SyncResult & { unopenable?: number };
 export type { SyncResult };
 type SyncState = { status: SyncStatus; error: string | null; last: SyncResult | null };
 
@@ -36,7 +39,7 @@ async function uploadOne(picked: PickedFile): Promise<Outcome> {
   const res = await fetch(uploadUrl, { method: "POST", headers: { "Content-Type": body.type || "image/jpeg" }, body });
   if (!res.ok) throw new Error(`Upload failed (${res.status})`);
   const { storageId } = await res.json();
-  const added = await convex.mutation(api.screenshots.add, { deviceAssetId: assetIdFor(picked.key), storageId, takenAt: picked.modified });
+  const added = await convex.mutation(api.screenshots.add, { deviceAssetId: assetIdFor(picked.key), storageId, takenAt: picked.modified, ...(picked.dateUnknown ? { takenAtUnknown: true } : {}) });
   if (added.kind === "capped") return { kind: "capped", resetsAt: added.resetsAt };
   return { kind: added.kind === "added" ? "taken" : "skipped" };
 }
@@ -46,8 +49,8 @@ const PARALLEL = 3;
 
 // Screenshots chosen while a run is going are taken by the same run (the loop), so the import screen that asked
 // for them waits for them too. One that fails to upload goes back in the queue, so Try again sends it.
-async function uploadQueued(): Promise<SyncResult> {
-  const result: SyncResult = { uploaded: 0, failed: 0, skipped: 0 };
+async function uploadQueued(): Promise<WebSyncResult> {
+  const result: WebSyncResult = { uploaded: 0, failed: 0, skipped: 0 };
   const failedPicks: PickedFile[] = [];
   try {
     for (let picked = takeQueued(); picked.length > 0; picked = takeQueued()) {
@@ -76,7 +79,13 @@ async function uploadQueued(): Promise<SyncResult> {
               result.capped = (result.capped ?? 0) + 1;
               result.resetsAt = outcome.resetsAt;
             } else result.skipped++;
-          } catch {
+            // The first upload is in, so the pick no longer depends on this tab staying open.
+            void setPickPending(false);
+          } catch (e) {
+            if (e instanceof DecodeError) {
+              result.unopenable = (result.unopenable ?? 0) + 1;
+              continue;
+            }
             result.failed++;
             failedPicks.push(item);
           }
@@ -86,13 +95,14 @@ async function uploadQueued(): Promise<SyncResult> {
     }
   } finally {
     if (failedPicks.length > 0) queuePicked(failedPicks);
+    else void setPickPending(false);
   }
   return result;
 }
 
-let running: Promise<SyncResult> | null = null;
+let running: Promise<WebSyncResult> | null = null;
 
-export function runSync(_opts?: { quick?: boolean }): Promise<SyncResult> {
+export function runSync(_opts?: { quick?: boolean }): Promise<WebSyncResult> {
   if (running) return running;
   setState({ status: "syncing", error: null });
   running = uploadQueued()

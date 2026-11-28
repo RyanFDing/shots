@@ -6,8 +6,8 @@ import { api } from "../../convex/_generated/api";
 import { Footnote, Headline, KeeperRow, Lead, Page } from "@/components/onboarding/page";
 import { PrivacyLines } from "@/components/PrivacyLines";
 import { PsstButton, text, usePalette } from "@/design/psst";
-import { useImportStarted } from "@/lib/import-started";
-import { queuePicked, readPicked, type PickedFile } from "@/lib/web-import";
+import { getPickPending, setPickPending, useImportStarted } from "@/lib/import-started";
+import { queuedCount, queuePicked, readPicked, type PickedFile } from "@/lib/web-import";
 import { planPicked, whenLabel } from "@/lib/web-import-plan";
 import { isDesktop, isIPhoneLike, isStandalone } from "@/lib/web-env";
 import { takeSharedFiles } from "@/lib/shared-files";
@@ -46,6 +46,11 @@ export default function BringWeb() {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [now] = useState(() => Date.now());
+  // The queue lives in memory, so a pick still flagged as pending with nothing queued was lost when the tab closed.
+  const [lostPick, setLostPick] = useState(false);
+  useEffect(() => {
+    void getPickPending().then((pending) => setLostPick(pending && queuedCount() === 0));
+  }, []);
 
   // remaining: null means no cap. Before an account exists it is the first-import allowance.
   const remaining = !isAuthenticated ? FIRST_IMPORT : info === undefined ? undefined : (info.remaining ?? info.limit ?? null);
@@ -61,6 +66,7 @@ export default function BringWeb() {
         return;
       }
       setNote(null);
+      setLostPick(false);
       const { keep, leftOut } = planPicked(picked, remaining === undefined ? FIRST_IMPORT : remaining);
       const left = [...picked].sort((a, b) => b.modified - a.modified).slice(keep.length);
       const leftOutRange = left.length > 0 ? `${shortDate(left[left.length - 1].modified)} to ${shortDate(left[0].modified)}` : null;
@@ -111,6 +117,7 @@ export default function BringWeb() {
   async function bringIn() {
     if (!plan || plan.keep.length === 0) return;
     queuePicked(plan.keep);
+    await setPickPending(true);
     // Marking the import as started makes the app create the account; the import screen and the upload wait for it
     // (whenAuthReady in sync.web.ts).
     await markStarted();
@@ -178,6 +185,7 @@ export default function BringWeb() {
         ) : null}
         {isIPhoneLike() ? <Text style={[text.body, { color: p.ink2 }]}>In the picker: Albums → Screenshots.</Text> : null}
         {isDesktop() ? <Text style={[text.body, { color: p.ink2 }]}>You can also drop screenshots on this page, or paste one.</Text> : null}
+        {lostPick && !note ? <Text style={[text.bodyBold, { color: p.ink }]}>{"Your last pick didn't finish uploading. Choose them again."}</Text> : null}
         {note ? (
           <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink }]}>
             {note}

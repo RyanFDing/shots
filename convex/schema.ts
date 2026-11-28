@@ -52,6 +52,8 @@ export default defineSchema({
     deviceAssetId: v.string(),
     storageId: v.id("_storage"),
     takenAt: v.number(),
+    // Set when the browser could not tell when the screenshot was taken (takenAt is then the day it was brought in).
+    takenAtUnknown: v.optional(v.boolean()),
     status: screenshotStatus,
     title: v.optional(v.string()),
     // Only on screenshots read before the text moved to screenshotTexts. See lib/shotText.ts.

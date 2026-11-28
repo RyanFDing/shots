@@ -42,6 +42,8 @@ export const detail = query({
       imageUrl: await ctx.storage.getUrl(row.storageId),
       importance: row.importance ?? 1,
       takenAt: row.takenAt,
+      // The file had no real saved date (an iPhone pick), so takenAt is when it was brought in.
+      takenAtUnknown: row.takenAtUnknown === true,
       dates: (row.dates ?? []).map((d) => ({
         ...d,
         reminder: d.confident ? reminderFor(reminders, id, d.when) : null,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assetIdFor, fitWithin, hex, planPicked, whenLabel } from "./web-import-plan";
+import { assetIdFor, fitWithin, hex, pickedDate, planPicked, whenLabel } from "./web-import-plan";
 
 describe("fitWithin", () => {
   it("keeps small images as they are", () => expect(fitWithin(800, 600)).toEqual({ width: 800, height: 600 }));
@@ -33,4 +33,12 @@ describe("ids and labels", () => {
     expect(whenLabel(new Date(2026, 10, 28, 15, 30).getTime(), now, "en-US")).toBe("3:30 PM today");
     expect(whenLabel(new Date(2026, 10, 29, 9, 14).getTime(), now, "en-US")).toBe("9:14 AM tomorrow");
   });
+});
+
+describe("pickedDate", () => {
+  const now = 1_700_000_000_000;
+  it("keeps a real old date", () => expect(pickedDate(now - 3 * 86_400_000, now)).toEqual({ modified: now - 3 * 86_400_000, dateUnknown: false }));
+  it("treats a date within 2 minutes of the pick as unknown", () => expect(pickedDate(now - 60_000, now)).toEqual({ modified: now, dateUnknown: true }));
+  it("treats a missing date as unknown", () => expect(pickedDate(0, now)).toEqual({ modified: now, dateUnknown: true }));
+  it("keeps one just over 2 minutes old", () => expect(pickedDate(now - 121_000, now).dateUnknown).toBe(false));
 });

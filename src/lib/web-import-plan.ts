@@ -14,7 +14,18 @@ export function fitWithin(width: number, height: number, max = MAX_SIDE): { widt
 // The qualities to try, best first, until a file comes in under TARGET_BYTES. The last one is kept regardless.
 export const QUALITIES = [0.82, 0.7, 0.58, 0.46] as const;
 
-export type Picked = { key: string; modified: number };
+// dateUnknown: the browser's lastModified was no more than UNKNOWN_DATE_MS before the pick, so it is the moment of
+// picking (iPhone Safari's photo picker), not when the screenshot was taken.
+export type Picked = { key: string; modified: number; dateUnknown?: boolean };
+
+export const UNKNOWN_DATE_MS = 2 * 60 * 1000;
+
+// The date to keep for a picked file. A lastModified that is missing or within 2 minutes of pick time is not trusted:
+// use the pick time and say the date is unknown.
+export function pickedDate(lastModified: number, now: number): { modified: number; dateUnknown: boolean } {
+  if (!lastModified || lastModified >= now - UNKNOWN_DATE_MS) return { modified: now, dateUnknown: true };
+  return { modified: lastModified, dateUnknown: false };
+}
 
 // Which picked files to bring in: drop duplicates within the pick, then keep the newest that fit the allowance.
 // remaining null means no cap. Returns the kept ones newest first, and how many were left out by the cap.

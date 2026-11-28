@@ -25,7 +25,7 @@ vi.mock("./convex", () => ({
   },
 }));
 vi.mock("./auth-ready", () => ({ whenAuthReady: () => Promise.resolve() }));
-vi.mock("./import-started", () => ({ getImportStarted: vi.fn(), markImportStarted: vi.fn(), useImportStarted: vi.fn() }));
+vi.mock("./import-started", () => ({ getImportStarted: vi.fn(), markImportStarted: vi.fn(), useImportStarted: vi.fn(), setPickPending: vi.fn() }));
 vi.mock("./web-import", async () => {
   const actual = await vi.importActual<typeof import("./web-import")>("./web-import");
   return { ...actual, shrink: async () => new Blob(["x"], { type: "image/webp" }) };
