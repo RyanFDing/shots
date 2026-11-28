@@ -162,7 +162,7 @@ export default function Today() {
   const confirmRemove = (item: Item, title: string) => {
     // Alert.alert does nothing on the web (react-native-web), so the web asks with the browser's own confirm.
     if (WEB) {
-      if (!window.confirm(`${title} This takes it out of Rooms, Ask and reminders. Your original file stays where it is.`)) return;
+      if (!window.confirm("Delete from Shots? This takes it out of Rooms, Ask and Today, and deletes it from our server. Calendar events you already added stay. Your original file stays where it is.")) return;
       if (demo) return skip(item);
       return run(async () => {
         await cancelDismissed(await remove({ id: asId(item.id) }));

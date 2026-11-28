@@ -151,8 +151,8 @@ export default function BringIn() {
             {!WEB
               ? "Take a screenshot and Shots reads it."
               : capped
-                ? `That's all for today. More after ${whenLabel(capped.resetsAt ?? now, now)}.`
-                : "They're already in Shots."}
+                ? `Nothing was added. Choose them again after ${whenLabel(capped.resetsAt ?? now, now)}.`
+                : "Nothing new to add. Anything you chose before is already in Shots."}
           </Text>
         </View>
         <View style={styles.footer}>

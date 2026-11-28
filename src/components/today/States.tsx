@@ -41,9 +41,7 @@ export function ReadingView({ pending }: { pending: number }) {
         <Text style={[text.body, { color: p.ink2 }]}>
           {pausedUntil !== null
             ? `${pending === 1 ? "Yours is" : "Yours are"} saved and will be read after ${whenLabel(pausedUntil, now)}.`
-            : WEB
-              ? "Usually a few seconds. Screenshots go to our server and an AI model to be read."
-              : "Usually a few seconds. Shots reads new screenshots when you open it. Screenshots are sent to our server and an AI model to be read. You can turn this off in Settings."}
+            : "Usually a few seconds. Screenshots go to our server and an AI model to be read."}
         </Text>
       </View>
       <View style={{ backgroundColor: p.fill, borderRadius: 16, padding: 16, flexDirection: "row", gap: 16, minHeight: 150 }}>

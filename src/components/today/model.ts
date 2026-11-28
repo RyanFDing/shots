@@ -184,7 +184,8 @@ export function captionFor(screen: Extract<Screen, { kind: "focus" }>, shown?: n
 // One calendar action everywhere (docs/CRITIC.md fix 4): the same button labels and the same caption under it.
 export const calendarLabel = (money: boolean) => (money ? "Add due date to Calendar" : "Add to Calendar");
 export const calendarCaption = (o: { time: string; sameDay: boolean; closes: boolean; money: boolean }) =>
-  `Reminder ${o.time}, ${o.sameDay ? "an hour before" : "the day before"}${o.closes ? " it closes" : o.money ? " it's due" : ""}. ${o.money ? "Shots never pays or moves money." : "Your calendar does the reminding."}`;
+  // The event sits on the real date; only the calendar file carries the alert (a Google link can't set one).
+  `The event goes on the real date. Calendar app alerts you ${o.time}, ${o.sameDay ? "an hour before" : "the day before"}${o.closes ? " it closes" : o.money ? " it's due" : ""}.${o.money ? " Shots never pays or moves money." : ""}`;
 
 // The hero already shows the title and date, so a keeper line that starts by restating them loses that first sentence.
 export const heroLine = (item: Item): string | null => {

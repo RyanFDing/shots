@@ -322,7 +322,7 @@ export default function Detail() {
                 kind="text"
                 label="Remove from Shots"
                 onPress={() => {
-                  if (!window.confirm("Remove this screenshot from Shots? It goes from Rooms, Ask and Today, and from our server. Your original file stays where it is.")) return;
+                  if (!window.confirm("Delete from Shots? This takes it out of Rooms, Ask and Today, and deletes it from our server. Calendar events you already added stay. Your original file stays where it is.")) return;
                   if (isDemo) return setShareNote("This is a sample, so nothing was removed.");
                   setError(null);
                   removeShot({ id: shotId })
@@ -407,7 +407,7 @@ export default function Detail() {
                     ? calendarCaption({ time: suggestion.short, sameDay: false, closes: /clos/i.test(primary.what), money: isBill })
                     : category === "money"
                       ? "Shots never pays or moves money."
-                      : "Your calendar does the reminding."
+                      : "The event goes on the real date."
                   : suggestion
                     ? `One reminder, ${suggestion.long}. Change it or turn it off later.`
                     : primary

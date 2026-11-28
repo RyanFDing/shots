@@ -75,7 +75,7 @@ export default function RemindWeb() {
       : state === "file"
         ? "Calendar file ready. Open it, then tap Add."
         : state === "google"
-          ? "Google Calendar opened. Tap Save there to keep it."
+          ? "Google Calendar opened. Tap Save there to keep it. It uses your Google alert settings."
           : null;
 
   return (
