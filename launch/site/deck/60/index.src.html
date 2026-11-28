@@ -160,6 +160,14 @@ body.show-notes .slide.on .notes { display: block; }
 .phone img { display: block; width: 100%; height: auto; }
 .phone picture { display: block; }
 .phone.tall img { height: min(76vh, calc(var(--u) * 120)); width: auto; }
+/* slide 4: the answer and, large beside it, the screenshot it came from (the proof has to read from the back of the room) */
+.split.art-wide { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: calc(var(--u) * 10); }
+.pair { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: calc(var(--u) * 6); }
+.pair .phone.tall img { height: min(72vh, calc(var(--u) * 100)); }
+.flyer { margin: 0; width: min(calc(var(--u) * 56), 26vw); display: grid; gap: calc(var(--u) * 3); }
+.flyer .frame { position: relative; }
+.flyer img { display: block; width: 100%; height: auto; border-radius: var(--dr-md); box-shadow: var(--sh-high); }
+.flyer .mark { position: absolute; left: 4%; top: 59%; width: 74%; height: 11.5%; border: calc(var(--u) * .75) solid var(--tock); border-radius: var(--dr-sm); }
 .honest { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; color: var(--ink-2); padding: calc(var(--u) * 4); background: var(--fill); border-radius: var(--dr-md); }
 
 /* slide 1 */
@@ -194,8 +202,8 @@ body.show-notes .slide.on .notes { display: block; }
 .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--r-pill); background: var(--fill); font: 600 var(--b-fs)/1 Figtree, sans-serif; }
 .step b { font: 600 var(--ti-fs)/var(--ti-lh) Figtree, sans-serif; }
 .step picture { display: block; }
-.step img.focus-mid { object-position: center 55%; }
-.step img { display: block; width: 100%; height: calc(var(--u) * 48); object-fit: cover; object-position: top; border-radius: var(--dr-md); box-shadow: var(--sh-low); background: var(--surface); }
+.step img.focus-end { object-position: center bottom; }
+.step img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border-radius: var(--dr-md); box-shadow: var(--sh-low); background: var(--surface); }
 
 /* slides 6 and 12: live */
 .qr { width: min(calc(var(--u) * 60), 80vw); height: auto; border-radius: calc(var(--u) * 4); box-shadow: var(--sh-high); padding: calc(var(--u) * 4); background: #fff; justify-self: center; }
@@ -228,7 +236,8 @@ th:first-child, td:first-child { padding-left: 0; }
   .phone.tall img { height: auto; width: min(78vw, 320px); }
   .keepers img { width: 21vw; }
   .steps { grid-template-columns: 1fr; gap: var(--s-4); } .step { grid-template-columns: auto 1fr; column-gap: var(--s-3); align-items: center; }
-  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 112px; }
+  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 112px; aspect-ratio: auto; }
+  .pair { display: block; } .split.art-wide { grid-template-columns: 1fr; }
   .nums { grid-template-columns: repeat(3, 1fr); gap: var(--s-4); } .num b { font-size: 36px; line-height: 40px; }
   .wallwrap { height: 46vh; } .wall { grid-template-columns: repeat(4, 1fr); } .wall img:nth-child(n+17) { display: none; } .found { width: 70%; }
   .qr { display: none; }
@@ -279,11 +288,11 @@ th:first-child, td:first-child { padding-left: 0; }
     <h2>Open it now.</h2>
     <a class="url" href="https://www.rding.dev/shots/">rding.dev/shots</a>
     <p class="lede">Tap <b>See it work</b> for the sample screenshots. No account, no install.</p>
-    <p class="sub">Built in one day by three people: 108 pull requests, 474 tests. Not tested with real users yet.</p>
+    <p class="sub">Three of us built the core in a day (108 pull requests, 474 tests), then finished it so anyone can open it. Not tested with real users yet.</p>
     <p class="honest">The sample is 24 made-up screenshots; its pizza order and flight claim are scripted. Nothing is ordered, paid or sent.</p>
   </div>
   {{QR}}
-  <aside class="notes">0:45–1:00. "It's live: scan this, tap See it work. We built it in a day, 108 pull requests and 474 tests, and we haven't tested it with real users yet. That's this week."</aside>
+  <aside class="notes">0:45–1:00. "It's live: scan this, tap See it work. We built the core in a day, 108 pull requests and 474 tests, then finished it so anyone can open it. We haven't tested it with real users yet. That's this week."</aside>
 </section>
 
 </main>

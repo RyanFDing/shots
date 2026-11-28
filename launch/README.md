@@ -2,6 +2,19 @@
 
 What the finished Shots would have shown at the YC Consumer Mobile Hackathon, and an honest look at whether it would have won. Made by the launch session on 2026-11-28 from `HANDOFF-LAUNCH.md`. Published at **https://www.rding.dev/shots/launch/** by `.github/workflows/web.yml` (it copies `launch/site/` into the Pages build).
 
+## Before you show this to anyone (60 seconds)
+
+This session could not open the live site, so these three are unchecked there. They passed on a local build of the same code, and the Pages deploy succeeded; see the gate in [`DEMO.md`](DEMO.md).
+
+1. Links: each must print `200`.
+   ```sh
+   for p in "" today ask welcome launch/ launch/deck/; do curl -s -o /dev/null -w "%{http_code} /shots/$p\n" "https://www.rding.dev/shots/$p"; done
+   ```
+2. On a phone, open `rding.dev/shots`, tap **See it work**, go to Ask and tap **When does the pottery sign-up close?** It must answer "Pottery class sign-up closes Fri, Nov 20." with the flyer under it.
+3. Back on Today, count the cards under "3 for today": it must be 3, not 8.
+
+If any fails, don't share the link or scan the QR; show deck slide 4 instead.
+
 ## Read these
 
 | File | What it is |

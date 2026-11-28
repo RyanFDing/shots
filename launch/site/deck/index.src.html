@@ -160,6 +160,14 @@ body.show-notes .slide.on .notes { display: block; }
 .phone img { display: block; width: 100%; height: auto; }
 .phone picture { display: block; }
 .phone.tall img { height: min(76vh, calc(var(--u) * 120)); width: auto; }
+/* slide 4: the answer and, large beside it, the screenshot it came from (the proof has to read from the back of the room) */
+.split.art-wide { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: calc(var(--u) * 10); }
+.pair { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: calc(var(--u) * 6); }
+.pair .phone.tall img { height: min(72vh, calc(var(--u) * 100)); }
+.flyer { margin: 0; width: min(calc(var(--u) * 56), 26vw); display: grid; gap: calc(var(--u) * 3); }
+.flyer .frame { position: relative; }
+.flyer img { display: block; width: 100%; height: auto; border-radius: var(--dr-md); box-shadow: var(--sh-high); }
+.flyer .mark { position: absolute; left: 4%; top: 59%; width: 74%; height: 11.5%; border: calc(var(--u) * .75) solid var(--tock); border-radius: var(--dr-sm); }
 .honest { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; color: var(--ink-2); padding: calc(var(--u) * 4); background: var(--fill); border-radius: var(--dr-md); }
 
 /* slide 1 */
@@ -194,8 +202,8 @@ body.show-notes .slide.on .notes { display: block; }
 .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--r-pill); background: var(--fill); font: 600 var(--b-fs)/1 Figtree, sans-serif; }
 .step b { font: 600 var(--ti-fs)/var(--ti-lh) Figtree, sans-serif; }
 .step picture { display: block; }
-.step img.focus-mid { object-position: center 55%; }
-.step img { display: block; width: 100%; height: calc(var(--u) * 48); object-fit: cover; object-position: top; border-radius: var(--dr-md); box-shadow: var(--sh-low); background: var(--surface); }
+.step img.focus-end { object-position: center bottom; }
+.step img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border-radius: var(--dr-md); box-shadow: var(--sh-low); background: var(--surface); }
 
 /* slides 6 and 12: live */
 .qr { width: min(calc(var(--u) * 60), 80vw); height: auto; border-radius: calc(var(--u) * 4); box-shadow: var(--sh-high); padding: calc(var(--u) * 4); background: #fff; justify-self: center; }
@@ -228,7 +236,8 @@ th:first-child, td:first-child { padding-left: 0; }
   .phone.tall img { height: auto; width: min(78vw, 320px); }
   .keepers img { width: 21vw; }
   .steps { grid-template-columns: 1fr; gap: var(--s-4); } .step { grid-template-columns: auto 1fr; column-gap: var(--s-3); align-items: center; }
-  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 112px; }
+  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 112px; aspect-ratio: auto; }
+  .pair { display: block; } .split.art-wide { grid-template-columns: 1fr; }
   .nums { grid-template-columns: repeat(3, 1fr); gap: var(--s-4); } .num b { font-size: 36px; line-height: 40px; }
   .wallwrap { height: 46vh; } .wall { grid-template-columns: repeat(4, 1fr); } .wall img:nth-child(n+17) { display: none; } .found { width: 70%; }
   .qr { display: none; }
@@ -294,23 +303,26 @@ th:first-child, td:first-child { padding-left: 0; }
 </section>
 
 <!-- 4. the demo moment -->
-<section class="slide split" aria-label="4: Ask, and get the screenshot back">
+<section class="slide split art-wide" aria-label="4: Ask, and get the screenshot back">
   <div class="text">
     <h2>Ask. Get the answer and the screenshot it came from.</h2>
-    <p class="lede">“When does the pottery sign-up close?” Friday, Nov 20, with the flyer right under it.</p>
+    <p class="lede">“When does the pottery sign-up close?” Friday, Nov 20, and the flyer it came from.</p>
     <p class="sub">The real Ask screen, in sample mode. With your own screenshots, Add to Calendar hands the date to your calendar.</p>
   </div>
+  <div class="pair">
   <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-answer-phone-dark.png"><img src="../assets/screens/ask-answer-phone-light.png" alt="The Ask screen in sample mode: the question When does the pottery sign-up close?, the answer Pottery class sign-up closes Fri, Nov 20, the pottery flyer it came from, and an Add to Calendar button."></picture></div>
-  <aside class="notes">The demo moment. Run it live on the phone: Ask tab, sample mode, tap or type "When does the pottery sign-up close?"; the answer comes back with the flyer under it and an Add to Calendar button. This is a real screen, not a mock-up.</aside>
+    <figure class="flyer hide-portrait"><div class="frame"><img src="../assets/crops/pottery-flyer.jpg" alt="The pottery flyer screenshot the answer came from: Beginner Pottery Night. Sign-up closes Fri, Nov 20, 2026."><span class="mark" aria-hidden="true"></span></div><figcaption class="small">The screenshot it came from</figcaption></figure>
+  </div>
+  <aside class="notes">The demo moment. Run it live on the phone: Ask tab, sample mode, tap or type "When does the pottery sign-up close?"; the answer comes back with the flyer under it and an Add to Calendar button. This is a real screen, not a mock-up. On the slide the flyer is shown large beside it, with its close date marked, so the back of the room can see the source.</aside>
 </section>
 
 <!-- 5. how it works -->
 <section class="slide" aria-label="5: How it works">
   <h2>How it works</h2>
   <div class="steps">
-    <div class="step"><b>Choose your screenshots.</b><span class="small">You pick them in the iPhone photo picker. No App Store, no install.</span><img class="focus-mid" src="../assets/crops/party-address.jpg" alt=""></div>
-    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one gets a room, a title and the dates in it.</span><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/crops/rooms-body-dark.png"><img src="../assets/crops/rooms-body-light.png" alt=""></picture></div>
-    <div class="step"><b>You send the next step.</b><span class="small">A reply or a calendar event, already written. Nothing goes out on its own.</span><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/crops/act-body-dark.png"><img src="../assets/crops/act-body-light.png" alt=""></picture></div>
+    <div class="step"><b>Choose your screenshots.</b><span class="small">You pick them in the iPhone photo picker. No App Store, no install.</span><img class="focus-end" src="../assets/crops/step-pick.jpg" alt=""></div>
+    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one gets a room, a title and the dates in it.</span><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/crops/step-rooms-dark.png"><img src="../assets/crops/step-rooms-light.png" alt=""></picture></div>
+    <div class="step"><b>You send the next step.</b><span class="small">A reply or a calendar event, already written. Nothing goes out on its own.</span><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/crops/step-act-dark.png"><img src="../assets/crops/step-act-light.png" alt=""></picture></div>
   </div>
   </div>
   <p class="sub">Your screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.</p>
@@ -331,14 +343,14 @@ th:first-child, td:first-child { padding-left: 0; }
 
 <!-- 7. numbers -->
 <section class="slide" aria-label="7: Numbers">
-  <h2>Built in one day. Not tested with real users yet.</h2>
+  <h2>Built in a day. Finished after. Not tested with real users yet.</h2>
   <div class="nums">
-    <div class="num"><b>108</b><span>merged pull requests</span></div>
-    <div class="num"><b>474</b><span>tests passing</span></div>
-    <div class="num"><b>3</b><span>people, one day</span></div>
+    <div class="num"><b>108</b><span>pull requests on the day</span></div>
+    <div class="num"><b>474</b><span>tests on the day</span></div>
+    <div class="num"><b>700+</b><span>tests now</span></div>
   </div>
-  <p class="sub">Counted on hackathon day, Nov 15, 2026. Next: real screenshots from real people, and how often Shots files them right.</p>
-  <aside class="notes">Lead with the build, then say the honest part out loud: no user numbers yet, and here is the number we will measure first.</aside>
+  <p class="sub">Three of us built the core at the YC hackathon on Nov 15, 2026, then finished it so anyone can open it. Next: real screenshots from real people, and how often Shots files them right.</p>
+  <aside class="notes">Lead with the build, and keep the two times apart: the core in a day (108 pull requests, 474 tests), the web app, sample mode and caps after. The repo history shows both, so never say it was all one day. Then the honest part: no user numbers yet, and here is the number we will measure first.</aside>
 </section>
 
 <!-- 8. why people come back -->
@@ -348,7 +360,7 @@ th:first-child, td:first-child { padding-left: 0; }
     <p class="lede">Add to Calendar puts the date from a screenshot into the calendar you already use, and that does the reminding.</p>
     <p class="sub">Opening Shots shows the few things due soon first. A nudge from Shots itself needs web push, which is next.</p>
   </div>
-  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/today-phone-dark.png"><img src="../assets/screens/today-phone-light.png" alt="The Today screen in sample mode: Tock filed a sign-up that closes Friday, Pottery night, with an Add to Calendar button."></picture></div>
+  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/crops/today-body-dark.png"><img src="../assets/crops/today-body-light.png" alt="Today in sample mode, cropped to its first card: Tock filed a sign-up that closes Friday, Pottery night, Fri, Nov 20, an Add to Calendar button, and the line: The event goes on the real date. Calendar app alerts you Thu 9:00 AM, the day before it closes."></picture></div>
   <aside class="notes">The return trigger is the calendar event, not Shots: be straight about that. Don't name a number for Today until the live Today shows at most three (DEMO.md gate).</aside>
 </section>
 

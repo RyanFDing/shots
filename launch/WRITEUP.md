@@ -28,6 +28,7 @@ Shots is **your camera roll, where you ask a question and the answer comes with 
 
 - **1 day, 3 people**: Ryan Ding, Derek Sun, Bradley Tsou.
 - **108** merged pull requests, **474** tests, about **20k** lines of TypeScript, and an original cast of **4** characters, all built on Nov 15, 2026.
+- **Since then**: the web app anyone can open, sample mode, the caps and the recovery link, with over **700** tests passing now.
 - Not tested with real users yet. The first number we'll measure is how often it files a screenshot correctly.
 
 ### Where we are, honestly
