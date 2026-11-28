@@ -69,4 +69,16 @@ describe("album sort allowance", () => {
     const albums = await t.run((ctx) => ctx.db.query("albums").collect());
     expect(albums).toHaveLength(1);
   });
+
+  test("SHOTS_GLOBAL_DAILY_ALBUM_SORTS caps sorts across everyone, with its own message", async () => {
+    vi.stubEnv("SHOTS_GLOBAL_DAILY_ALBUM_SORTS", "2");
+    const { t, me } = await setup();
+    const other = await t.run((ctx) => ctx.db.insert("users", { isAnonymous: true }));
+    const them = t.withIdentity({ subject: `${other}|s` });
+    const albumId = await me.mutation(api.albums.create, { name: "Concert tickets", description: "" });
+    await them.mutation(api.albums.create, { name: "Recipes", description: "" });
+    await expect(me.mutation(api.albums.resort, { albumId })).rejects.toThrow(/sorting is paused/);
+    await expect(them.mutation(api.albums.create, { name: "Trips", description: "" })).rejects.toThrow(/sorting is paused/);
+    expect(await t.run((ctx) => ctx.db.query("albums").collect())).toHaveLength(2);
+  });
 });

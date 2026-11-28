@@ -89,14 +89,16 @@ describe("POST /upload", () => {
     const { t, key, shots } = await setup();
     const res = await send(t, key, png(), "text/plain");
     expect(res.status).toBe(415);
-    expect(await res.text()).toBe("Shots takes JPEG, PNG, WebP or HEIC images.");
+    expect(await res.text()).toBe("Shots takes JPEG, PNG or WebP images. In your Shortcut, add Convert Image (to JPEG) before this step.");
     expect((await send(t, key, png(), "image/gif")).status).toBe(415);
     const fd = new FormData();
     fd.set("key", key);
     fd.set("image", new Blob(["hello"], { type: "text/plain" }), "a.txt");
     expect((await post(t, fd)).status).toBe(415);
-    for (const [i, type] of ["image/jpeg", "image/webp", "image/heic", "image/heif"].entries()) expect((await send(t, key, png(10 + i), type)).status).toBe(200);
-    expect(await shots()).toHaveLength(4);
+    // HEIC is refused up front: the model can't read it, so "Added" would be a promise the reading then breaks.
+    for (const type of ["image/heic", "image/heif"]) expect((await send(t, key, png(9), type)).status).toBe(415);
+    for (const [i, type] of ["image/jpeg", "image/webp"].entries()) expect((await send(t, key, png(10 + i), type)).status).toBe(200);
+    expect(await shots()).toHaveLength(2);
   });
 
   test("an image over 10 MB is 413, by its Content-Length or by what was read", async () => {

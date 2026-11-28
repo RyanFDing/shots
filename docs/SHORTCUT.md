@@ -41,7 +41,7 @@ This one sends **every** screenshot you took that day, without asking, including
 | 200 "You removed this one from Shots, so it wasn't added again." | You deleted it in Shots earlier. |
 | 401 | The key is wrong or was replaced. Make a new key in Settings. |
 | 413 | Over 10 MB. Convert Image to JPEG first. |
-| 415 | Not a JPEG, PNG, WebP or HEIC image. |
+| 415 | Not a JPEG, PNG or WebP image (HEIC too: add the Convert Image step). |
 | 429 | Too many sends in a minute, or today's allowance is used up (the reply says when more can be added). |
 
 Sending the same screenshot twice is harmless: Shots recognizes it by its content. Each one counts toward the same allowance as choosing screenshots in the app (150 in the first day, then 20 a day).

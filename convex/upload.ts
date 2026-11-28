@@ -12,12 +12,13 @@ import { addScreenshot } from "./screenshots";
 // duplicate check, removed list and allowance apply.
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
+// No HEIC: the vision model can't read it and nothing here converts it, so it would be "Added" and then fail to read.
+const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 // Per client IP and per key, each a minute. Enough for a Shortcut sending a day's screenshots one after another.
 export const UPLOAD_LIMITS = { ip: 120, key: 60, windowMs: 60_000 };
 
-const UNKNOWN_KEY = "Shots doesn't know this key. Turn Siri on again in Shots, under Settings, and use the new key.";
-const WRONG_TYPE = "Shots takes JPEG, PNG, WebP or HEIC images.";
+const UNKNOWN_KEY = "Shots doesn't know this key. Make a new Shortcut key in Shots, under Settings, and use that.";
+const WRONG_TYPE = "Shots takes JPEG, PNG or WebP images. In your Shortcut, add Convert Image (to JPEG) before this step.";
 const TOO_BIG = "That image is too big. Shots takes images up to 10 MB.";
 
 const mediaType = (raw: string | null | undefined) => (raw ?? "").split(";")[0].trim().toLowerCase();

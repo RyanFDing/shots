@@ -77,10 +77,17 @@ export async function sortIntoAlbums(
 // Each sort is up to 20 paid model calls, so a person may start SHOTS_HOURLY_ALBUM_SORTS (10) an hour.
 export const HOURLY_ALBUM_SORTS = 10;
 export const TOO_MANY_SORTS = "Albums were sorted a lot in the last hour. Try again in a little while.";
+// The circuit breaker across everyone, like SHOTS_GLOBAL_DAILY_CAP for reads: without it, many anonymous accounts could
+// each start their hourly sorts and the model bill has no ceiling. 100 sorts is at most about 2,000 text-only calls a day.
+export const GLOBAL_DAILY_ALBUM_SORTS = 100;
+export const SORTS_PAUSED = "Album sorting is paused. Shots has a limit on sorting for everyone, and it was reached. Try again later.";
 
 async function startSort(ctx: MutationCtx, album: Doc<"albums">) {
   const allowed = await checkRateLimit(ctx, `albumSort:${album.userId}`, envCount(process.env.SHOTS_HOURLY_ALBUM_SORTS, HOURLY_ALBUM_SORTS), 60 * 60 * 1000);
   if (!allowed.ok) throw new ConvexError(TOO_MANY_SORTS);
+  // A thrown error rolls the whole mutation back, so a refused sort doesn't use up the person's hourly count either.
+  const everyone = await checkRateLimit(ctx, "albumSort:global", envCount(process.env.SHOTS_GLOBAL_DAILY_ALBUM_SORTS, GLOBAL_DAILY_ALBUM_SORTS), 24 * 60 * 60 * 1000);
+  if (!everyone.ok) throw new ConvexError(SORTS_PAUSED);
   const run = album.sortRun + 1;
   await ctx.db.patch(album._id, { sortRun: run, sortStatus: "sorting" });
   await ctx.scheduler.runAfter(0, internal.albums.sort, { albumId: album._id, run, cursor: null, page: 0, attempt: 0 });
