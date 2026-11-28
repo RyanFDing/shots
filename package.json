@@ -65,6 +65,7 @@
     "lint": "expo lint",
     "convex:deploy": "convex deploy -y",
     "test": "vitest run",
+    "smoke:web": "node scripts/smoke-web.cjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p convex"
   },
   "private": true

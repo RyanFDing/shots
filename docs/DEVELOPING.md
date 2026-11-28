@@ -17,6 +17,8 @@ npx expo export --platform ios --output-dir /tmp/shots-export   # proves the pro
 
 CI runs the first five on every pull request (`.github/workflows/ci.yml`).
 
+Web smoke test (sample mode, not in CI because Playwright isn't a project dependency): build with `EXPO_BASE_URL=/shots npm run build:web`, serve `dist/` under `/shots` with any static server, then `npm run smoke:web -- http://localhost:4173/shots`. It opens every main screen at phone size and fails on a page or console error, a missing key line, a forbidden phrase ("never leaves your phone", "Reminder set", Pay/Send/Book buttons), or an Ask suggestion with no answer.
+
 ## Layout
 
 - `src/app/`: expo-router screens. Every file here is a route, so components and tests live elsewhere.
