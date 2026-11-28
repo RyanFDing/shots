@@ -2,7 +2,7 @@
 
 Three posts, each in an X version (under 280 characters) and a LinkedIn version, then one message for a group chat. Plain words, no hype. Every claim comes from `launch/WRITEUP.md` or `launch/VERDICT.md`. Links: the friend page `https://www.rding.dev/shots/launch/`, the app `https://www.rding.dev/shots/`.
 
-Post them only after the live site opens on a phone in sample mode (check the "Web (GitHub Pages)" workflow and open the link on an iPhone first), and after the app session's Slice 3 is live: on an iPhone, a draft opens in Messages and "Add to Calendar" opens Calendar.
+Post them only after the live site opens on a phone in sample mode (check the "Web (GitHub Pages)" workflow and open the link on an iPhone first), and after the app session's Slice 3 is live: on an iPhone, a draft opens in Messages and "Add to Calendar" opens Calendar. Also check on the live site, on an iPhone: Ask answers the pottery question with the flyer (the landing page shows that answer), and Today shows at most three things. When the live site was captured, both failed (`docs/PRO-BAR.md` gaps 1 and 2).
 
 Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effortless, insane, finally, excited to announce, 🚀.
 

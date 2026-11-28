@@ -94,9 +94,8 @@
 .btn-primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
 .btn-secondary { background: var(--fill); color: var(--ink); }
 .btn-secondary:hover { background: var(--fill-2); }
-:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
-.btn:focus-visible { border-radius: var(--r-sm); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: var(--d-fade) !important; animation-duration: var(--d-fade) !important; animation-iteration-count: 1 !important; } .btn:active { transform: none; } }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: opacity, color, background-color !important; transition-duration: var(--d-fade) !important; animation: none !important; } .btn:active { transform: none; } }
 /* tokens:end */
 * { box-sizing: border-box; }
 html { background: var(--paper); }
@@ -108,12 +107,12 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero .copy { display: grid; gap: var(--s-4); max-width: 640px; }
 .verdict { font: 600 var(--fs-title)/var(--lh-title) Figtree, sans-serif; letter-spacing: -0.01em; }
 .lede { color: var(--ink-2); }
-.hero .phone { width: 260px; border-radius: 36px; border: 8px solid #211D2B; overflow: hidden; box-shadow: var(--sh-high); background: #fff; }
+.hero .phone { width: 260px; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-high); background: var(--surface); }
 .hero .phone img { display: block; width: 100%; height: auto; }
 .hero figcaption { margin-top: var(--s-2); text-align: center; }
 .crop-m { display: none; margin: 0; }
 section { padding-top: var(--s-10); display: grid; gap: var(--s-4); }
-.j { font: 600 12px/16px Figtree, sans-serif; letter-spacing: .02em; color: var(--ink-2); white-space: nowrap; text-transform: lowercase; }
+.j { font: 600 var(--fs-caption)/var(--lh-caption) Figtree, sans-serif; color: var(--ink-2); white-space: nowrap; }
 .j::before { content: "· "; }
 .points { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; max-width: 760px; }
 .points li { background: var(--surface); border-radius: var(--r-md); padding: var(--s-4); box-shadow: var(--sh-low); }
@@ -121,38 +120,37 @@ section { padding-top: var(--s-10); display: grid; gap: var(--s-4); }
 .src { color: var(--ink-2); }
 /* scorecard */
 .scroll { overflow-x: auto; border-radius: var(--r-md); box-shadow: var(--sh-hair); background: var(--surface); }
-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 900px; font: 500 14px/20px Figtree, sans-serif; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 900px; font: 500 var(--fs-body)/var(--lh-body) Figtree, sans-serif; }
 th, td { text-align: left; vertical-align: top; padding: var(--s-4); border-bottom: 1px solid var(--hair); }
 tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 thead th { font: 600 var(--fs-label)/var(--lh-label) Figtree, sans-serif; letter-spacing: .01em; color: var(--ink-2); background: var(--surface); }
 thead th.c1 { color: var(--ink); }
 tbody th { width: 14%; } thead th.c0, td.c0 { width: 23%; } thead th.c1, td.c1 { width: 25%; } thead th.c2, td.c2, thead th.c3, td.c3 { width: 19%; }
 tbody th b { display: block; font: 600 var(--fs-body)/var(--lh-body) Figtree, sans-serif; }
-tbody th span { display: block; font: 500 12px/16px Figtree, sans-serif; color: var(--ink-2); margin-top: 2px; }
+tbody th span { display: block; font: 500 var(--fs-caption)/var(--lh-caption) Figtree, sans-serif; color: var(--ink-2); margin-top: var(--s-1); }
 td p { margin: var(--s-2) 0 0; color: var(--ink-2); }
 td.c1 { background: var(--mote-tint); }
 .dots { display: inline-flex; gap: var(--s-1); vertical-align: middle; }
 .dots i { width: 10px; height: 10px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
 .dots i.on { background: var(--ink); box-shadow: none; }
 .dots.q { font: 600 14px/16px Figtree, sans-serif; color: var(--ink-2); }
-.v { font: 600 28px/32px Figtree, sans-serif; font-variant-numeric: tabular-nums; }
+.v { font: 600 var(--fs-title)/var(--lh-title) Figtree, sans-serif; font-variant-numeric: tabular-nums; }
 .legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; }
 .callout { background: var(--tock-tint); border-radius: var(--r-md); padding: var(--s-4); max-width: 760px; }
-.one { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); box-shadow: var(--sh-low); max-width: 760px; display: grid; gap: var(--s-3); border-left: 4px solid var(--tock); }
-.one + .one { border-left-color: var(--murmur); }
+.one { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); box-shadow: var(--sh-low); max-width: 760px; display: grid; gap: var(--s-3); }
 footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: var(--s-6); }
   .hero > figure { display: none; }
-  .crop-m { display: block; height: 220px; overflow: hidden; border-radius: var(--r-lg); box-shadow: var(--sh-high); }
-  .crop-m img { display: block; width: 100%; height: auto; margin-top: -28px; }
+  .crop-m { display: block; overflow: hidden; border-radius: var(--r-lg); box-shadow: var(--sh-high); }
+  .crop-m img { display: block; width: 100%; height: auto; }
   .scroll { overflow: visible; box-shadow: none; background: transparent; }
   table, thead, tbody, tr, th, td { display: block; min-width: 0; width: auto !important; }
   thead { display: none; }
   tbody tr { background: var(--surface); border-radius: var(--r-md); box-shadow: var(--sh-low); margin-bottom: var(--s-3); overflow: hidden; }
   tbody th { padding: var(--s-4) var(--s-4) var(--s-2); border: 0; }
   td { padding: var(--s-3) var(--s-4); border-bottom: 0; border-top: 1px solid var(--hair); }
-  td::before { content: attr(data-col); display: block; font: 600 12px/16px Figtree, sans-serif; letter-spacing: .01em; color: var(--ink-2); margin-bottom: var(--s-1); }
+  td::before { content: attr(data-col); display: block; font: 600 var(--fs-label)/var(--lh-label) Figtree, sans-serif; letter-spacing: .01em; color: var(--ink-2); margin-bottom: var(--s-1); }
 }
 </style>
 </head>
@@ -163,8 +161,8 @@ footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid
       <p class="t-label">YC Consumer Mobile Hackathon · Nov 15, 2026 · a post-mortem</p>
       <h1 class="t-display">Would the finished Shots have won?</h1>
       <p class="verdict">No. It would not have dominated, it would not have won, and whether it would even have placed is a coin flip. <span class="j">judgment</span></p>
-      <figure class="crop-m"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/today-phone-dark.png"><img src="../assets/screens/today-phone-light.png" alt="The finished Shots: the Today screen in sample mode."></picture></figure>
-      <p class="t-body lede">Finishing fixes the two mistakes we know of (no live link, a wordless film) and adds numbers and a money slide, which were Dreamsy’s strengths. Terrarium won without a live link, numbers or a business model; its strengths were taste, a feeling and one moment that worked on a real phone, in a social idea. Shots is still a single-player organizer, one of three screenshot apps in the field. Outside the room, Captr, a screenshot organiser rated 4.8 from 156 App Store ratings, already headlines “Your screenshots, now today’s list”: on that promise Shots’ difference is thin. And “enough time” would have helped every team.</p>
+      <figure class="crop-m"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-crop-dark.png"><img src="../assets/screens/ask-crop-light.png" alt="The finished Shots in sample mode: Ask answering with the screenshot it came from."></picture></figure>
+      <p class="t-body lede">Finishing fixes the two mistakes we know of (no live link, a wordless film) and adds numbers and a money slide, which were Dreamsy’s strengths. Terrarium won without a live link, numbers or a business model, on taste, a feeling and one moment that worked on a real phone, and Captr already ships a promise close to Shots’ Today; the scorecard and the list below say why.</p>
       <p class="t-caption">Facts carry their source: “Day, bullet N” is <a href="https://github.com/RyanFDing/shots/blob/finish/HANDOFF-LAUNCH.md">HANDOFF-LAUNCH.md</a> → “What we know about the day”, bullet N; a few come from HANDOFF.md or the hackathon README and say so. Everything else is marked judgment. We know nothing about the judges’ rubric, how many places there were, or the other teams beyond those bullets. Long version: <a href="https://github.com/RyanFDing/shots/blob/finish/launch/VERDICT.md">launch/VERDICT.md</a>.</p>
     </div>
     <figure style="margin:0">
@@ -191,12 +189,12 @@ footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid
     <ul class="points t-body">
       <li><b>Finishing it.</b> Three rows the finished version improves (link, numbers, money) are rows the winner scored zero on, and it still won (Day, bullet 3). Finishing makes the entry respectable; it does not change what kind of entry it is. <span class="j">judgment</span></li>
       <li><b>The category.</b> One of three screenshot apps in the field (Day, bullet 2). We don’t know what the other two did, but “it reads your screenshots” was not the only such pitch the judges heard. <span class="j">judgment</span></li>
-      <li><b>A shipped competitor.</b> Captr is a screenshot organiser rated 4.8 from 156 App Store ratings, headlined “Your screenshots, now today’s list” (docs/PRO-BAR.md). On the Today promise the difference is thin. What Shots can show that is its own is Ask with the source screenshot attached, and a link that opens without an install; whether that matters, nobody has tested. Captr has rated users; Shots has none yet. <span class="j">judgment</span></li>
+      <li><b>A shipped competitor.</b> Captr is a screenshot organiser rated 4.8 from 156 App Store ratings, headlined “Your screenshots, now today’s list” (docs/PRO-BAR.md). On the Today promise the difference is thin. What Shots can show is Ask with the source screenshot attached, and a link that opens without an install; we haven't checked whether Captr does either, and whether it matters, nobody has tested. Captr has 156 App Store ratings; Shots has no users yet. <span class="j">judgment</span></li>
       <li><b>The magic moved.</b> The hackathon iPhone build read the Screenshots album on its own (README at c8c3612). On the web you choose your screenshots (HANDOFF D4): easier to try, less magical to watch. <span class="j">judgment</span></li>
       <li><b>A web app at a mobile hackathon.</b> A link fixes “nothing to open”, and may cost points at an event called Consumer <i>Mobile</i>. <span class="j">inference</span></li>
       <li><b>No users.</b> “Not tested with real users yet” is honest, and exactly the gap a YC-style judge is likely to probe. Ten friends’ real numbers would beat every build number. <span class="j">judgment</span></li>
       <li><b>Return without a nudge.</b> “Add to Calendar” hands the reminding to your calendar; web push is “Next” (HANDOFF D7, D10). <span class="j">judgment</span></li>
-      <li><b>The live demo’s weakest point.</b> In sample mode only the built-in questions answer; a judge who types their own gets “I can’t reach your screenshots right now” (HANDOFF-LAUNCH Progress). <span class="j">judgment</span></li>
+      <li><b>The live demo’s weakest point.</b> When the live site was captured, Ask failed on its own suggested question (docs/PRO-BAR.md gap 1). A local build at 37b08a7 answers free-form sample questions; the live site has not been checked from here. <span class="j">judgment</span></li>
     </ul>
   </section>
 

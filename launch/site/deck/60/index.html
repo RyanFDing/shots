@@ -94,15 +94,15 @@
 .btn-primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
 .btn-secondary { background: var(--fill); color: var(--ink); }
 .btn-secondary:hover { background: var(--fill-2); }
-:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
-.btn:focus-visible { border-radius: var(--r-sm); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: var(--d-fade) !important; animation-duration: var(--d-fade) !important; animation-iteration-count: 1 !important; } .btn:active { transform: none; } }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: opacity, color, background-color !important; transition-duration: var(--d-fade) !important; animation: none !important; } .btn:active { transform: none; } }
 /* tokens:end */
 /* Deck scale. On a phone (portrait) the deck uses the PRO-BAR phone tokens as they are (--u = 4px).
    Projected (landscape), every token is the PRO-BAR >=1024 value times 2 at 1080px tall, kept proportional to the
    screen: --u = 8px at 1080px (0.7407vmin). Type roles, weights, tracking, radii and spacing steps are the same
    tokens; only this one factor changes. */
 :root { --u: 4px;
+  --dr-xs: calc(var(--u) * 1.5); --dr-sm: calc(var(--u) * 2.5); --dr-md: calc(var(--u) * 4); --dr-lg: calc(var(--u) * 6);
   --d-fs: calc(var(--u) * 10); --d-lh: calc(var(--u) * 11);
   --h-fs: calc(var(--u) * 7);  --h-lh: calc(var(--u) * 8);
   --ti-fs: calc(var(--u) * 5); --ti-lh: calc(var(--u) * 6.5);
@@ -110,7 +110,7 @@
   --l-fs: calc(var(--u) * 3.25); --l-lh: calc(var(--u) * 4.5);
   --c-fs: calc(var(--u) * 3.25); --c-lh: calc(var(--u) * 4.5);
 }
-@media (min-aspect-ratio: 4/5) { :root { --u: 0.7407vmin;
+@media (min-aspect-ratio: 4/5) and (min-height: 540px) { :root { --u: clamp(4px, 0.7407vmin, 16px);
   --d-fs: calc(var(--u) * 14); --d-lh: calc(var(--u) * 15);
   --h-fs: calc(var(--u) * 8.5); --h-lh: calc(var(--u) * 9.5);
   --ti-fs: calc(var(--u) * 5); --ti-lh: calc(var(--u) * 6.5);
@@ -135,7 +135,7 @@ h2 { font-size: var(--h-fs); line-height: var(--h-lh); letter-spacing: -0.02em; 
 b, strong { font-weight: 600; }
 
 .deck { position: fixed; inset: 0; }
-.slide { position: absolute; inset: 0; display: grid; align-content: center; gap: calc(var(--u) * 6); padding: calc(var(--u) * 10) calc(var(--u) * 12) calc(var(--u) * 14); opacity: 0; visibility: hidden; transition: opacity var(--d-layout) var(--e-enter), visibility 0s linear var(--d-layout); }
+.slide { position: absolute; inset: 0; display: grid; align-content: center; gap: calc(var(--u) * 6); padding: calc(var(--u) * 10) calc(var(--u) * 12) calc(var(--u) * 12); opacity: 0; visibility: hidden; transition: opacity var(--d-layout) var(--e-enter), visibility 0s linear var(--d-layout); }
 .slide.on { opacity: 1; visibility: visible; transition: opacity var(--d-layout) var(--e-enter); }
 .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; column-gap: calc(var(--u) * 12); }
 .split > .text { display: grid; gap: calc(var(--u) * 4); align-content: center; }
@@ -148,6 +148,7 @@ b, strong { font-weight: 600; }
 .nav button { font: 600 15px Figtree, sans-serif; width: 44px; height: 44px; border-radius: var(--r-pill); border: 0; background: var(--fill); color: var(--ink); cursor: pointer; transition: background-color var(--d-fade) ease-out, transform var(--d-press) ease-out; }
 .nav button:hover { background: var(--fill-2); transition-duration: 0ms, var(--d-press); }
 .nav button:active { transform: scale(.96); }
+.nav button:disabled { opacity: .4; cursor: default; }
 .nav button:focus-visible { box-shadow: var(--ring); border-radius: var(--r-pill); }
 .notes { display: none; position: fixed; left: 0; right: 0; bottom: 4px; z-index: 2; padding: var(--s-3) var(--s-5) 64px; background: var(--surface); box-shadow: var(--sh-high); font: 500 16px/24px Figtree, sans-serif; color: var(--ink-2); }
 body.show-notes .slide.on .notes { display: block; }
@@ -155,26 +156,24 @@ body.show-notes .slide.on .notes { display: block; }
 /* pictures */
 .keepers { display: flex; justify-content: center; gap: calc(var(--u) * 2); }
 .keepers img { width: calc(var(--u) * 24); height: auto; }
-.phone { justify-self: center; border-radius: calc(var(--u) * 10); border: calc(var(--u) * 2) solid #211D2B; overflow: hidden; box-shadow: var(--sh-high); background: #fff; }
+.phone { justify-self: center; border-radius: var(--dr-lg); overflow: hidden; box-shadow: var(--sh-high); background: var(--surface); }
 .phone img { display: block; width: 100%; height: auto; }
 .phone picture { display: block; }
 .phone.tall img { height: min(76vh, calc(var(--u) * 120)); width: auto; }
-.honest { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; color: var(--ink-2); padding-left: calc(var(--u) * 4); border-left: 3px solid var(--mote); }
+.honest { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; color: var(--ink-2); padding: calc(var(--u) * 4); background: var(--fill); border-radius: var(--dr-md); }
 
 /* slide 1 */
-.hero2 { position: relative; justify-self: center; isolation: isolate; padding-left: calc(var(--u) * 24); }
-.hero2 .back { position: absolute; left: 0; top: calc(var(--u) * 10); transform: rotate(-4deg); z-index: -1; }
-.hero2 .back img { height: min(66vh, calc(var(--u) * 104)); width: auto; }
 .brandrow { display: flex; align-items: center; gap: calc(var(--u) * 2); }
 .brandrow img { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
 
 /* slide 2: the graveyard */
 .wallwrap { position: relative; overflow: hidden; height: 72vh; display: grid; align-content: center; isolation: isolate; }
 .wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(var(--u) * 2); transform: rotate(-4deg); filter: saturate(.55); opacity: .32; }
-.wall img { width: 100%; aspect-ratio: 9/19.5; object-fit: cover; object-position: top; border-radius: var(--r-xs); box-shadow: var(--sh-hair); }
+.wall img { width: 100%; aspect-ratio: 9/19.5; object-fit: cover; object-position: top; border-radius: var(--dr-xs); box-shadow: var(--sh-hair); }
 .found { position: absolute; left: 50%; top: 50%; width: 58%; transform: translate(-50%, -50%) rotate(2deg); border-radius: calc(var(--u) * 4); box-shadow: var(--sh-high), 0 0 0 calc(var(--u) * 1) var(--murmur); }
 
 /* slide 3 */
+.narrow { display: grid; gap: calc(var(--u) * 4); max-width: calc(var(--u) * 160); }
 .list { display: grid; gap: calc(var(--u) * 4); margin: 0; padding: 0; list-style: none; }
 .list li { display: grid; grid-template-columns: calc(var(--u) * 10) 1fr; gap: calc(var(--u) * 3); align-items: start; }
 .list li img { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
@@ -185,8 +184,8 @@ body.show-notes .slide.on .notes { display: block; }
 
 /* slide 4: ask */
 .bubble { padding: calc(var(--u) * 3) calc(var(--u) * 4); border-radius: calc(var(--u) * 6); font: 600 var(--ti-fs)/var(--ti-lh) Figtree, sans-serif; max-width: 90%; }
-.q { justify-self: end; background: var(--fill-2); color: var(--ink); border-bottom-right-radius: var(--r-xs); }
-.a { justify-self: start; background: var(--surface); box-shadow: var(--sh-low); border-bottom-left-radius: var(--r-xs); display: block; }
+.q { justify-self: end; background: var(--fill-2); color: var(--ink); border-bottom-right-radius: var(--dr-xs); }
+.a { justify-self: start; background: var(--surface); box-shadow: var(--sh-low); border-bottom-left-radius: var(--dr-xs); display: block; }
 .a small { display: block; font: 500 var(--c-fs)/var(--c-lh) Figtree, sans-serif; color: var(--ink-2); margin-top: calc(var(--u) * 1); }
 
 /* slide 5: steps */
@@ -194,10 +193,9 @@ body.show-notes .slide.on .notes { display: block; }
 .step { display: grid; gap: calc(var(--u) * 2); align-content: start; }
 .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--r-pill); background: var(--fill); font: 600 var(--b-fs)/1 Figtree, sans-serif; }
 .step b { font: 600 var(--ti-fs)/var(--ti-lh) Figtree, sans-serif; }
-.step img:not(.fan img) { height: calc(var(--u) * 40); width: auto; max-width: 100%; object-fit: contain; object-position: left top; border-radius: var(--r-sm); box-shadow: var(--sh-low); }
-.fan { position: relative; height: calc(var(--u) * 40); }
-.fan img { position: absolute; top: 0; height: calc(var(--u) * 40); width: auto; border-radius: var(--r-sm); box-shadow: var(--sh-low); background: #fff; }
-.fan img:nth-child(1) { left: 0; transform: rotate(-6deg); } .fan img:nth-child(2) { left: 22%; transform: rotate(1deg); z-index: 1; } .fan img:nth-child(3) { left: 44%; transform: rotate(7deg); }
+.step picture { display: block; }
+.step img.focus-mid { object-position: center 55%; }
+.step img { display: block; width: 100%; height: calc(var(--u) * 48); object-fit: cover; object-position: top; border-radius: var(--dr-md); box-shadow: var(--sh-low); background: var(--surface); }
 
 /* slides 6 and 12: live */
 .qr { width: min(calc(var(--u) * 60), 80vw); height: auto; border-radius: calc(var(--u) * 4); box-shadow: var(--sh-high); padding: calc(var(--u) * 4); background: #fff; justify-self: center; }
@@ -213,6 +211,7 @@ table { border-collapse: collapse; width: 100%; font: 500 var(--b-fs)/var(--b-lh
 th, td { text-align: left; padding: calc(var(--u) * 3) calc(var(--u) * 4); border-bottom: 1px solid var(--hair); vertical-align: top; }
 th { font: 600 var(--l-fs)/var(--l-lh) Figtree, sans-serif; color: var(--ink-2); }
 td b { font-weight: 600; }
+th:first-child, td:first-child { padding-left: 0; }
 
 /* slide 10 */
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 12); }
@@ -224,11 +223,12 @@ td b { font-weight: 600; }
   .slide { align-content: safe center; padding: max(env(safe-area-inset-top), var(--s-6)) var(--s-4) 72px; gap: var(--s-5); overflow-y: auto; grid-auto-rows: max-content; }
   .split { grid-template-columns: 1fr; row-gap: var(--s-5); align-items: start; }
   .split > .text { gap: var(--s-3); }
-  .phone { border-width: 6px; border-radius: 28px; }
-  .phone.tall img { height: 40vh; }
+  .phone { border-radius: var(--r-lg); }
+  .phone.tall { max-height: 44vh; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .phone.tall img { height: auto; width: min(78vw, 320px); }
   .keepers img { width: 21vw; }
   .steps { grid-template-columns: 1fr; gap: var(--s-4); } .step { grid-template-columns: auto 1fr; column-gap: var(--s-3); align-items: center; }
-  .step::before { grid-row: span 2; } .step img, .fan { display: none; }
+  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 112px; }
   .nums { grid-template-columns: repeat(3, 1fr); gap: var(--s-4); } .num b { font-size: 36px; line-height: 40px; }
   .wallwrap { height: 46vh; } .wall { grid-template-columns: repeat(4, 1fr); } .wall img:nth-child(n+17) { display: none; } .found { width: 70%; }
   .qr { display: none; }
@@ -239,7 +239,6 @@ td b { font-weight: 600; }
   .cols { grid-template-columns: 1fr; gap: var(--s-5); }
   .keepers.row img { width: 18vw; }
   .hide-portrait { display: none; }
-  .hero2 { padding-left: 0; } .hero2 .back { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .slide, .slide.on { transition: opacity var(--d-fade) linear; } .bar i { transition: none; } }
 @media print {
@@ -259,10 +258,7 @@ td b { font-weight: 600; }
     <p class="lede"><b>You screenshot it. Shots remembers it.</b></p>
     <p class="sub">Choose the screenshots you saved for later. Shots files them with four keepers, finds them when you ask, and brings back the ones that matter today.</p>
   </div>
-  <div class="hero2">
-    <div class="phone back" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/today-phone-dark.png"><img src="../../assets/screens/today-phone-light.png" alt=""></picture></div>
-    <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/ask-answer-phone-dark.png"><img src="../../assets/screens/ask-answer-phone-light.png" alt="The Ask screen of Shots in sample mode, answering a question with the screenshot it came from."></picture></div>
-  </div>
+  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/today-phone-dark.png"><img src="../../assets/screens/today-phone-light.png" alt="The Today screen of Shots in sample mode: Tock filed a sign-up that closes Friday, Pottery night, with Add to Calendar."></picture></div>
   <aside class="notes">0:00–0:20. "This is Shots. You screenshot it, Shots remembers it. Everyone has scrolled for a screenshot they know they took: the party address, the sign-up that closes Friday, the text from Mom. Choose the screenshots you saved for later, and Shots files them, finds them, and brings back the ones that matter today."</aside>
 </section>
 
@@ -270,8 +266,7 @@ td b { font-weight: 600; }
 <section class="slide split" aria-label="2: Ask, and get the screenshot back">
   <div class="text">
     <h2>Ask. Get the answer and the screenshot it came from.</h2>
-    <div class="bubble q">When does the pottery sign-up close?</div>
-    <div class="bubble a">Pottery class sign-up closes Fri, Nov 20.<small>From the screenshot right under it →</small></div>
+    <p class="lede">“When does the pottery sign-up close?” Friday, Nov 20, with the flyer right under it.</p>
     <p class="sub">A reply to Mom or a calendar event comes already written. You send it; nothing goes out on its own.</p>
   </div>
   <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/ask-answer-phone-dark.png"><img src="../../assets/screens/ask-answer-phone-light.png" alt="The Ask screen in sample mode: the question, the answer 'Pottery class sign-up closes Fri, Nov 20' and the pottery flyer screenshot it came from."></picture></div>
@@ -309,6 +304,8 @@ td b { font-weight: 600; }
     slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); s.inert = k !== i; });
     bar.style.width = ((i + 1) / slides.length * 100) + '%';
     count.textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === slides.length - 1;
     if (push) history.replaceState(null, '', '#' + (i + 1));
   }
   document.getElementById('prev').onclick = () => go(i - 1);

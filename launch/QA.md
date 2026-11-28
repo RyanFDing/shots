@@ -8,11 +8,11 @@ Search in a photo app finds a screenshot when you already know what to type *(ju
 
 
 **2. There's already an app for this: Captr, 4.8 stars from 156 ratings, "Your screenshots, now today's list". How is Shots different?**
-On that promise, honestly, not by much: Captr's headline is close to our Today, and Captr has rated users while we have none yet. Where Shots differs is Ask, which answers in a sentence with the screenshot it came from attached, and that it opens from a link in a phone's browser, with sample screenshots and no sign-up, so a friend can try it in seconds.
+On that promise, honestly, not by much: Captr's headline is close to our Today, and Captr has 156 App Store ratings while we have no users yet. What we can show you is Ask, which answers in a sentence with the screenshot it came from attached, and a link that opens in a phone's browser with sample screenshots and no sign-up; we haven't checked whether Captr does those.
 *Source: Captr facts only from `docs/PRO-BAR.md` line 11; Shots facts from `HANDOFF.md` D1 to D3 and `docs/SPEC.md`. We say nothing else about Captr, and never that it lacks something.*
 
 **3. There are two other screenshot apps here today. Why yours?**
-We can't speak for theirs; what's different about ours is that every answer shows its source screenshot, and anything that would send a message waits for your tap. And you can try it right now on your phone at rding.dev/shots, without an account.
+We can't speak for theirs; what's different about ours is that answers show the screenshot they came from, and anything that would send a message waits for your tap. And you can try it right now on your phone at rding.dev/shots, without an account.
 *Source: `HANDOFF-LAUNCH.md` "What we know about the day" (we know nothing about the other two, so we say nothing about them); `HANDOFF.md` rule 8, D1 to D3.*
 
 

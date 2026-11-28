@@ -15,6 +15,8 @@ Ryan's note (2026-11-28): when the live site was captured, **Ask failed on its o
 - Links: share only `rding.dev/shots/` and `rding.dev/shots/launch/` (both are folder roots). Never share or scan a deep link such as `/shots/today` until it returns 200 (`curl -o /dev/null -w '%{http_code}'`).
 Beats that depend on these are marked ⚠.
 
+**Local check, 2026-11-28 ~05:10 PST**, on a build of commit `37b08a7` served under `/shots` the way GitHub Pages serves it: free-form sample Ask answered (the Wi-Fi, flight, recipe and party-address questions all came back with their screenshot); Today showed 3 ("3 for today", then "1 more due this week"); `/shots/today`, `/ask`, `/settings`, `/room/money`, `/shot/demo-01`, `/welcome` and `/bring` returned 200 (the build now writes a page per route). That is evidence the fixes exist, **not** that the live site has them. The gate stays until someone opens the live site.
+
 ## Claim map
 
 Every spoken claim in both scripts, what the web app does to back it, and where that comes from. Anything not in this table is not said.
@@ -23,7 +25,7 @@ Every spoken claim in both scripts, what the web app does to back it, and where 
 |---|---|---|---|
 | C1 | "Shots gives each one a home" (four rooms, four keepers) | Each reading has a room (deadlines, chats, money, ideas); the Rooms tab shows the four keepers. | `HANDOFF.md` "Where things stand"; D3; `docs/screens/rooms-*` |
 | C2 | "Today puts what matters first" | Today's handful leads with one card, then a short list. It is meant to hold at most three, but a capture of the live site showed 8 items (`docs/PRO-BAR.md` gap 2); the app session is fixing it, so no script names a number until that is checked on the live site. | `HANDOFF.md` "Where things stand"; `convex/lib/handful.ts` (per `docs/AUDIT.md`); `docs/screens/today-*` |
-| C3 | "Ask, and the answer comes with the screenshot it came from" | One-line answer plus the source screenshot. In sample mode Ask answers its built-in questions from the stored readings, with no model call: "When does the pottery sign-up close?" → "Pottery class sign-up closes Fri, Nov 20." with the flyer and **Add to Calendar · Thu 9:00 AM**. Other free-form questions in sample mode answered "I can't reach your screenshots right now." in the local build. | D3; `docs/screens/ask-answer-*`; local build |
+| C3 | "Ask, and the answer comes with the screenshot it came from" | One-line answer plus the source screenshot. In sample mode Ask answers its built-in questions from the stored readings, with no model call: "When does the pottery sign-up close?" → "Pottery class sign-up closes Fri, Nov 20." with the flyer and **Add to Calendar · Thu 9:00 AM**. At the live-site capture, Ask failed on its own suggestion (PRO-BAR gap 1); in a local build at `37b08a7` free-form sample questions answer too. | D3; `docs/screens/ask-answer-*`; local build |
 | C4 | "Tap Add to Calendar, and it's in your calendar" (caption only) | Real mode: an `.ics` file ("Calendar file ready. Open it, then tap Add.") or Google Calendar prefilled. Your calendar does the reminding; Shots does not ring and does not know whether you saved the event. **Sample mode only shows "Sample: no reminder was made."** | D7; SPEC slice 3; `src/lib/act/effects.ts`; `docs/screens/remind-*`; local build |
 | C5 | "rding.dev/shots. No sign-up, no install." | Static site; "Try it with sample screenshots" needs no account. | D1, D2, D3, D5 |
 | C6 | "With your own, you pick the screenshots" | A Choose screenshots page, then the multi-select picker ("In the picker, tap Collections or Albums, then Screenshots."). On iPhone Safari it first suggests Add to Home Screen. | D4; SPEC "First run: real mode" steps 1–2 |
@@ -70,7 +72,7 @@ One presenter talks; a driver works two phones. Phone A is mirrored on the proje
 | 1:15–1:30 | "That's the loop: you choose, the keepers file, you send. Your screenshots go to our server and an AI model to be read. We don't sell your data. Delete everything anytime." | Slide 5: the three steps and the privacy line. |
 | 1:30–1:55 **(second-device moment)** | "It's live. Watch." *(phone B scans)* "That's the same link. Open it now." | Slide 6 with the QR code. The driver scans it with phone B and switches the mirror to phone B: Safari opens rding.dev/shots, taps **Try it with sample screenshots**, lands on Today. Keep the QR on the big screen for anyone scanning. |
 | 1:55–2:08 | "Three of us built it in one day: 108 pull requests, 474 tests. We have not tested it with real users yet; that is what this week is for." | Slide 7. |
-| 2:08–2:20 | "Why open it tomorrow? Today's handful puts what matters today first. Every screenshot you add feeds it." | Slide 8. |
+| 2:08–2:20 | "Why come back? Your calendar. Add to Calendar puts the date in the calendar you already use, and that does the reminding. A nudge from Shots itself is next." | Slide 8. |
 | 2:20–2:35 | "It's free to start: 150 screenshots in your first day, then 20 a day, because every read costs us money, under a cent by our estimate. No paid tier until we've measured a real bill." | Slide 9. |
 | 2:35–2:50 | "Next: reminders that ring, screenshots that arrive on their own in a native app, and real merchants and airlines behind the same confirm tap." | Slide 11 (slide 10, Why us, why now, is skipped on stage and kept for Q&A). |
 | 2:50–3:00 | "Open it now. rding.dev/shots." | Slide 12: the link, the QR, the keepers. |
@@ -103,7 +105,7 @@ Captions: Figtree, bottom third, never over the app's own text. Music: one quiet
 
 Before the day:
 - [ ] Every row of the claim map checked against the live site. A row that fails is cut from both scripts, not reworded to fit.
-- [ ] Sample Ask: the pottery question answers with the flyer. If the app session has widened sample Ask (free-form questions answered "I can't reach your screenshots right now." in the local build), a warmer question such as the party address can replace it; test it first.
+- [ ] Sample Ask on the live site: the pottery question answers with the flyer. A local build at `37b08a7` also answers free-form questions such as the party address, a warmer demo; test it on the live site first.
 - [ ] The pizza flow in sample mode still plays as C8 describes. Match video 1:05 and stage 0:57–1:15 to it.
 - [ ] Real mode on the test phone, with a test screenshot dated after the recording day: **Add to Calendar** on iPhone Safari; write down each sheet that appears, in order, and script exactly those.
 - [ ] Deck slide 6's QR opens `https://www.rding.dev/shots/` on three phones, including one Android.

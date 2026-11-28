@@ -83,6 +83,5 @@
 .btn-primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
 .btn-secondary { background: var(--fill); color: var(--ink); }
 .btn-secondary:hover { background: var(--fill-2); }
-:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
-.btn:focus-visible { border-radius: var(--r-sm); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: var(--d-fade) !important; animation-duration: var(--d-fade) !important; animation-iteration-count: 1 !important; } .btn:active { transform: none; } }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: opacity, color, background-color !important; transition-duration: var(--d-fade) !important; animation: none !important; } .btn:active { transform: none; } }

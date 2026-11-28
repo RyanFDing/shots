@@ -102,9 +102,8 @@
 .btn-primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
 .btn-secondary { background: var(--fill); color: var(--ink); }
 .btn-secondary:hover { background: var(--fill-2); }
-:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
-.btn:focus-visible { border-radius: var(--r-sm); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: var(--d-fade) !important; animation-duration: var(--d-fade) !important; animation-iteration-count: 1 !important; } .btn:active { transform: none; } }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: opacity, color, background-color !important; transition-duration: var(--d-fade) !important; animation: none !important; } .btn:active { transform: none; } }
 /* tokens:end */
 * { box-sizing: border-box; }
 html { background: var(--paper); }
@@ -121,7 +120,7 @@ h1 { text-wrap: balance; }
 .lead { color: var(--ink-2); text-wrap: pretty; }
 .product { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-high); background: var(--surface); }
 .product img { display: block; width: 100%; height: auto; }
-.product.phone-crop { max-width: 400px; }
+.product.phone-crop { max-width: 400px; margin: 0; }
 .ctas { display: grid; gap: var(--s-2); max-width: 400px; }
 .ctas .btn { width: 100%; }
 .ctas .t-caption { margin-top: var(--s-1); }
@@ -131,15 +130,15 @@ h1 { text-wrap: balance; }
 .more a { color: var(--ink-2); text-underline-offset: 3px; transition: color var(--d-fade) ease-out; }
 .more a:hover { color: var(--ink); transition-duration: 0ms; }
 .team { max-width: 480px; }
+.behind { display: grid; gap: var(--s-2); }
 .art { display: none; }
 @media (min-width: 1024px) {
   main { min-height: 100svh; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); column-gap: var(--s-16); align-content: center; }
   .left { display: grid; gap: var(--s-6); align-content: center; }
   .phone-crop { display: none; }
-  .art { display: block; justify-self: center; position: relative; width: 360px; isolation: isolate; margin-left: 120px; }
-  .art .phone { border-radius: 44px; border: 10px solid #211D2B; overflow: hidden; box-shadow: var(--sh-high); background: #fff; }
+  .art { display: block; justify-self: center; width: 360px; }
+  .art .phone { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-high); background: var(--surface); }
   .art .phone img { display: block; width: 100%; height: auto; }
-  .art .back { position: absolute; width: 300px; left: -150px; top: 64px; transform: rotate(-4deg); z-index: -1; }
 }
 @media (max-width: 1023px) { .left { display: contents; } }
 </style>
@@ -155,13 +154,13 @@ h1 { text-wrap: balance; }
       <h1 class="t-display">You screenshot it. Shots remembers it.</h1>
       <p class="t-body lead">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
     </div>
-    <figure class="product phone-crop" style="margin:0">
+    <figure class="product phone-crop">
       <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/ask-crop-dark.png"><img src="assets/screens/ask-crop-light.png" alt="Shots answering 'When does the pottery sign-up close?' with 'Pottery class sign-up closes Fri, Nov 20' and the flyer screenshot it came from."></picture>
     </figure>
     <div class="ctas">
       <a class="btn btn-primary" id="sample" href="../?sample=1">Try it with sample screenshots</a>
-      <a class="btn btn-secondary" href="../">Use my own screenshots</a>
-      <p class="t-caption">The sample opens right here: no sign-up, no install. It’s 24 made-up screenshots, so nothing of yours is read.</p>
+      <a class="btn btn-secondary" id="own" href="../">Use my own screenshots</a>
+      <p class="t-caption">The sample opens in your browser: no sign-up, no install. It’s 24 made-up screenshots, so nothing of yours is read.</p>
     </div>
     <section class="privacy" aria-labelledby="pv">
       <h2 class="t-label" id="pv">With your own screenshots</h2>
@@ -171,7 +170,8 @@ h1 { text-wrap: balance; }
         <li>Delete everything anytime.</li>
       </ul>
     </section>
-    <nav aria-label="More about Shots">
+    <nav aria-label="Behind the build" class="behind">
+      <h2 class="t-label">Behind the build</h2>
       <ul class="more t-body">
         <li><a href="deck/">The pitch deck</a> (<a href="deck/shots-deck.pdf">PDF</a>)</li>
         <li><a href="walkthrough/">The demo, frame by frame</a></li>
@@ -182,8 +182,7 @@ h1 { text-wrap: balance; }
     <p class="t-caption team">Built in a day at the YC Consumer Mobile Hackathon by Ryan Ding, Derek Sun and Bradley Tsou, then finished so friends can use it.</p>
   </div>
   <div class="art" aria-hidden="true">
-    <div class="phone back"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/today-phone-dark.png"><img src="assets/screens/today-phone-light.png" alt=""></picture></div>
-    <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/ask-answer-phone-dark.png"><img src="assets/screens/ask-answer-phone-light.png" alt=""></picture></div>
+    <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/today-phone-dark.png"><img src="assets/screens/today-phone-light.png" alt=""></picture></div>
   </div>
 </main>
 <script>
@@ -191,6 +190,8 @@ h1 { text-wrap: balance; }
 // key "shots.sample"), so a reload keeps sample mode. The ?sample=1 in the link still covers browsers that block storage.
 // Both buttons point at the app's root (/shots/), which returns 200 on GitHub Pages; deep links do not yet (docs/PRO-BAR.md gap 5).
 document.getElementById('sample').addEventListener('click', () => { try { localStorage.setItem('shots.sample', '1'); } catch (e) {} });
+// "Use my own" must leave sample mode, or the app's root sends a returning sample visitor back to sample Today.
+document.getElementById('own').addEventListener('click', () => { try { localStorage.removeItem('shots.sample'); } catch (e) {} });
 </script>
 </body>
 </html>

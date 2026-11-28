@@ -13,13 +13,13 @@ The keepers (Tock, Murmur, Penny Pocket, Mote) are introduced on the product sli
 
 ## The analogy ("X where Y")
 
-**Search for your screenshots, where every answer comes with the screenshot as proof.**
+**Your camera roll, where you ask a question and the answer comes with the screenshot it came from.**
 
-Changed 2026-11-28 (draft 3): the earlier analogy, "a to-do list you never write", sits almost on top of Captr's store headline, "Your screenshots, now today's list" (see "The direct competitor" below). Ask-with-the-source is the part of Shots that is not that sentence, so the analogy leads with it.
+Changed 2026-11-28 (draft 3): the earlier analogy, "a to-do list you never write", sits almost on top of Captr's store headline, "Your screenshots, now today's list" (see "The direct competitor" below). Ask with the source is what Shots can show beyond that sentence, so the analogy leads with it. A psychologist review then rejected a second draft, "Search for your screenshots, where every answer comes with the screenshot as proof": "search" invites the Photos comparison, "every" is false for a not-found answer, "proof" overclaims a reading that can be wrong, and the wording echoed another product's (`docs/PRO-BAR.md` line 124).
 
 Use it in the deck and the write-up only. Friends get the feeling line instead (below), because the people we want first do not keep to-do lists, and much of what they screenshot (an address, a Wi-Fi password, a recipe) is not a to-do.
 
-Why this one (*judgment*): it names something everyone has done (searched for a screenshot) and the one difference we can show in two seconds (the answer arrives with its proof). It is true in sample mode and in real mode.
+Why this one (*judgment*): it starts from something everyone has (a camera roll full of screenshots) and the one thing we can show in two seconds: you ask, and the screenshot comes back with the answer, so you can check it.
 
 Rejected:
 - "A to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list." Too close to Captr's "Your screenshots, now today's list"; in a room that knows Captr it sounds like a copy.
@@ -74,10 +74,10 @@ What we know, and all we say about it (`docs/PRO-BAR.md`, line 11): **Captr is a
 
 How Shots is different, honestly:
 - **On the core promise, the difference is thin.** "Your screenshots, now today's list" is close to Shots' Today's handful. A judge who knows Captr will hear Shots' Today as the same idea. *(judgment)*
-- **What Shots can show that is its own:** Ask answers in a sentence with the source screenshot attached; it opens from a link in a phone's browser with no install and no sign-up for the sample (`HANDOFF.md` D1 to D3); it prepares the reply or calendar event and you send it (rule 8); and the four keepers. We don't know whether Captr does any of these, so we never say it doesn't.
-- **What Captr has that Shots doesn't:** 156 ratings from real users. Shots has not been tested with real users yet.
+- **What Shots can show:** Ask answers in a sentence with the source screenshot attached; it opens from a link in a phone's browser with no install and no sign-up for the sample (`HANDOFF.md` D1 to D3); it prepares the reply or calendar event and you send it (rule 8); and the four keepers. We don't know whether Captr does any of these, so we never say it doesn't.
+- **What Captr has that Shots doesn't:** 156 App Store ratings. Shots has not been tested with real users yet.
 
-So in any pitch: lead with Ask and the source, not with "a list for today". If asked about Captr, say what it is in its own words and what Shots does differently, and admit the overlap first.
+So in any pitch: lead with Ask and the source, not with "a list for today". If asked about Captr, say what it is in its own words, admit the overlap first, then show what Shots does; never say what Captr lacks.
 
 ## What we always say, next to any upload
 
