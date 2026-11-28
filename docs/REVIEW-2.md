@@ -73,4 +73,4 @@ The button was renamed from "Place order" to "Preview the order · $41.75", but 
 
 ## Status (06:28 PST)
 
-H1, M1–M3 and L1–L7, L9 fixed (commits 2a15d10 and the next). L8 left as is: the sample's "moved your reminder" line now shows when the act is opened, not on Today's row. It is sample-only and the critic asked for one hero on Today.
+H1, M1–M3 and L1–L7, L9 fixed (commits 2a15d10 and the next). L8 fixed in 7b29fc7: the draft row says what Shots already did on its own; Undo stays on the act screen.
