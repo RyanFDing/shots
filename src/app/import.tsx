@@ -237,8 +237,9 @@ function BringIn() {
         </Text>
         <PsstButton kind="filled"
           // Straight to the result: "Meet your keepers" already showed the counts the keepers card repeats (PSYCH-AUDIT-FINAL m6).
-          label={done ? "See what's due" : "Skip to Today"}
-          onPress={() => router.replace(done && demoRead !== null ? "/keepers-card?demo=1" : "/today")}
+          label={done ? (process.env.EXPO_OS === "web" ? "See what's due" : "See your keepers card") : "Skip to Today"}
+          // The iPhone keeps its keepers card after reading; the web goes straight to Today.
+          onPress={() => router.replace(done && demoRead !== null ? "/keepers-card?demo=1" : done && process.env.EXPO_OS !== "web" ? "/keepers-card" : "/today")}
         />
       </View>
     </SafeAreaView>

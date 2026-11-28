@@ -117,7 +117,6 @@ export default function Today() {
   const windUp = useWindUp(runSync, () => setFailed(true));
   const [removed, setRemoved] = useState(false);
   const hasActs = useHasActs();
-  const actCount = useActCount();
   // Set when an abandoned library was cleared after 30 days (convex/retention.ts), so an empty Today can say why.
   const me = useSafeQuery(api.users.me, WEB ? {} : "skip", null);
   const todos = useSafeQuery(api.todos.list, {}, undefined);
@@ -129,6 +128,9 @@ export default function Today() {
     if (!demo && memory && !sameMemory(memory, focusMemory)) saveFocus(memory);
   }, [demo, memory, focusMemory, saveFocus]);
   const rendered = screen.kind === "focus" ? [screen.focus, ...screen.rows] : screen.kind === "reading" || screen.kind === "done" ? screen.rows : [];
+  // Drafts about a screenshot already on Today are hidden, and not counted toward the three (REVIEW-NATIVE pass 2 M1).
+  const onToday = rendered.map((i) => i.id);
+  const actCount = useActCount(onToday);
   const reminderRows = today ? extraReminders(today, rendered) : [];
   const resurfaced = today?.resurfaced && !skipped.has(today.resurfaced._id) ? toItem(today.resurfaced, "thin", fixtureLine) : null;
 
@@ -257,7 +259,7 @@ export default function Today() {
           </View>
           {budget.dueSoon > 0 ? <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.dueSoon} due soon. Showing the first 3.`}</Text> : null}
           <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onRemove={(i) => confirmRemove(i, "Delete from Shots?")} onPrimary={(i) => act(i, i.actions.primary)} onSkip={skip} onMenu={menu} />
-          <ActCards limit={budget.acts} hide={[...(screen.kind === "focus" ? [screen.focus.id] : []), ...rows.map((r) => r.id)]} />
+          <ActCards limit={budget.acts} hide={onToday} />
           {budget.week.count > 0 ? (
             // One room: open it. More than one: the Rooms list, where each shows its count.
             <Pressable accessibilityRole="link" onPress={() => router.navigate((budget.week.rooms.length === 1 && WEEK_ROOM[budget.week.rooms[0]!] ? `/room/${WEEK_ROOM[budget.week.rooms[0]!]}` : "/rooms") as never)} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>

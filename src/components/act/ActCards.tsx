@@ -59,9 +59,14 @@ function useActLists() {
 }
 
 // How many drafts Today could show (the first card plus the rows under it).
-export function useActCount() {
+// hide: screenshot ids already on Today (the hero and the rows), so a draft about the same screenshot isn't shown twice.
+// Sample drafts name screenshots "15-utility-bill"; Today calls the same one "demo-15".
+const sameShot = (shotId: string | undefined, ids: readonly string[]) =>
+  !!shotId && (ids.includes(shotId) || ids.includes(shotId.replace(/^(\d{2})-[a-z0-9-]+$/, "demo-$1")));
+
+export function useActCount(hide: readonly string[] = []) {
   const { first, rest } = useActLists();
-  return first ? 1 + rest.length : 0;
+  return [first, ...rest].filter((a) => !!a && !sameShot(a.source.shotId, hide)).length;
 }
 
 export function useHasActs() {
@@ -70,11 +75,6 @@ export function useHasActs() {
 }
 
 // limit: how many drafts Today has room for (src/components/today/budget.ts). The rest wait in the rooms.
-// hide: screenshot ids already on Today (the hero and the rows), so a draft about the same screenshot isn't shown twice.
-// Sample drafts name screenshots "15-utility-bill"; Today calls the same one "demo-15".
-const sameShot = (shotId: string | undefined, ids: readonly string[]) =>
-  !!shotId && (ids.includes(shotId) || ids.includes(shotId.replace(/^(\d{2})-[a-z0-9-]+$/, "demo-$1")));
-
 export function ActCards({ limit = Infinity, hide = [] }: { limit?: number; hide?: readonly string[] }) {
   const p = usePalette();
   const lists = useActLists();

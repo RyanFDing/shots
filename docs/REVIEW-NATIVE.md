@@ -92,3 +92,93 @@ Scope: `git diff 8320280..HEAD -- src convex app.config.js metro.config.js` plus
 ## Status (07:57 PST)
 
 All five fixed: the iPhone reading line is back (without the Settings claim the psychologist flagged), the Back inset is web-only, the draft row's ⋯ opens the action sheet on iPhone, the iPhone demo pizza flow is labelled as a sample, and the iPhone ships the full Shantell Sans (the web keeps the Latin subset, via shantell.web.ts).
+
+## Pass 2
+
+Scope: `git diff 8090f6d..HEAD -- src` (33 commits, 52 files), native iOS only. Checks run: `npm run typecheck` (clean), `npm test` (85 files, 717 tests, pass), `npx expo export --platform ios` (bundles; Hermes bytecode builds).
+
+### M1. A "Ready for you" draft disappears from Today when its screenshot is also on Today, and its slot stays empty
+`src/components/act/ActCards.tsx:81` with `src/app/(tabs)/today.tsx:120`, `:240` and `:260`
+
+- **What happened:** `ActCards` now drops any draft whose `source.shotId` is the hero or one of the rows (`hide`). The budget still counts it: `useActCount()` takes no `hide`, so `todayBudget` keeps a slot for it.
+- **Why it hits the iPhone:** on a real library `useDetectedActs` returns one draft (`MAX_ACTS = 1`), taken from the 8 newest screenshots. Those are the same new screenshots that Today's hero and rows usually come from. Nothing else in the app links to `/act/<id>`. Only Today's draft row does.
+- **What an iPhone user sees:**
+  - The draft (the drafted reply, the bill email, the calendar add) is missing. They can't open it from anywhere.
+  - Today shows one row fewer than it has room for.
+  - The caption over-counts, for example "3 for today" above two items.
+  - If the draft had moved a reminder, its "moved your reminder · Undo" line is gone too, because `moved` leaves out drafts that are still listed.
+- **Fix:**
+  - Apply the same filter before counting: pass the hero id and all the handful ids to `useActCount(hide)` and `useHasActs(hide)`, and filter inside `useActLists`, so the budget, the caption and `ActCards` agree.
+  - Better: don't hide the draft. Make the duplicate row's chip open `/act/<id>`, so the work stays one tap away.
+
+### L1. Blank lines on the shot page under "Filed in" and under "Share this screenshot"
+`src/app/shot/[id].tsx:357-359` and `:411-413`
+
+- **What happened:** the two caption `Text`s are now always mounted with `""` so that the web live region works. Fabric on iOS measures an empty `Text` with a placeholder glyph and zeroes only the width (`TextLayoutManager.mm:63`), so each one keeps a full caption line of height. react-native-web gives the same empty node 0 height, so only the iPhone sees the space.
+- **What an iPhone user sees:**
+  - An empty line between the "Filed in" row and the keeper line.
+  - An empty line plus a 4pt gap between "Share this screenshot" and "Mark as done".
+  - VoiceOver may also stop on an empty element.
+- **Fix:** keep them always mounted on the web only, for example `{WEB || moveNote ? <Text …>{moveNote ?? ""}</Text> : null}`, and the same for `shareNote`. The iPhone doesn't use live regions anyway.
+
+### L2. VoiceOver reads each Move-sheet room as both "selected" and "checked" or "unchecked"
+`src/components/rooms/MoveSheet.tsx:45-47`
+
+- **What happened:** `checked: on` was added next to `selected: on`, and so was `aria-checked`. In RN iOS, `selected` becomes a trait and `checked` adds "checked" or "unchecked" to the value (`RCTViewComponentView.mm:1604-1610`).
+- **What an iPhone user hears:** on the current room, "Selected, Money, … radio button, checked". Every other room now also ends with "unchecked".
+- **Fix:** use one state. On native, `accessibilityState={{ checked: on }}` and drop `selected`. Keep `aria-checked` for the web.
+
+### L3. After reading, the button says "See what's due" and goes to Today, which can say "Nothing needs you today"; the keepers card can't be reached on iPhone
+`src/app/import.tsx:240-241`
+
+- **What happened:** this was intended for both platforms (PSYCH-AUDIT-FINAL m6). But on the iPhone, `/keepers-card` is now reachable only through the FIXTURES `?demo=1` preview, so the screen is dead code in real builds.
+- **What an iPhone user sees:** they tap "See what's due". If nothing has a date, Today says "Nothing needs you today."
+- **Fix:** if Today has nothing due, use the label "See Today". Either delete `keepers-card.tsx` or link it from Rooms.
+
+### L4. The not-found copy on the iPhone mentions a "browser"
+`src/app/shot/[id].tsx:176`
+
+- **What an iPhone user sees:** a shot opened from an old notification, or one that was deleted, now says "It may be in Shots on another device or browser, or it was deleted." The "Paste my link" button that explains this is web-only.
+- **Fix:** `WEB ? "It may be in Shots on another device or browser, or it was deleted." : "It may have been deleted."`
+
+### L5. An Ask answer with more than one source loses "Remind me …" and "Ask next" (intended, noting it)
+`src/components/ask/AnswerBlock.tsx:138` and `:155`
+
+- **What an iPhone user sees:** this is right for "What's due this week?", which is now the first starter once 2 or more screenshots are read. But when the model cites a second screenshot for a single-date question, the iPhone loses the "Remind me …" button that it showed before.
+- **Fix (optional):** keep the actions when every source after the first has no date of its own. Otherwise accept it as it is.
+
+### Checked and clean (pass 2)
+
+- **No DOM on native:**
+  - `refocus.ts` returns on `EXPO_OS !== "web"` before it touches `document`.
+  - The `document` listeners in `Row.tsx` sit behind `WEB`.
+  - `useEscapeClose` returns before `document` when not on the web.
+  - `route-focus.ts` (native) is a no-op, and `route-focus.web.ts` is web-only.
+  - MoveSheet's `tabIndex` and `onKeyDown`, and Row's `dataSet` and `aria-expanded`, are spread only on the web.
+  - In the iOS bundle, `data-card-row`, `querySelectorAll`, `pointerdown`, `isTypingTarget` and `cardRow` are absent. The `MutationObserver`, `tabIndex` and `aria-expanded` strings that remain belong to RN itself.
+- **Hooks:**
+  - `useIsFocused` (via `useEscapeClose`) is called only by route screens inside the root Stack: about, act, act/flight-status, and the `.web` screens.
+  - In `act/[id]` and `shot/[id]` the new hooks run before any early return.
+- **No new RN warnings:**
+  - `blurOnSubmit={false}` is ignored because `submitBehavior="submit"` takes precedence (`TextInput.js:450`), so the iPhone keyboard behaves as before.
+  - `aria-hidden`, `aria-modal`, `aria-label` and `role={undefined}` are valid RN props.
+- **The short-window footer never triggers on the iPhone.** `app.json` locks portrait and sets `supportsTablet: false`, so the smallest window is 568pt (SE with Display Zoom). That is above 560, so the sticky footer and its "Remind me …" copy are unchanged.
+- **Native behaviour kept:**
+  - Today's Alert menu ("Remind me" / "Not now" / "Delete from Shots") and the native delete Alert.
+  - `nativeMenu` on HandfulRows and ActRow.
+  - The `/remind/<id>` sheet from the shot footer and from Ask.
+  - The `Remind me …` labels (3 strings in the bundle), and "Quiet from here until something needs you."
+  - `WayBack` is still `null` on native, so moving it changes nothing.
+  - Redirects in `import` and `upgrade` are behind `SAMPLE_MODE`, which is `false` on iOS. `room/[key]` redirects only keys outside `CATEGORIES`, which includes `unsorted`, and every in-app link uses a valid key.
+- **Changes the iPhone also gets, by design (not regressions):**
+  - "Not today" now reads "Not now".
+  - The "Nothing needs you today." headline.
+  - The zoom's × is now top right.
+  - The Move pill is no longer nested inside the grid card's button.
+  - Ask answers are announced with `announceForAccessibility`.
+  - "What's due this week?" is the first Ask starter.
+  - The Move sheet's 560pt max width has no effect at iPhone widths.
+
+### Pass 2 status (09:48 PST)
+
+Fixed: M1 (hidden drafts aren't counted), L1 (the shot page's live-region lines mount on iPhone only when they have text), L2 (Move rooms read as checked, not also selected), L3 (the iPhone keeps its keepers card after reading, with its own button label), L4 (the not-found line mentions a browser only on the web). L5 is intended. iOS bundle exports.

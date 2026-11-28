@@ -173,7 +173,7 @@ export default function Detail() {
         <View style={{ flex: 1, padding: 16, justifyContent: "center", gap: 12 }}>
           <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headlineCard, { color: p.ink }]}>{"I can't find that screenshot."}</Text>
           {/* Most often the library is in another browser or on another device, not deleted (PSYCH-AUDIT-FINAL M4). */}
-          <Text style={[text.lead, { color: p.ink2 }]}>It may be in Shots on another device or browser, or it was deleted.</Text>
+          <Text style={[text.lead, { color: p.ink2 }]}>{WEB ? "It may be in Shots on another device or browser, or it was deleted." : "It may have been deleted."}</Text>
           {WEB ? <PsstButton kind="outline" label="Paste my link" onPress={() => router.push("/recover")} /> : null}
           <PsstButton kind="filled" label="Back to Today" onPress={() => router.replace("/today")} />
         </View>
@@ -354,9 +354,12 @@ export default function Detail() {
                 action="Move"
                 onAction={() => setMoveOpen(true)}
               />
-              <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2 }]}>
-                {moveNote ?? ""}
-              </Text>
+              {/* Always mounted on the web (a live region must exist before its text); on iPhone only when there is a note. */}
+              {WEB || moveNote ? (
+                <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2 }]}>
+                  {moveNote ?? ""}
+                </Text>
+              ) : null}
             </View>
 
             <View style={{ flexDirection: "row", alignItems: "center", gap: space.m }}>
@@ -408,9 +411,11 @@ export default function Detail() {
                 />
               ) : null}
               {/* Always mounted, so a screen reader hears the note when its text arrives (docs/A11Y-2.md M3). */}
-              <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
-                {shareNote ?? ""}
-              </Text>
+              {WEB || shareNote ? (
+                <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
+                  {shareNote ?? ""}
+                </Text>
+              ) : null}
             </View>
             {!finished ? <PsstButton kind="text" label="Mark as done" onPress={() => beginDone()} /> : null}
             {/* One screenshot out of Shots, from its own page (docs/REVIEW-3.md H2). The web confirms with the browser's dialog. */}
