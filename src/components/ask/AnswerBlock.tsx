@@ -16,7 +16,7 @@ import { defaultReminder, dueParts, nextConfidentDate, savedLabel, whenLabel } f
 import { KEEPERS, KeeperFace, KeeperLine, PsstButton, ShotSticker, radius, shadow, text, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
 import { calendarCaption, calendarLabel } from "@/components/today/model";
-import { isDeadline } from "@/components/rooms/format";
+import { isBillWhat } from "@/components/rooms/format";
 import { localDay } from "../../../convex/lib/time";
 import { askNext, reminderNote } from "./askNext";
 
@@ -142,10 +142,10 @@ function FoundAnswer({ result, latest, shots, onAsk, asked }: { result: AskResul
           <PsstButton
             kind={isSet ? "outline" : "filled"}
             keeper={keeper ?? "tock"}
-            label={isSet ? `Reminder set for ${reminder.label}` : (process.env.EXPO_OS === "web" ? calendarLabel(shot?.category === "money" && isDeadline(reminder.date.what)) : `Remind me ${reminder.label}`)}
+            label={isSet ? `Reminder set for ${reminder.label}` : (process.env.EXPO_OS === "web" ? calendarLabel(shot?.category === "money" && isBillWhat(reminder.date.what)) : `Remind me ${reminder.label}`)}
             onPress={() => router.push(`/remind/${source.screenshotId}` as never)}
           />
-          <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{process.env.EXPO_OS === "web" ? calendarCaption({ time: reminder.label, sameDay: localDay(reminder.dueAt, tz()) === reminder.date.when.slice(0, 10), closes: /clos/i.test(reminder.date.what), money: shot?.category === "money" && isDeadline(reminder.date.what) }) : reminderNote(reminder.date.what)}</Text>
+          <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{process.env.EXPO_OS === "web" ? calendarCaption({ time: reminder.label, sameDay: localDay(reminder.dueAt, tz()) === reminder.date.when.slice(0, 10), closes: /clos/i.test(reminder.date.what), money: shot?.category === "money" && isBillWhat(reminder.date.what) }) : reminderNote(reminder.date.what)}</Text>
           <PsstButton kind="text" label="Wrong date?" onPress={() => (demo ? setSampleNote(true) : go(`/shot/${source.screenshotId}`))} />
           {sampleNote ? (
             <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>

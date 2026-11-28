@@ -89,6 +89,11 @@ const RECORD = /\b(purchase[d]?|paid|payment received|completed|refund(ed)?|rece
 const AHEAD = /\b(due|by|before|until|will|must|to be|renew\w*|trial)\b/i;
 export const isRecordWhat = (what: string | null | undefined) => !!what && RECORD.test(what) && !AHEAD.test(what);
 
+// A Money date that is a bill: something due, or described as rent, a bill or a payment ("rent", "autopay"), but not a
+// record of one ("payment received"). A boarding pass, delivery or receipt in Money is a date, not a bill.
+const BILL = /\b(bill|rent|payments?|autopay|invoice|premium|tuition)\b/i;
+export const isBillWhat = (what: string | null | undefined) => !isRecordWhat(what) && (isDeadline(what) || BILL.test(what ?? ""));
+
 export const roomHeadline = (category: Category): string =>
   ({
     deadlines: "Tock keeps your deadlines.",

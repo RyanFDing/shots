@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countLabel, dateLabel, defaultReminder, isDeadline, isRecordWhat, reminderLabel, roomLine } from "./format";
+import { countLabel, dateLabel, defaultReminder, isBillWhat, isDeadline, isRecordWhat, reminderLabel, roomLine } from "./format";
 
 const now = new Date(2026, 10, 15, 10, 0);
 
@@ -38,5 +38,14 @@ describe("isRecordWhat and isDeadline on real labels", () => {
     expect(isDeadline("Registration opens")).toBe(false);
     expect(isDeadline("Sign-up opens")).toBe(false);
     expect(isDeadline("Registration closes")).toBe(true);
+  });
+});
+
+describe("isBillWhat: which Money dates get bill copy", () => {
+  it("bills, rent and payments do, even without a deadline word", () => {
+    for (const w of ["Willow Grid Energy bill due", "rent", "credit card payment", "autopay", "Rent to be paid by", undefined]) expect(isBillWhat(w), String(w)).toBe(true);
+  });
+  it("passes, deliveries and records don't", () => {
+    for (const w of ["Skyloom flight SL 208 boarding", "Cloudstep lamp estimated delivery", "Bramble & Bean purchase", "Cloudstep lamp refund completed", "payment received"]) expect(isBillWhat(w), w).toBe(false);
   });
 });

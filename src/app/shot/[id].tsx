@@ -7,7 +7,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { lineFor, type Room } from "@/components/tabs/helpers";
 import { ZoomViewer } from "@/components/tabs/ZoomViewer";
-import { dateLabel, daysFromToday, defaultReminder, isDeadline, isRecordWhat, monthDay, reminderLabel } from "@/components/rooms/format";
+import { dateLabel, daysFromToday, defaultReminder, isBillWhat, isRecordWhat, monthDay, reminderLabel } from "@/components/rooms/format";
 import { calendarCaption } from "@/components/today/model";
 import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
@@ -200,7 +200,7 @@ export default function Detail() {
       : "Off";
   const finished = phase !== "idle";
   // A bill has a date it is due by. A receipt or a refund in Money has a date too, but nothing is due.
-  const isBill = category === "money" && !!primary && isDeadline(primary.what);
+  const isBill = category === "money" && !!primary && isBillWhat(primary.what);
   // On the web the button makes a calendar event: only for a date still ahead that isn't a record (a receipt, a refund).
   const calendarable = !!primary && !isRecordWhat(primary.what) && (daysFromToday(primary.when, clock) ?? -1) >= 0;
   const keeperText = finished

@@ -1,4 +1,5 @@
 import { useMutation } from "convex/react";
+import { ConvexError } from "convex/values";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { router, Stack, useLocalSearchParams } from "expo-router";
@@ -7,7 +8,7 @@ import { Platform, ScrollView, Text, View } from "react-native";
 import { api } from "../../../convex/_generated/api";
 import { countLabel, dateLabel } from "@/components/rooms/format";
 import { PhotoGrid, ShotGridSkeleton } from "@/components/rooms/PhotoGrid";
-import { AlbumForm } from "@/components/albums/AlbumForm";
+import { AlbumForm, errorText } from "@/components/albums/AlbumForm";
 import { PsstButton, Skeleton, SoftCard, text, usePalette } from "@/design/psst";
 
 const body = { padding: 16, paddingTop: Platform.OS === "ios" ? 8 : 64, paddingBottom: 32, gap: 16, flexGrow: 1 } as const;
@@ -53,7 +54,7 @@ export default function AlbumScreen() {
             <SoftCard style={{ gap: 8 }}>
               <Text style={[text.bodyBold, { color: p.ink }]}>Sorting stopped before it finished.</Text>
               <Text style={[text.body, { color: p.ink2 }]}>{"Shots couldn't reach the reader. The screenshots already here stay."}</Text>
-              <PsstButton kind="outline" label="Try sorting again" onPress={() => resort({ albumId: album._id }).catch(() => setError("That didn't work. Try again in a moment."))} />
+              <PsstButton kind="outline" label="Try sorting again" onPress={() => resort({ albumId: album._id }).catch((e: unknown) => setError(e instanceof ConvexError ? errorText(e) : "That didn't work. Try again in a moment."))} />
             </SoftCard>
           ) : null}
           <View style={{ flexDirection: "row", gap: 16 }}>

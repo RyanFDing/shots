@@ -1,4 +1,5 @@
 import { useMutation } from "convex/react";
+import { ConvexError } from "convex/values";
 import { useState } from "react";
 import { Modal, Text, TextInput, View } from "react-native";
 import { api } from "../../../convex/_generated/api";
@@ -7,7 +8,10 @@ import { fonts, PsstButton, text, usePalette } from "@/design/psst";
 
 export type AlbumDraft = { _id: Id<"albums">; name: string; description: string };
 
-const errorText = (e: unknown) => {
+// The server's own plain-language refusals (the hourly and the everyone-wide sort limits) are ConvexErrors with a
+// string: show them as they are, so a limit doesn't read as "try again in a moment".
+export const errorText = (e: unknown) => {
+  if (e instanceof ConvexError && typeof e.data === "string") return e.data;
   const m = e instanceof Error ? e.message : "";
   const known = /(Give the album a name|Keep the \w+ under \d+ characters|You can have up to \d+ albums)/.exec(m);
   return known ? `${known[1]}.` : "That didn't save. Try again in a moment.";

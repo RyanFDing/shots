@@ -4,7 +4,7 @@ import { computeDueAt, localDay, parseWhen } from "../../../convex/lib/time";
 import { psstLine } from "../../design/psst/lines";
 import type { KeeperId } from "@/design/psst";
 import { chooseFocus, skippedToday, type FocusMemory } from "./focus";
-import { isDeadline } from "../rooms/format";
+import { isBillWhat, isDeadline } from "../rooms/format";
 import { SAMPLE_MODE } from "../../lib/sample-mode";
 
 export type TodayData = FunctionReturnType<typeof api.today.get>;
@@ -198,7 +198,7 @@ export const heroLine = (item: Item): string | null => {
 
 // A bill has a date it is due by. A boarding pass, receipt or refund in Money has a date too, but nothing is due,
 // so it gets plain calendar copy, as on the screenshot page (\`isBill\` in src/app/shot/[id].tsx).
-export const isBillItem = (item: Pick<Item, "keeper" | "date">) => item.keeper === "penny" && isDeadline(item.date?.what);
+export const isBillItem = (item: Pick<Item, "keeper" | "date">) => item.keeper === "penny" && isBillWhat(item.date?.what);
 
 export function actionsFor(item: Item, now: number, tz: number) {
   const bill = isBillItem(item);
