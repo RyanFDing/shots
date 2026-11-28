@@ -22,6 +22,6 @@ Reviewed as a first-time visitor on an iPhone, from the captures in docs/screens
    - Fix: when the screenshot text is already in the previous answer, or is under about 60 characters beyond it, answer `That's all of it. The screenshot only says what's above.`
    - Test: tap every chip across the 8 sample screenshots and count the repeats. The target is 0.
 
-## Status (07:25 PST)
+## Status (07:17 PST)
 
 1–3 applied as worded. 4 left: the answer before a follow-up is a summary, not the quote, so "What else does it say?" doesn't repeat it in the sample today.
