@@ -127,7 +127,7 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
 
   useEffect(() => {
     if (phase !== "placed") return;
-    AccessibilityInfo.announceForAccessibility(stage === 0 ? `Order placed. ${O.stages[0]}. Arrives around ${eta}.` : O.stages[stage]);
+    AccessibilityInfo.announceForAccessibility(stage === 0 && SAMPLE_MODE ? "Sample order. Nothing was ordered or paid." : stage === 0 ? `Order placed. ${O.stages[0]}. Arrives around ${eta}.` : O.stages[stage]);
   }, [phase, stage, eta]);
 
   useEffect(() => {

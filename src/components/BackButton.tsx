@@ -27,7 +27,7 @@ function usePreviousName(): string {
     // Back from a screenshot opened in a room goes to that room, so it says the room's name.
     if (before.name.startsWith("room/")) {
       const key = (before.params as { key?: string } | undefined)?.key;
-      return setName(key && key in ROOM_LABEL ? ROOM_LABEL[key as keyof typeof ROOM_LABEL] : key === "unsorted" ? "Unsorted" : "Back");
+      return setName(key && Object.hasOwn(ROOM_LABEL, key) ? ROOM_LABEL[key as keyof typeof ROOM_LABEL] : key === "unsorted" ? "Unsorted" : "Back");
     }
     if (before.name.startsWith("(tabs)")) {
       const tabs = before.state;

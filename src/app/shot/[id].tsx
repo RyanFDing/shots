@@ -7,7 +7,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { lineFor, type Room } from "@/components/tabs/helpers";
 import { ZoomViewer } from "@/components/tabs/ZoomViewer";
-import { dateLabel, defaultReminder, monthDay, reminderLabel } from "@/components/rooms/format";
+import { dateLabel, defaultReminder, isDeadline, monthDay, reminderLabel } from "@/components/rooms/format";
 import { calendarCaption } from "@/components/today/model";
 import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
@@ -173,7 +173,8 @@ export default function Detail() {
       ? "Sent"
       : "Off";
   const finished = phase !== "idle";
-  const isBill = category === "money" && !!primary;
+  // A bill has a date it is due by. A receipt or a refund in Money has a date too, but nothing is due.
+  const isBill = category === "money" && !!primary && isDeadline(primary.what);
   const keeperText = finished
     ? doneLine(keeper, primary?.when)
     : isBill
@@ -312,7 +313,7 @@ export default function Detail() {
                 label={
                   WEB
                     ? primary
-                      ? category === "money"
+                      ? isBill
                         ? "Add due date to Calendar"
                         : "Add to Calendar"
                       : "No date to add"
@@ -333,7 +334,7 @@ export default function Detail() {
               <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
                 {WEB && primary
                   ? suggestion
-                    ? calendarCaption({ time: suggestion.short, sameDay: false, closes: /clos/i.test(primary.what), money: category === "money" })
+                    ? calendarCaption({ time: suggestion.short, sameDay: false, closes: /clos/i.test(primary.what), money: isBill })
                     : category === "money"
                       ? "Shots never pays or moves money."
                       : "Your calendar does the reminding."

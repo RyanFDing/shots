@@ -164,3 +164,13 @@ describe("notification text never shows money", () => {
     expect(text).not.toMatch(/\$|1,850/);
   });
 });
+
+describe("notification text never shows an amount, in any currency format", () => {
+  test("strips amounts written in other locales", () => {
+    const cases: [string, string][] = [["Rent 84,20 € bill", "84"], ["₹1,299 phone bill", "299"], ["CHF 120 gym bill", "120"], ["40 dollars bill", "40"], ["$12 500 tax bill", "500"], ["R$ 99,90 bill", "99"]];
+    for (const [title, digits] of cases) {
+      const out = notificationText({ title, category: "money", when: "2026-11-16", at: Date.UTC(2026, 10, 15, 17), tz: 0 });
+      expect(out).not.toContain(digits);
+    }
+  });
+});

@@ -71,6 +71,8 @@ const shape = async (ctx: QueryCtx, r: Doc<"screenshots">) => ({
   _id: r._id,
   title: r.title ?? "",
   date: (r.dates ?? []).find((d) => d.confident)?.when ?? null,
+  // What that date is for, so a room can tell a deadline ("Due soon") from a flight ("Coming up") or a receipt ("Earlier").
+  dateWhat: (r.dates ?? []).find((d) => d.confident)?.what ?? null,
   imageUrl: await ctx.storage.getUrl(r.storageId),
   lineKey: r.reactionKey ?? null,
   takenAt: r.takenAt,

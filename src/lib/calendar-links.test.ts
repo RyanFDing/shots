@@ -54,6 +54,9 @@ describe("links", () => {
 describe("safeEventTitle", () => {
   test("strips money", () => {
     expect(safeEventTitle("Electric bill $84.20 due")).toBe("Electric bill due");
+    for (const t of ["Rent 84,20 € due", "Rent ₹1,299 due", "Rent CHF 120 due", "Rent 40 dollars due", "Rent $12 500 due", "Rent R$ 99,90 due", "Rent 1.299,00 EUR due", "Rent -$5 due"])
+      expect(safeEventTitle(t)).toBe("Rent due");
+    expect(safeEventTitle("Flight SL 208 on Nov 22")).toBe("Flight SL 208 on Nov 22");
     expect(safeEventTitle("Rent USD 12 due")).toBe("Rent due");
     expect(safeEventTitle("Coffee €5 deal")).toBe("Coffee deal");
   });

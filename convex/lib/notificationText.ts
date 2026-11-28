@@ -1,5 +1,6 @@
 import { cleanTitle } from "./titles";
 import { clockPhrase, dayPhrase } from "./time";
+import { MONEY } from "./money";
 
 type Kind = "deal" | "due" | "event";
 
@@ -18,7 +19,6 @@ function kindOf(what: string | undefined, thing: string): Kind {
 
 // Hand-templated, one voice (Psst). Money is plain with no question. A notification shows on the lock screen,
 // so it never carries an amount (HANDOFF rule 9): none is added, and any in the title is taken out.
-const AMOUNT = /(?:[$€£¥]\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:USD|EUR|GBP|dollars?)\b|\b(?:USD|EUR|GBP)\s?\d[\d,]*(?:\.\d+)?)/gi;
 export function notificationText(args: {
   title: string;
   category: string | undefined;
@@ -29,7 +29,7 @@ export function notificationText(args: {
   what?: string;
 }) {
   const { title, category, when, at, tz, what } = args;
-  const thing = cleanTitle(title).replace(AMOUNT, "").replace(/\s{2,}/g, " ").trim() || "screenshot";
+  const thing = cleanTitle(title.replace(MONEY(), "")).replace(MONEY(), "").replace(/\s{2,}/g, " ").trim() || "screenshot";
   if (when === null) return `Psst: your ${thing} is waiting. Want to see it?`;
   const day = dayPhrase(when, at, tz);
   const clock = clockPhrase(when, tz);

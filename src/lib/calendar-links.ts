@@ -1,3 +1,4 @@
+import { MONEY } from "../../convex/lib/money";
 // Calendar, text and mail links built as plain strings. No platform imports, so it runs anywhere.
 
 export type IcsEvent = { title: string; start: Date; end: Date; location?: string; notes?: string; alarmMinutesBefore?: number };
@@ -66,11 +67,11 @@ export const smsUrl = (to: string, body: string, iOSLike: boolean) => `sms:${to}
 
 export const mailtoUrl = (to: string, subject: string, body: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-const MONEY = /(?:[$€£¥]\s?\d[\d,]*(?:\.\d+)?|\b(?:USD|EUR|GBP|CAD|AUD)\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:USD|EUR|GBP|CAD|AUD)\b)/gi;
+
 
 // A title that is safe on a lock screen: no money amounts, and chats become a generic line.
 export function safeEventTitle(title: string, room?: string | null): string {
   if (room === "chats") return "A message to answer";
-  const clean = title.replace(MONEY, "").replace(/\s+/g, " ").trim();
+  const clean = title.replace(MONEY(), "").replace(/\s+/g, " ").trim();
   return clean || "From your screenshots";
 }
