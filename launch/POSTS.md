@@ -1,0 +1,71 @@
+# Shots: launch posts
+
+Three posts, each in an X version (under 280 characters) and a LinkedIn version, then one message for a group chat. Plain words, no hype. Every claim comes from `launch/WRITEUP.md` or `launch/VERDICT.md`. Links: the friend page `https://www.rding.dev/shots/launch/`, the app `https://www.rding.dev/shots/`.
+
+Post them only after the live site opens on a phone in sample mode (check the "Web (GitHub Pages)" workflow and open the link on an iPhone first).
+
+Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effortless, insane, finally, excited to announce, 🚀.
+
+## Post 1: what it is
+
+**X**
+> Ever scrolled forever for a screenshot you know you took?
+>
+> Shots: choose the screenshots you saved for later, and it files them, finds them, and brings back the few that matter today, with the source screenshot attached.
+>
+> Try the sample, no account: rding.dev/shots/launch
+
+**LinkedIn**
+> Most of us keep a camera roll full of screenshots taken "for later": a sign-up deadline, an address, a text we still owe a reply. Later rarely comes.
+>
+> Shots is a small app for that second half. You choose the screenshots you saved for later. It files each one into one of four rooms (deadlines, chats, money, ideas), shows at most three things that matter today, and answers questions in one line with the screenshot it came from. When there's a next step, like a reply or a calendar event, it writes it, and you send it.
+>
+> It runs in your phone's browser. You can try it on 24 sample screenshots without an account: https://www.rding.dev/shots/launch/
+>
+> Built with Derek Sun and Bradley Tsou.
+
+## Post 2: built in a day, finished after
+
+**X**
+> We built Shots in one day at the YC Consumer Mobile Hackathon: 108 PRs, 474 tests. It didn't place, and judges had no link to open.
+>
+> So we finished it. It's now a web app you can open from a link.
+>
+> rding.dev/shots/launch
+
+**LinkedIn**
+> On Nov 15, Derek Sun, Bradley Tsou and I built Shots at the YC Consumer Mobile Hackathon: 108 merged pull requests and 474 tests in one day. It didn't place. Our "Live app" link pointed at GitHub, so judges had nothing to open, and our 49-second film undersold the build.
+>
+> Since then we've finished it as a product friends can actually use. It's a web app that opens from a link with no install and no account. A sample mode works for anyone. Real mode reads screenshots you choose, with daily caps, because every read costs us money.
+>
+> What it does not do yet: reminders that ring, email sign-in, or anything automatic with your camera roll. We haven't tested it with real users yet, and that's the next step.
+>
+> https://www.rding.dev/shots/launch/
+
+## Post 3: would it have won?
+
+**X**
+> Would our hackathon app have won if we'd had time to finish it?
+>
+> We wrote an honest scorecard. Short answer: no. Finishing fixes the link, the demo and the numbers. The winner's strengths were a feeling and a social idea.
+>
+> rding.dev/shots/launch/verdict
+
+**LinkedIn**
+> After the YC Consumer Mobile Hackathon I wanted to know: if we'd had enough time to finish our app, would it have won?
+>
+> So we finished it and scored it against what we know of the two winners. Our answer is no. The finished Shots fixes every visible mistake we made: no live link, a wordless film, no money slide. But the winning entry had no live link, no numbers and no business model either. Its strengths were taste, a feeling, and one moment that worked on a real phone, in an idea that was social. Shots is still a single-player organizer in a field that had three screenshot apps.
+>
+> The one change that would have mattered most was the demo, not more code. The full scorecard, with every fact sourced: https://www.rding.dev/shots/launch/verdict/
+
+## The group-chat message
+
+> made a thing at a hackathon and finally finished it. you pick screenshots you saved for later and it sorts them + answers stuff like "what was the address for saturday" with the screenshot attached
+>
+> try the sample first, it's fake screenshots so nothing of yours: rding.dev/shots/launch
+>
+> tell me what's confusing or what it gets wrong 🙏
+
+Notes for sending it:
+- Send it to a chat where people already screenshot plans (a trip, a house, a party).
+- If someone asks where their screenshots go, answer with the three facts: they go to our server and an AI model to be read; we don't sell your data; delete everything anytime.
