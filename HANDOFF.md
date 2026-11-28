@@ -43,7 +43,7 @@ A second cloud session works on this repo at the same time (see `HANDOFF-LAUNCH.
 
 **D1. Distribution: a web app friends open from a link and add to their home screen.** Same Expo codebase, built with `expo export -p web`, hosted free. No App Store, no TestFlight, no Expo Go, no cable. The native iPhone build must keep compiling (put web differences in `.web.ts(x)` files or `Platform.OS` checks, do not delete native code), because one $99/year Apple developer account would later cover TestFlight for this and every other app Ryan makes.
 
-**D2. Hosting: GitHub Pages now, Vercel-ready.** `.github/workflows/web.yml` already builds on every push to `finish` and publishes to `https://ryanfding.github.io/shots/`. Your part of that contract:
+**D2. Hosting: GitHub Pages now, Vercel-ready.** `.github/workflows/web.yml` already builds on every push to `finish` and publishes to `https://www.rding.dev/shots/`. Your part of that contract:
 - Add an npm script `build:web` that writes a fully static site to `dist/` (change `web.output` in the app config from `server` to a static or single-page output; move any server routes to Convex HTTP actions).
 - Honour the env var `EXPO_BASE_URL` (the workflow sets `/shots`) as the Expo Router base path, and default to `/` so the same build works on Vercel. An `app.config.js` that reads the env var is the obvious way.
 - Add a `vercel.json` (build command, output `dist`, single-page rewrite) so Ryan can import the repo into Vercel in two clicks later.

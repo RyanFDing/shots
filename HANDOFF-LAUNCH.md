@@ -13,7 +13,7 @@ You are a cloud session with this repo and nothing else. A second cloud session 
 
 - You write only inside `launch/` and this file. The app session owns everything else. Never edit app code, `docs/`, `README.md` or `.github/`.
 - Same branch `finish`. Before every push: `git pull --rebase origin finish`. Push after each milestone. If a push to `finish` is refused, push to `claude/finish-launch` instead (rebase on `origin/finish` or `origin/claude/finish-app`, whichever is newer, before each push), note it under Progress, and keep going; the app session merges that branch so the site gets published.
-- Everything under `launch/site/` is published at `https://ryanfding.github.io/shots/launch/` by the existing workflow. Keep it static, self-contained HTML (inline CSS and JS, images beside it, no CDN, no build step). It must read well on a phone and on a projector, in light and dark.
+- Everything under `launch/site/` is published at `https://www.rding.dev/shots/launch/` by the existing workflow. Keep it static, self-contained HTML (inline CSS and JS, images beside it, no CDN, no build step). It must read well on a phone and on a projector, in light and dark.
 - This repo is public. Write nothing negative about other teams or people. Use only the facts in "What we know about the day" for comparisons.
 
 ## What we know about the day (use these, invent nothing)
