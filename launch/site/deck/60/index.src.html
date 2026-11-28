@@ -167,7 +167,7 @@ body.show-notes .slide.on .notes { display: block; }
 .flyer { margin: 0; width: min(calc(var(--u) * 56), 26vw); display: grid; gap: calc(var(--u) * 3); }
 .flyer .frame { position: relative; }
 .flyer img { display: block; width: 100%; height: auto; border-radius: var(--dr-md); box-shadow: var(--sh-high); }
-.flyer .mark { position: absolute; left: 4%; top: 59%; width: 74%; height: 11.5%; border: calc(var(--u) * .75) solid var(--tock); border-radius: var(--dr-sm); }
+.flyer .mark { position: absolute; left: 4%; top: 59%; width: 77%; height: 11.5%; border: calc(var(--u) * .75) solid var(--tock); border-radius: var(--dr-sm); }
 .honest { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; color: var(--ink-2); padding: calc(var(--u) * 4); background: var(--fill); border-radius: var(--dr-md); }
 
 /* slide 1 */
@@ -232,11 +232,13 @@ th:first-child, td:first-child { padding-left: 0; }
   .split { grid-template-columns: 1fr; row-gap: var(--s-5); align-items: start; }
   .split > .text { gap: var(--s-3); }
   .phone { border-radius: var(--r-lg); }
-  .phone.tall { max-height: 44vh; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .phone.tall { max-height: 42vh; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
   .phone.tall img { height: auto; width: min(78vw, 320px); }
   .keepers img { width: 21vw; }
   .steps { grid-template-columns: 1fr; gap: var(--s-4); } .step { grid-template-columns: auto 1fr; column-gap: var(--s-3); align-items: center; }
-  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 112px; aspect-ratio: auto; }
+  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 136px; aspect-ratio: auto; object-fit: contain; object-position: center; background: var(--paper); } .step .small { display: none; } .step::before { grid-row: auto; }
+  .phone.tall.nofade { max-height: none; -webkit-mask-image: none; mask-image: none; }
+  .phone.tall.nofade img { width: min(70vw, 280px); }
   .pair { display: block; } .split.art-wide { grid-template-columns: 1fr; }
   .nums { grid-template-columns: repeat(3, 1fr); gap: var(--s-4); } .num b { font-size: 36px; line-height: 40px; }
   .wallwrap { height: 46vh; } .wall { grid-template-columns: repeat(4, 1fr); } .wall img:nth-child(n+17) { display: none; } .found { width: 70%; }
@@ -288,11 +290,11 @@ th:first-child, td:first-child { padding-left: 0; }
     <h2>Open it now.</h2>
     <a class="url" href="https://www.rding.dev/shots/">rding.dev/shots</a>
     <p class="lede">Tap <b>See it work</b> for the sample screenshots. No account, no install.</p>
-    <p class="sub">Three of us built the core in a day (108 pull requests, 474 tests), then finished it so anyone can open it. Not tested with real users yet.</p>
+    <p class="sub">Three of us built the core in a day (108 pull requests, 474 tests), then made it a web app anyone can open. Not tested with real users yet.</p>
     <p class="honest">The sample is 24 made-up screenshots; its pizza order and flight claim are scripted. Nothing is ordered, paid or sent.</p>
   </div>
   {{QR}}
-  <aside class="notes">0:45–1:00. "It's live: scan this, tap See it work. We built the core in a day, 108 pull requests and 474 tests, then finished it so anyone can open it. We haven't tested it with real users yet. That's this week."</aside>
+  <aside class="notes">0:45–1:00. "It's live: scan this, tap See it work. We built the core in a day, 108 pull requests and 474 tests, then made it a web app anyone can open. We haven't tested it with real users yet. That's this week."</aside>
 </section>
 
 </main>

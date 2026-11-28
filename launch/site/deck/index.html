@@ -167,7 +167,7 @@ body.show-notes .slide.on .notes { display: block; }
 .flyer { margin: 0; width: min(calc(var(--u) * 56), 26vw); display: grid; gap: calc(var(--u) * 3); }
 .flyer .frame { position: relative; }
 .flyer img { display: block; width: 100%; height: auto; border-radius: var(--dr-md); box-shadow: var(--sh-high); }
-.flyer .mark { position: absolute; left: 4%; top: 59%; width: 74%; height: 11.5%; border: calc(var(--u) * .75) solid var(--tock); border-radius: var(--dr-sm); }
+.flyer .mark { position: absolute; left: 4%; top: 59%; width: 77%; height: 11.5%; border: calc(var(--u) * .75) solid var(--tock); border-radius: var(--dr-sm); }
 .honest { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; color: var(--ink-2); padding: calc(var(--u) * 4); background: var(--fill); border-radius: var(--dr-md); }
 
 /* slide 1 */
@@ -232,11 +232,13 @@ th:first-child, td:first-child { padding-left: 0; }
   .split { grid-template-columns: 1fr; row-gap: var(--s-5); align-items: start; }
   .split > .text { gap: var(--s-3); }
   .phone { border-radius: var(--r-lg); }
-  .phone.tall { max-height: 44vh; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .phone.tall { max-height: 42vh; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
   .phone.tall img { height: auto; width: min(78vw, 320px); }
   .keepers img { width: 21vw; }
   .steps { grid-template-columns: 1fr; gap: var(--s-4); } .step { grid-template-columns: auto 1fr; column-gap: var(--s-3); align-items: center; }
-  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 112px; aspect-ratio: auto; }
+  .step::before { grid-row: span 2; } .step > img, .step > picture { grid-column: 1 / -1; } .step img { height: 136px; aspect-ratio: auto; object-fit: contain; object-position: center; background: var(--paper); } .step .small { display: none; } .step::before { grid-row: auto; }
+  .phone.tall.nofade { max-height: none; -webkit-mask-image: none; mask-image: none; }
+  .phone.tall.nofade img { width: min(70vw, 280px); }
   .pair { display: block; } .split.art-wide { grid-template-columns: 1fr; }
   .nums { grid-template-columns: repeat(3, 1fr); gap: var(--s-4); } .num b { font-size: 36px; line-height: 40px; }
   .wallwrap { height: 46vh; } .wall { grid-template-columns: repeat(4, 1fr); } .wall img:nth-child(n+17) { display: none; } .found { width: 70%; }
@@ -306,7 +308,7 @@ th:first-child, td:first-child { padding-left: 0; }
 <section class="slide split art-wide" aria-label="4: Ask, and get the screenshot back">
   <div class="text">
     <h2>Ask. Get the answer and the screenshot it came from.</h2>
-    <p class="lede">“When does the pottery sign-up close?” Friday, Nov 20, and the flyer it came from.</p>
+    <p class="lede">“When does the pottery sign-up close?” Friday, Nov 20, with the flyer attached.</p>
     <p class="sub">The real Ask screen, in sample mode. With your own screenshots, Add to Calendar hands the date to your calendar.</p>
   </div>
   <div class="pair">
@@ -343,13 +345,13 @@ th:first-child, td:first-child { padding-left: 0; }
 
 <!-- 7. numbers -->
 <section class="slide" aria-label="7: Numbers">
-  <h2>Built in a day. Finished after. Not tested with real users yet.</h2>
+  <h2>The core in one day. The web app since.</h2>
   <div class="nums">
     <div class="num"><b>108</b><span>pull requests on the day</span></div>
     <div class="num"><b>474</b><span>tests on the day</span></div>
     <div class="num"><b>700+</b><span>tests now</span></div>
   </div>
-  <p class="sub">Three of us built the core at the YC hackathon on Nov 15, 2026, then finished it so anyone can open it. Next: real screenshots from real people, and how often Shots files them right.</p>
+  <p class="sub">Not tested with real users yet. Three of us built the core at the YC hackathon on Nov 15, 2026, then made it a web app anyone can open. Next: real screenshots from real people, and how often Shots files them right.</p>
   <aside class="notes">Lead with the build, and keep the two times apart: the core in a day (108 pull requests, 474 tests), the web app, sample mode and caps after. The repo history shows both, so never say it was all one day. Then the honest part: no user numbers yet, and here is the number we will measure first.</aside>
 </section>
 
@@ -360,7 +362,7 @@ th:first-child, td:first-child { padding-left: 0; }
     <p class="lede">Add to Calendar puts the date from a screenshot into the calendar you already use, and that does the reminding.</p>
     <p class="sub">Opening Shots shows the few things due soon first. A nudge from Shots itself needs web push, which is next.</p>
   </div>
-  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/crops/today-body-dark.png"><img src="../assets/crops/today-body-light.png" alt="Today in sample mode, cropped to its first card: Tock filed a sign-up that closes Friday, Pottery night, Fri, Nov 20, an Add to Calendar button, and the line: The event goes on the real date. Calendar app alerts you Thu 9:00 AM, the day before it closes."></picture></div>
+  <div class="phone tall nofade"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/crops/today-body-dark.png"><img src="../assets/crops/today-body-light.png" alt="Today in sample mode, cropped to its first card: Tock filed a sign-up that closes Friday, Pottery night, Fri, Nov 20, an Add to Calendar button, and the line: The event goes on the real date. Calendar app alerts you Thu 9:00 AM, the day before it closes."></picture></div>
   <aside class="notes">The return trigger is the calendar event, not Shots: be straight about that. Don't name a number for Today until the live Today shows at most three (DEMO.md gate).</aside>
 </section>
 
