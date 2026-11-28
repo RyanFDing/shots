@@ -42,6 +42,7 @@ export default function BringWeb() {
   const { started, markStarted } = useImportStarted();
   const [opening, setOpening] = useState(false);
   const [plan, setPlan] = useState<Plan | null>(null);
+  const [note, setNote] = useState<string | null>(null);
   const [now] = useState(() => Date.now());
 
   // remaining: null means no cap. Before an account exists it is the first-import allowance.
@@ -51,8 +52,13 @@ export default function BringWeb() {
   const take = useCallback(
     async (files: Iterable<File>) => {
       setOpening(false);
-      const picked = await readPicked(files);
-      if (picked.length === 0) return;
+      const list = Array.from(files);
+      const picked = await readPicked(list);
+      if (picked.length === 0) {
+        if (list.length > 0) setNote(list.length === 1 ? "That wasn't an image. Choose screenshots." : "Those weren't images. Choose screenshots.");
+        return;
+      }
+      setNote(null);
       const { keep, leftOut } = planPicked(picked, remaining === undefined ? FIRST_IMPORT : remaining);
       const left = [...picked].sort((a, b) => b.modified - a.modified).slice(keep.length);
       const leftOutRange = left.length > 0 ? `${shortDate(left[left.length - 1].modified)} to ${shortDate(left[0].modified)}` : null;
@@ -160,6 +166,11 @@ export default function BringWeb() {
         ) : null}
         {isIPhoneLike() ? <Text style={[text.body, { color: p.ink2 }]}>In the picker: Albums → Screenshots.</Text> : null}
         {isDesktop() ? <Text style={[text.body, { color: p.ink2 }]}>You can also drop screenshots on this page, or paste one.</Text> : null}
+        {note ? (
+          <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink }]}>
+            {note}
+          </Text>
+        ) : null}
       </View>
     </Page>
   );

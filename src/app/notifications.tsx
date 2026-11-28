@@ -11,7 +11,8 @@ import { NotificationRow } from "@/components/notifications/NotificationRow";
 import { UndoToast } from "@/components/notifications/UndoToast";
 import { fonts, text, usePalette } from "@/design/psst";
 import { onlyWhen } from "@/components/dev/onlyWhen";
-import { FIXTURES } from "@/lib/fixtures";
+// Demo builds only (DEV_TOOLS), not the public web sample: these screens show made-up history.
+import { DEV_TOOLS } from "@/lib/dev-flags";
 
 const UNDO_MS = 4000;
 
@@ -99,4 +100,4 @@ function Notifications() {
   );
 }
 
-export default onlyWhen(FIXTURES, Notifications);
+export default onlyWhen(DEV_TOOLS, Notifications);

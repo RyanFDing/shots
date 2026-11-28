@@ -5,7 +5,8 @@ import { ACTIVITY, DAY_LABELS, DAYS, type ActivityFilter } from "@/components/ac
 import { DaySection, EmptyActivity, FilterPills } from "@/components/activity/ActivityViews";
 import { fonts, usePalette } from "@/design/psst";
 import { onlyWhen } from "@/components/dev/onlyWhen";
-import { FIXTURES } from "@/lib/fixtures";
+// Demo builds only (DEV_TOOLS), not the public web sample: these screens show made-up history.
+import { DEV_TOOLS } from "@/lib/dev-flags";
 
 function Activity() {
   const pal = usePalette();
@@ -50,4 +51,4 @@ function Activity() {
   );
 }
 
-export default onlyWhen(FIXTURES, Activity);
+export default onlyWhen(DEV_TOOLS, Activity);

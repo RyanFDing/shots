@@ -16,7 +16,8 @@ import {
   usePalette,
 } from "@/design/psst";
 import { onlyWhen } from "@/components/dev/onlyWhen";
-import { DEMO_FLYER, DEMO_SHOTS, FIXTURES } from "@/lib/fixtures";
+import { DEMO_FLYER, DEMO_SHOTS } from "@/lib/fixtures";
+import { DEV_TOOLS } from "@/lib/dev-flags";
 
 function KitSheet() {
   const pal = usePalette();
@@ -82,4 +83,4 @@ function KitSheet() {
   );
 }
 
-export default onlyWhen(FIXTURES, KitSheet);
+export default onlyWhen(DEV_TOOLS, KitSheet);

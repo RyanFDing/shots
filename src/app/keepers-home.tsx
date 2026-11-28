@@ -3,7 +3,8 @@ import { ScrollView } from "react-native";
 import { KeepersFeed } from "@/components/keepers-home/KeepersFeed";
 import { fonts, usePalette } from "@/design/psst";
 import { onlyWhen } from "@/components/dev/onlyWhen";
-import { FIXTURES } from "@/lib/fixtures";
+// Demo builds only (DEV_TOOLS), not the public web sample: these screens show made-up history.
+import { DEV_TOOLS } from "@/lib/dev-flags";
 
 function KeepersHome() {
   const pal = usePalette();
@@ -33,4 +34,4 @@ function KeepersHome() {
   );
 }
 
-export default onlyWhen(FIXTURES, KeepersHome);
+export default onlyWhen(DEV_TOOLS, KeepersHome);

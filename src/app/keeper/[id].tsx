@@ -7,7 +7,8 @@ import { fonts, KEEPER_IDS, KEEPERS, text, useKeeperColors, usePalette, Wash, ty
 import { KEEPER_PROFILES, ROOM_NAME } from "@/components/keeper-profile/data";
 import { KeeperChips, ListCard, SpeechBubble } from "@/components/keeper-profile/parts";
 import { onlyWhen } from "@/components/dev/onlyWhen";
-import { FIXTURES } from "@/lib/fixtures";
+// Demo builds only (DEV_TOOLS), not the public web sample: these screens show made-up history.
+import { DEV_TOOLS } from "@/lib/dev-flags";
 
 const body = { padding: 16, paddingTop: Platform.OS === "ios" ? 16 : 72, paddingBottom: 48, gap: 16 } as const;
 
@@ -121,4 +122,4 @@ function Missing() {
   );
 }
 
-export default onlyWhen(FIXTURES, KeeperProfileScreen);
+export default onlyWhen(DEV_TOOLS, KeeperProfileScreen);
