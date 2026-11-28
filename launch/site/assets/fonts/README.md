@@ -1,0 +1,1 @@
+Subsets (Latin, WOFF2) of Fraunces 600, Figtree 500/700 and Shantell Sans 500, the same faces the app loads from `@expo-google-fonts`. All three are under the SIL Open Font License 1.1 (https://openfontlicense.org). Rebuilt with `pyftsubset` from the npm packages at version 0.4.1.
