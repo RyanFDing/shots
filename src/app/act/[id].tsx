@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
@@ -130,10 +131,12 @@ export default function Act() {
           onEdit={step.kind === "order" ? undefined : () => go(index - 1)}
           openLabel={openLabels[page.step] ?? null}
           onConfirm={async () => {
-            const live = fixture || openLabels[page.step];
+            // The web sample never opens the person's real Messages or Mail (docs/reviews/0700-review.md M1, rule 8):
+            // its done line already says what would have happened, and nothing leaves the page.
+            const live = !SAMPLE_MODE && (fixture || openLabels[page.step]);
             feedback("light");
             playSfx("confirm");
-            const result: EffectResult = live ? await runEffect(step, editFor(page.step)) : "fallback";
+            const result: EffectResult = SAMPLE_MODE ? "done" : live ? await runEffect(step, editFor(page.step)) : "fallback";
             setResults((all) => ({ ...all, [page.step]: result }));
             if (result === "done" || result === "opened") playSfx("sent");
             feedback(fixture || result === "done" ? "success" : "light");

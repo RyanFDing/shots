@@ -103,3 +103,7 @@ off-topic answer with working chips), Settings in sample, "Use your own" banner 
 exact duplicate skipped (3 picked → "2 screenshots chosen"), "Read 2" → reading screen → "Can't reach Shots … Nothing you
 chose was sent" with "Look around with sample screenshots", unknown address → "There's nothing at this address". No console
 errors in sample mode.
+
+## Status (15:39 PST, app session)
+
+M1 fixed (the web sample never opens Messages or Mail; checked in a browser: no sms:/mailto: request). M2, M3, M4 were fixed earlier today (QA-2 #7, REVIEW-2 M2 and the bill rule, REVIEW-3 H2). M5 needs an iPhone (docs/RYAN-CHECKS.md step 10).
