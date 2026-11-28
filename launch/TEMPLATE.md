@@ -59,7 +59,10 @@ Then the review round (runs while you render):
 4. **Never quote a price or a cost before it's measured.** Write "pending COSTS.md" (or the project's cost doc) in the cell and say "being measured" out loud.
 5. **The verdict is for the builder, not the audience.** Be blunt, put the verdict first, and separate facts (with their bullet numbers) from judgment on every line. For Shots, the most useful finding was in the data: Shots got the most votes of the three but did not win.
 6. **Use agents by job:** `opus` for the psychologist and the judge critic, `sonnet` for fact-checking, `haiku` for mechanical reformatting. Never `fable`.
-7. **Keep everything static and self-contained:** inline CSS and JS, assets beside the page, no CDN. It then deploys by copying `launch/site/` into the app's static site (see `.github/workflows/web.yml`).
+7. **Never let a time claim cover more than it should.** "Built in one day" was true of the hackathon numbers and false of the web app judges would open, and the repo history shows the difference. Say which numbers belong to the day and which came after ("the core in one day, the web app since").
+8. **Copies of the app's pictures go stale.** The app re-rendered its sample screenshots (weekdays fixed) and the kit's copies kept the old ones, so a slide's "the screenshot it came from" didn't match the app. Regenerate copies from the app's source files on every sync and check for drift (Shots: `launch/tools/crops.sh`, plus a byte-compare of `assets/shots/` against `demo-screenshots/png/`).
+9. **Show the proof at the size of the claim.** A slide that says "with the flyer right under it" needs the flyer big enough to read from the back of the room, not a thumbnail inside a phone picture.
+10. **Keep everything static and self-contained:** inline CSS and JS, assets beside the page, no CDN. It then deploys by copying `launch/site/` into the app's static site (see `.github/workflows/web.yml`).
 
 ## Checklist before sharing
 
