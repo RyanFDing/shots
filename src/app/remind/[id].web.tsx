@@ -8,6 +8,7 @@ import { fixtureShot } from "@/components/remind/fixture";
 import { isConvexId } from "@/components/remind/ids";
 import { defaultReminder, demoNow, whenLabel } from "@/components/remind/plan";
 import { calendarCaption } from "@/components/today/model";
+import { isDeadline } from "@/components/rooms/format";
 import { localDay } from "../../../convex/lib/time";
 import { PsstButton, radius, space, text, usePalette } from "@/design/psst";
 import { buildIcs, eventAt, googleCalendarUrl, safeEventTitle } from "@/lib/calendar-links";
@@ -61,7 +62,8 @@ export default function RemindWeb() {
     setState("google");
   }
 
-  const money = shot?.category === "money";
+  // A bill, not a boarding pass or receipt that happens to be in Money (same rule as the screenshot page).
+  const money = shot?.category === "money" && !!plan && isDeadline(plan.date.what);
   const keeper = ({ deadlines: "tock", chats: "murmur", money: "penny", ideas: "mote" } as const)[(shot?.category ?? "") as "deadlines"];
   const caption = plan
     ? calendarCaption({

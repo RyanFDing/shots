@@ -16,6 +16,8 @@ describe("sample-mode Ask", () => {
     expect(searchSamples("What's on my boarding pass?", rows)?.id).toBe("14-boarding-pass");
     expect(searchSamples("What was that recipe?", rows)?.id).toBe("18-miso-pasta");
     expect(searchSamples("When does the pottery sign-up close?", rows)?.id).toBe("01-pottery-flyer");
+    expect(searchSamples("when do I fly", rows)?.id).toBe("14-boarding-pass");
+    expect(searchSamples("When is the class?", rows)?.id).toBe("01-pottery-flyer");
   });
   it("quotes a chat's own words, so the password is in the answer", () => {
     expect(sampleAnswerText(searchSamples("wifi password", rows)!)).toContain("maple-sun-84");

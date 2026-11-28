@@ -196,24 +196,29 @@ export const heroLine = (item: Item): string | null => {
   return parts.length > 1 && parts[0]!.toLowerCase().includes(item.title.trim().toLowerCase()) ? parts.slice(1).join(" ") : line;
 };
 
+// A bill has a date it is due by. A boarding pass, receipt or refund in Money has a date too, but nothing is due,
+// so it gets plain calendar copy, as on the screenshot page (\`isBill\` in src/app/shot/[id].tsx).
+export const isBillItem = (item: Pick<Item, "keeper" | "date">) => item.keeper === "penny" && isDeadline(item.date?.what);
+
 export function actionsFor(item: Item, now: number, tz: number) {
+  const bill = isBillItem(item);
   const label = remindLabel(item, now, tz);
-  const doneLabel = item.keeper === "penny" ? "I already paid" : noun(item.title, item.date?.what) === "sign-up" ? "I already signed up" : "Already done";
+  const doneLabel = bill ? "I already paid" : noun(item.title, item.date?.what) === "sign-up" ? "I already signed up" : "Already done";
   const sameDay = item.date ? localDay(computeDueAt(item.date.when, now, tz), tz) === item.date.when.slice(0, 10) : false;
   const when = sameDay ? "an hour before" : "the day before";
   const closes = item.section === "justIn" && noun(item.title, item.date?.what) === "sign-up" ? " it closes" : "";
   const web = process.env.EXPO_OS === "web";
-  const tail = item.keeper === "penny" ? "Shots never pays or moves money." : "You can turn the reminder off anytime.";
+  const tail = bill ? "Shots never pays or moves money." : "You can turn the reminder off anytime.";
   if (item.actions.primary === "remind" && label)
     // On the web, one verb per kind of item on every screen (docs/PRO-BAR.md fix B1): the button says what Shots
     // does (puts it in your calendar), the line under it says when. A bill is never "Pay".
     return web
       ? {
-          primary: calendarLabel(item.keeper === "penny"),
+          primary: calendarLabel(bill),
           primaryKind: "remind" as const,
-          secondary: item.keeper === "penny" ? "Open the bill" : doneLabel,
-          secondaryKind: item.keeper === "penny" ? ("see" as const) : ("done" as const),
-          note: calendarCaption({ time: label, sameDay, closes: closes !== "", money: item.keeper === "penny" }),
+          secondary: bill ? "Open the bill" : doneLabel,
+          secondaryKind: bill ? ("see" as const) : ("done" as const),
+          note: calendarCaption({ time: label, sameDay, closes: closes !== "", money: bill }),
         }
       : {
           primary: `Remind me ${label}`,

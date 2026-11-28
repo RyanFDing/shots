@@ -14,6 +14,8 @@ const STOP = new Set(
 // A few words people use for what the readings call something else.
 const ALSO: Record<string, string[]> = {
   flight: ["boarding", "flies", "skyloom"],
+  fly: ["boarding", "flies", "skyloom"],
+  class: ["pottery", "workshop"],
   plane: ["boarding", "flies"],
   wifi: ["network", "password"],
   password: ["wifi", "network"],
