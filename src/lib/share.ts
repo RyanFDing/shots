@@ -7,9 +7,16 @@ export type ShareScreenshotInput = {
 };
 
 // uri is optional on purpose: a screenshot with no local file is shared as its reading only.
-export async function shareScreenshot({ uri, title, message }: ShareScreenshotInput): Promise<boolean> {
+// Resolves "copied" when the browser had no share sheet and the reading went to the clipboard instead.
+export async function shareScreenshot({ uri, title, message }: ShareScreenshotInput): Promise<boolean | "copied"> {
   const text = [title, message].filter((part): part is string => !!part?.trim()).join("\n");
   if (!uri && !text) return false;
+  // Browsers without Web Share (desktop Chromium): copy the reading instead of failing.
+  if (Platform.OS === "web" && typeof navigator !== "undefined" && typeof navigator.share !== "function") {
+    if (!text || typeof navigator.clipboard?.writeText !== "function") return false;
+    await navigator.clipboard.writeText(text);
+    return "copied";
+  }
   const content =
     Platform.OS === "ios" && uri
       ? { url: uri, ...(text ? { message: text } : {}), ...(title ? { title } : {}) }

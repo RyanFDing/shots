@@ -9,14 +9,14 @@ export const scenario: ActScenario = {
   source: { image: FLIGHT_LATE_IMAGE, title: "Flight landed late", at: "9:07 PM" },
   noticed: "Your flight home was 6 hours late. You're owed €600.",
   why: "EU rule 261/2004: long-haul delay over 3 hours.",
-  ready: "Your screenshot says NW 88 landed 6 h 5 min late. A claim email is ready. The airline can say no, and nothing is sent.",
+  ready: "Your screenshot says NW 88 left 6 h late and landed 6 h 5 min late. A claim email is ready. The airline can say no, and nothing is sent.",
   cta: "Review claim",
   steps: [
     {
       kind: "email-draft",
       to: "claims@northwind.example",
       subject: "EU 261/2004 compensation claim: flight NW 88, Nov 14",
-      body: "Hello,\n\nI was a passenger on Northwind flight NW 88 from Lisbon (LIS) to San Francisco (SFO) on Nov 14, booking reference NWQ4TZ. The flight was due to arrive at 2:40 PM and landed at 8:45 PM, a delay of 6 hours 5 minutes.\n\nUnder Regulation (EC) No 261/2004, I am claiming €600 compensation for a delay of more than 3 hours on a flight over 3,500 km. Please confirm you received this and tell me when to expect payment.\n\nThank you,\nAlex Rowan",
+      body: "Hello,\n\nI was a passenger on Northwind flight NW 88 from Lisbon (LIS) to San Francisco (SFO) on Nov 14, booking reference NWQ4TZ. The flight departed 6 hours late, was due to arrive at 2:40 PM and landed at 8:45 PM, a delay of 6 hours 5 minutes.\n\nUnder Regulation (EC) No 261/2004, I am claiming €600 compensation for a delay of more than 3 hours on a flight over 3,500 km. Please confirm you received this and tell me when to expect payment.\n\nThank you,\nAlex Rowan",
     },
   ],
   confirm: {

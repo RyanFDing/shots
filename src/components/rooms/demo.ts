@@ -59,8 +59,16 @@ export type DemoRow = {
 // Local time, so the sample day reads the same in every time zone (Today says 9:12 AM; so must Rooms and Ask).
 const TODAY_9_12 = Date.parse("2026-11-15T09:12:00");
 
-const keeperLine = (category: Category, title: string, date: string | null): string | null => {
-  if (category === "deadlines") return date ? psstLine("tock.handful.dated", { title, weekday: weekdayName(date) }) : null;
+// Tock's line names what the date is: a sign-up closes, an assignment is due, a concert or an appointment is on a day.
+const tockLine = (title: string, date: string, what: string | undefined) => {
+  const weekday = weekdayName(date);
+  if (!what || /\bclos(e|es|ing)\b/i.test(what)) return psstLine("tock.handful.dated", { title, weekday });
+  const fact = /\bdue\b/i.test(what) ? `${what.replace(/\s*\bdue\b\s*$/i, "")} is due ${weekday}.` : `${what} is on ${weekday}.`;
+  return `${fact} I already started worrying for you.`;
+};
+
+const keeperLine = (category: Category, title: string, date: string | null, what?: string): string | null => {
+  if (category === "deadlines") return date ? tockLine(title, date, what) : null;
   if (category === "chats") return psstLine("murmur.handful", { title });
   if (category === "money") return psstLine("penny.intro");
   if (category === "ideas") return psstLine("mote.intro");
@@ -82,7 +90,7 @@ export const DEMO_ROWS: DemoRow[] = (manifest as ManifestItem[]).map((m, i) => {
     imageUrl: Asset.fromModule(PNG[key]).uri,
     takenAt: TODAY_9_12 - i * 18 * 3600000,
     sub: date ? dateLabel(date) : null,
-    keeperLine: keeperLine(m.room as Category, m.title, date),
+    keeperLine: keeperLine(m.room as Category, m.title, date, m.dates.find((d) => d.confident)?.what),
   };
 });
 

@@ -7,7 +7,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { lineFor, type Room } from "@/components/tabs/helpers";
 import { ZoomViewer } from "@/components/tabs/ZoomViewer";
-import { dateLabel, defaultReminder, isDeadline, monthDay, reminderLabel } from "@/components/rooms/format";
+import { dateLabel, daysFromToday, defaultReminder, isDeadline, isRecordWhat, monthDay, reminderLabel } from "@/components/rooms/format";
 import { calendarCaption } from "@/components/today/model";
 import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
@@ -31,7 +31,8 @@ function demoDetail(r: DemoRow) {
     status: "ready" as const,
     title: r.title,
     summary: r.summary,
-    reason: r.reason ? `it's ${/^[aeiou]/i.test(r.reason) ? "an" : "a"} ${r.reason}` : "",
+    // The reason as read ("useful detail"), shown after the room: "Chats · Useful detail."
+    reason: r.reason,
     amount: null,
     category: r.category,
     userMoved: false,
@@ -108,6 +109,7 @@ export default function Detail() {
   const albums = useSafeQuery(api.albums.forShot, isDemo ? "skip" : { screenshotId: shotId }, undefined);
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [shareNote, setShareNote] = useState<string | null>(null);
   const phaseRef = useRef<Phase>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const found = shot !== undefined && shot !== null;
@@ -187,8 +189,13 @@ export default function Detail() {
   const finished = phase !== "idle";
   // A bill has a date it is due by. A receipt or a refund in Money has a date too, but nothing is due.
   const isBill = category === "money" && !!primary && isDeadline(primary.what);
+  // On the web the button makes a calendar event: only for a date still ahead that isn't a record (a receipt, a refund).
+  const calendarable = !!primary && !isRecordWhat(primary.what) && daysFromToday(primary.when, clock)! >= 0;
   const keeperText = finished
-    ? doneLine(keeper, primary?.when)
+    ? // A sample isn't saved anywhere, so it can't leave Today or the rooms; say so instead of "off your list".
+      isDemo
+      ? "This is a sample, so it's marked done here only. Today and the rooms stay as they are."
+      : doneLine(keeper, primary?.when)
     : isBill
       ? // The amount and the due date are right above, so the keeper line does not repeat them.
         "I'll keep this one in view until it's due."
@@ -283,9 +290,17 @@ export default function Detail() {
                 label="Share this screenshot"
                 onPress={() => {
                   setError(null);
-                  shareScreenshot({ uri: isDemo ? shot.imageUrl : null, title: shot.title, message: shot.summary }).catch(() => setError("That didn't work. Try again in a moment."));
+                  setShareNote(null);
+                  shareScreenshot({ uri: isDemo ? shot.imageUrl : null, title: shot.title, message: shot.summary })
+                    .then((r) => r === "copied" && setShareNote("Copied the title and summary."))
+                    .catch(() => setError("That didn't work. Try again in a moment."));
                 }}
               />
+            ) : null}
+            {shareNote ? (
+              <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
+                {shareNote}
+              </Text>
             ) : null}
             {!finished ? <PsstButton kind="text" label="Mark as done" onPress={() => beginDone()} /> : null}
             {FIXTURES && withReminder && !isDemo ? (
@@ -331,27 +346,31 @@ export default function Detail() {
                 keeper={keeper}
                 label={
                   WEB
-                    ? primary
+                    ? calendarable
                       ? isBill
                         ? "Add due date to Calendar"
                         : "Add to Calendar"
-                      : "No date to add"
+                      : primary
+                        ? "Nothing coming up"
+                        : "No date to add"
                     : primary
                       ? suggestion
                         ? `Remind me ${suggestion.short}`
                         : "Remind me"
                       : "Choose a reminder time"
                 }
-                disabled={!primary}
+                disabled={WEB ? !calendarable : !primary}
                 onPress={() => {
                   // The reminder sheet explains the notification, asks for permission when it is still undecided,
                   // and says so plainly when notifications are off. Today's "Remind me" opens the same sheet.
                   if (primary) router.push(`/remind/${id}` as never);
                 }}
               />
-              {WEB && isBill ? <PsstButton kind="text" label="Open the bill" onPress={() => setZoomOpen(true)} /> : null}
+              {WEB && isBill ? <PsstButton kind="text" label="See the whole bill" onPress={() => setZoomOpen(true)} /> : null}
               <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
-                {WEB && primary
+                {WEB && primary && !calendarable
+                  ? "This date has passed, so there's nothing to add to your calendar."
+                  : WEB && primary
                   ? suggestion
                     ? calendarCaption({ time: suggestion.short, sameDay: false, closes: /clos/i.test(primary.what), money: isBill })
                     : category === "money"

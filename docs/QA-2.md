@@ -1,0 +1,45 @@
+# QA pass 2: Shots web (sample mode)
+
+Tested 2026-11-28 against http://localhost:4173/shots/ with Playwright Chromium: 390x844 with an iPhone user agent, and 1280x800, each in light and dark. Scripts and screenshots are in `/tmp/claude-0/qa/`. No repo file was edited. The backend is unreachable, so real mode was only checked for deep-link redirects.
+
+**Summary: 0 console errors and 0 page errors in any run. No button reads Pay, Send or Book. Today, Rooms, the three act flows, Settings and history all work. 5 Major and 12 Minor findings, mostly dead taps and sample screens that claim things happened.**
+
+## Major
+
+| # | URL and steps | Happened | Expected | Screenshot |
+|---|---|---|---|---|
+| 1 | `/shots/ask?sample=1`. Tap "What's the Wi-Fi password?" (or any chip or typed question), then tap the source card "Wi-Fi password / In Chats". | The card does nothing. No navigation, no error. This is true for every answer. `AnswerBlock.tsx` `useGo` skips `router.push` in demo mode. | The page promises "Every answer shows the screenshot it came from". The card should open `/shot/<id>` in sample mode too. | `/tmp/claude-0/qa/card-after.png` |
+| 2 | `/shots/ask?sample=1`. Tap "What was that recipe?" (typing "recipe" also works), then the "Ask next" chip "What else does it say?". | The app's own follow-up chip answers "That isn't in these sample screenshots. Try one of these". Chips also repeat the question just asked (pottery: "Where is the class?" stays after asking it). | A suggested follow-up should answer, or not be offered. | `/tmp/claude-0/qa/t38-1.png` |
+| 3 | `/shots/shot/demo-15?sample=1` at 390 wide. Tap the screenshot image. | The zoom view's Close "×" is white at 16% on the screenshot's light UI, so it is invisible. Touch users cannot see how to leave. Escape works on desktop. The hint "Pinch to zoom, double tap to jump in" uses a serif fallback font. | A visible close control (dark scrim or dark chip). | `/tmp/claude-0/qa/zoom-m-light.png`. On desktop it is visible: `/tmp/claude-0/qa/zoom-d-light.png` |
+| 4 | `/shots/today?sample=1`. Tap "Use your own" in the banner, or Settings then "Use my own screenshots". | `/shots/bring` has no Back or Close, only "Choose screenshots". Only the browser back button gets out. | A Back or Close to Today or Settings. | `/tmp/claude-0/qa/t51-1.png` |
+| 5 | **False state claims in sample mode.** (a) `/shot/demo-15` then "Mark as done": "Done. Kept, and off your list." and "Marked done. Kept in Money." Go back to `/room/money`: it is still under "Due soon" and the header still says "next one is due Sat, Nov 21". Today is unchanged too. (b) `/act/mom-pizza`, through "Draft reply to Mom" and "Preview the order": the heading says "Sample order. Nothing was ordered or paid.", but the card shows "Confirmed / In the oven / On its way" with an "Arrives around 3:14 PM" taken from the real clock (the banner says Nov 15, 9:12 AM). Before that, the heading "Mom wants a large pepperoni." and the bubble "Pepperoni, large" read as Mom's real reply right after "Nothing was sent". (c) `/act/flight-status`: "Updated just now · checking again" and "Tock keeps watching", plus Today's "Tock is watching the live status for you", when nothing is live. | The screens say it was done, ordered, confirmed or watched. It was not. | Mark done: say "Sample: nothing was saved" or really hide the row. Order: drop the status steps or label them "Sample". Flight: label "Sample" or remove "live". | `/tmp/claude-0/qa/money-after-3.png`, `/tmp/claude-0/qa/t30-2.png`, `/tmp/claude-0/qa/t10b-4.png`, `/tmp/claude-0/qa/t12b-1.png` |
+
+## Minor
+
+| # | URL and steps | Happened | Expected | Screenshot |
+|---|---|---|---|---|
+| 6 | `/shots/ask?sample=1` | The icon-only submit button has the accessible name "Send". | Avoid the word. Use "Ask". | `/tmp/claude-0/qa/t34-1.png` |
+| 7 | Today, Add to Calendar, "Calendar app" or "Google Calendar". Also `/today` then tapping "I already signed up". | The sample note appears below the buttons in the normal text style and is easy to miss. "I already signed up" does nothing visible. The "⋯" menu ("Not now / Open") does not close on Escape. | Visible result or toast. | `/tmp/claude-0/qa/t2-3.png`, `/tmp/claude-0/qa/t3-4.png` |
+| 8 | `/shot/demo-15`, Move. Or `/room/unsorted` then Move. | In the Move sheet, Chats always reads "Murmur · where it is now", whichever room the shot is in (`MoveSheet.tsx:7`). The sheet is full-screen and hides the sample banner. | A "Here now" marker on the real current room. | `/tmp/claude-0/qa/t23b-1.png` |
+| 9 | `/shot/demo-15`, "Share this screenshot", at 1280 and 390 in Chromium (no Web Share). | "That didn't work. Try again in a moment." With `navigator.share` mocked, it still shows the error, and shares text only (0 files). | A real fallback (copy text) or a sample note. | `/tmp/claude-0/qa/share-false.png` |
+| 10 | Today: "1 more due this week · Money →". | It goes to `/rooms` (the list), not `/room/money`. | Open the Money room. | `/tmp/claude-0/qa/t21-1.png` |
+| 11 | `/shot/demo-12` or `demo-17`, "Add to Calendar". `/ask`, "When is the class?", then "Add to Calendar". | Receipt and refund say "Reminder Sun 9:42 AM, an hour before it's due" for something already past. The class answer (Nov 27) offers the sign-up deadline reminder (Nov 20). | No reminder on past items. Use the date the answer is about. | `/tmp/claude-0/qa/t33-12-1.png` |
+| 12 | `/shot/demo-08` to `-11`, `-17`, `-24`, `-13`. Also `-03`, `-04`, `-02`. | Grammar: "It's an useful detail.", "It's a money returned.", "It's a location shared.", "It's a delivery tracking.". Events read "Juniper Vale concert closes Sunday.", "Dental cleaning closes Tuesday.", "Assignment due closes Wednesday." | Fix the wording. | `/tmp/claude-0/qa/shot-demo-08.png`, `/tmp/claude-0/qa/shot-demo-03.png` |
+| 13 | `/act/flight-status`, wait 8 s, "Start an EU 261 claim" at 390. | The heading wraps mid-word: "claims@northwind.exampl / e". | Wrap the address as a unit. | `/tmp/claude-0/qa/t15-3.png` |
+| 14 | `/shot/demo-15`, "Open the bill". | It opens the screenshot zoom, not a bill. | Rename, or in sample say "Opens the bill's site". | `/tmp/claude-0/qa/t27-1.png` |
+| 15 | `/ask`: "What are my flight details?" or typing "pizza". | Flight details answers with the Skyloom boarding pass, not NW 88 from Today. "pizza" gives "isn't in these samples", though the Mom pizza draft is on Today. | Answers match the sample world. | `/tmp/claude-0/qa/t35-1.png` |
+| 16 | Settings: "Report a problem". `/privacy`: "Ask a question". | Both open `github.com/RyanFDing/shots/issues` in a new tab, which needs a GitHub account. The Settings "Privacy" card is plain text, so `/privacy` is reachable only by typing the URL. | A mailto or form. Link Privacy. | `/tmp/claude-0/qa/t47-1.png` |
+| 17 | `/act/flight-status` after 8 s, vs the EU 261 flow. | Status says "delayed 6 h", departing 5:05 PM. The claim says it "landed at 8:45 PM". Today's card says "Your flight home was 6 hours late." | One consistent story. | `/tmp/claude-0/qa/t13-2.png`, `/tmp/claude-0/qa/t17-5.png` |
+| 18 | Back on `/shot/<id>` opened cold from a Money shot. | Label is "Back to Today", and Back goes to Today. | Acceptable, but it could go to the shot's room. | `/tmp/claude-0/qa/deep-s-m-_shot_demo-15.png` |
+
+## Checked and working
+- Welcome, "See it work", Today. Wrong? Fix it opens the shot. Add to Calendar goes to the sheet. Both calendar buttons give "This is a sample, so nothing was added", with no download and no popup. × returns to Today. "Not now" removes a row. ⋯ then Open works.
+- Mom flow end to end (Review, Edit, Draft reply, Preview the order, Done) and flight flow end to end (status, wait, EU 261, Review email, Open claim in Mail, Done). All are labelled "Sample ... Nothing was sent".
+- Rooms: all 4 rooms, Unsorted, All screenshots, every one of the 24 shot pages. Back, Move (pick, "Move to Money", Cancel: "This is a sample, so it stays put"), Add to Calendar, Escape closes the zoom. Mark as done and Undo work.
+- Ask: all 3 chips, the pottery follow-ups, typed questions, and the no-match message. Empty submit is ignored.
+- Settings, About (keeper taps, ×), Privacy, "Use your own" and "Use my own screenshots" both reach `/bring`.
+- Deep links cold in sample mode: all 9 load, Back or × lands on Today, Rooms or the room. `/nonsense` has a branded 404 with "Go to Shots". Without the sample flag, every route except `/settings` and `/nonsense` redirects to Welcome.
+- Browser back and forward across welcome, today, remind, rooms, room, shot: correct each way.
+- Keyboard on Today: Tab order is logical with a visible focus ring. Enter on "Add to Calendar" opens the sheet, and Space on the next control works.
+- No horizontal overflow on 15 routes at 1280 light and dark, and 390 dark. Dark mode is readable everywhere I looked. No overlapping text found apart from #13.
+- Verbs: buttons read Review, Draft reply, Preview the order, Open claim in Mail, Start an EU 261 claim. "Pay with Apple Pay" is a label, not a button. Only #6 (accessible name) uses Send.

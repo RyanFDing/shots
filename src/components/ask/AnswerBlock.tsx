@@ -43,8 +43,9 @@ const useNow = () => {
 };
 const useGo = () => {
   const demo = useContext(DemoCtx);
+  // A sample answer still opens its sample screenshot and rooms, which work in sample mode; anything else stays put.
   return (path: string) => {
-    if (!demo) router.push(path as never);
+    if (!demo || /^\/(shot\/demo-|room\/)/.test(path)) router.push(path as never);
   };
 };
 const ROOM_KEEPER: Record<string, KeeperId> = { deadlines: "tock", chats: "murmur", money: "penny", ideas: "mote" };

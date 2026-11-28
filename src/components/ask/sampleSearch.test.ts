@@ -13,7 +13,7 @@ describe("sample-mode Ask", () => {
   });
   it("finds the right screenshot for the starters", () => {
     expect(searchSamples("What's the Wi-Fi password?", rows)?.id).toBe("08-wifi-chat");
-    expect(searchSamples("What are my flight details?", rows)?.id).toBe("14-boarding-pass");
+    expect(searchSamples("What's on my boarding pass?", rows)?.id).toBe("14-boarding-pass");
     expect(searchSamples("What was that recipe?", rows)?.id).toBe("18-miso-pasta");
     expect(searchSamples("When does the pottery sign-up close?", rows)?.id).toBe("01-pottery-flyer");
   });

@@ -88,6 +88,9 @@ function Header() {
   );
 }
 
+// Room names as Today shows them, to the room page they open.
+const WEEK_ROOM: Record<string, string> = { Deadlines: "deadlines", Chats: "chats", Money: "money", Ideas: "ideas" };
+
 export default function Today() {
   const p = usePalette();
   const { preview } = useLocalSearchParams<{ preview?: string }>();
@@ -239,7 +242,8 @@ export default function Today() {
           <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onPrimary={(i) => act(i, i.actions.primary)} onSkip={skip} onMenu={menu} />
           <ActCards limit={budget.acts} />
           {budget.week.count > 0 ? (
-            <Pressable accessibilityRole="link" onPress={() => router.navigate("/rooms")} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
+            // One room: open it. More than one: the Rooms list, where each shows its count.
+            <Pressable accessibilityRole="link" onPress={() => router.navigate((budget.week.rooms.length === 1 && WEEK_ROOM[budget.week.rooms[0]!] ? `/room/${WEEK_ROOM[budget.week.rooms[0]!]}` : "/rooms") as never)} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
               <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.week.count} more due this week · ${budget.week.rooms.join(", ")} →`}</Text>
             </Pressable>
           ) : budget.otherHidden > 0 ? (

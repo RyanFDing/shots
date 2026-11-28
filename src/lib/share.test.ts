@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { shareScreenshot } from "./share";
 
 const platform = vi.hoisted(() => ({ OS: "ios" }));
@@ -69,5 +69,18 @@ describe("shareScreenshot", () => {
   test("with no uri and no text there is nothing to share", async () => {
     await expect(shareScreenshot({ uri: null, title: " ", message: null })).resolves.toBe(false);
     expect(share).not.toHaveBeenCalled();
+  });
+
+  describe("web without navigator.share", () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    test("copies the title and summary to the clipboard", async () => {
+      platform.OS = "web";
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      vi.stubGlobal("navigator", { clipboard: { writeText } });
+      await expect(shareScreenshot({ uri: "x.png", title: "Pottery night", message: "Sign-up closes Fri, Nov 20" })).resolves.toBe("copied");
+      expect(writeText).toHaveBeenCalledWith("Pottery night\nSign-up closes Fri, Nov 20");
+      expect(share).not.toHaveBeenCalled();
+    });
   });
 });

@@ -1,11 +1,10 @@
-import { daysFromToday, isDeadline, type Category } from "./format";
+import { daysFromToday, isDeadline, isRecordWhat, type Category } from "./format";
 
 export type RoomGrouping = "due" | "week";
 type Item = { takenAt: number; date?: string | null; dateWhat?: string | null };
 
 // A date that records something already done (a purchase, a refund, a payment) is never "due", even today.
-const RECORD = /\b(purchase[d]?|paid|payment received|completed|refund(ed)?|receipt|bought|charged|ordered)\b/i;
-const isRecord = (i: Item) => !!i.dateWhat && RECORD.test(i.dateWhat) && !/\bdue\b/i.test(i.dateWhat);
+const isRecord = (i: Item) => isRecordWhat(i.dateWhat);
 export type RoomGroup<T> = { key: string; label: string; items: T[] };
 
 // Deadlines and Money group by when they are due; Chats and Ideas by when they were taken. Unsorted and All keep the date lines.

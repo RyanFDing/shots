@@ -141,10 +141,13 @@ export function EditPage({ scenario, step, edit, fixture, onChange, onNext }: { 
   const label =
     step.kind === "draft-message" ? `Review text to ${step.to.split(" (")[0]}` : step.kind === "email-draft" ? "Review email" : step.kind === "order" ? "Review order" : "Review event";
   const title =
-    step.kind === "draft-message" ? `Text to ${step.to}` : step.kind === "email-draft" ? `Email to ${step.to}` : step.kind === "order" ? "Pizza for tonight, ready to order" : "Event, ready to add";
+    step.kind === "draft-message" ? `Text to ${step.to}` : step.kind === "email-draft" ? "Email to" : step.kind === "order" ? "Pizza for tonight, ready to order" : "Event, ready to add";
   return (
     <View style={{ gap: 16 }}>
-      <Text accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>{title}</Text>
+      <Text accessibilityRole="header" aria-level={2} accessibilityLabel={step.kind === "email-draft" ? `Email to ${step.to}` : undefined} style={[text.headlineCard, { color: p.ink }]}>
+        {title}
+        {step.kind === "email-draft" ? <Text style={{ fontSize: 18, lineHeight: 24 }}>{`\n${step.to}`}</Text> : null}
+      </Text>
       <WhyRow scenario={scenario} />
       {step.kind === "email-draft" ? (
         <TextInput accessibilityLabel="Subject" value={edit.subject} onChangeText={(subject) => onChange({ ...edit, subject })} style={field} />

@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Text, View } from "react-native";
 import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { play as playSfx } from "@/lib/sfx";
 import { KeeperLine, PsstButton, SoftCard, text, useKeeperColors, usePalette, Wash } from "@/design/psst";
 import { EU261_CLAIM_ACT_ID, FLIGHT, FLIGHT_UPDATES, UPDATE_EVERY_MS } from "@/lib/act/scenarios/flightStatus";
@@ -81,7 +82,7 @@ export function FlightStatusView({ onClose, startAt = 0 }: { onClose: () => void
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <LiveDot live={!done} />
-          <Text style={[text.caption, { color: p.ink2 }]}>{done ? "Updated just now · Tock keeps watching" : "Updated just now · checking again"}</Text>
+          <Text style={[text.caption, { color: p.ink2 }]}>{SAMPLE_MODE ? (done ? "Sample status · In a real flight, Tock would keep checking" : "Sample status · the next update is scripted") : done ? "Updated just now · Tock keeps watching" : "Updated just now · checking again"}</Text>
         </View>
       </Wash>
 

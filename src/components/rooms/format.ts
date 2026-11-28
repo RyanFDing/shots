@@ -82,6 +82,10 @@ export type RoomItem = {
 const DEADLINE = /\b(due|clos(e|es|ing)|deadline|expir\w*|ends?|renew\w*|registration|sign-?ups?|submit\w*|last day|apply by)\b/i;
 export const isDeadline = (what: string | null | undefined) => !what || DEADLINE.test(what);
 
+// A date that records something already done (a purchase, a refund, a payment): never "due", and nothing to remind about.
+const RECORD = /\b(purchase[d]?|paid|payment received|completed|refund(ed)?|receipt|bought|charged|ordered)\b/i;
+export const isRecordWhat = (what: string | null | undefined) => !!what && RECORD.test(what) && !/\bdue\b/i.test(what);
+
 export const roomHeadline = (category: Category): string =>
   ({
     deadlines: "Tock keeps your deadlines.",

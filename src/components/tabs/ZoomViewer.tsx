@@ -3,7 +3,8 @@ import { Modal, Pressable, Text, useWindowDimensions, View } from "react-native"
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, spacing, type } from "@/design";
+import { colors, spacing } from "@/design";
+import { fonts } from "@/design/psst";
 import { clampOffset, clampScale, nextTapScale } from "./zoom";
 
 export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: boolean; onClose: () => void }) {
@@ -80,13 +81,16 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
             accessibilityRole="button"
             accessibilityLabel="Close"
             onPress={onClose}
-            style={{ width: 40, height: 40, borderRadius: 20, margin: spacing.xl, backgroundColor: "rgba(255,255,255,0.16)", alignItems: "center", justifyContent: "center" }}
+            style={{ width: 40, height: 40, borderRadius: 20, margin: spacing.xl, backgroundColor: "rgba(20,18,26,0.72)", borderWidth: 1, borderColor: "rgba(255,255,255,0.35)", alignItems: "center", justifyContent: "center" }}
           >
-            <Text style={[type.heading, { color: colors.white, fontSize: 20, lineHeight: 22 }]}>{"\u00d7"}</Text>
+            {/* A dark chip with a light rim, so it shows on a light screenshot as well as a dark one. */}
+            <Text style={{ fontFamily: fonts.uiBold, color: colors.white, fontSize: 22, lineHeight: 24 }}>{"\u00d7"}</Text>
           </Pressable>
         </SafeAreaView>
         <View pointerEvents="none" style={{ position: "absolute", bottom: spacing.xl, left: 0, right: 0, alignItems: "center" }}>
-          <Text style={[type.caption, { color: colors.inkFaint }]}>Pinch to zoom, double tap to jump in</Text>
+          <Text style={{ fontFamily: fonts.ui, fontSize: 13, lineHeight: 18, color: colors.white, backgroundColor: "rgba(20,18,26,0.72)", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, overflow: "hidden" }}>
+            Pinch to zoom, double tap to jump in
+          </Text>
         </View>
       </GestureHandlerRootView>
     </Modal>

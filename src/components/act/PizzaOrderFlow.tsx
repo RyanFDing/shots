@@ -81,6 +81,10 @@ function OrderCard({ keeper, onPlace }: { keeper: ActScenario["keeper"]; onPlace
   );
 }
 
+// The sample day (Nov 15, 9:12 AM, as the banner says), so a preview never shows the real clock.
+const SAMPLE_NOW = new Date(2026, 10, 15, 9, 12);
+const stageLabel = (s: string) => (SAMPLE_MODE ? `Would be: ${s}` : s);
+
 function Tracker({ keeper, stage, eta }: { keeper: ActScenario["keeper"]; stage: number; eta: string }) {
   const p = usePalette();
   const c = useKeeperColors(keeper);
@@ -88,7 +92,7 @@ function Tracker({ keeper, stage, eta }: { keeper: ActScenario["keeper"]; stage:
     <SoftCard style={{ gap: 14 }}>
       <View style={{ gap: 2 }}>
         <Text style={[text.caption, { color: p.ink2 }]}>{O.merchant}</Text>
-        <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink, fontSize: 18 }]}>{`Arrives around ${eta}`}</Text>
+        <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink, fontSize: 18 }]}>{SAMPLE_MODE ? "In a real order you'd see the tracking here." : `Arrives around ${eta}`}</Text>
       </View>
       <View style={{ flexDirection: "row", gap: 6 }}>
         {O.stages.map((s, i) => (
@@ -97,12 +101,13 @@ function Tracker({ keeper, stage, eta }: { keeper: ActScenario["keeper"]; stage:
       </View>
       <View style={{ gap: 8 }}>
         {O.stages.map((s, i) => (
-          <View key={s} accessible accessibilityLabel={`${s}, ${i < stage ? "done" : i === stage ? "now" : "next"}`} style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <View key={s} accessible accessibilityLabel={`${stageLabel(s)}, ${i < stage ? "done" : i === stage ? "now" : "next"}`} style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
             <View style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1.5, borderColor: i <= stage ? p.kl : p.hair2, backgroundColor: i <= stage ? c.main : "transparent" }} />
-            <Text style={[i === stage ? text.bodyBold : text.body, { color: i <= stage ? p.ink : p.ink3 }]}>{s}</Text>
+            <Text style={[i === stage ? text.bodyBold : text.body, { color: i <= stage ? p.ink : p.ink3 }]}>{stageLabel(s)}</Text>
           </View>
         ))}
       </View>
+      {SAMPLE_MODE ? <Text style={[text.caption, { color: p.ink2 }]}>{`Sample clock: it would arrive around ${eta}. Nothing was ordered.`}</Text> : null}
       <Text style={[text.caption, { color: p.ink2 }]}>{`${O.deliverTo} · ${O.payWith}`}</Text>
     </SoftCard>
   );
@@ -127,7 +132,7 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
 
   useEffect(() => {
     if (phase !== "placed") return;
-    AccessibilityInfo.announceForAccessibility(stage === 0 && SAMPLE_MODE ? "Sample order. Nothing was ordered or paid." : stage === 0 ? `Order placed. ${O.stages[0]}. Arrives around ${eta}.` : O.stages[stage]);
+    AccessibilityInfo.announceForAccessibility(stage === 0 && SAMPLE_MODE ? "Sample order. Nothing was ordered or paid." : stage === 0 ? `Order placed. ${O.stages[0]}. Arrives around ${eta}.` : stageLabel(O.stages[stage]));
   }, [phase, stage, eta]);
 
   useEffect(() => {
@@ -143,7 +148,7 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
   const place = () => {
     tap("success");
     playSfx("sent");
-    setEta(arrivalTime(new Date(), O.etaMinutes));
+    setEta(arrivalTime(SAMPLE_MODE ? SAMPLE_NOW : new Date(), O.etaMinutes));
     setPhase("placed");
     onPlaced();
   };
@@ -156,7 +161,7 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
           ? placed
             ? "Sample order. Nothing was ordered or paid."
             : phase === "order"
-              ? `${O.replyFrom} wants a large pepperoni.`
+              ? `Sample reply: a large pepperoni.`
               : `Sample: ${O.replyFrom} would get this. Nothing was sent.`
           : placed
             ? "Order placed"

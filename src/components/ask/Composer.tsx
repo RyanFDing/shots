@@ -54,7 +54,7 @@ export function Composer({ value, onChange, onSend, busy }: { value: string; onC
       </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Send"
+        accessibilityLabel="Ask"
         accessibilityState={{ disabled: !ready }}
         disabled={!ready}
         onPress={onSend}

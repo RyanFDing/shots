@@ -4,7 +4,7 @@ import { KEEPERS, KeeperFace, keeperForRoom, PsstButton, text, usePalette } from
 import { ROOM_KEYS, ROOM_LABEL } from "./RoomsParts";
 import type { RoomKey } from "@/design/theme";
 
-const BLURB: Record<RoomKey, string> = { deadlines: "keeps your deadlines", chats: "where it is now", money: "keeps your money", ideas: "keeps your ideas" };
+const BLURB: Record<RoomKey, string> = { deadlines: "keeps your deadlines", chats: "keeps your chats", money: "keeps your money", ideas: "keeps your ideas" };
 
 // A quick choice, so a sheet: the native page sheet on iOS, a plain modal elsewhere.
 export function MoveSheet({ visible, current, onClose, onMove }: { visible: boolean; current: string; onClose: () => void; onMove: (room: RoomKey) => void }) {
@@ -32,7 +32,7 @@ export function MoveSheet({ visible, current, onClose, onMove }: { visible: bool
               <View style={{ flex: 1 }}>
                 <Text style={[text.bodyBold, { color: p.ink }]}>{ROOM_LABEL[room]}</Text>
                 <Text style={[text.caption, { color: p.ink2 }]}>
-                  {KEEPERS[id].name} · {BLURB[room]}
+                  {KEEPERS[id].name} · {room === current ? "where it is now" : BLURB[room]}
                 </Text>
               </View>
               <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderColor: on ? p.ink : p.hair2, alignItems: "center", justifyContent: "center" }}>
