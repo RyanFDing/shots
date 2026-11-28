@@ -194,7 +194,7 @@ export default function Detail() {
   const keeperText = finished
     ? // A sample isn't saved anywhere, so it can't leave Today or the rooms; say so instead of "off your list".
       isDemo
-      ? "This is a sample, so it's marked done here only. Today and the rooms stay as they are."
+      ? "This is a sample, so it's marked done in this demo only. Nothing is saved."
       : doneLine(keeper, primary?.when)
     : isBill
       ? // The amount and the due date are right above, so the keeper line does not repeat them.
@@ -351,7 +351,9 @@ export default function Detail() {
                         ? "Add due date to Calendar"
                         : "Add to Calendar"
                       : primary
-                        ? "Nothing coming up"
+                        ? isRecordWhat(primary.what)
+                          ? "Nothing to add"
+                          : "Date has passed"
                         : "No date to add"
                     : primary
                       ? suggestion
@@ -369,7 +371,9 @@ export default function Detail() {
               {WEB && isBill ? <PsstButton kind="text" label="See the whole bill" onPress={() => setZoomOpen(true)} /> : null}
               <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
                 {WEB && primary && !calendarable
-                  ? "This date has passed, so there's nothing to add to your calendar."
+                  ? isRecordWhat(primary.what)
+                    ? "This is a record, so there's nothing to add to your calendar."
+                    : "That date has passed, so there's nothing to add to your calendar."
                   : WEB && primary
                   ? suggestion
                     ? calendarCaption({ time: suggestion.short, sameDay: false, closes: /clos/i.test(primary.what), money: isBill })
