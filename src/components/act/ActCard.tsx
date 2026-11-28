@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { KeeperFace, KEEPERS, radius, space, text, useKeeperColors, usePalette, Wash } from "@/design/psst";
 import { PrimaryButton, TextButton } from "@/components/today/Buttons";
 import { useBigText } from "@/lib/bigText";
+import { rememberCard } from "@/components/today/refocus";
 import { dismissAct, setReminderMoved, useActState } from "@/lib/act/store";
 import type { ActScenario } from "@/lib/act/types";
 import { isReminderStep, reminderCopy } from "./pages";
@@ -48,7 +49,7 @@ export function ActCard({ scenario }: { scenario: ActScenario }) {
         </View>
       </View>
       <PrimaryButton label={scenario.cta} onPress={() => router.push(`/act/${scenario.id}` as never)} />
-      <TextButton label="Not now" onPress={() => dismissAct(scenario.id)} />
+      <TextButton label="Not now" onPress={() => (rememberCard(), dismissAct(scenario.id))} />
     </Wash>
   );
 }

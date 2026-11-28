@@ -7,6 +7,7 @@ import { api } from "../../convex/_generated/api";
 import { Headline, KeeperRow, Lead, Page } from "@/components/onboarding/page";
 import { fonts, PsstButton, text, usePalette } from "@/design/psst";
 import { markImportStarted, useImportStarted } from "@/lib/import-started";
+import { useEscapeClose } from "@/lib/useEscapeClose";
 import { codeFromLink } from "@/lib/recovery-link";
 import { leaveSampleModeForRecovery, SAMPLE_MODE } from "@/lib/sample-mode";
 
@@ -15,6 +16,7 @@ import { leaveSampleModeForRecovery, SAMPLE_MODE } from "@/lib/sample-mode";
 
 export default function RecoverWeb() {
   const p = usePalette();
+  useEscapeClose(() => router.replace("/"));
   const { signIn } = useAuthActions();
   const { isAuthenticated } = useConvexAuth();
   const removeAll = useMutation(api.shots.removeAll);

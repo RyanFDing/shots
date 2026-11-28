@@ -1,9 +1,10 @@
 import { useAction, useQuery } from "convex/react";
-import { useRouter } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { api } from "../../convex/_generated/api";
 import { Button, Character, colors, Doodle, SketchFrame, SpeechBubble, radii, spacing, type } from "@/design";
 
@@ -11,7 +12,12 @@ const PRICE = "$9";
 
 type Phase = "idle" | "starting" | "pending" | "failed";
 
-export default function Upgrade() {
+// Sample mode has no account or checkout: back to Today.
+export default function UpgradeRoute() {
+  return SAMPLE_MODE ? <Redirect href="/today" /> : <Upgrade />;
+}
+
+function Upgrade() {
   const router = useRouter();
   const plan = useQuery(api.plan.myPlan);
   const createCheckout = useAction(api.whop.createCheckout);

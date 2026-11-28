@@ -1,6 +1,6 @@
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import * as Haptics from "expo-haptics";
-import { router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,6 +12,7 @@ import { PsstButton, KEEPERS, text, usePalette, type KeeperId } from "@/design/p
 import { FIXTURE_SHOT } from "@/components/reveal/demo-shots";
 import { ROOM_FOR, REACTION_GAP_MS, REVEAL_ORDER, keepersDue, screenshotsIn } from "@/components/reveal/model";
 import { DEMO_COUNTS, FIXTURES } from "@/lib/fixtures";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useSync } from "@/lib/sync";
 import { FailedLine } from "@/components/today/States";
 import { whenLabel } from "@/lib/web-import-plan";
@@ -24,7 +25,12 @@ const WEB = process.env.EXPO_OS === "web";
 
 const FIXTURE_COUNTS = { deadlines: DEMO_COUNTS.tock, money: DEMO_COUNTS.penny, chats: DEMO_COUNTS.murmur, ideas: DEMO_COUNTS.mote, unsorted: DEMO_COUNTS.unsorted };
 
-export default function BringIn() {
+// Sample mode reads nothing, so there is no progress to show: back to Today.
+export default function BringInRoute() {
+  return SAMPLE_MODE ? <Redirect href="/today" /> : <BringIn />;
+}
+
+function BringIn() {
   const p = usePalette();
   // Dev preview: /import?demo=<0..24> drives the reveal from fixtures, only when FIXTURES is on.
   const { demo } = useLocalSearchParams<{ demo?: string }>();

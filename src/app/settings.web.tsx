@@ -205,6 +205,9 @@ export default function SettingsWeb() {
         <Group>
           <GroupBody>
             <PrivacyLines />
+            <View style={{ alignSelf: "flex-start" }}>
+              <PsstButton kind="text" label="More about your screenshots" onPress={() => router.push("/privacy")} />
+            </View>
           </GroupBody>
         </Group>
       </View>

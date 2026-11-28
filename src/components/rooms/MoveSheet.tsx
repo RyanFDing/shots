@@ -25,7 +25,8 @@ export function MoveSheet({ visible, current, onClose, onMove }: { visible: bool
   };
   return (
     <Modal aria-label="Move to another room" aria-modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onDismiss={() => setPicked(null)}>
-      <View style={{ flex: 1, backgroundColor: p.paper, padding: 16, paddingTop: 24, paddingBottom: 32, gap: 8 }}>
+      <View style={{ flex: 1, backgroundColor: p.paper }}>
+      <View style={{ flex: 1, width: "100%", maxWidth: 560, alignSelf: "center", padding: 16, paddingTop: 24, paddingBottom: 32, gap: 8 }}>
         <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink, marginBottom: 8 }]}>
           Move to another room
         </Text>
@@ -71,6 +72,7 @@ export function MoveSheet({ visible, current, onClose, onMove }: { visible: bool
           }}
         />
         <PsstButton kind="text" label="Cancel" onPress={onClose} />
+      </View>
       </View>
     </Modal>
   );

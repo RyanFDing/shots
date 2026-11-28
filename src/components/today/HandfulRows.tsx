@@ -51,7 +51,7 @@ export function HandfulRows({
           onOpen={() => onOpen(item)}
           nativeMenu={() => onMenu(item)}
           menu={[
-            { label: "Not today", onPress: () => onSkip(item) },
+            { label: "Not now", onPress: () => onSkip(item) },
             { label: "Open", onPress: () => onOpen(item) },
             ...(onRemove ? [{ label: "Delete from Shots", onPress: () => onRemove(item) }] : []),
           ]}

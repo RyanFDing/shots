@@ -10,6 +10,7 @@ import { getPickPending, setPickPending, useImportStarted } from "@/lib/import-s
 import { queuedCount, queuePicked, readPicked, type PickedFile } from "@/lib/web-import";
 import { planPicked, whenLabel } from "@/lib/web-import-plan";
 import { isDesktop, isIPhoneLike, isStandalone } from "@/lib/web-env";
+import { useEscapeClose } from "@/lib/useEscapeClose";
 import { takeSharedFiles } from "@/lib/shared-files";
 
 // The hand-over screen (docs/PRO-BAR.md, "What the plan was missing"): the privacy lines, how many they can bring in,
@@ -43,6 +44,7 @@ export default function BringWeb() {
   const globalStatus = useQuery(api.sync.globalStatus, {});
   const { started, markStarted } = useImportStarted();
   const [opening, setOpening] = useState(false);
+  useEscapeClose(() => (opening ? undefined : router.canGoBack() ? router.back() : router.replace("/")));
   const [plan, setPlan] = useState<Plan | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [now] = useState(() => Date.now());

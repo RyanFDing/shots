@@ -5,12 +5,14 @@ import { ScrollView, Text, View } from "react-native";
 import { CreditsRoll } from "@/components/about/CreditsRoll";
 import { KeeperLineup } from "@/components/about/KeeperLineup";
 import { CloseButton } from "@/components/onboarding/page";
+import { useEscapeClose } from "@/lib/useEscapeClose";
 import { fonts, SoftCard, text, usePalette } from "@/design/psst";
 
 const WEB = process.env.EXPO_OS === "web";
 
 export default function About() {
   const pal = usePalette();
+  useEscapeClose();
   const version = Constants.expoConfig?.version;
 
   return (

@@ -235,7 +235,7 @@ export function actionsFor(item: Item, now: number, tz: number) {
   return {
     primary: `Keep in ${item.roomName}`,
     primaryKind: "keep" as const,
-    secondary: "Not today",
+    secondary: "Not now",
     secondaryKind: "skip" as const,
     note: "No reminder, no second ping. It stays in its room.",
   };

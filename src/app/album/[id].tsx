@@ -1,5 +1,6 @@
 import { useMutation } from "convex/react";
 import { useSafeQuery } from "@/lib/useSafeQuery";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Platform, ScrollView, Text, View } from "react-native";
@@ -14,7 +15,9 @@ const body = { padding: 16, paddingTop: Platform.OS === "ios" ? 8 : 64, paddingB
 export default function AlbumScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const p = usePalette();
-  const album = useSafeQuery(api.albums.get, { albumId: id }, undefined);
+  const found = useSafeQuery(api.albums.get, { albumId: id }, undefined);
+  // Sample mode has no albums: show the same "can't find it" screen, with its way back.
+  const album = SAMPLE_MODE ? null : found;
   const remove = useMutation(api.albums.remove);
   const resort = useMutation(api.albums.resort);
   const [editOpen, setEditOpen] = useState(false);

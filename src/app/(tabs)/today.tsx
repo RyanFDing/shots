@@ -20,6 +20,7 @@ import { TodoSection } from "@/components/today/TodoSection";
 import { previewToday, previewTodos } from "@/components/today/preview";
 import { Rise } from "@/components/today/Rise";
 import { DoneView, EmptyView, FailedLine, LoadingView, ReadingView } from "@/components/today/States";
+import { rememberCard } from "@/components/today/refocus";
 import { sameMemory, withSkipped } from "@/components/today/focus";
 import { useFocusMemory } from "@/components/today/focusMemory";
 import { useWindUp } from "@/components/tabs/WindUp";
@@ -144,6 +145,7 @@ export default function Today() {
     }
   };
   const skip = (item: Item) => {
+    rememberCard();
     setSkipped((s) => new Set(s).add(item.id));
     if (!demo && today) saveFocus(withSkipped(focusMemory, today.day, item.id));
   };
@@ -160,6 +162,7 @@ export default function Today() {
     return run(() => done({ id: asId(item.id) }).then(cancelDismissed));
   };
   const confirmRemove = (item: Item, title: string) => {
+    rememberCard();
     // Alert.alert does nothing on the web (react-native-web), so the web asks with the browser's own confirm.
     if (WEB) {
       // A sample deletes nothing, so it only hides the card from this Today and says so.
@@ -185,7 +188,7 @@ export default function Today() {
   };
   const menu = (item: Item) =>
     Alert.alert(item.title, undefined, [
-      item.actions.primary === "remind" ? { text: WEB ? "Add to Calendar" : "Remind me", onPress: () => remind(item) } : { text: "Not today", onPress: () => skip(item) },
+      item.actions.primary === "remind" ? { text: WEB ? "Add to Calendar" : "Remind me", onPress: () => remind(item) } : { text: "Not now", onPress: () => skip(item) },
       { text: "Delete from Shots", style: "destructive" as const, onPress: () => confirmRemove(item, "Delete from Shots?") },
       { text: "Cancel", style: "cancel" as const },
     ]);

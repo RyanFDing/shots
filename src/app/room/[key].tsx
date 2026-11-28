@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Platform, ScrollView, Text, View } from "react-native";
 import { api } from "../../../convex/_generated/api";
@@ -35,7 +35,10 @@ const open = (id: string) => router.push(`/shot/${id}`);
 
 export default function RoomScreen() {
   const { key } = useLocalSearchParams<{ key: string }>();
-  return key === "all" ? <AllScreen /> : <SingleRoom category={(CATEGORIES as string[]).includes(key) ? (key as Category) : "unsorted"} />;
+  if (key === "all") return <AllScreen />;
+  // An address that names no room goes to the list of rooms.
+  if (!(CATEGORIES as string[]).includes(key)) return <Redirect href="/rooms" />;
+  return <SingleRoom category={key as Category} />;
 }
 
 function AllScreen() {
