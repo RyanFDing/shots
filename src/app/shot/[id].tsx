@@ -12,6 +12,7 @@ import { calendarCaption } from "@/components/today/model";
 import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
 import { demoNow } from "@/components/remind/plan";
+import { filedWhen } from "@/components/rooms/filed";
 import { shareScreenshot } from "@/lib/share";
 import { demoById, isDemoId, useDemoFallback, type DemoRow } from "@/components/rooms/demo";
 import { useSafeMutation, useSafeQuery } from "@/lib/useSafeQuery";
@@ -47,8 +48,8 @@ type Phase = "idle" | "pending" | "done";
 // On the web nothing can remind the person but their own calendar (docs/SPEC.md, slice 3).
 const WEB = process.env.EXPO_OS === "web";
 
-// The screenshot first, at the full column width, tap to zoom. A tall phone capture is held to 36% of the window
-// height on a phone and 280px in the desktop column and centred at its own shape, never stretched; the border hugs the picture.
+// The screenshot first, at the full column width, tap to zoom. Its height is held to 36% of the window on a phone and
+// 280px in the desktop column, so a tall phone capture shows its top part, never stretched; a tap shows all of it.
 function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; onOpen: () => void }) {
   const p = usePalette();
   const { height: windowH, width: windowW } = useWindowDimensions();
@@ -56,7 +57,8 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
   const [ratio, setRatio] = useState(0.5);
   const maxH = windowW > 600 ? 280 : windowH * 0.36;
   const h = colW > 0 ? Math.min(colW / ratio, maxH) : maxH;
-  const w = Math.min(colW || h * ratio, h * ratio);
+  // Full column width, cropped from the top: a phone capture's top (the app, the headline) is what tells you what it is.
+  const w = colW || h * ratio;
   return (
     <Pressable accessibilityRole="imagebutton" accessibilityLabel="Open full size" disabled={!uri} onPress={onOpen} onLayout={(e) => setColW(e.nativeEvent.layout.width)} style={{ alignItems: "center" }}>
       <View style={{ width: w, height: h, borderRadius: radius.md, borderWidth: 1, borderColor: p.hair, backgroundColor: p.fill, overflow: "hidden" }}>
@@ -65,6 +67,7 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
             source={{ uri }}
             accessibilityLabel={title}
             contentFit="cover"
+            contentPosition="top"
             style={{ flex: 1 }}
             onLoad={(e) => {
               const { width, height } = e.source;
@@ -75,6 +78,13 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
       </View>
     </Pressable>
   );
+}
+
+// When the screenshot was saved, on the sample clock for a sample one, and that the picture opens in full.
+function SavedLine({ takenAt, demo }: { takenAt: number; demo: boolean }) {
+  const p = usePalette();
+  const [now] = useState(() => (demo ? demoNow(new Date().getTimezoneOffset()) : Date.now()));
+  return <Text style={[text.caption, { color: p.ink2 }]}>{`Saved ${filedWhen(takenAt, now, new Date().getTimezoneOffset())} · Tap to see it all`}</Text>;
 }
 
 export default function Detail() {
@@ -201,7 +211,12 @@ export default function Detail() {
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
       <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: space.l, paddingTop: top, paddingBottom: space.xxl, gap: space.l }}>
-        <ShotImage uri={shot.imageUrl} title={shot.title || "Screenshot"} onOpen={() => setZoomOpen(true)} />
+        <View style={{ gap: space.xs }}>
+          <ShotImage uri={shot.imageUrl} title={shot.title || "Screenshot"} onOpen={() => setZoomOpen(true)} />
+          {shot.imageUrl ? (
+            <SavedLine takenAt={shot.takenAt} demo={isDemo} />
+          ) : null}
+        </View>
 
         {retryNode}
 

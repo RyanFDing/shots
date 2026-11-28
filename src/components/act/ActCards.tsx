@@ -29,7 +29,7 @@ function ActRow({ scenario, undone }: { scenario: ActScenario; undone: boolean }
       thumb={<Thumb uri={scenario.source.image} title={scenario.source.title} width={48} height={48} round={6} />}
       title={scenario.noticed}
       subtitle={did ?? scenario.ready}
-      chip={{ label: chipWord(scenario.cta), a11yLabel: `${scenario.noticed} ${scenario.cta}`, onPress: open }}
+      chip={{ label: scenario.steps[0]?.kind === "draft-message" ? "See reply" : chipWord(scenario.cta), a11yLabel: `${scenario.noticed} ${scenario.cta}`, onPress: open }}
       onOpen={open}
       menu={[
         { label: "Not now", onPress: () => dismissAct(scenario.id) },

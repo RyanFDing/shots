@@ -115,5 +115,5 @@ export function roomLine(category: Category, items: (Pick<RoomItem, "date" | "ta
     const d = new Date(oldest);
     return `${n} ${n === 1 ? "idea" : "ideas"} saved. The oldest has waited since ${MONTHS[d.getMonth()]} ${d.getDate()}.`;
   }
-  return "Too blurry or too bare for the keepers. You decide where each one goes.";
+  return `Too blurry or too bare for the keepers. You decide where ${n === 1 ? "it goes" : "each one goes"}.`;
 }

@@ -152,3 +152,42 @@ welcome 7.5 → **7.5** · welcome-sample-only 7.5 → **7.5** · today 6.5 → 
 ### Is more polish worth it?
 
 After these six (half a day at most), no. That would put the app at about 7.5, and each later point costs more than it buys. Problem 6 is cosmetic and can wait for spare time. What matters more is unverified: picker-to-first-card time on a real iPhone (`AUDIT.md:97` is still unmeasured), 200s and an absolute `og:image` on the deployed URLs, the B2 Home Screen card and the stale-account deletion job, and one real 10-screenshot run through the model. A judge who uploads their own screenshot will judge the reading, not the radii.
+
+## Fourth pass
+
+2026-11-28, from `docs/screens/` at 15bb981 against PRO-BAR Part 1. I read every phone-light and desktop-dark capture.
+
+**Overall: 7.5/10 (was 7).** The content logic is right now: one hero on Today, only the bill under "Due soon", and room headers on the sample clock. What's left is presentation.
+
+**Evidence.** 34 captures are older than the last UI commits: every `ask*`, `settings`, `welcome*`, `recover`, `not-found` and `today-full` capture. `today-full` still shows the retired "Ready for you" card. Their scores carry over. The subset font postdates every capture, but its cmap covers every non-ASCII character in `src/`.
+
+### Scores (was → now)
+
+welcome 7.5 → **7.5** · welcome-sample-only 7.5 → **7.5** · today 7 → **8** · rooms 7.5 → **7.5** · room-deadlines 7 → **7.5** · room-chats 7 → **7** · room-money 5.5 → **7.5** · room-unsorted 5.5 → **7** · shot 7 → **7.5** · shot-bill 6.5 → **7.5** · act 6 → **7** · remind 7 → **7.5** · ask 7 → **7** · ask-answer 7.5 → **7.5** · ask-notfound 6.5 → **6.5** · settings 7.5 → **7.5** · about 6.5 → **7** · privacy 4.5 → **5** · import 6.5 → **7** · recover 7 → **7** · not-found 7 → **7**
+
+### What landed
+
+All six landed. "Coming up" holds the boarding pass and the lamp. Money reads "…next one is due Sat, Nov 21". The pizza draft is a row, so Today no longer loops. Facts come before "Filed in". Back says "Rooms" or "Today" on a cold load. Unsorted has a Move pill. The extras landed too: the remind copy, About without "Built with" (a three-font TYPE list remains), the allowance shown only when low, Privacy's link, and the banner inside the column.
+
+### New problems
+
+1. **The screenshot is an icon.** The cap at `shot/[id].tsx:57` (36% of the height or 280px, shown whole) leaves it about 140px wide and unreadable, so the proof has become decoration. PRO-BAR's provenance line is still missing.
+2. **Import has no way back.** There's no close and no "Not now", so after the banner's "Use your own" or a Home Screen launch the sample is unreachable.
+3. **The draft row contradicts itself.** "I wrote a reply." sits next to the chip "Draft".
+4. **The desktop room grid** fits one row of 256×341px cards above the fold, and Deadlines' third card sits alone. Open since pass 1.
+5. **Unsorted with one item** says "where each one goes", and Mote, the Ideas keeper, illustrates "too bare for the keepers".
+6. **Privacy.** "Ask a question" is inset 16px (`privacy.web.tsx:21`). Nothing on the web links to `/privacy`, so it isn't worth more time.
+
+### Top 5 fixes, ranked
+
+1. **A readable screenshot.** `src/app/shot/[id].tsx:59`: `const w = colW || h * ratio;`, and line 67: add `contentPosition="top"`. The image is full width, top-cropped and the same height, so the facts stay above the fold. After line 204 add a caption: `` `Saved ${filedWhen(shot.takenAt, clock?.getTime() ?? Date.now(), new Date().getTimezoneOffset())} · Tap to see it all` `` (`filedWhen` from `@/components/rooms/filed`).
+2. **Three columns on desktop.** `src/components/rooms/PhotoGrid.tsx:19`: `return width >= 640 ? 3 : 2;` gives 168×224 cells and two rows above the fold. The phone is unchanged.
+3. **A way out of Import.** After `src/app/bring.web.tsx:158`: `<PsstButton kind="text" label="Not now" onPress={() => (router.canGoBack() ? router.back() : router.replace("/welcome"))} />`, as on Recover.
+4. **The draft chip.** `src/components/act/ActCards.tsx:32`: `label: scenario.steps[0]?.kind === "draft-message" ? "See reply" : chipWord(scenario.cta)`.
+5. **Unsorted.** `src/components/rooms/format.ts:118`: `` `…You decide where ${n === 1 ? "it goes" : "each one goes"}.` ``. Then `src/app/room/[key].tsx:130`: `muted={!isRoom}` on `Keeper`.
+
+Then recapture all 86 from one build.
+
+### Worth doing before a public demo?
+
+Yes for 1 to 3: about an hour, and each one shows in the first minute. Fixes 4 and 5 take minutes each. Then stop polishing. At about 8, further points cost more than a visitor will notice. The real risks are still unverified: 200s and an absolute `og:image` on the deployed site (`DECISIONS.md:34`), picker-to-first-card time on an iPhone (`AUDIT.md:97`), and one real 10-screenshot run through the model. A friend who uploads a bill judges the reading, not the grid.

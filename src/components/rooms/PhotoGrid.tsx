@@ -13,10 +13,11 @@ export type GridItem = { id: string; title: string; imageUrl: string | null; tak
 const GUTTER = space.l;
 const GAP = space.m;
 
-// The app sits in a column of at most 560px on the web (WebFrame). Two columns on a phone and on the web, three on a wide native screen.
+// The app sits in a column of at most 560px on the web (WebFrame). Two columns on a phone, three in the desktop column and on a wide native screen.
 function useDayCols() {
   const { width } = useWindowDimensions();
-  return process.env.EXPO_OS !== "web" && width >= 700 ? 3 : 2;
+  // The web column is 560px wide from 600px up (WebFrame): three columns there, so two rows fit above the fold.
+  return process.env.EXPO_OS === "web" ? (width >= 600 ? 3 : 2) : width >= 700 ? 3 : 2;
 }
 
 function useCell(cols: number) {

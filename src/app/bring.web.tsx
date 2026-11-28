@@ -156,6 +156,8 @@ export default function BringWeb() {
           <PrivacyLines />
           {opening ? <Footnote>Your phone may pause for a few seconds after you choose many.</Footnote> : null}
           <PsstButton kind="filled" label={opening ? "Opening your photos…" : "Choose screenshots"} onPress={openPicker} disabled={full} />
+          {/* A way out, as on Recover: back where they came from, or the start, which sends each person to the right place. */}
+          {opening ? null : <PsstButton kind="text" label="Not now" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />}
         </View>
       }
     >

@@ -127,7 +127,7 @@ function SingleRoom({ category }: { category: Category }) {
           </Text>
         ) : null}
       </View>
-      <Keeper id={keeper} size={88} boop />
+      <Keeper id={keeper} size={88} muted={!isRoom} boop />
     </RoomWash>
   );
 
