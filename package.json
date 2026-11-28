@@ -61,6 +61,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:web": "expo export -p web && node scripts/web-postbuild.mjs",
     "lint": "expo lint",
     "convex:deploy": "convex deploy -y",
     "test": "vitest run",

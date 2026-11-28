@@ -2,8 +2,11 @@ import manifest from "../../demo-screenshots/manifest.json";
 import type { RoomKey } from "@/design/theme";
 import { psstLine } from "@/design/psst/lines";
 import { DEV_TOOLS } from "./dev-flags";
+import { SAMPLE_MODE } from "./sample-mode";
 
-export const FIXTURES = DEV_TOOLS;
+// Sample screenshots and the scripted flows: demo builds (DEV_TOOLS), and web sample mode, which is decided
+// once per page load and never shares a page load with a real library (src/lib/sample-mode.web.ts).
+export const FIXTURES = DEV_TOOLS || SAMPLE_MODE;
 
 export const DEMO_TODAY = "2026-11-15";
 

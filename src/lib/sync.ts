@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "./kv";
 import { useCallback, useSyncExternalStore } from "react";
 import { api } from "../../convex/_generated/api";
 import { convex } from "./convex";

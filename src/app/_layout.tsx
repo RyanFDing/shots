@@ -5,6 +5,7 @@ import { useConvexAuth } from "convex/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
 import { BackButton } from "@/components/BackButton";
 import { OfflineBoundary } from "@/components/OfflineBoundary";
+import { SampleBanner } from "@/components/SampleBanner";
 import { DevHotspot } from "@/components/dev/DevHotspot";
 import { LoadingView, MessageView } from "@/components/state-views";
 import { useStickerFonts } from "@/design";
@@ -88,6 +89,7 @@ export default function RootLayout() {
   );
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      <SampleBanner />
       <ConvexAuthProvider client={convex} storage={secureStorage}>
         <DevHotspot>
           <AnonymousSession>

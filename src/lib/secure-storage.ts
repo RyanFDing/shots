@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "./kv";
 import type { TokenStorage } from "@convex-dev/auth/react";
 
 // Keeps the anonymous session in the iOS keychain so the same user comes back on every launch.

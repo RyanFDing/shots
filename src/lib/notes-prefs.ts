@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "./kv";
 import { useSyncExternalStore } from "react";
 
 // Debug switches for the Notes tab, kept on the device. Both are off until turned on in Settings → Developer.

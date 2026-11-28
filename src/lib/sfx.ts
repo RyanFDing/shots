@@ -1,5 +1,5 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from "expo-audio";
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "./kv";
 import { useCallback, useSyncExternalStore } from "react";
 import { allowSound, parseSounds, SOUNDS_DEFAULT, type SfxName } from "./sfx-plan";
 

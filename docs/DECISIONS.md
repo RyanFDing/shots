@@ -11,6 +11,16 @@ Kept by the app session (see `HANDOFF.md`). Product decisions D1 to D10 live in 
 
 (Defaults taken while Ryan was away. Each is easy to reverse.)
 
+- **Sample mode is decided per page load** (`src/lib/sample-mode.web.ts`): on with no backend, or after "Try it with sample screenshots" (stored in `localStorage`, key `shots.sample`). Entering or leaving reloads the page, so sample data and a real library never share a page. Reverse: delete the key, or remove `SAMPLE_MODE` from `src/lib/fixtures.ts`.
+- **Web tab bar is a bottom bar** (`src/app/(tabs)/_layout.web.tsx`, Expo Router JS tabs) instead of NativeTabs' top pill row on the web. The iPhone keeps NativeTabs.
+- **Caps kept as D6 words them** (150 in the first day, then 20 a day). The psychologist suggested a first batch of about 20 with the daily allowance accruing to 150 (`docs/PSYCH-RESEARCH.md` F2); not adopted because D6 is worded. It is a one-function change in `convex/lib/importPlan.ts` if Ryan prefers it.
+- **Add to Home Screen hint comes before the first real import** on iPhone Safari, not after two sample screens, because a home-screen app may not share storage with Safari (F1). Sample visitors never see it.
+- **"In the picker, tap Collections or Albums, then Screenshots."** D4 says "Albums → Screenshots"; iOS 18 moved Screenshots under Collections, so the line names both.
+- **`.env` still points at the disabled `frugal-grasshopper-744` deployment**, so local builds and EAS profiles are unchanged. The Pages build gets its URL from the repo variable, and an empty variable means sample mode.
+
 ## Needs Ryan
 
 (Things that cannot be done from the cloud.)
+
+- **Decide the honest answer to "can Ryan see my screenshots?"** Whoever runs the Convex deployment can open stored files from the Convex dashboard. Copy says nothing about it until you decide what to say (`docs/PSYCH-RESEARCH.md` F3).
+- **Check on a real iPhone (iOS 26):** import in Safari, Add to Home Screen, open the icon: is the library there? The design assumes it is not (F1).

@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "./kv";
 import { useCallback, useSyncExternalStore } from "react";
 
 // Whether new screenshots are read automatically when Psst opens or returns to the front.

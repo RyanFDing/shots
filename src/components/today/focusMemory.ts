@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "../../lib/kv";
 import { useCallback, useSyncExternalStore } from "react";
 import type { FocusMemory } from "./focus";
 
