@@ -51,7 +51,20 @@ export function BackButton() {
       accessibilityRole="button"
       accessibilityLabel={name === "Back" ? "Back" : `Back to ${name}`}
       onPress={() => (router.canGoBack() ? router.back() : router.replace(coldTarget(route.name).href))}
-      style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 2, marginLeft: -4, paddingRight: 12, opacity: pressed ? 0.6 : 1 })}
+      // Web: the header floats over the page, so a paper pill keeps the label readable over a scrolled screenshot (QA-5 #5).
+      // The extra left padding is taken back by the margin, so the chevron stays where it was.
+      style={({ pressed }) => ({
+        minHeight: 44,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 2,
+        marginLeft: process.env.EXPO_OS === "web" ? -12 : -4,
+        paddingLeft: process.env.EXPO_OS === "web" ? 8 : 0,
+        paddingRight: 12,
+        borderRadius: 22,
+        backgroundColor: process.env.EXPO_OS === "web" ? pal.paper : undefined,
+        opacity: pressed ? 0.6 : 1,
+      })}
     >
       <SymbolView
         name="chevron.left"
