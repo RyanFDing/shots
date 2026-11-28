@@ -190,4 +190,4 @@ this is a code read of client and server. `npm run typecheck` passes; `npm test`
 
 ## Status (07:40 PST)
 
-Fixed: H1–H4, M1–M7, L6, L7 (commits 8598c4a, ddeb639, b44abf0). L1–L3 and L8 are in progress. L4, L5 and L9 need a device or a product call and are listed under Needs Ryan in `docs/DECISIONS.md`.
+Fixed: H1–H4, M1–M7, L1–L3, L6–L8 (commits 8598c4a, ddeb639, b44abf0, f7d2a87). L4, L5 and L9 need a device or a product call and are listed under Needs Ryan in `docs/DECISIONS.md`.
