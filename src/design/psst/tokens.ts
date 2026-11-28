@@ -122,3 +122,13 @@ export function mix(a: string, b: string, amountA: number): string {
   const c = (x: number, y: number) => Math.round(x * amountA + y * (1 - amountA)).toString(16).padStart(2, "0");
   return `#${c(ar, br)}${c(ag, bg)}${c(ab, bb)}`;
 }
+
+// Spacing, radii and shadows (docs/PRO-BAR.md, "Design-token proposal"). 4-based spacing; gutters 16 on a phone.
+export const space = { xs: 4, s: 8, m: 12, l: 16, xl: 20, xxl: 24, section: 32, x40: 40, x48: 48, x64: 64 } as const;
+export const radius = { xs: 6, sm: 10, md: 16, lg: 24, pill: 999 } as const;
+// Ink-tinted, warm. boxShadow strings work on the web and on the New Architecture.
+export const shadow = {
+  hair: "0 0 0 1px rgba(33,29,43,0.08)",
+  low: "0 1px 2px rgba(33,29,43,0.06), 0 2px 8px rgba(33,29,43,0.06)",
+  high: "0 0 0 1px rgba(33,29,43,0.06), 0 12px 32px rgba(33,29,43,0.14)",
+} as const;

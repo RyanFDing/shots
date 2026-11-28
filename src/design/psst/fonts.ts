@@ -1,4 +1,4 @@
-import { Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold } from "@expo-google-fonts/figtree";
+import { Figtree_500Medium, Figtree_600SemiBold } from "@expo-google-fonts/figtree";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces";
 import { ShantellSans_500Medium } from "@expo-google-fonts/shantell-sans";
 import { useFonts } from "expo-font";
@@ -7,24 +7,33 @@ import type { TextStyle } from "react-native";
 export const fonts = {
   display: "Fraunces_600SemiBold",
   ui: "Figtree_500Medium",
-  uiBold: "Figtree_700Bold",
+  // "Bold" UI text is SemiBold 600 (docs/PRO-BAR.md: weight 700 is retired for UI text).
+  uiBold: "Figtree_600SemiBold",
   uiSemi: "Figtree_600SemiBold",
   voice: "ShantellSans_500Medium",
 } as const;
 
 export function usePsstFonts() {
-  const [loaded] = useFonts({ Fraunces_600SemiBold, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, ShantellSans_500Medium });
+  const [loaded] = useFonts({ Fraunces_600SemiBold, Figtree_500Medium, Figtree_600SemiBold, ShantellSans_500Medium });
   return loaded;
 }
 
+// The type scale (docs/PRO-BAR.md, "Design-token proposal"). One Fraunces headline per screen; Figtree for UI at 500
+// and 600 only (700 is retired); Shantell Sans only for a keeper's own line. Phone sizes; the web column keeps them.
 export const text = {
-  headline: { fontFamily: fonts.display, fontSize: 30, lineHeight: 34, letterSpacing: -0.6 },
-  headlineCard: { fontFamily: fonts.display, fontSize: 25, lineHeight: 29, letterSpacing: -0.5 },
+  display: { fontFamily: fonts.display, fontSize: 40, lineHeight: 44, letterSpacing: -0.8 },
+  headline: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, letterSpacing: -0.42 },
+  // Retired size (was 25): card headlines use the one headline size now.
+  headlineCard: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, letterSpacing: -0.42 },
+  // The iPhone's Figtree screen title. The web drops it: the tab bar already names the screen.
   largeTitle: { fontFamily: fonts.uiBold, fontSize: 30, lineHeight: 34 },
-  lead: { fontFamily: fonts.ui, fontSize: 16, lineHeight: 22 },
-  body: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 21 },
-  bodyBold: { fontFamily: fonts.uiBold, fontSize: 16, lineHeight: 22 },
+  title: { fontFamily: fonts.uiBold, fontSize: 20, lineHeight: 26, letterSpacing: -0.2 },
+  lead: { fontFamily: fonts.ui, fontSize: 16, lineHeight: 24 },
+  body: { fontFamily: fonts.ui, fontSize: 16, lineHeight: 24 },
+  bodyBold: { fontFamily: fonts.uiBold, fontSize: 16, lineHeight: 24 },
+  label: { fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 18, letterSpacing: 0.13 },
   caption: { fontFamily: fonts.ui, fontSize: 13, lineHeight: 18 },
-  voice: { fontFamily: fonts.voice, fontSize: 16, lineHeight: 21 },
+  tab: { fontFamily: fonts.uiBold, fontSize: 11, lineHeight: 14 },
+  voice: { fontFamily: fonts.voice, fontSize: 16, lineHeight: 22 },
   voiceRow: { fontFamily: fonts.voice, fontSize: 14, lineHeight: 19 },
 } satisfies Record<string, TextStyle>;

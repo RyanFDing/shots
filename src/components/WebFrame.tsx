@@ -10,7 +10,7 @@ export function WebFrame({ children }: { children: React.ReactNode }) {
   const { width } = useWindowDimensions();
   if (Platform.OS !== "web" || width <= COLUMN + 40) return <>{children}</>;
   return (
-    <View style={{ flex: 1, backgroundColor: p.dark ? "#100E15" : "#EFECE5" }}>
+    <View style={{ flex: 1, backgroundColor: p.paper }}>
       <View style={{ flex: 1, width: "100%", maxWidth: COLUMN, alignSelf: "center", backgroundColor: p.paper, borderLeftWidth: 1, borderRightWidth: 1, borderColor: p.hair, overflow: "hidden" }}>
         {children}
       </View>
