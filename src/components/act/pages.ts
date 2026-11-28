@@ -53,7 +53,9 @@ export function buildPages(steps: ActStep[]): ActPage[] {
 
 export function confirmFor(scenario: ActScenario, step: ActStep, final: boolean) {
   if (final) return scenario.confirm;
-  if (step.kind === "draft-message") return { title: `Draft a reply to ${step.to}?`, lines: [], button: `Draft reply to ${step.to}` };
+  // The confirm under "Message, exactly as it will go" names what the person is doing, not "draft" again
+  // (launch/reviews/1500-review.md minor 6). Never "Send": in the sample nothing is sent, and the note after says so.
+  if (step.kind === "draft-message") return { title: `Reply to ${step.to}?`, lines: [], button: `Reply to ${step.to}` };
   return scenario.confirm;
 }
 
