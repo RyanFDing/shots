@@ -12,6 +12,8 @@ const START = Date.UTC(2026, 0, 1);
 beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(START);
+  // Most tests cover the full erase; the default (content only) has its own test at the end.
+  vi.stubEnv("SHOTS_ANON_ERASE_ACCOUNT", "1");
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -123,6 +125,22 @@ describe("abandoned anonymous accounts", () => {
     expect(await exists(b)).toBe(false);
   });
 
+  test("the sweep deletes nothing itself: each account's delete starts in its own transaction, and checks again", async () => {
+    const { make, exists, rows, t } = await setup();
+    const left = await make();
+    const back = await make();
+    vi.setSystemTime(START + 31 * DAY);
+    await t.mutation(internal.retention.sweep, {});
+    // Nothing deleted inside the sweep's own transaction (Convex's per-mutation limits).
+    expect(await rows("screenshots")).toBe(2);
+    // One person comes back before their delete starts.
+    await t.run((ctx) => ctx.db.patch(back, { lastOpenedAt: Date.now() }));
+    await t.finishAllScheduledFunctions(vi.runAllTimers);
+    expect(await exists(left)).toBe(false);
+    expect(await exists(back)).toBe(true);
+    expect(await rows("screenshots")).toBe(1);
+  });
+
   test("more users than one batch: the sweep reschedules itself until all are done", async () => {
     const { make, sweep, rows } = await setup();
     for (let i = 0; i < 55; i++) await make();
@@ -130,5 +148,23 @@ describe("abandoned anonymous accounts", () => {
     await sweep();
     expect(await rows("screenshots")).toBe(0);
     expect(await rows("authAccounts")).toBe(0);
+  });
+
+  test("by default only the screenshots and readings go: the account and its session stay, marked as cleared, once", async () => {
+    vi.stubEnv("SHOTS_ANON_ERASE_ACCOUNT", "");
+    const { t, make, sweep, exists, rows, files } = await setup();
+    const id = await make();
+    vi.setSystemTime(START + 31 * DAY);
+    await sweep();
+    expect(await exists(id)).toBe(true);
+    expect(await rows("authSessions")).toBe(1);
+    expect(await rows("screenshots")).toBe(0);
+    expect(await files()).toBe(0);
+    const clearedAt = await t.run(async (ctx) => (await ctx.db.get(id))?.libraryClearedAt);
+    expect(clearedAt).toBeGreaterThanOrEqual(START + 31 * DAY);
+    // The next day's sweep leaves it alone.
+    vi.setSystemTime(START + 32 * DAY);
+    await sweep();
+    expect(await t.run(async (ctx) => (await ctx.db.get(id))?.libraryClearedAt)).toBe(clearedAt);
   });
 });

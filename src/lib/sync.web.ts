@@ -3,7 +3,7 @@ import { api } from "../../convex/_generated/api";
 import { whenAuthReady } from "./auth-ready";
 import { convex } from "./convex";
 import { chunk, type SyncResult } from "./sync-plan";
-import { shrink, takeQueued, type PickedFile } from "./web-import";
+import { queuePicked, shrink, takeQueued, type PickedFile } from "./web-import";
 import { assetIdFor } from "./web-import-plan";
 
 export { getImportStarted, markImportStarted, useImportStarted } from "./import-started";
@@ -39,31 +39,45 @@ async function uploadOne(picked: PickedFile): Promise<boolean> {
 // Three at a time: quick on a phone connection without flooding it.
 const PARALLEL = 3;
 
+// Screenshots chosen while a run is going are taken by the same run (the loop), so the import screen that asked
+// for them waits for them too. One that fails to upload goes back in the queue, so Try again sends it.
 async function uploadQueued(): Promise<SyncResult> {
-  const picked = takeQueued();
   const result: SyncResult = { uploaded: 0, failed: 0, skipped: 0 };
-  if (picked.length === 0) return result;
-  await whenAuthReady();
-  // Ask first which are new, so a screenshot already in Shots (or removed from it) is never shrunk or sent again.
-  const unknown = new Set<string>();
-  for (const ids of chunk(picked.map((p) => assetIdFor(p.key)), 100)) {
-    for (const id of await convex.query(api.screenshots.unknownDeviceAssetIds, { deviceAssetIds: ids })) unknown.add(id);
-  }
-  const todo = picked.filter((p) => unknown.has(assetIdFor(p.key)));
-  result.skipped = picked.length - todo.length;
-  let next = 0;
-  const worker = async () => {
-    while (next < todo.length) {
-      const item = todo[next++];
+  const failedPicks: PickedFile[] = [];
+  try {
+    for (let picked = takeQueued(); picked.length > 0; picked = takeQueued()) {
+      await whenAuthReady();
+      // Ask first which are new, so a screenshot already in Shots (or removed from it) is never shrunk or sent again.
+      let todo: PickedFile[];
       try {
-        if (await uploadOne(item)) result.uploaded++;
-        else result.skipped++;
-      } catch {
-        result.failed++;
+        const unknown = new Set<string>();
+        for (const ids of chunk(picked.map((p) => assetIdFor(p.key)), 100)) {
+          for (const id of await convex.query(api.screenshots.unknownDeviceAssetIds, { deviceAssetIds: ids })) unknown.add(id);
+        }
+        todo = picked.filter((p) => unknown.has(assetIdFor(p.key)));
+      } catch (e) {
+        failedPicks.push(...picked);
+        throw e;
       }
+      result.skipped += picked.length - todo.length;
+      let next = 0;
+      const worker = async () => {
+        while (next < todo.length) {
+          const item = todo[next++];
+          try {
+            if (await uploadOne(item)) result.uploaded++;
+            else result.skipped++;
+          } catch {
+            result.failed++;
+            failedPicks.push(item);
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(PARALLEL, todo.length) }, worker));
     }
-  };
-  await Promise.all(Array.from({ length: Math.min(PARALLEL, todo.length) }, worker));
+  } finally {
+    if (failedPicks.length > 0) queuePicked(failedPicks);
+  }
   return result;
 }
 

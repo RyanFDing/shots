@@ -6,11 +6,16 @@ import type { MutationCtx } from "./_generated/server";
 import { envCount } from "./lib/importPlan";
 import { startDeleteEverything } from "./shots";
 
-// Anonymous accounts nobody has touched for this many days are deleted, with everything in them.
-// SHOTS_ANON_RETENTION_DAYS; unset, blank, 0 or not a number means the default.
+// Anonymous accounts nobody has touched for this many days lose their screenshots and readings (docs/PRO-BAR.md B2:
+// "deletes the screenshots and readings"). The account itself stays, so a device that comes back keeps its session
+// and is told its library was cleared. SHOTS_ANON_ERASE_ACCOUNT=1 also deletes the account (sign-in records and the
+// user row). SHOTS_ANON_RETENTION_DAYS; unset, blank, 0 or not a number means the default.
 export const DEFAULT_RETENTION_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const retentionDays = () => envCount(process.env.SHOTS_ANON_RETENTION_DAYS, 0) || DEFAULT_RETENTION_DAYS;
+const eraseAccounts = () => process.env.SHOTS_ANON_ERASE_ACCOUNT === "1";
+// Already cleared since the person was last here: nothing more to do.
+const cleared = (u: Doc<"users">, touched: number) => (u.libraryClearedAt ?? 0) >= touched;
 
 // Users looked at per run, and deleted rows per erase run. A run that has more to do schedules itself again.
 export const SWEEP_BATCH = 50;
@@ -54,10 +59,31 @@ export const sweep = internalMutation({
       .withIndex("by_creation_time", (q) => q.lt("_creationTime", cutoff))
       .paginate({ numItems: SWEEP_BATCH, cursor: cursor ?? null });
     for (const user of page.page) {
-      if (!deletable(user) || (await lastTouched(ctx, user)) >= cutoff) continue;
-      await startDeleteEverything(ctx, user._id, true);
+      if (!deletable(user)) continue;
+      const touched = await lastTouched(ctx, user);
+      if (touched >= cutoff || cleared(user, touched)) continue;
+      // Each account's first delete pass runs in its own transaction: up to 50 of them (200 screenshots each, with
+      // their texts, files and reminders) in this one would pass Convex's per-mutation limits, and then this page,
+      // and every page after it, would fail every day.
+      await ctx.scheduler.runAfter(0, internal.retention.startErase, { userId: user._id });
     }
     if (!page.isDone) await ctx.scheduler.runAfter(0, internal.retention.sweep, { cursor: page.continueCursor });
+    return null;
+  },
+});
+
+// Starts deleting one abandoned account. Checks again first: the person may have come back since the sweep ran.
+export const startErase = internalMutation({
+  args: { userId: v.id("users") },
+  handler: async (ctx, { userId }) => {
+    const user = await ctx.db.get(userId);
+    const cutoff = Date.now() - retentionDays() * DAY_MS;
+    if (user === null || !deletable(user)) return null;
+    const touched = await lastTouched(ctx, user);
+    if (touched >= cutoff || cleared(user, touched)) return null;
+    const erase = eraseAccounts();
+    if (!erase) await ctx.db.patch(userId, { libraryClearedAt: Date.now() });
+    await startDeleteEverything(ctx, userId, erase);
     return null;
   },
 });

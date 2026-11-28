@@ -12,6 +12,8 @@ export const me = query({
       _id: user._id,
       isAnonymous: user.isAnonymous ?? false,
       plan: user.plan ?? "free",
+      // Set when the 30-day sweep cleared an abandoned library (convex/retention.ts), so the app can say so.
+      libraryClearedAt: user.libraryClearedAt ?? null,
     };
   },
 });

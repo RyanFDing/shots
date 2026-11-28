@@ -88,7 +88,8 @@ It serves the client API at `http://127.0.0.1:3210` and HTTP routes at `:3211`, 
 | `SHOTS_GLOBAL_DAILY_CAP` | Optional | Reads per UTC day for the whole deployment (1000). Over it, reading waits for the next day. |
 | `SHOTS_DAILY_QUESTIONS`, `SHOTS_GLOBAL_DAILY_QUESTIONS` | Optional | Ask questions per person (50) and for everyone (2000) per 24 hours. |
 | `SHOTS_DAILY_RETRIES`, `SHOTS_HOURLY_ALBUM_SORTS` | Optional | Failed screenshots a person may send back for reading per 24 hours (30); album sorts a person may start per hour (10). Both are paid model calls. |
-| `SHOTS_ANON_RETENTION_DAYS` | Optional | Days of no use after which an anonymous, unpaid account is deleted with all its data, by a daily job (30). 0, blank or not a number means 30. |
+| `SHOTS_ANON_RETENTION_DAYS` | Optional | Days of no use after which an anonymous, unpaid account's screenshots and readings are deleted by a daily job (30). 0, blank or not a number means 30. |
+| `SHOTS_ANON_ERASE_ACCOUNT` | Optional | `1` makes the retention sweep delete the whole account (sign-in records and user row), not only its screenshots and readings. |
 | `WHOP_API_KEY`, `WHOP_ACCOUNT_ID`, `WHOP_WEBHOOK_SECRET` | Optional: Upgrade | Without them there is no upgrade (`plan.upgradeAvailable`). |
 | `WHOP_ENVIRONMENT` | Upgrade | Must be `sandbox` or `production`. Unset or anything else turns checkout off. |
 | `DEV_UNLIMITED_IMPORT=1` | Testing | Lifts the free plan's import limits for everyone on the deployment. |

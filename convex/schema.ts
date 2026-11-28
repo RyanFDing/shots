@@ -39,6 +39,8 @@ export default defineSchema({
     // Imports counted against the free plan's daily allowance: when the current day's count began, and the count.
     importWindowStart: v.optional(v.number()),
     importCount: v.optional(v.number()),
+    // When the retention sweep cleared this abandoned account's library (convex/retention.ts).
+    libraryClearedAt: v.optional(v.number()),
     // When the person's first screenshot was accepted. The first 24 hours from here have the larger allowance.
     firstImportAt: v.optional(v.number()),
   })

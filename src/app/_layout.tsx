@@ -83,6 +83,8 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
   // A deep link to a library screen (Today, a room, a screenshot) on a browser with no account yet has nothing to
   // show: send it to the welcome screen instead of an endless skeleton (docs/QA.md).
   if (deferred && !offline && !NO_ACCOUNT_PATHS.has(pathname)) return <Redirect href="/welcome" />;
+  // While the account is still being made, only the screens that work without one show (docs/REVIEW.md M1).
+  if (signingInLate && !failed && !NO_ACCOUNT_PATHS.has(pathname)) return <LoadingView label="Getting things ready…" />;
   if (isAuthenticated || offline || deferred || (signingInLate && !failed)) return <>{children}</>;
   if (failed)
     return (

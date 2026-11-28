@@ -114,6 +114,8 @@ export default function Today() {
   const [removed, setRemoved] = useState(false);
   const hasActs = useHasActs();
   const actCount = useActCount();
+  // Set when an abandoned library was cleared after 30 days (convex/retention.ts), so an empty Today can say why.
+  const me = useSafeQuery(api.users.me, WEB ? {} : "skip", null);
   const todos = useSafeQuery(api.todos.list, {}, undefined);
   const hasCards = hasActs || (todos?.length ?? 0) > 0;
   const [focusMemory, saveFocus] = useFocusMemory();
@@ -188,6 +190,7 @@ export default function Today() {
     ) : screen.kind === "empty" ? (
       <View style={{ gap: 12 }}>
         <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
+          {WEB && me?.libraryClearedAt ? "Your screenshots were cleared because Shots wasn't opened for a while. " : ""}
           {WEB ? "Screenshots go to our server and an AI model to be read. Delete everything anytime in Settings." : "We only read your Screenshots album. Your other photos stay on your phone. Delete everything anytime in Settings."}
         </Text>
         <PsstButton kind="filled" label={WEB ? "Bring in screenshots" : "Pick screenshots"} onPress={() => router.push("/bring")} />
