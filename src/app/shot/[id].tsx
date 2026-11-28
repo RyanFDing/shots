@@ -13,6 +13,7 @@ import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, 
 import { FIXTURES } from "@/lib/fixtures";
 import { demoNow } from "@/components/remind/plan";
 import { filedWhen } from "@/components/rooms/filed";
+import { isConvexId } from "@/components/remind/ids";
 import { whenLabel } from "@/lib/web-import-plan";
 import { shareScreenshot } from "@/lib/share";
 import { demoById, isDemoId, useDemoFallback, type DemoRow } from "@/components/rooms/demo";
@@ -97,8 +98,10 @@ export default function Detail() {
   const demoOn = useDemoFallback();
   const demoRow = demoOn && isDemoId(id) ? demoById(id) : null;
   const isDemo = demoOn && isDemoId(id);
-  const realShot = useSafeQuery(api.shots.detail, isDemo ? "skip" : { id: shotId }, null);
-  const shot = isDemo ? (demoRow ? demoDetail(demoRow) : null) : realShot;
+  // An edited or cut-off link isn't an id at all: show "can't find it" instead of a failed query (docs/REVIEW-3.md L6).
+  const validId = isConvexId(id);
+  const realShot = useSafeQuery(api.shots.detail, isDemo || !validId ? "skip" : { id: shotId }, null);
+  const shot = isDemo ? (demoRow ? demoDetail(demoRow) : null) : validId ? realShot : null;
   const markOpened = useSafeMutation(api.shots.markOpened);
   const markDone = useSafeMutation(api.shots.done);
   const move = useSafeMutation(api.shots.move);
@@ -258,7 +261,7 @@ export default function Detail() {
             <View>
               <Row
                 label="Filed in"
-                value={`${roomLabel}${shot.reason ? ` · ${`${shot.reason.charAt(0).toUpperCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : shot.userMoved ? " · Moved by you." : ""}`}
+                value={`${roomLabel}${shot.userMoved ? " · Moved by you." : shot.reason ? ` · ${`${shot.reason.charAt(0).toUpperCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : ""}`}
                 action="Move"
                 onAction={() => setMoveOpen(true)}
               />
