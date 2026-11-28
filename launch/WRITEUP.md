@@ -22,7 +22,7 @@ Shots is **your camera roll, where you ask a question and the answer comes with 
 
 1. Open [rding.dev/shots](https://www.rding.dev/shots/) on your phone and tap **Try it with sample screenshots**.
 2. Ask: "When does the pottery sign-up close?" The answer comes back with the flyer under it.
-3. On Today, tap **Review text to Mom**. The reply is already written and waits for you.
+3. On Today, tap **See reply** on Mom's card. The reply is already written and waits for you.
 
 ### Numbers
 
