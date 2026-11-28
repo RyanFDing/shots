@@ -192,3 +192,12 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
   - Reviews done today, all fixed or logged: critic passes 1–4 (7.5/10), QA-2/3/4, REVIEW-2/3/4, REVIEW-NATIVE passes 1–2, SECURITY pass 2, A11Y-2, PSYCH-AUDIT-FINAL and per-screen psych reviews, relay 1100 (security).
   - Open, small: A11Y-2 m5 (type doesn't follow the browser font-size setting), QA-4 #3 (focus inside an act step's edit-to-confirm change), QA-3 #12 ("pizza" finds nothing in the sample).
   - Needs Ryan: `docs/RYAN-CHECKS.md` (15-minute laptop and iPhone check, and his decisions), details in `docs/DECISIONS.md`.
+- 2026-11-28 15:25 PST (relay, slot 1500): final QA and a claims check of the docs against the code (opus reviewer), fixed and pushed:
+  - The Welcome headline had a blue focus ring on first open (route focus after the `/` → `/welcome` redirect); headings that route focus lands on no longer show it.
+  - Delete everything no longer promises "within a few minutes" (rule 9; the server deletes in passes with no time limit).
+  - Backend: album sorting now has a cap for everyone (`SHOTS_GLOBAL_DAILY_ALBUM_SORTS`, 100 a day), like reads and asks; `/upload` refuses HEIC (it said "Added" and then couldn't read it); its 401 names the Shortcut key, not Siri.
+  - Docs: `docs/COSTS.md` worst case was "asks not capped"; it is about $630–990 a month with every global cap hit, mostly Ask (lowering `SHOTS_GLOBAL_DAILY_QUESTIONS` is under "For Ryan to review"). DEVELOPING's deploy branch, free-plan line, web files and flags corrected; fork link previews (`SHOTS_SITE_ORIGIN`, a workflow line under Needs Ryan).
+  - QA-3 #12 finished: sample Ask answers "pizza"/"Mom" with Mom's text and opens the drafted reply; "when do I fly" and "When is the class?" match; a boarding pass, receipt or refund in Money gets plain calendar copy, not bill copy, on Ask, Today and the Remind sheet.
+  - `npm run smoke:web` no longer fails on an honest server's 404 for the not-found page.
+  - Typecheck, lint, 727 tests, smoke and the iOS export all pass; Pages runs #154–157 succeeded.
+  - Open, small (left as the app session listed them): A11Y-2 m5 (type doesn't follow the browser font-size setting), QA-4 #3 (focus inside an act step's edit-to-confirm change).
