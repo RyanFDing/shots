@@ -130,8 +130,11 @@ function FoundAnswer({ result, latest, shots, onAsk, asked }: { result: AskResul
   const reminder = fresh && existing?.state === "scheduled" ? { ...fresh, ...dueParts(existing.dueAt, tz()) } : fresh;
   const isSet = existing?.state === "scheduled";
   const keeper = shot?.category ? ROOM_KEEPER[shot.category] : undefined;
-  // Never offer the question that was just asked.
-  const next = (latest && shot && onAsk ? askNext(shot, fresh?.date.when ?? null, FIXTURES || demo) : []).filter((n) => n.question.toLowerCase() !== asked?.trim().toLowerCase());
+  // Never offer the question that was just asked, nor the amount when the answer already says it.
+  const amount = shot?.amount?.trim();
+  const next = (latest && shot && onAsk ? askNext(shot, planned?.date.when ?? null, FIXTURES || demo) : []).filter(
+    (n) => n.question.toLowerCase() !== asked?.trim().toLowerCase() && !(n.question === "How much is it?" && amount && result.answer.includes(amount)),
+  );
   return (
     <View style={{ gap: 14 }}>
       <Text selectable style={[text.body, { color: p.ink }]}>{result.answer}</Text>
