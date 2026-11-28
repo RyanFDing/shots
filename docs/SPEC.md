@@ -32,23 +32,23 @@ Sources: every Ask answer lists the screenshot ids it used; the app shows those 
 
 ## First run: sample mode
 
-1. Link opens on **Welcome (web)**: the four keepers, one line ("Shots reads your screenshots, files them into four rooms, and brings back the few that matter today."), and both choices on this first screen: **Try it with sample screenshots** (primary) and **Use my own screenshots**. With no backend configured, only the first is shown, with "Sample screenshots only for now. Nothing of yours is read." (PSYCH-RESEARCH journey step 2.) Below them, one quiet link: "Used Shots before? Open it with your link" (F1).
-2. Sample → **Today** for the demo day: Tock's card for the pottery sign-up, two more in the handful, "Ready for you" with the scripted flows. A thin banner above every screen: "Sample screenshots · it's Sun, Nov 15 in here", and "Use your own" when a backend exists (F4: the sample's dates are fixed on Nov 15 and would otherwise read as broken).
-3. **Rooms** shows the four rooms from 24 fictional screenshots. **Ask** answers the starter questions from the manifest with the source screenshot attached, no model call.
-4. The two scripted flows (Mom's pizza text, flight NW 88 and the EU261 claim) play end to end; each step that would send says "Sample: nothing was sent."
+1. Link opens on **Welcome (web)** (docs/PRO-BAR.md order 2, B3): the four keepers, the lead "Shots reads your screenshots and brings back what's due: deadlines, bills, replies you owe.", the four rooms as tinted pills, one sample Today card (the pottery flyer) that is one tap target into sample Today with a live "See it work" button, then **Try it with sample screenshots** and **Use my own screenshots** (max 400 px wide on desktop). With no backend, only the sample choice shows.
+2. Sample → **Today** for the demo day, at most three things in all (PRO-BAR order 4, M2): Tock's card for the pottery sign-up and the two drafts ("Ready for you"), urgent items first; "N more due this week · rooms →" under them. A thin banner above every screen: "Sample screenshots · it's Sun, Nov 15 in here", and "Use your own" (opens the import step) when a backend exists.
+3. **Rooms** shows the four rooms from 24 fictional screenshots. **Ask** answers any question from a local index of the sample readings (`src/components/ask/sampleSearch.ts`), with the source screenshot; a question the samples can't answer says "That isn't in these sample screenshots. Try one of these:" with questions that work. No model call, no network.
+4. The two scripted flows (Mom's pizza text, flight NW 88 and the EU261 claim) play end to end; at the end they say what would have happened ("Sample: … Nothing was sent / ordered or paid"), never that it happened.
 5. Today in sample mode ends with one guided next step: an Ask suggestion ("Ask: When does the pottery sign-up close?"), and Ask ends with "Try it on your own screenshots" (the bridge; F4 says taps on it are the measure of sample mode).
-6. Sample visitors never see the Add to Home Screen hint: installing a sample is pointless, and the hint belongs before a real import (F1).
+6. Sample visitors never see the Add to Home Screen card; it comes after a person's first real read (PRO-BAR B2).
 
 ## First run: real mode
 
-1. On iPhone Safari outside a home-screen install, **Use my own screenshots** first shows **Add Shots to your Home Screen first** with the two steps (Share, then Add to Home Screen) and why ("so your screenshots stay with you": a home-screen app keeps its own storage, and Safari may clear a site's storage after 7 days without a visit; PSYCH-RESEARCH F1). "Continue in Safari" is one tap away. Other browsers skip this step.
-   When Shots is opened from the Home Screen with no account yet, it skips Welcome and lands here on Choose screenshots, with "You're set. Now choose your screenshots." (PSYCH-AUDIT-SPEC M4.)
-2. A one-screen **Choose screenshots** page says, before the picker opens: "We read only the screenshots you choose." then the rule 9 facts word for word; the cap and order ("Up to 150 now, newest first, then 20 a day"; when someone returns: "You can add N more now. We skip ones already added."); the picker path ("In the picker, tap Collections or Albums, then Screenshots." — iOS 18 moved Screenshots under Collections, older iOS has Albums); and "Your phone may pause for a few seconds after you choose many." On desktop the page is also a drop zone and accepts paste.
+1. **Use my own screenshots** (or the banner's "Use your own") goes straight to the hand-over screen. When Shots is opened from the Home Screen with no account yet, it lands there too, with "You're set." in front of the title.
+   (Earlier versions asked for Add to Home Screen before the first import; PRO-BAR B2 moved it to after the first read, so nothing stands between the link and the first value.)
+2. The hand-over screen (PRO-BAR, "What the plan was missing"): "Pick 5 screenshots you saved for a reason", "A ticket, a bill, a chat.", the allowance ("You can bring in N screenshots."), on iPhone "In the picker: Albums → Screenshots.", on desktop drop and paste, and above the button the three privacy lines as plain text, the last of which deletes everything (ask, then confirm). Then the picker, which is the only way in on the web (M5: no "last 30 days").
 3. The anonymous account is created only now (not for sample visitors).
 4. Picked images are resized in the browser (long side ≤ 1280 px, WebP or JPEG, aim < 150 KB), hashed (SHA-256 of the original file), and skipped if that hash is already in Shots or was removed. The hash is the screenshot's `deviceAssetId` (`web:<hash>`), so the server's existing de-dup and "removed" list work unchanged.
-5. If more were picked than the allowance, the newest by the file's date are kept and the page says how many were left out, which dates they span, and when more can be added ("12 older ones were left out, from Nov 2 to Nov 9. Choose them again after 9:14 AM tomorrow."). The count shows the moment the files arrive. (PSYCH-AUDIT-SPEC M6; holding them to read later is logged for Ryan.)
-6. **Reading** screen: the existing reveal (`src/app/import.tsx`) with a live count. Then Today. If nothing in the first batch is due soon, Today's empty state shows how many went into each room and one Ask chip built from her newest screenshot's title (PSYCH-AUDIT-SPEC M5).
-7. Right after the first import finishes: a one-time card "Keep a way back to your screenshots" offering the recovery link (F1).
+5. If more were picked than the allowance, the newest by the file's date are read and the page says so: "That's all N for now. X you picked won't be read (from … to …). You can bring them in after …". The batch is never rejected. The count shows the moment the files arrive.
+6. **Reading** screen: the existing reveal (`src/app/import.tsx`) with a live count. Then Today. When nothing is due, Today says "Nothing due today." with "Bring in screenshots" one tap away; it never replays past-due items.
+7. After the first real read, one card on Today, once (PRO-BAR B2): in iPhone Safari "Add Shots to your Home Screen so Safari keeps your screenshots here. Share → Add to Home Screen." [Show me how] [Not now]; elsewhere "Keep a way back to your screenshots" with [Make a link]. Untouched anonymous accounts are deleted after 30 days (`convex/retention.ts`).
 8. **Settings** has: Choose more screenshots, **Open Shots on another device** (D5), **Send screenshots from your iPhone** (the Shortcut key, D4), Delete everything, Privacy.
 
 ## Slices
@@ -81,10 +81,13 @@ Sources: every Ask answer lists the screenshot ids it used; the app shows those 
 
 ## Privacy claims (rule 9, the only ones allowed)
 
-- On the web, before them: "We read only the screenshots you choose." (true: the web cannot see any other photo). The iPhone app's "We only read your Screenshots album" stays native-only.
-- "Screenshots are sent to our server and an AI model to be read."
+Worded as PRO-BAR M3, plain text with no check marks, on the import screen and in Settings:
+
+- "Screenshots go to our server and an AI model to be read."
 - "We don't sell your data."
-- "Delete everything anytime."
+- "Delete everything anytime." (the line itself is the delete: ask, then confirm "Delete all your screenshots and readings? This can't be undone.")
+
+The iPhone app's "We only read your Screenshots album" stays native-only. "We read only the screenshots you choose" is not used (PRO-BAR M3: outside the allowed claims).
 
 Calendar events (`.ics` and Google Calendar) are seen on lock screens, so their title is the screenshot's title with money amounts removed, a Chats screenshot is titled "A message to answer", and the event body carries no screenshot text and no link (a link would open Safari, which on iPhone may not share the home-screen app's storage; PSYCH-AUDIT-SPEC M2).
 
@@ -116,6 +119,7 @@ The keepers joke about filing and success, never about reading the person's priv
 | 11-28 | One Shortcut key for Siri ask and upload | Same trust level, half the UI | Split the table later |
 | 11-28 | Recovery via a Convex Auth credentials provider and a one-time link | No external service, no key from Ryan | Remove the provider in `convex/auth.ts` |
 | 11-28 | Kept D6's caps (150 first day, then 20 a day) rather than PSYCH-RESEARCH's "first batch 20, allowance accrues to 150" | HANDOFF rule 4: D6 is worded; the alternative is logged for Ryan | `convex/lib/importPlan.ts` |
-| 11-28 | Add to Home Screen hint before the first real import, not after two sample screens | F1: storage may not carry from Safari into a home-screen app | `src/app/bring.web.tsx` |
+| 11-28 | Add to Home Screen hint before the first real import (superseded the same day by PRO-BAR B2: after the first read) | F1: storage may not carry from Safari into a home-screen app | `src/components/today/WayBack.web.tsx` |
 | 11-28 | Spec audit (`docs/PSYCH-AUDIT-SPEC.md`, CHANGES 8): acted on B1 and M2–M6 above; M6's "hold over-allowance screenshots and read 20 a day" logged for Ryan instead | Keeps D6 simple; dropping costs Ryan nothing | — |
+| 11-28 | docs/PRO-BAR.md Part 1 adopted: welcome sample card, deep links pre-rendered (200), Today ≤ 3 with urgent first, verbs that never promise Pay/Send/Book, privacy lines as M3 words them, Add to Home Screen after the first read, 30-day cleanup of untouched anonymous accounts, desktop centring only, no swipe | Ryan's audited brief wins over earlier psychologist choices where they differ | `docs/PRO-BAR.md` |
 | 11-28 | Caps counted when a screenshot is accepted, not when read | Every accepted screenshot is read; counting earlier means a refused upload costs nothing | `convex/lib/importPlan.ts` |
