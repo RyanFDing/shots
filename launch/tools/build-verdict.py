@@ -54,10 +54,12 @@ def dots(r):
 e = html.escape
 head = "".join(f'<th scope="col" class="c{k}">{e(c)}</th>' for k, c in enumerate(COLS))
 body = ""
+# phones: each scorecard row shows its ratings; "Why" opens the reasons (hidden on wider screens, where the table shows everything)
+MORE = '<button class="more" type="button" aria-expanded="false">Why</button>'
 for name, sub, cells in ROWS:
-    th = f'<th scope="row"><b>{e(name)}</b>' + (f'<span>{e(sub)}</span>' if sub else "") + "</th>"
+    th = f'<th scope="row"><b>{e(name)}</b>' + (f'<span>{e(sub)}</span>' if sub else "") + MORE + "</th>"
     body += "<tr>" + th + "".join(f'<td class="c{k}" data-col="{e(COLS[k])}">{dots(r)}<p>{e(t)}</p></td>' for k, (r, t) in enumerate(cells)) + "</tr>\n"
-body += '<tr class="votes"><th scope="row"><b>Community votes</b><span>Not the ranking: that came from the judges (' + D + ' 5)</span></th>' + "".join(f'<td class="c{k}" data-col="{e(COLS[k])}"><b class="v">{v}</b><p>{e(n)}</p></td>' for k, (v, n) in enumerate(VOTES)) + "</tr>\n"
+body += '<tr class="votes"><th scope="row"><b>Community votes</b><span>Not the ranking: that came from the judges (' + D + ' 5)</span>' + MORE + '</th>' + "".join(f'<td class="c{k}" data-col="{e(COLS[k])}"><b class="v">{v}</b><p>{e(n)}</p></td>' for k, (v, n) in enumerate(VOTES)) + "</tr>\n"
 tpl = open("launch/tools/verdict.tpl.html").read()
 open("launch/site/verdict/index.html", "w").write(tpl.replace("{{HEAD}}", head).replace("{{BODY}}", body))
 print("ok")

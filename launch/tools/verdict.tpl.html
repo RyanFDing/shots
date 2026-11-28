@@ -150,8 +150,18 @@ footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid
   tbody tr { background: var(--surface); border-radius: var(--r-md); box-shadow: var(--sh-low); margin-bottom: var(--s-3); overflow: hidden; }
   tbody th { padding: var(--s-4) var(--s-4) var(--s-2); border: 0; }
   td { padding: var(--s-3) var(--s-4); border-bottom: 0; border-top: 1px solid var(--hair); }
-  td::before { content: attr(data-col); display: block; font: 600 var(--fs-label)/var(--lh-label) Figtree, sans-serif; letter-spacing: .01em; color: var(--ink-2); margin-bottom: var(--s-1); }
+  td::before { content: attr(data-col); display: block; font: 600 var(--fs-label)/var(--lh-label) Figtree, sans-serif; letter-spacing: .01em; color: var(--ink-2); }
+  /* rows start closed on a phone: the column name and its rating on one line; Why opens the reasons */
+  tbody th { display: grid; grid-template-columns: 1fr auto; column-gap: var(--s-3); align-items: center; }
+  tbody th b, tbody th span { grid-column: 1; }
+  tbody th .more { display: inline-flex; grid-column: 2; grid-row: 1 / span 2; }
+  td { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: var(--s-3); padding: var(--s-2) var(--s-4); }
+  td p { display: none; flex-basis: 100%; margin: var(--s-1) 0 var(--s-2); }
+  tr.open td p { display: block; }
+  td .v { font-size: var(--fs-body); line-height: var(--lh-body); }
 }
+.more { display: none; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s-4); border: 0; border-radius: var(--r-sm); background: var(--fill); color: var(--ink); font: 600 var(--fs-label)/var(--lh-label) Figtree, sans-serif; cursor: pointer; transition: background-color var(--d-fade) ease-out; }
+.more:hover { background: var(--fill-2); }
 </style>
 </head>
 <body>
@@ -236,5 +246,14 @@ footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid
     <a href="../">Shots launch kit</a><a href="../deck/">Pitch deck</a><a href="../walkthrough/">Demo storyboard</a><a href="https://www.rding.dev/shots/">Open Shots</a>
   </footer>
 </div>
+<script>
+document.querySelectorAll('.more').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var open = b.closest('tr').classList.toggle('open');
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Less' : 'Why';
+  });
+});
+</script>
 </body>
 </html>
