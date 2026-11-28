@@ -125,4 +125,16 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
   - After the steps: web first load cut by 1.8 MB (5.9 s to a readable Today on a throttled slow phone; numbers in `docs/AUDIT.md`), notification text never shows amounts (rule 9), Ask questions capped, Android share target, "keep a way back" card, `docs/next/` notes (web push, email sign-in, TestFlight). The two-screenshot action defect was already fixed by the teammates (`src/lib/act/detect.ts:249`, test at `detect.test.ts:318`).
   - Pages: runs #19 and #26 green (backend deployed + site published). Other runs were cancelled by newer pushes or hit a transient artifact error.
   - Running: headless QA pass (`docs/QA.md`). Waiting for: `docs/PRO-BAR.md`.
+- 2026-11-28 05:05 PST (app session): the teardown bug list from Ryan's local session, each rechecked against the current build first, then fixed and pushed:
+  1. Sample Ask answers any question from a local index of the sample readings (`src/components/ask/sampleSearch.ts`), never the network; no match says "That isn't in these sample screenshots. Try one of these:" with working questions; "Couldn't reach Shots" + Try again only on a real failure. The Wi-Fi starter asked about Mom, but in the samples it comes from Rae: fixed. Test runs every starter and chip.
+  2. Today shows at most 3 in total (main card, drafts, rows), urgent first (`src/components/today/budget.ts`, tested), with "N due soon. Showing the first 3." and "N more due this week · rooms →".
+  3. One count function (`src/lib/library-counts.ts`, tested): Ask and Rooms both say 24.
+  4. Deep links: the build writes the app shell for 87 routes as `<route>.html` and `<route>/index.html` (Expo's full static output fails for this app). Verified 200 on a Pages-like local server; the live site can't be reached from this sandbox, so the curl check after deploy is on Ryan's list. Absolute `og:image` (`public/og.png`).
+  5. One verb per item type on every screen ("Add to Calendar", "Add due date to Calendar" + "Open the bill", "Draft reply to …"); no Pay/Send/Book (tested); the shot page drops its "Reminder: Off" row on the web.
+  6. Tab labels: 56 px + safe area, Figtree SemiBold actually loaded; no longer clipped.
+  7. No expo-notifications warnings on the web (stand-in module via `metro.config.js`).
+  8. One h1 per screen, sections h2, no empty h1. Inactive tab screens are already `inert` (browsers drop them from the accessibility tree; DOM-based snapshots still list them).
+  9. The sample banner's "Use your own" opens the import step.
+  Also from `docs/QA.md`: sample flows say what would have happened instead of "Sent"/"Order placed"; "Can't reach Shots" offers the sample; deep links without an account go to Welcome; recover times out; sample mode works offline after first load.
+  PRO-BAR Part 1 rows 1–7 done; next: row 8 (tokens, type, surfaces, room grid, Ask composer), 9, 10.
 
