@@ -80,4 +80,18 @@ Static imports, one or two levels deep (barrels counted). `@/design/psst` pulls 
 
 ## Performance and size (baseline, before changes)
 
-- Web export (`single`, minified): main `entry` chunk 1.1 MB (`_expo/static/js/web/entry-*.js`), route chunks 0.5–49 KB. Fonts and 24 sample PNGs are separate assets. Numbers after changes are added in the Performance section below as they are measured.
+- Web export (`single`, minified): main `entry` chunk 1.1 MB (`_expo/static/js/web/entry-*.js`), route chunks 0.5–49 KB. Fonts and 24 sample PNGs are separate assets.
+
+## Performance (measured 2026-11-28, sample mode, `/shots/today`, headless Chromium at 390×844)
+
+| | Before | After |
+|---|---|---|
+| Requests on first load | 31 | 25 |
+| Bytes on first load, uncompressed | 6.0 MB | 4.2 MB |
+| Bytes over the wire with gzip (as GitHub Pages and Vercel serve) | not measured | 1.5 MB |
+| Today readable, desktop, no throttling | 0.7 s | 0.5 s |
+| Today readable, "slow phone" (4× CPU slowdown, 1.6 Mbps, 150 ms RTT), gzip | not measured | 5.9 s |
+
+What changed: on the web, `expo-symbols` resolves to a stand-in that draws each symbol's fallback (`metro.config.js`, `src/lib/expo-symbols-web.tsx`), because the real package downloads a 976 KB Material Symbols font the first time any `SymbolView` mounts; and the older design's fonts (Nunito ×4, Patrick Hand, 740 KB, `src/design/fonts.ts`) are not loaded on the web, which never shows the screens that use them.
+
+What is left: the JavaScript is 3.1 MB uncompressed (`__common` 2.0 MB, `entry` 1.1 MB; about 0.9 MB gzipped) and is most of the slow-phone time. Shantell Sans (398 KB, the keepers' lines) is the largest font. Sample screenshots load as each screen needs them (24 PNGs, 30–130 KB each). Next steps, in order of payoff: subset Shantell Sans to Latin, and look at what `__common` holds (react-native-web, Reanimated, the Convex client) for anything that can load per route.

@@ -44,7 +44,7 @@ describe("notification text", () => {
   });
   test("money is plain, with no question", () => {
     expect(notificationText({ ...base, title: "power bill", category: "money", when: "2026-11-16", amount: "$142.37" })).toBe(
-      "Psst: your power bill is due tomorrow. $142.37.",
+      "Psst: your power bill is due tomorrow.",
     );
   });
   test("today includes the time", () => {
@@ -59,7 +59,7 @@ describe("notification thing", () => {
   test("the exact bad bill title reads correctly", () => {
     expect(
       notificationText({ ...base, title: "Brightside Power & Light: $142.37 due", category: "money", when: "2026-11-16", amount: "$142.37" }),
-    ).toBe("Psst: your Brightside Power & Light is due tomorrow. $142.37.");
+    ).toBe("Psst: your Brightside Power & Light is due tomorrow.");
   });
   test("money without an extracted amount shows no amount", () => {
     expect(notificationText({ ...base, title: "Brightside Power bill, $142.37", category: "money", when: "2026-11-16" })).toBe(
@@ -92,14 +92,14 @@ describe("notification verbs by what the date is", () => {
       "Psst: Willow Creek Dental cleaning is tomorrow at 9:15 AM. Want to see it?",
     );
   });
-  test("a bill is due, with the amount and no question", () => {
+  test("a bill is due, with no amount (lock screen, rule 9) and no question", () => {
     expect(n("Brightside Power bill", "money", "2026-11-16", "Payment due date", "$142.37")).toBe(
-      "Psst: your Brightside Power bill is due tomorrow. $142.37.",
+      "Psst: your Brightside Power bill is due tomorrow.",
     );
   });
   test("a deal ends", () => {
     expect(n("Drift Pro Wireless Headphones", "money", "2026-11-16", "Limited headphone deal ends", "$89.99")).toBe(
-      "Psst: the Drift Pro Wireless Headphones deal ends tomorrow. $89.99.",
+      "Psst: the Drift Pro Wireless Headphones deal ends tomorrow.",
     );
   });
   test("an event with no time shown has no time, and unknown labels fall back to due", () => {
@@ -155,5 +155,12 @@ describe("parseWhen", () => {
     expect(parseWhen("2026-11-20T10:61", PST)).toBeNull();
     expect(parseWhen("2028-02-29", PST)).not.toBeNull();
     expect(parseWhen("2026-11-20T23:59", PST)).toMatchObject({ y: 2026, mo: 11, d: 20, hh: 23, mm: 59, hasTime: true });
+  });
+});
+
+describe("notification text never shows money", () => {
+  test("drops an amount the title carries", () => {
+    const text = notificationText({ title: "Rent $1,850.00", category: "money", when: "2026-11-16", at: Date.UTC(2026, 10, 15, 17), tz: 480, amount: "$1,850.00", what: "Rent due" });
+    expect(text).not.toMatch(/\$|1,850/);
   });
 });

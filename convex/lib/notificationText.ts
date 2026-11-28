@@ -16,8 +16,9 @@ function kindOf(what: string | undefined, thing: string): Kind {
   return a.size > 0 && common >= Math.min(2, a.size) ? "event" : "due";
 }
 
-// Hand-templated, one voice (Psst). Money is plain with no question, and shows an amount only
-// when one was read from the screenshot.
+// Hand-templated, one voice (Psst). Money is plain with no question. A notification shows on the lock screen,
+// so it never carries an amount (HANDOFF rule 9): none is added, and any in the title is taken out.
+const AMOUNT = /(?:[$€£¥]\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:USD|EUR|GBP|dollars?)\b|\b(?:USD|EUR|GBP)\s?\d[\d,]*(?:\.\d+)?)/gi;
 export function notificationText(args: {
   title: string;
   category: string | undefined;
@@ -27,13 +28,13 @@ export function notificationText(args: {
   amount?: string;
   what?: string;
 }) {
-  const { title, category, when, at, tz, amount, what } = args;
-  const thing = cleanTitle(title) || "screenshot";
+  const { title, category, when, at, tz, what } = args;
+  const thing = cleanTitle(title).replace(AMOUNT, "").replace(/\s{2,}/g, " ").trim() || "screenshot";
   if (when === null) return `Psst: your ${thing} is waiting. Want to see it?`;
   const day = dayPhrase(when, at, tz);
   const clock = clockPhrase(when, tz);
   const money = category === "money";
-  const tail = money ? (amount ? ` ${amount}.` : "") : " Want to see it?";
+  const tail = money ? "" : " Want to see it?";
   const kind = kindOf(what, thing);
   if (kind === "deal") return `Psst: the ${thing} deal ends ${day}.${tail}`;
   if (kind === "event") return `Psst: ${thing} is ${day}${clock ? ` at ${clock}` : ""}.${tail}`;

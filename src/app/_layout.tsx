@@ -88,7 +88,9 @@ const backHeader: SheetOptions = { headerShown: true, headerTransparent: true, t
 const devModal: SheetOptions = { presentation: "modal", headerShown: false };
 
 export default function RootLayout() {
-  useStickerFonts();
+  // The older design's fonts (Nunito, Patrick Hand) are only for the iPhone's upgrade and design sheets; the web
+  // never shows those, so it skips about 740 KB of fonts.
+  useStickerFonts(Platform.OS !== "web");
   usePsstFonts();
   useEffect(() => {
     preloadSfx();
