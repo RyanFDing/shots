@@ -1,0 +1,63 @@
+# Shots: the 15 hardest judge questions
+
+Two sentences each, then the source the answer rests on. Answers stay inside `HANDOFF.md` rules 8 and 9: no claim that Shots did something it did not do, and on privacy only the allowed facts. Where an honest answer depends on a decision Ryan has not made yet, the answer says so.
+
+**1. How is this different from Apple Photos search?**
+Photos search finds a screenshot if you already know what to type. Shots reads each one, files it with what matters in it (the date, the amount, the place), puts the few that matter today on one screen, and answers questions in a sentence with the screenshot attached.
+*Source: `HANDOFF.md` "Where things stand"; `docs/SPEC.md` "The central contract".*
+
+**2. There are two other screenshot apps here today. Why yours?**
+We can't speak for theirs; what's different about ours is that every answer shows its source screenshot, and anything that would send a message waits for your tap. And you can try it right now on your phone at rding.dev/shots, without an account.
+*Source: `HANDOFF-LAUNCH.md` "What we know about the day" (we know nothing about the other two, so we say nothing about them); `HANDOFF.md` rule 8, D1 to D3.*
+
+**3. Why not just use a notes app?**
+A notes app only works if you stop and type the note, and the people we built this for don't: they screenshot instead. Shots starts from the screenshot they already took.
+*Source: `launch/POSITIONING.md` "The narrow first user".*
+
+**4. What happens to my screenshots? Where do they go?**
+Your screenshots go to our server and an AI model to be read. We don't sell your data, and you can delete everything anytime.
+*Source: `HANDOFF.md` rule 9 (these are the only privacy facts we state).*
+
+**5. Can you, the team, see my screenshots?**
+Pending Ryan's decision. Until it is made, say: "They're stored on our server so they can be read and shown back to you. Exactly who on our side can open stored files is a decision we're writing down now, and we won't promise more than that until it's written."
+*Source: `docs/DECISIONS.md` "Needs Ryan" and `docs/SPEC.md` "Open questions": whoever runs the Convex deployment can open stored files, and the copy says nothing about it until Ryan decides.*
+
+**6. What does a user cost you?**
+Pending `docs/COSTS.md`: we will quote the measured cost to read and store one screenshot, and the monthly cost for 10 and 100 friends, once the app session has checked current list prices. Until then the answer is "we cap it": 150 screenshots read in your first day, then 20 a day, plus a cap across all users.
+*Source: `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps". Never guess a price.*
+
+**7. Why would anyone come back tomorrow?**
+Today's handful: at most three things that matter today, each with one action, built from whatever you've added. To be honest, nothing nudges you yet; web push is next, and today "Remind me" hands off to your calendar.
+*Source: `HANDOFF.md` "Where things stand", D7, D10.*
+
+**8. What is real and what is scripted?**
+Everything on your own screenshots is real: reading, filing, Today, Ask with sources, and drafts that open in your Messages, Mail or Calendar after a tap. In sample mode, two flows are scripted to show where this goes (Mom's pizza order and the flight-delay claim); sample mode is labelled on every screen and nothing in it is ordered, paid or sent.
+*Source: `HANDOFF.md` rule 8, D3; `docs/SPEC.md` "First run: sample mode"; `launch/DEMO.md` claim C9.*
+
+**9. How accurate is it? What happens when it reads a screenshot wrong?**
+We don't have an accuracy number yet, because it hasn't been tested on real people's screenshots; that is the first thing we'll measure. When it can't read one, it goes to Unsorted and you decide, and a date it isn't sure of is shown as "looks like".
+*Source: README at `c8c3612` ("We haven't tested it on real users yet"); `docs/SPEC.md` "The central contract" (`unsorted`, `confident: false`).*
+
+**10. This is a mobile hackathon. Why is it a website?**
+Because the hackathon entry had no link a judge could open: it only installed from a Mac with Xcode. The same code still builds the iPhone app; the web version is how a friend is using it seconds after the link lands, with no App Store in the way.
+*Source: `HANDOFF-LAUNCH.md` "What we know about the day" bullet 2; `HANDOFF.md` "Where things stand", D1.*
+
+**11. So I have to pick my screenshots by hand?**
+On the web, yes: no browser can see your photo library, so you choose them, newest first, up to 150 on the first day. The iPhone app reads the Screenshots album by itself, and that's the version we'd put on TestFlight next.
+*Source: `HANDOFF.md` D1, D4, D10; `docs/SPEC.md` "First run: real mode"; README at `c8c3612` (the hackathon iPhone build read the album).*
+
+**12. Why can't a bigger company copy this in a week?**
+They can copy the features; Apple could ship screenshot search tomorrow. What's harder to copy is the stance, a choice an engagement-driven product is unlikely to make: at most three things a day, every answer with its source, nothing sent without your tap, and four characters of our own.
+*Source: README at `c8c3612` ("What we learned"); `HANDOFF.md` rule 8. Judgment, and said as one.*
+
+**13. Who pays, and why would they?**
+Everyone starts free under a cap; a paid tier lifts the daily cap for people who screenshot a lot. We haven't priced it, because we won't charge before we've measured what a read costs us.
+*Source: `HANDOFF.md` D6, D10; deck slide 9.*
+
+**14. Isn't the cartoon cast a bit young for an app that reads your money and messages?**
+The keepers show up when something is filed or done, never inside an answer and never about your private chats; answers stay one plain line plus the source. Privacy, money and time always use plain words.
+*Source: README at `c8c3612` ("One voice, four characters"); `docs/SPEC.md` "Keeper voice".*
+
+**15. What did you actually build in one day, and what did you add after?**
+In one day, three of us built the iPhone app: reading, the four rooms, Today, Ask with sources and drafts behind a confirm tap, with 108 merged PRs and 474 tests. Afterwards we made it a web app anyone can open, with sample mode, bring-your-own screenshots, caps so it can't run up a bill, and a private link to move to a new phone.
+*Source: `HANDOFF-LAUNCH.md` "What we know about the day" bullet 2; `HANDOFF.md` D1 to D6; `docs/SPEC.md` "Slices". Check slice status in `HANDOFF.md` Progress before saying the second sentence in the past tense.*
