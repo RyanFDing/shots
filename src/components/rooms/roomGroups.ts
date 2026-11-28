@@ -1,4 +1,4 @@
-import { daysFromToday, type Category } from "./format";
+import { daysFromToday, isDeadline, type Category } from "./format";
 
 export type RoomGrouping = "due" | "week";
 type Item = { takenAt: number; date?: string | null; dateWhat?: string | null };
@@ -20,6 +20,8 @@ export function groupRoom<T extends Item>(grouping: RoomGrouping, items: T[], no
     grouping === "due"
       ? [
           { key: "soon", label: "Due soon", items: [] },
+          // A dated thing that is not a deadline (a flight, a delivery, a dinner) is coming up, not due.
+          { key: "upcoming", label: "Coming up", items: [] },
           { key: "later", label: "Later", items: [] },
           // A date that has passed (a receipt, a refund) is not "due": it goes under Earlier, newest first.
           { key: "past", label: "Earlier", items: [] },
@@ -34,14 +36,14 @@ export function groupRoom<T extends Item>(grouping: RoomGrouping, items: T[], no
     if (grouping === "week") buckets[now - i.takenAt < WEEK_MS ? 0 : 1].items.push(i);
     else {
       const d = days(i);
-      buckets[d === null ? 3 : d < 0 || isRecord(i) ? 2 : d <= SOON_DAYS ? 0 : 1].items.push(i);
+      const at = d === null ? 4 : d < 0 || isRecord(i) ? 3 : !isDeadline(i.dateWhat) ? 1 : d <= SOON_DAYS ? 0 : 2;
+      buckets[at].items.push(i);
     }
   }
   if (grouping === "due") {
     // Soonest first; past dates most recent first.
-    buckets[0].items.sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
-    buckets[1].items.sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
-    buckets[2].items.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+    for (const b of buckets.slice(0, 3)) b.items.sort((x, y) => (x.date ?? "").localeCompare(y.date ?? ""));
+    buckets[3].items.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
   }
   return buckets.filter((b) => b.items.length > 0);
 }

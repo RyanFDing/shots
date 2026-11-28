@@ -36,4 +36,17 @@ describe("room groups", () => {
     const g = groupRoom("due", [{ id: "coffee", takenAt: now, date: day(0), dateWhat: "Bramble & Bean purchase" }, { id: "bill", takenAt: now, date: day(0), dateWhat: "Energy bill due" }], now);
     expect(g.map((x) => [x.label, x.items.map((i) => i.id)])).toEqual([["Due soon", ["bill"]], ["Earlier", ["coffee"]]]);
   });
+  it("a flight or a delivery is coming up, not due; a sign-up that closes is due", () => {
+    const g = groupRoom(
+      "due",
+      [
+        { id: "flight", takenAt: now, date: day(3), dateWhat: "Skyloom flight SL 208 boarding" },
+        { id: "lamp", takenAt: now, date: day(2), dateWhat: "Cloudstep lamp estimated delivery" },
+        { id: "pottery", takenAt: now, date: day(4), dateWhat: "Pottery class sign-up closes" },
+        { id: "bill", takenAt: now, date: day(40), dateWhat: "Willow Grid Energy bill due" },
+      ],
+      now,
+    );
+    expect(g.map((x) => [x.label, x.items.map((i) => i.id)])).toEqual([["Due soon", ["pottery"]], ["Coming up", ["lamp", "flight"]], ["Later", ["bill"]]]);
+  });
 });

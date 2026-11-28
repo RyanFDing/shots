@@ -34,7 +34,7 @@ describe("act pages", () => {
   });
   it("Today buttons review, they never act; done copy only says nothing happened", () => {
     for (const a of DEMO_ACTS.filter((a) => a.steps.length > 0)) {
-      expect(a.cta).toMatch(/^Review /);
+      expect(a.cta).toMatch(/^(Review|Draft) /);
       expect(a.done).toMatch(/^Demo: nothing was /);
     }
     const draft: ActStep = { kind: "draft-message", to: "Mom", via: "Messages", body: "x" };

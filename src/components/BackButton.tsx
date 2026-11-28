@@ -6,11 +6,16 @@ import Svg, { Path } from "react-native-svg";
 import { fonts, usePalette } from "@/design/psst";
 
 // The name of the screen Back goes to, read from the stack: a room or the Rooms tab is "Rooms", the Today tab is "Today".
-// Anything else (a deep link with nothing behind it, Ask, Settings) is plain "Back".
+// Opened cold (a link from a calendar event, a refresh) there is nothing behind the screen, so Back goes to the
+// natural parent instead: a room goes to Rooms, a screenshot to Today. Anything else is plain "Back".
+type Target = { name: string; href: "/rooms" | "/today" | "/" };
+const coldTarget = (route: string): Target =>
+  route.startsWith("room/") ? { name: "Rooms", href: "/rooms" } : route.startsWith("shot/") ? { name: "Today", href: "/today" } : { name: "Back", href: "/" };
+
 function usePreviousName(): string {
   const navigation = useNavigation();
   const route = useRoute();
-  const [name, setName] = useState("Back");
+  const [name, setName] = useState(() => coldTarget(route.name).name);
   // The stack's state is only current after this screen has mounted, so it is read in an effect.
   useEffect(() => {
     const state = navigation.getState();
@@ -22,8 +27,9 @@ function usePreviousName(): string {
     if (before.name.startsWith("(tabs)")) {
       const tabs = before.state;
       const tab = tabs?.routes[tabs.index ?? 0]?.name;
-      setName(tab === "today" ? "Today" : tab === "rooms" ? "Rooms" : "Back");
+      return setName(tab === "today" ? "Today" : tab === "rooms" ? "Rooms" : "Back");
     }
+    setName("Back");
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [navigation, route.key]);
   return name;
@@ -34,11 +40,12 @@ function usePreviousName(): string {
 export function BackButton() {
   const pal = usePalette();
   const name = usePreviousName();
+  const route = useRoute();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={name === "Back" ? "Back" : `Back to ${name}`}
-      onPress={() => router.back()}
+      onPress={() => (router.canGoBack() ? router.back() : router.replace(coldTarget(route.name).href))}
       style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 2, marginLeft: -4, paddingRight: 12, opacity: pressed ? 0.6 : 1 })}
     >
       <SymbolView

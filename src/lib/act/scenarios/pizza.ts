@@ -6,9 +6,9 @@ export const scenario: ActScenario = {
   keeper: "murmur",
   source: { image: MOM_PIZZA_IMAGE, title: "Text from Mom", at: "5:02 PM" },
   noticed: "Mom asked about pizza.",
-  why: "Your screenshot at 5:02 PM is a text from Mom about dinner tonight.",
+  why: "A text from Mom about dinner tonight.",
   ready: "I wrote a reply. Nothing is sent.",
-  cta: "Review text to Mom",
+  cta: "Draft reply to Mom",
   steps: [
     { kind: "draft-message", to: "Mom", via: "Messages", body: "Which pizza do you want? Pepperoni again?", reply: "Pepperoni and a veggie, thanks!" },
     {

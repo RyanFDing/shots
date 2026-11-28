@@ -177,7 +177,8 @@ export default function Detail() {
   const keeperText = finished
     ? doneLine(keeper, primary?.when)
     : isBill
-      ? shot.amount ? `${shot.amount} due ${dateLabel(primary.when)}.` : `${shot.title || "This bill"} is due ${dateLabel(primary.when)}.`
+      ? // The amount and the due date are right above, so the keeper line does not repeat them.
+        "I'll keep this one in view until it's due."
       : (line ?? "");
 
   const retryNode =
@@ -211,6 +212,14 @@ export default function Detail() {
               {shot.amount ? <AmountText keeper={keeper} amount={shot.amount} /> : null}
             </View>
 
+            {dates.length > 0 ? (
+              <View>
+                {dates.map((d) => (
+                  <Row key={d.when + d.what} label={d.what} value={dateLabel(d.when)} />
+                ))}
+              </View>
+            ) : null}
+
             <View>
               <Row
                 label="Filed in"
@@ -228,9 +237,6 @@ export default function Detail() {
             </View>
 
             <View>
-              {dates.map((d) => (
-                <Row key={d.when + d.what} label={d.what} value={dateLabel(d.when)} />
-              ))}
               {WEB ? null : (
               <Row
                 label="Reminder"

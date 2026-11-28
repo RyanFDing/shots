@@ -77,6 +77,11 @@ export type RoomItem = {
   takenAt: number;
 };
 
+// A date that is a deadline: something is due, closes, expires or ends. A missing description counts as one, so
+// older readings keep their "Due soon" place. Flights, deliveries, dinners and appointments are dates, not deadlines.
+const DEADLINE = /\b(due|clos(e|es|ing)|deadline|expir\w*|ends?|renew\w*|registration|sign-?ups?|submit\w*|last day|apply by)\b/i;
+export const isDeadline = (what: string | null | undefined) => !what || DEADLINE.test(what);
+
 export const roomHeadline = (category: Category): string =>
   ({
     deadlines: "Tock keeps your deadlines.",
@@ -87,17 +92,18 @@ export const roomHeadline = (category: Category): string =>
   })[category];
 
 // The keeper's one line in the room header, built only from what the room's rows actually hold.
-export function roomLine(category: Category, items: Pick<RoomItem, "date" | "takenAt">[], now: Date = new Date()): string {
+export function roomLine(category: Category, items: (Pick<RoomItem, "date" | "takenAt"> & { dateWhat?: string | null })[], now: Date = new Date()): string {
   const n = items.length;
   const today = ymdKey(now);
   const upcoming = items
+    .filter((i) => isDeadline(i.dateWhat))
     .map((i) => i.date)
     .filter((d): d is string => d !== null && (whenKey(d) ?? 0) >= today)
     .sort();
   if (category === "deadlines") {
     const dated = items.filter((i) => i.date !== null).length;
     const lead = `${dated} ${dated === 1 ? "thing" : "things"} with a date.`;
-    return upcoming[0] ? `${lead} The soonest is ${weekdayName(upcoming[0])}.` : lead;
+    return upcoming[0] ? `${lead} The next deadline is ${weekdayName(upcoming[0])}.` : lead;
   }
   if (category === "chats") return `${n} ${n === 1 ? "conversation" : "conversations"} kept. Not a word repeated.`;
   if (category === "money") {

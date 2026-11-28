@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Platform, ScrollView, Text, View } from "react-native";
 import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../convex/_generated/dataModel";
 import { countLabel, dateLabel, roomHeadline, roomLine, type Category } from "@/components/rooms/format";
 import { Keeper, KeeperLine, keeperForRoom, PsstButton, Skeleton, text, usePalette, type KeeperId } from "@/design/psst";
 import type { RoomKey } from "@/design/theme";
@@ -13,7 +14,8 @@ import { ROOM_LABEL } from "@/components/rooms/RoomsParts";
 import { DEMO_ROWS, demoRoom, useDemoFallback } from "@/components/rooms/demo";
 import { previewToday } from "@/components/today/preview";
 import { useRoomPage } from "@/components/rooms/useRoomPage";
-import { useSafeQuery } from "@/lib/useSafeQuery";
+import { MoveSheet } from "@/components/rooms/MoveSheet";
+import { useSafeMutation, useSafeQuery } from "@/lib/useSafeQuery";
 import { runSync } from "@/lib/sync";
 
 const CATEGORIES: Category[] = ["deadlines", "chats", "money", "ideas", "unsorted"];
@@ -92,6 +94,8 @@ function SingleRoom({ category }: { category: Category }) {
       ? { items: page.items }
       : undefined;
   const [checking, setChecking] = useState(false);
+  const [moving, setMoving] = useState<string | null>(null);
+  const move = useSafeMutation(api.shots.move);
   const isRoom = category !== "unsorted";
   const keeper: KeeperId = isRoom ? keeperForRoom(category) : "mote";
 
@@ -99,7 +103,9 @@ function SingleRoom({ category }: { category: Category }) {
   // The room's full count comes from the rooms list. The grid holds only the pages loaded so far.
   const count = items === null ? null : demo ? items.length : (list?.find((r) => r.category === category)?.count ?? items.length);
   // The keeper's line is worked out from the newest page, which is where upcoming dates are.
-  const rows = items?.map((i) => ({ date: i.date, takenAt: i.takenAt }));
+  const rows = items?.map((i) => ({ date: i.date, dateWhat: i.dateWhat, takenAt: i.takenAt }));
+  // Sample rooms run on the sample clock, so the header and the groups agree with the sample dates.
+  const now = demo ? previewToday("td-2", new Date().getTimezoneOffset()).now : undefined;
   const headline = !isRoom && count !== null ? `${countLabel(count)} couldn't be read.` : roomHeadline(category);
   const isEmpty = items !== null && items.length === 0;
 
@@ -113,7 +119,7 @@ function SingleRoom({ category }: { category: Category }) {
         ) : (
           <Skeleton w={200} h={26} />
         )}
-        {rows ? <KeeperLine id={keeper}>{roomLine(category, rows)}</KeeperLine> : <Skeleton w={160} h={14} />}
+        {rows ? <KeeperLine id={keeper}>{roomLine(category, rows, now === undefined ? undefined : new Date(now))}</KeeperLine> : <Skeleton w={160} h={14} />}
       </View>
       <Keeper id={keeper} size={88} boop />
     </RoomWash>
@@ -125,12 +131,24 @@ function SingleRoom({ category }: { category: Category }) {
         <PhotoGrid
           keeper={keeper}
           onOpen={open}
+          onMove={isRoom ? undefined : setMoving}
           onEndReached={page.loadMore}
           loadingMore={page.loadingMore}
           grouping={groupingFor(category)}
-          now={demo ? previewToday("td-2", new Date().getTimezoneOffset()).now : undefined}
+          now={now}
           header={wash}
           items={items.map((i) => ({ id: i._id, title: i.title, imageUrl: i.imageUrl, takenAt: i.takenAt, date: i.date, dateWhat: i.dateWhat ?? null, sub: i.sub !== undefined ? i.sub : i.date ? dateLabel(i.date) : null }))}
+        />
+        <MoveSheet
+          visible={moving !== null}
+          current={category}
+          onClose={() => setMoving(null)}
+          onMove={(room) => {
+            const id = moving;
+            setMoving(null);
+            if (demo || !id) return;
+            move({ id: id as Id<"screenshots">, category: room }).catch(() => undefined);
+          }}
         />
       </View>
     );

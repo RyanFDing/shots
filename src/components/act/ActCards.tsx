@@ -9,7 +9,6 @@ import { dismissAct, resetActs, setReminderMoved, useActState } from "@/lib/act/
 import type { ActScenario } from "@/lib/act/types";
 import { useDetectedActs } from "@/lib/act/useDetectedActs";
 import { FIXTURES } from "@/lib/fixtures";
-import { ActCard } from "./ActCard";
 import { isReminderStep, reminderCopy } from "./pages";
 import { Fade } from "./Motion";
 
@@ -77,18 +76,15 @@ export function ActCards({ limit = Infinity }: { limit?: number }) {
       {first ? (
         <>
           <Text accessibilityRole="header" aria-level={2} style={[text.label, { color: p.ink2 }]}>Ready for you</Text>
-          <Fade key={first.id}>
-            <ActCard scenario={first} />
-          </Fade>
+          <View>
+            {[first, ...rest].map((a) => (
+              <Fade key={a.id}>
+                <ActRow scenario={a} />
+              </Fade>
+            ))}
+            <View style={{ borderTopWidth: 1, borderTopColor: p.hair }} />
+          </View>
         </>
-      ) : null}
-      {rest.length > 0 ? (
-        <View>
-          {rest.map((a) => (
-            <ActRow key={a.id} scenario={a} />
-          ))}
-          <View style={{ borderTopWidth: 1, borderTopColor: p.hair }} />
-        </View>
       ) : null}
       {moved.map(({ id, step, keeper }) => {
         const copy = reminderCopy(step, KEEPERS[keeper].name);

@@ -32,6 +32,7 @@ export function PhotoGrid({
   keeper,
   header,
   onOpen,
+  onMove,
   onEndReached,
   loadingMore = false,
   grouping,
@@ -41,6 +42,8 @@ export function PhotoGrid({
   keeper: KeeperId;
   header?: React.ReactNode;
   onOpen: (id: string) => void;
+  // Unsorted only: shows a Move pill under each title.
+  onMove?: (id: string) => void;
   onEndReached?: () => void;
   loadingMore?: boolean;
   // Room pages group by due date or week instead of by day, and do not pinch between levels.
@@ -97,6 +100,16 @@ export function PhotoGrid({
             <Text numberOfLines={1} style={[text.caption, { color: i.date ? deep : p.ink2 }]}>
               {i.sub}
             </Text>
+          ) : null}
+          {onMove ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Move ${i.title || "Screenshot"}`}
+              onPress={() => onMove(i.id)}
+              style={{ height: 32, alignSelf: "flex-start", justifyContent: "center", paddingHorizontal: space.m, marginTop: space.xs, borderRadius: radius.pill, backgroundColor: p.fill }}
+            >
+              <Text style={[text.caption, { color: p.ink, fontWeight: "700" }]}>Move</Text>
+            </Pressable>
           ) : null}
         </>
       ) : (
