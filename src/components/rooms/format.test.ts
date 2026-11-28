@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countLabel, dateLabel, defaultReminder, reminderLabel, roomLine } from "./format";
+import { countLabel, dateLabel, defaultReminder, isDeadline, isRecordWhat, reminderLabel, roomLine } from "./format";
 
 const now = new Date(2026, 10, 15, 10, 0);
 
@@ -25,5 +25,18 @@ describe("rooms format", () => {
     expect(roomLine("deadlines", [{ date: "2026-11-17", takenAt: 1 }, { date: null, takenAt: 2 }], now)).toBe("1 thing with a date. The next deadline is Tue, Nov 17.");
     expect(roomLine("chats", [{ date: null, takenAt: 1 }], now)).toBe("1 conversation kept. Not a word repeated.");
     expect(countLabel(1)).toBe("1 screenshot");
+  });
+});
+
+describe("isRecordWhat and isDeadline on real labels", () => {
+  it("a deadline phrased with paid, charged or completed is not a record", () => {
+    for (const w of ["Must be completed by", "Rent to be paid by", "Card will be charged", "Auto-renews and is charged", "Free trial ends, card charged"]) expect(isRecordWhat(w), w).toBe(false);
+    for (const w of ["Refund completed", "Bramble & Bean purchase", "Payment received"]) expect(isRecordWhat(w), w).toBe(true);
+  });
+  it("RSVP is a deadline; an opening is not", () => {
+    expect(isDeadline("RSVP by")).toBe(true);
+    expect(isDeadline("Registration opens")).toBe(false);
+    expect(isDeadline("Sign-up opens")).toBe(false);
+    expect(isDeadline("Registration closes")).toBe(true);
   });
 });

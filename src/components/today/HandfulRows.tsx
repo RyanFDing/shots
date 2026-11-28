@@ -20,6 +20,7 @@ export function HandfulRows({
   onPrimary,
   onSkip,
   onMenu,
+  onRemove,
 }: {
   rows: Item[];
   now: number;
@@ -29,6 +30,8 @@ export function HandfulRows({
   onPrimary: (item: Item) => void;
   onSkip: (item: Item) => void;
   onMenu: (item: Item) => void;
+  // The web's inline menu has no native sheet, so it lists the delete itself.
+  onRemove?: (item: Item) => void;
 }) {
   const p = usePalette();
   if (rows.length === 0) return null;
@@ -50,6 +53,7 @@ export function HandfulRows({
           menu={[
             { label: "Not today", onPress: () => onSkip(item) },
             { label: "Open", onPress: () => onOpen(item) },
+            ...(onRemove ? [{ label: "Delete from Shots", onPress: () => onRemove(item) }] : []),
           ]}
         />
       ))}

@@ -1,7 +1,8 @@
 import { MONEY } from "../../convex/lib/money";
 // Calendar, text and mail links built as plain strings. No platform imports, so it runs anywhere.
 
-export type IcsEvent = { title: string; start: Date; end: Date; location?: string; notes?: string; alarmMinutesBefore?: number };
+// allDay: start is that day's local midnight and the event is the whole day (a date with no time on it).
+export type IcsEvent = { title: string; start: Date; end: Date; allDay?: boolean; location?: string; notes?: string; alarmMinutesBefore?: number };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -32,7 +33,23 @@ function fold(line: string): string {
   return out.join("\r\n ");
 }
 
-export function buildIcs({ title, start, end, location, notes, alarmMinutesBefore }: IcsEvent): string {
+// A local calendar day, "20261120", for all-day events.
+const dateStamp = (d: Date) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+
+// The event for a date on a screenshot: at its real time (an hour long), or all day when the reading has no time,
+// with the reminder as the alert before it, so the calendar shows when the thing really is (docs/REVIEW-3.md H3).
+// `when` is the reading's local "YYYY-MM-DD" or "YYYY-MM-DDTHH:MM"; dueAt is the reminder instant.
+export function eventAt(when: string, dueAt: number): Pick<IcsEvent, "start" | "end" | "allDay" | "alarmMinutesBefore"> | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(when);
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]) - 1, Number(m[3])];
+  const allDay = m[4] === undefined;
+  const start = allDay ? new Date(y, mo, d) : new Date(y, mo, d, Number(m[4]), Number(m[5]));
+  const end = allDay ? new Date(y, mo, d + 1) : new Date(start.getTime() + 60 * 60 * 1000);
+  return { start, end, allDay, alarmMinutesBefore: Math.max(0, Math.round((start.getTime() - dueAt) / 60000)) };
+}
+
+export function buildIcs({ title, start, end, allDay, location, notes, alarmMinutesBefore }: IcsEvent): string {
   const stamp = utcStamp(new Date());
   const rand = Math.random().toString(36).slice(2, 10);
   const lines = [
@@ -43,8 +60,8 @@ export function buildIcs({ title, start, end, location, notes, alarmMinutesBefor
     "BEGIN:VEVENT",
     `UID:${stamp}-${rand}@shots`,
     `DTSTAMP:${stamp}`,
-    `DTSTART:${utcStamp(start)}`,
-    `DTEND:${utcStamp(end)}`,
+    allDay ? `DTSTART;VALUE=DATE:${dateStamp(start)}` : `DTSTART:${utcStamp(start)}`,
+    allDay ? `DTEND;VALUE=DATE:${dateStamp(end)}` : `DTEND:${utcStamp(end)}`,
     `SUMMARY:${escapeText(title)}`,
   ];
   if (location) lines.push(`LOCATION:${escapeText(location)}`);
@@ -56,8 +73,8 @@ export function buildIcs({ title, start, end, location, notes, alarmMinutesBefor
   return lines.map(fold).join("\r\n") + "\r\n";
 }
 
-export function googleCalendarUrl({ title, start, end, location, details }: { title: string; start: Date; end: Date; location?: string; details?: string }): string {
-  const q = new URLSearchParams({ action: "TEMPLATE", text: title, dates: `${utcStamp(start)}/${utcStamp(end)}` });
+export function googleCalendarUrl({ title, start, end, allDay, location, details }: { title: string; start: Date; end: Date; allDay?: boolean; location?: string; details?: string }): string {
+  const q = new URLSearchParams({ action: "TEMPLATE", text: title, dates: allDay ? `${dateStamp(start)}/${dateStamp(end)}` : `${utcStamp(start)}/${utcStamp(end)}` });
   if (location) q.set("location", location);
   if (details) q.set("details", details);
   return "https://calendar.google.com/calendar/render?" + q.toString();

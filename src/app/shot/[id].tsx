@@ -101,6 +101,7 @@ export default function Detail() {
   const markOpened = useSafeMutation(api.shots.markOpened);
   const markDone = useSafeMutation(api.shots.done);
   const move = useSafeMutation(api.shots.move);
+  const removeShot = useSafeMutation(api.shots.remove);
   const retry = useSafeMutation(api.extract.retry);
   const reminders = useReminderActions();
   const [moveOpen, setMoveOpen] = useState(false);
@@ -179,7 +180,9 @@ export default function Detail() {
   const withReminder = dates.find((d) => d.reminder?.state === "scheduled");
   // A sample screenshot runs on the sample clock (Sun, Nov 15), like Rooms and the remind sheet.
   const clock = isDemo ? new Date(demoNow(new Date().getTimezoneOffset())) : undefined;
-  const primary = withReminder ?? dates.find((d) => defaultReminder(d.when, clock)) ?? dates[0] ?? null;
+  // The soonest date from today on, the way Today and the remind sheet pick it (docs/REVIEW-3.md M4), else the first.
+  const ahead = dates.filter((d) => (daysFromToday(d.when, clock) ?? -1) >= 0).sort((a, b) => a.when.localeCompare(b.when));
+  const primary = withReminder ?? ahead[0] ?? dates[0] ?? null;
   const suggestion = primary && !withReminder ? defaultReminder(primary.when, clock) : null;
   const reminderRow = withReminder?.reminder
     ? reminderLabel(withReminder.reminder.dueAt, withReminder.when)
@@ -190,7 +193,7 @@ export default function Detail() {
   // A bill has a date it is due by. A receipt or a refund in Money has a date too, but nothing is due.
   const isBill = category === "money" && !!primary && isDeadline(primary.what);
   // On the web the button makes a calendar event: only for a date still ahead that isn't a record (a receipt, a refund).
-  const calendarable = !!primary && !isRecordWhat(primary.what) && daysFromToday(primary.when, clock)! >= 0;
+  const calendarable = !!primary && !isRecordWhat(primary.what) && (daysFromToday(primary.when, clock) ?? -1) >= 0;
   const keeperText = finished
     ? // A sample isn't saved anywhere, so it can't leave Today or the rooms; say so instead of "off your list".
       isDemo
@@ -303,6 +306,21 @@ export default function Detail() {
               </Text>
             ) : null}
             {!finished ? <PsstButton kind="text" label="Mark as done" onPress={() => beginDone()} /> : null}
+            {/* One screenshot out of Shots, from its own page (docs/REVIEW-3.md H2). The web confirms with the browser's dialog. */}
+            {WEB ? (
+              <PsstButton
+                kind="text"
+                label="Remove from Shots"
+                onPress={() => {
+                  if (!window.confirm("Remove this screenshot from Shots? It goes from Rooms, Ask and Today, and from our server. Your original file stays where it is.")) return;
+                  if (isDemo) return setShareNote("This is a sample, so nothing was removed.");
+                  setError(null);
+                  removeShot({ id: shotId })
+                    .then(() => (router.canGoBack() ? router.back() : router.replace("/today")))
+                    .catch(() => setError("That didn't work. Try again in a moment."));
+                }}
+              />
+            ) : null}
             {FIXTURES && withReminder && !isDemo ? (
               <PsstButton kind="text" label="Fire reminder now (dev)" onPress={() => reminders.fireNow(shotId).catch(() => setError("That didn't work. Try again in a moment."))} />
             ) : null}

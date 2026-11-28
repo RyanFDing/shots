@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { buildIcs, googleCalendarUrl, mailtoUrl, safeEventTitle, smsUrl } from "./calendar-links";
+import { buildIcs, eventAt, googleCalendarUrl, mailtoUrl, safeEventTitle, smsUrl } from "./calendar-links";
 
 const start = new Date(Date.UTC(2026, 10, 22, 20, 0, 0));
 const end = new Date(Date.UTC(2026, 10, 22, 21, 0, 0));
@@ -64,5 +64,29 @@ describe("safeEventTitle", () => {
     expect(safeEventTitle("Mom asked about dinner", "chats")).toBe("A message to answer");
     expect(safeEventTitle("$20")).toBe("From your screenshots");
     expect(safeEventTitle("  ")).toBe("From your screenshots");
+  });
+});
+
+describe("eventAt: the event sits at the real date, the reminder is its alert", () => {
+  test("a timed appointment: at its time, alert the day before at 9:00", () => {
+    const due = new Date(2026, 10, 29, 9, 0).getTime();
+    const e = eventAt("2026-11-30T10:00", due)!;
+    expect(e.allDay).toBe(false);
+    expect(e.start.getTime()).toBe(new Date(2026, 10, 30, 10, 0).getTime());
+    expect(e.alarmMinutesBefore).toBe(25 * 60);
+    const ics = buildIcs({ title: "Dentist appointment", ...e });
+    expect(ics).toContain("TRIGGER:-PT1500M");
+  });
+  test("a date with no time: all day on that date, in the file and in the Google link", () => {
+    const due = new Date(2026, 10, 19, 9, 0).getTime();
+    const e = eventAt("2026-11-20", due)!;
+    expect(e.allDay).toBe(true);
+    const ics = buildIcs({ title: "Pottery class sign-up closes", ...e });
+    expect(ics).toContain("DTSTART;VALUE=DATE:20261120");
+    expect(ics).toContain("DTEND;VALUE=DATE:20261121");
+    expect(googleCalendarUrl({ title: "x", ...e })).toContain("dates=20261120%2F20261121");
+  });
+  test("nothing for a date it can't read", () => {
+    expect(eventAt("soon", 0)).toBeNull();
   });
 });

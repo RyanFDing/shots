@@ -45,3 +45,14 @@ export function leaveSampleMode() {
   }
   window.location.assign(`${appRoot()}bring`);
 }
+
+// A recovery link opened in a browser that once tried the sample: leave sample mode and reload to the same
+// /recover#code, so the code is never lost. Returns after the navigation starts.
+export function leaveSampleModeForRecovery(code: string) {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // Nothing stored, nothing to clear.
+  }
+  window.location.replace(`${appRoot()}recover#${code}`);
+}

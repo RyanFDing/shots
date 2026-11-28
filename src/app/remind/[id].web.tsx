@@ -10,14 +10,13 @@ import { defaultReminder, demoNow, whenLabel } from "@/components/remind/plan";
 import { calendarCaption } from "@/components/today/model";
 import { localDay } from "../../../convex/lib/time";
 import { PsstButton, radius, space, text, usePalette } from "@/design/psst";
-import { buildIcs, googleCalendarUrl, safeEventTitle } from "@/lib/calendar-links";
+import { buildIcs, eventAt, googleCalendarUrl, safeEventTitle } from "@/lib/calendar-links";
 import { downloadText } from "@/lib/download";
 import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 
 const tz = () => new Date().getTimezoneOffset();
 const close = () => (router.canGoBack() ? router.back() : router.replace("/today"));
-const LENGTH = 15 * 60000;
 
 // Web version of the reminder sheet. Nothing on the web can deliver a reminder, so this hands an event to the person's
 // own calendar and never calls the reminder mutation or touches notifications.
@@ -31,21 +30,23 @@ export default function RemindWeb() {
   const [state, setState] = useState<"idle" | "file" | "google" | "sample">("idle");
   const plan = shot ? defaultReminder(shot.dates, now, tz()) : null;
 
-  // Event at the reminder time, with an alert at its start. No screenshot text in it.
+  // The event at the date's real time (all day when it has none), named for what the date is, with the reminder as its
+  // alert. No screenshot text beyond that name, and the name loses any amount (safeEventTitle).
   function event() {
     if (!shot || !plan) return null;
-    const start = new Date(plan.dueAt);
+    const at = eventAt(plan.date.when, plan.dueAt);
+    if (!at) return null;
     // The event is the way back to Shots without push (docs/PRO-BAR.md, "Coming back without push"): its notes hold
     // a link to the screenshot. The link carries no screenshot text, only the page address.
     const back = `Open in Shots: ${location.origin}${(process.env.EXPO_BASE_URL ?? "").replace(/\/+$/, "")}/shot/${id}`;
-    return { title: safeEventTitle(shot.title, shot.category), start, end: new Date(plan.dueAt + LENGTH), notes: back, details: back };
+    return { title: safeEventTitle(plan.date.what || shot.title, shot.category), ...at, notes: back, details: back };
   }
 
   function addToCalendar() {
     const e = event();
     if (!e) return;
     if (!real) return setState("sample");
-    downloadText("reminder.ics", buildIcs({ ...e, alarmMinutesBefore: 0 }));
+    downloadText("reminder.ics", buildIcs(e));
     setState("file");
   }
 

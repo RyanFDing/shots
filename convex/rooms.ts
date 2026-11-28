@@ -38,9 +38,21 @@ export const list = query({
   },
 });
 
+// The date a room files a screenshot by: its soonest confident date from today on, else its latest past one, the way
+// Today picks (docs/REVIEW-3.md M3). The server has no time zone here, so "today" is the UTC day; at worst a date
+// moves a day early or late at the edges.
+export function roomDate(dates: Doc<"screenshots">["dates"], now: number) {
+  const sure = (dates ?? []).filter((d) => d.confident && /^\d{4}-\d{2}-\d{2}/.test(d.when));
+  const today = new Date(now).toISOString().slice(0, 10);
+  const ahead = sure.filter((d) => d.when.slice(0, 10) >= today).sort((a, b) => a.when.localeCompare(b.when));
+  if (ahead[0]) return ahead[0];
+  return sure.sort((a, b) => b.when.localeCompare(a.when))[0] ?? null;
+}
+
 export const all = query({
   args: {},
   handler: async (ctx) => {
+    const now = Date.now();
     const userId = await requireUserId(ctx);
     const rows = await ctx.db
       .query("screenshots")
@@ -54,9 +66,9 @@ export const all = query({
         mine.map(async (r) => ({
           _id: r._id,
           title: r.title ?? "",
-          date: (r.dates ?? []).find((d) => d.confident)?.when ?? null,
-          // What that date is for ("bill due", "refund completed"), so a room can tell a deadline from a record.
-          dateWhat: (r.dates ?? []).find((d) => d.confident)?.what ?? null,
+          // The date a room files it by, and what that date is for ("bill due", "refund completed").
+          date: roomDate(r.dates, now)?.when ?? null,
+          dateWhat: roomDate(r.dates, now)?.what ?? null,
           imageUrl: await ctx.storage.getUrl(r.storageId),
           lineKey: r.reactionKey ?? null,
           takenAt: r.takenAt,
@@ -70,9 +82,9 @@ export const all = query({
 const shape = async (ctx: QueryCtx, r: Doc<"screenshots">) => ({
   _id: r._id,
   title: r.title ?? "",
-  date: (r.dates ?? []).find((d) => d.confident)?.when ?? null,
+  date: roomDate(r.dates, Date.now())?.when ?? null,
   // What that date is for, so a room can tell a deadline ("Due soon") from a flight ("Coming up") or a receipt ("Earlier").
-  dateWhat: (r.dates ?? []).find((d) => d.confident)?.what ?? null,
+  dateWhat: roomDate(r.dates, Date.now())?.what ?? null,
   imageUrl: await ctx.storage.getUrl(r.storageId),
   lineKey: r.reactionKey ?? null,
   takenAt: r.takenAt,

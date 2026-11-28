@@ -79,12 +79,15 @@ export type RoomItem = {
 
 // A date that is a deadline: something is due, closes, expires or ends. A missing description counts as one, so
 // older readings keep their "Due soon" place. Flights, deliveries, dinners and appointments are dates, not deadlines.
-const DEADLINE = /\b(due|clos(e|es|ing)|deadline|expir\w*|ends?|renew\w*|registration|sign-?ups?|submit\w*|last day|apply by)\b/i;
-export const isDeadline = (what: string | null | undefined) => !what || DEADLINE.test(what);
+const DEADLINE = /\b(due|clos(e|es|ing)|deadline|expir\w*|ends?|renew\w*|registration|sign-?ups?|submit\w*|last day|apply by|rsvp)\b/i;
+// "Registration opens" and "Sign-up opens" are when something starts, not a deadline.
+export const isDeadline = (what: string | null | undefined) => !what || (DEADLINE.test(what) && !/\bopens?\b/i.test(what));
 
 // A date that records something already done (a purchase, a refund, a payment): never "due", and nothing to remind about.
 const RECORD = /\b(purchase[d]?|paid|payment received|completed|refund(ed)?|receipt|bought|charged|ordered)\b/i;
-export const isRecordWhat = (what: string | null | undefined) => !!what && RECORD.test(what) && !/\bdue\b/i.test(what);
+// "Must be completed by", "rent to be paid by", "card will be charged" and "auto-renews" are deadlines, not records.
+const AHEAD = /\b(due|by|before|until|will|must|to be|renew\w*|trial)\b/i;
+export const isRecordWhat = (what: string | null | undefined) => !!what && RECORD.test(what) && !AHEAD.test(what);
 
 export const roomHeadline = (category: Category): string =>
   ({

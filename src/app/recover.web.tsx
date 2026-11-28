@@ -8,6 +8,7 @@ import { Headline, KeeperRow, Lead, Page } from "@/components/onboarding/page";
 import { fonts, PsstButton, text, usePalette } from "@/design/psst";
 import { markImportStarted, useImportStarted } from "@/lib/import-started";
 import { codeFromLink } from "@/lib/recovery-link";
+import { leaveSampleModeForRecovery, SAMPLE_MODE } from "@/lib/sample-mode";
 
 // Opens Shots on this browser with the library of the person who made the link (Settings → Open Shots on another
 // device). The code rides in the address after #, which browsers never send to a server. One use per link.
@@ -21,6 +22,11 @@ export default function RecoverWeb() {
   const [fromAddress] = useState(() => {
     if (typeof location === "undefined") return "";
     const code = codeFromLink(location.href);
+    // A browser in sample mode can't sign in. Leave it and reload to this same link; the address keeps the code.
+    if (code && SAMPLE_MODE) {
+      leaveSampleModeForRecovery(code);
+      return code;
+    }
     // Take the code out of the address bar and history at once; it lives only in this page's memory now.
     if (code) history.replaceState(null, "", location.pathname);
     return code;
@@ -72,6 +78,9 @@ export default function RecoverWeb() {
       setBusy(false);
     }
   }
+
+  // Reloading out of sample mode: show nothing meanwhile.
+  if (SAMPLE_MODE && fromAddress) return null;
 
   return (
     <Page

@@ -5,3 +5,4 @@ export const SAMPLE_MODE = false;
 export const SAMPLE_MODE_AVAILABLE = false;
 export function enterSampleMode() {}
 export function leaveSampleMode() {}
+export function leaveSampleModeForRecovery(_code: string) {}
