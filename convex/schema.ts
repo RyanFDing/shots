@@ -187,7 +187,9 @@ export default defineSchema({
     key: v.string(),
     windowStart: v.number(),
     count: v.number(),
-  }).index("by_key", ["key"]),
+  })
+    .index("by_key", ["key"])
+    .index("by_windowStart", ["windowStart"]),
 
   // Screenshot reads started on the whole deployment per UTC day ("2026-11-28"), for the global daily cap.
   // resumeScheduled is set once the queue has booked its restart after midnight, so it is booked only once.

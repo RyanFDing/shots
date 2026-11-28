@@ -3,7 +3,7 @@ import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { action, internalMutation, mutation, query } from "./_generated/server";
-import type { QueryCtx } from "./_generated/server";
+import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
 import { sha256Hex } from "./lib/hash";
 import { checkRateLimit } from "./rateLimit";
@@ -66,20 +66,22 @@ export const status = query({
 
 // Signs every other device out of this library, and ends the link too. Their sessions and refresh tokens are
 // deleted, so they cannot renew; a token they already hold stops working when it expires, within an hour.
+// This device's session (getAuthSessionId) stays. Also used by "Delete everything" (shots.removeAll).
+export async function endOtherSessions(ctx: MutationCtx, userId: Id<"users">) {
+  const sessions = await otherSessions(ctx, userId);
+  for (const session of sessions) {
+    const tokens = await ctx.db.query("authRefreshTokens").withIndex("sessionId", (q) => q.eq("sessionId", session._id)).collect();
+    for (const token of tokens) await ctx.db.delete(token._id);
+    await ctx.db.delete(session._id);
+  }
+  const codes = await ctx.db.query("recoveryCodes").withIndex("by_user", (q) => q.eq("userId", userId)).collect();
+  for (const row of codes) await ctx.db.delete(row._id);
+  return { signedOut: sessions.length };
+}
+
 export const signOutOthers = mutation({
   args: {},
-  handler: async (ctx) => {
-    const userId = await requireUserId(ctx);
-    const sessions = await otherSessions(ctx, userId);
-    for (const session of sessions) {
-      const tokens = await ctx.db.query("authRefreshTokens").withIndex("sessionId", (q) => q.eq("sessionId", session._id)).collect();
-      for (const token of tokens) await ctx.db.delete(token._id);
-      await ctx.db.delete(session._id);
-    }
-    const codes = await ctx.db.query("recoveryCodes").withIndex("by_user", (q) => q.eq("userId", userId)).collect();
-    for (const row of codes) await ctx.db.delete(row._id);
-    return { signedOut: sessions.length };
-  },
+  handler: async (ctx) => endOtherSessions(ctx, await requireUserId(ctx)),
 });
 
 // Ends the person's code: the link stops working.

@@ -25,7 +25,7 @@ import { useSafeQuery } from "@/lib/useSafeQuery";
 
 type Exchange = FunctionReturnType<typeof api.ask.history>[number];
 type About = Parameters<OnAsk>[1];
-type Pending = { question: string; sent: string; status: "looking" | "failed" | "done"; sentAt: number; result?: AskResult & { questionId: string }; demo?: boolean; shots?: Shots; about?: About };
+type Pending = { question: string; sent: string; status: "looking" | "failed" | "done"; sentAt: number; result?: AskResult & { questionId: string | null }; demo?: boolean; shots?: Shots; about?: About };
 
 const WEB = process.env.EXPO_OS === "web";
 

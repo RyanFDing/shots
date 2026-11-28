@@ -11,6 +11,7 @@ import { deleteAlbumsBefore, forgetShot } from "./albums";
 import { chatDocIds } from "./lib/memoryDocs";
 import { deleteText } from "./lib/shotText";
 import { dismissActive } from "./reminders";
+import { endOtherSessions } from "./recovery";
 
 async function mine(ctx: MutationCtx, id: Id<"screenshots">) {
   const userId = await requireUserId(ctx);
@@ -224,13 +225,16 @@ async function deleteAndContinue(ctx: MutationCtx, userId: Id<"users">, before: 
 }
 
 // "Delete everything": every screenshot, reminder, answer, to-do and album, the user's memory, their Siri key
-// and their other-device link.
+// and their other-device link. Every other device signed in to this library is signed out too, so a link that
+// leaked no longer reaches what the person adds next (docs/reviews/1100-review.md M1). This device stays signed in.
 // The first pass runs here, so a failure reaches the person; the rest follow by themselves.
 // The user row stays, so a paid plan is not lost.
 export const removeAll = mutation({
   args: {},
   handler: async (ctx) => {
-    await startDeleteEverything(ctx, await requireUserId(ctx));
+    const userId = await requireUserId(ctx);
+    await endOtherSessions(ctx, userId);
+    await startDeleteEverything(ctx, userId);
     return null;
   },
 });

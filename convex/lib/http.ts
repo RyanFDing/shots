@@ -4,7 +4,13 @@ export const text = (body: string, status = 200, headers: Record<string, string>
   new Response(body, { status, headers: { "Content-Type": "text/plain; charset=utf-8", ...headers } });
 
 // The caller's address as the first entry of x-forwarded-for, or "unknown" when there is none.
-export const clientIp = (req: Request) => (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+// It becomes part of a rateLimits key, so only something shaped like an IPv4 or IPv6 address is kept: at most 45
+// characters of hex digits, colons and dots. Anything else (a header of several KB, say) counts as "unknown".
+const IP_SHAPE = /^[0-9a-fA-F:.]+$/;
+export const clientIp = (req: Request) => {
+  const first = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+  return first.length <= 45 && IP_SHAPE.test(first) ? first : "unknown";
+};
 
 // A key as a Shortcut may send it: with spaces, a newline or quotes around it.
 export const cleanKey = (raw: string) => raw.replace(/[\s"'‘’“”]/g, "");

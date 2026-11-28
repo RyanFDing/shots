@@ -41,6 +41,8 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
   const { signIn } = useAuthActions();
   const offline = useOffline();
   const [failed, setFailed] = useState(false);
+  // The server refused a new account because too many were made this hour (convex/auth.ts SIGNUPS_BUSY).
+  const [busy, setBusy] = useState(false);
   const signingIn = useRef(false);
   // On the web the account is made only when someone chooses screenshots of their own (or opens a recovery link),
   // so a visitor who only looks around, or only tries the sample, never gets one. Until then the welcome screens
@@ -65,7 +67,13 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
     if (isLoading || isAuthenticated || offline || failed || deferred || started === null || signingIn.current) return;
     signingIn.current = true;
     signIn("anonymous")
-      .catch((e: unknown) => giveUp(e instanceof Error ? e.message : String(e)))
+      .catch((e: unknown) => {
+        // The server's sentence comes as ConvexError data; production hides plain error messages.
+        const data = (e as { data?: unknown } | null)?.data;
+        const message = typeof data === "string" ? data : e instanceof Error ? e.message : String(e);
+        setBusy(message.includes("Shots is busy"));
+        giveUp(message);
+      })
       .finally(() => {
         signingIn.current = false;
       });
@@ -93,10 +101,15 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
   if (failed)
     return (
       <MessageView
-        title="Can't reach Shots."
-        body={Platform.OS === "web" ? "Check your connection, then try again. Nothing you chose was sent." : "Check your connection, then try again."}
+        title={busy ? "Shots is busy right now." : "Can't reach Shots."}
+        body={
+          (busy ? "Try again in a few minutes." : "Check your connection, then try again.") + (Platform.OS === "web" ? " Nothing you chose was sent." : "")
+        }
         actionLabel="Try again"
-        onAction={() => setFailed(false)}
+        onAction={() => {
+          setBusy(false);
+          setFailed(false);
+        }}
         // The web can always fall back to the sample, which needs no server (docs/QA.md).
         secondaryLabel={Platform.OS === "web" ? "Look around with sample screenshots" : undefined}
         onSecondary={Platform.OS === "web" ? enterSampleMode : undefined}

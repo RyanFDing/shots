@@ -24,12 +24,13 @@ const line = (b: Brief) => `${shortLine(b)}${b.text ? ` Text: ${b.text}` : ""}`;
 // "(about: ...)" note the app adds to a follow-up.
 export const MAX_QUESTION = 1000;
 
-type AskResult = { questionId: Id<"questions">; answer: string; found: boolean; sources: Source[] };
+// questionId is null when the question was refused by a cap: a refused question is not saved, so asking in a
+// loop past the cap writes nothing (docs/reviews/1100-review.md M3). The app shows the refusal without a history row.
+type AskResult = { questionId: Id<"questions"> | null; answer: string; found: boolean; sources: Source[] };
 
 export async function answerQuestion(ctx: ActionCtx, userId: Id<"users">, q: string): Promise<AskResult> {
   if (!(await ctx.runMutation(internal.askData.allowQuestion, { userId }))) {
-    const questionId = await ctx.runMutation(internal.askData.save, { userId, question: q, answer: TOO_MANY_QUESTIONS, found: false, sourceScreenshotIds: [] });
-    return { questionId, answer: TOO_MANY_QUESTIONS, found: false, sources: [] };
+    return { questionId: null, answer: TOO_MANY_QUESTIONS, found: false, sources: [] };
   }
   const useMemory = memoryEnabled();
   let hits: MemoryHit[] = [];

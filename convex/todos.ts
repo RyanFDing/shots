@@ -1,4 +1,4 @@
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 import type { MutationCtx } from "./_generated/server";
@@ -43,12 +43,21 @@ export const list = query({
   },
 });
 
+// The most to-dos one person can add by hand, so one free account cannot write rows without limit.
+export const MAX_TODOS = 500;
+export const TOO_MANY_TODOS = `You have ${MAX_TODOS} to-dos, which is the most Shots keeps. Delete some to add more.`;
+
 export const add = mutation({
   args: { text: v.string(), screenshotId: v.optional(v.id("screenshots")) },
   handler: async (ctx, { text, screenshotId }) => {
     const userId = await requireUserId(ctx);
     const trimmed = text.trim();
     if (trimmed.length < 1 || trimmed.length > 200) throw new Error("A to-do needs 1 to 200 characters");
+    const have = await ctx.db
+      .query("todos")
+      .withIndex("by_user_createdAt", (q) => q.eq("userId", userId))
+      .take(MAX_TODOS + 1);
+    if (have.length >= MAX_TODOS) throw new ConvexError(TOO_MANY_TODOS);
     if (screenshotId) {
       const shot = await ctx.db.get(screenshotId);
       if (shot === null || shot.userId !== userId) throw new Error("Screenshot not found");

@@ -52,3 +52,7 @@ None.
 - `.env` holds only the public Convex URL, as the handoff says.
 - Image URLs (`ctx.storage.getUrl`) are bearer URLs that never expire, but they go only to their owner (and to the model provider for reading). Real-mode Share never includes them (`src/app/shot/[id].tsx:403` passes `uri` only for the sample), and deleting a screenshot deletes its file, so the URL stops working.
 - `public/sw.js` keeps only hashed static files. Shared images are deleted from the cache once they are read (`src/lib/shared-files.web.ts:20`). No screenshot or reading is cached in the browser.
+
+## Status (11:09 PST, main session)
+
+MAJOR 1–4 fixed with tests (convex/security.test.ts): Delete everything ends the other sessions; clientIp is bounded and a daily cron sweeps old rate-limit rows; refused questions aren't saved and to-dos stop at 500; sign-ups are capped at SHOTS_HOURLY_SIGNUPS (200 an hour). MINOR 6 and 9 fixed (79a970a). MINOR 5, 7, 8 left: a Content-Security-Policy and the shared rding.dev origin are for Ryan (logged in DECISIONS as M6); 7 needs no copy change; 8 is low risk behind the signature check.
