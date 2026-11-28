@@ -63,6 +63,12 @@ export function sampleAnswerText(row: SampleRow): string {
   return `${row.summary} It says: “${said}”`;
 }
 
+// Mom's pizza text is the scripted reply flow's own screenshot, not one of the 24 samples, so the search can't find it;
+// Today shows "Mom asked about pizza", so a question about it answers with that text and opens the draft (QA-3 #12).
+export function isMomPizzaQuestion(question: string): boolean {
+  return words(question).some((w) => w === "pizza" || w === "mom");
+}
+
 export const NOT_IN_SAMPLES = "That isn't in these sample screenshots. Try one of these:";
 
 // "What's due this week?" asks about many screenshots at once, so it isn't a search: it lists the sample's deadlines

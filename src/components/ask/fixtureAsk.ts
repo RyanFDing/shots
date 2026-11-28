@@ -3,7 +3,8 @@ import { DEMO_SHOTS, type DemoShot } from "@/lib/fixtures";
 import type { AskResult, Shots } from "./AnswerBlock";
 import { isSamBookQuestion } from "./focus";
 import { sampleNextAnswer } from "./sampleNext";
-import { dueThisWeek, NOT_IN_SAMPLES, sampleAnswerText, searchSamples } from "./sampleSearch";
+import { MOM_PIZZA_IMAGE } from "@/lib/act/scenarios/images";
+import { dueThisWeek, isMomPizzaQuestion, NOT_IN_SAMPLES, sampleAnswerText, searchSamples } from "./sampleSearch";
 import { answerFrom, suggestionsFrom, type SuggestionRow } from "./suggestions";
 
 // Sample-data side of the Ask chips: suggestions and answers drawn from the demo screenshots, never from Convex.
@@ -47,6 +48,16 @@ export function fixtureAnswer(question: string): { result: AskResult; shots: Sho
     return {
       result: { answer: due.answer, found: true, sources: shots.map((s) => ({ screenshotId: s.id as never, title: s.title, imageUrl: assetUri(s.image) })) },
       shots: Object.fromEntries(shots.map((s) => [s.id, detail(s)])) as unknown as Shots,
+    };
+  }
+  if (isMomPizzaQuestion(question)) {
+    return {
+      result: {
+        answer: "Mom asked which pizza you want tonight. A reply is drafted. Nothing is sent until you confirm.",
+        found: true,
+        sources: [{ screenshotId: "mom-pizza" as never, title: "Text from Mom", imageUrl: assetUri(MOM_PIZZA_IMAGE), href: "/act/mom-pizza" }],
+      },
+      shots: {} as Shots,
     };
   }
   const hit = answerFrom(question, rows);

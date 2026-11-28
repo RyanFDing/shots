@@ -25,7 +25,8 @@ const Decor = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
-export type AskSource = { screenshotId: Id<"screenshots">; title: string | null; imageUrl: string | null };
+// `href`: sample mode only, for a source that is a scripted flow rather than a screenshot page.
+export type AskSource = { screenshotId: Id<"screenshots">; title: string | null; imageUrl: string | null; href?: string };
 export type AskResult = { answer: string; found: boolean; sources: AskSource[] };
 export type ShotDetail = NonNullable<FunctionReturnType<typeof api.shots.detail>>;
 // `shots` lets a caller hand in already-loaded details; otherwise each block subscribes to its own.
@@ -48,7 +49,7 @@ const useGo = () => {
   // Sample answers name screenshots "08-wifi-chat"; the screenshot page knows them as "demo-08".
   return (path: string) => {
     const to = demo ? path.replace(/^\/shot\/(\d{2})-[a-z0-9-]+$/, "/shot/demo-$1") : path;
-    if (!demo || /^\/(shot\/demo-|room\/)/.test(to)) router.push(to as never);
+    if (!demo || /^\/(shot\/demo-|room\/|act\/mom-pizza$)/.test(to)) router.push(to as never);
   };
 };
 const ROOM_KEEPER: Record<string, KeeperId> = { deadlines: "tock", chats: "murmur", money: "penny", ideas: "mote" };
@@ -91,7 +92,7 @@ function SourceRow({ source, card, shots, answer }: { source: AskSource; card: b
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`Open ${source.title ?? "screenshot"}`}
-      onPress={() => go(`/shot/${source.screenshotId}`)}
+      onPress={() => go(source.href ?? `/shot/${source.screenshotId}`)}
       style={{ minHeight: 64, flexDirection: "row", alignItems: "center", gap: 12, padding: card ? 12 : 0, paddingVertical: card ? 12 : 10, borderRadius: radius.md, boxShadow: card ? shadow.low : undefined, backgroundColor: card ? p.white : "transparent" }}
     >
       <ShotSticker uri={source.imageUrl} title={source.title ?? "Screenshot"} size={card ? 56 : 40} />

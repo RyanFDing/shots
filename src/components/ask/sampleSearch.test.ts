@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import manifest from "../../../demo-screenshots/manifest.json";
 import { DEMO_STARTERS } from "./starters";
-import { searchSamples, sampleAnswerText, dueThisWeek } from "./sampleSearch";
+import { searchSamples, sampleAnswerText, dueThisWeek, isMomPizzaQuestion } from "./sampleSearch";
 import { suggestionsFrom } from "./suggestions";
 
 const rows = manifest.map((m) => ({ id: m.file.slice(4, -4), room: m.room, title: m.title, summary: m.summary, text: m.text, reason: m.reason }));
@@ -19,6 +19,10 @@ describe("sample-mode Ask", () => {
   });
   it("quotes a chat's own words, so the password is in the answer", () => {
     expect(sampleAnswerText(searchSamples("wifi password", rows)!)).toContain("maple-sun-84");
+  });
+  it("sends questions about Mom's pizza text to the drafted reply, and no starter or chip there", () => {
+    for (const q of ["pizza", "What did Mom ask?", "what pizza does mom want"]) expect(isMomPizzaQuestion(q), q).toBe(true);
+    for (const q of [...DEMO_STARTERS, ...chips, "What's the Wi-Fi password?", "momentum"]) expect(isMomPizzaQuestion(q), q).toBe(false);
   });
   it("says so when a question is not in the samples, rather than guessing", () => {
     expect(searchSamples("What is my passport number?", rows)).toBeNull();
