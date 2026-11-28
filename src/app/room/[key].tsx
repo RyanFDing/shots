@@ -84,10 +84,10 @@ function SingleRoom({ category }: { category: Category }) {
   const libraryEmpty = list !== undefined && list.every((r) => r.count === 0);
   const demoOn = useDemoFallback();
   const demoItems = demoRoom(category);
-  type Data = { items: { _id: string; title: string; date: string | null; imageUrl: string | null; takenAt: number; sub?: string | null }[] };
+  type Data = { items: { _id: string; title: string; date: string | null; dateWhat?: string | null; imageUrl: string | null; takenAt: number; sub?: string | null }[] };
   const demo = page.items !== undefined && page.items.length === 0 && libraryEmpty && demoOn && demoItems.length > 0;
   const data: Data | undefined = demo
-    ? { items: demoItems.map((r) => ({ _id: r.id, title: r.title, date: r.date, imageUrl: r.imageUrl, takenAt: r.takenAt, sub: r.sub })) }
+    ? { items: demoItems.map((r) => ({ _id: r.id, title: r.title, date: r.date, dateWhat: r.dates.find((d) => d.confident)?.what ?? null, imageUrl: r.imageUrl, takenAt: r.takenAt, sub: r.sub })) }
     : page.items
       ? { items: page.items }
       : undefined;
@@ -130,7 +130,7 @@ function SingleRoom({ category }: { category: Category }) {
           grouping={groupingFor(category)}
           now={demo ? previewToday("td-2", new Date().getTimezoneOffset()).now : undefined}
           header={wash}
-          items={items.map((i) => ({ id: i._id, title: i.title, imageUrl: i.imageUrl, takenAt: i.takenAt, date: i.date, sub: i.sub !== undefined ? i.sub : i.date ? dateLabel(i.date) : null }))}
+          items={items.map((i) => ({ id: i._id, title: i.title, imageUrl: i.imageUrl, takenAt: i.takenAt, date: i.date, dateWhat: i.dateWhat ?? null, sub: i.sub !== undefined ? i.sub : i.date ? dateLabel(i.date) : null }))}
         />
       </View>
     );

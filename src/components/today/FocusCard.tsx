@@ -3,7 +3,7 @@ import { fonts, KeeperFace, KeeperLine, radius, space, text, useKeeperColors, us
 import { useBigText } from "@/lib/bigText";
 import { PrimaryButton, TextButton } from "./Buttons";
 import { Thumb } from "./Thumb";
-import { actionsFor, clockLabel, dateLabel, headline, sourceLine, type Item } from "./model";
+import { actionsFor, clockLabel, dateLabel, headline, heroLine, sourceLine, type Item } from "./model";
 
 export function Headline({ item, now, tz }: { item: Item; now: number; tz: number }) {
   const p = usePalette();
@@ -59,7 +59,7 @@ export function FocusCard({
           ) : null}
           <Text style={[text.title, { color: p.ink }]}>{item.title}</Text>
           {item.date ? <Text style={[text.bodyBold, { color: c.deep }]}>{dateLabel(item.date.when)}</Text> : null}
-          {item.line ? <KeeperLine id={item.keeper}>{item.line}</KeeperLine> : null}
+          {heroLine(item) ? <KeeperLine id={item.keeper}>{heroLine(item)!}</KeeperLine> : null}
           <Text style={[text.caption, { color: p.ink2 }]}>{sourceLine(item)}</Text>
           {item.section === "justIn" ? (
             <Pressable accessibilityRole="button" onPress={onRemoveReading} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
@@ -69,8 +69,8 @@ export function FocusCard({
         </View>
       </Wash>
       <PrimaryButton keeper={item.keeper} label={a.primary} onPress={onPrimary} />
-      <TextButton label={a.secondary} onPress={onSecondary} />
       <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{a.note}</Text>
+      <TextButton label={a.secondary} onPress={onSecondary} />
     </View>
   );
 }

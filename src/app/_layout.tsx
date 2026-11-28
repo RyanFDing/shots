@@ -25,6 +25,9 @@ import { enterSampleMode } from "@/lib/sample-mode";
 
 // Web screens that work before someone has an account.
 const NO_ACCOUNT_PATHS = new Set(["/", "/welcome", "/bring", "/import", "/recover", "/settings", "/about", "/privacy"]);
+// Library screens: without an account they have nothing to show, so they send people to Welcome. Any other address
+// is left alone, so the not-found page can show.
+const LIBRARY_PATH = /^\/(today|rooms|ask|notes|you|keepers-card|upgrade|siri|room|shot|album|remind|act)(\/|$)/;
 
 // How long sign-in may take before the app stops waiting. A demo build then switches to sample data;
 // every other build shows a retry screen, and carries on by itself if sign-in finishes late.
@@ -82,7 +85,7 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
 
   // A deep link to a library screen (Today, a room, a screenshot) on a browser with no account yet has nothing to
   // show: send it to the welcome screen instead of an endless skeleton (docs/QA.md).
-  if (deferred && !offline && !NO_ACCOUNT_PATHS.has(pathname)) return <Redirect href="/welcome" />;
+  if (deferred && !offline && LIBRARY_PATH.test(pathname)) return <Redirect href="/welcome" />;
   // While the account is still being made, only the screens that work without one show (docs/REVIEW.md M1).
   if (signingInLate && !failed && !NO_ACCOUNT_PATHS.has(pathname)) return <LoadingView label="Getting things ready…" />;
   if (isAuthenticated || offline || deferred || (signingInLate && !failed)) return <>{children}</>;

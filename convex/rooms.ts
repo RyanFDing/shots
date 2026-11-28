@@ -55,6 +55,8 @@ export const all = query({
           _id: r._id,
           title: r.title ?? "",
           date: (r.dates ?? []).find((d) => d.confident)?.when ?? null,
+          // What that date is for ("bill due", "refund completed"), so a room can tell a deadline from a record.
+          dateWhat: (r.dates ?? []).find((d) => d.confident)?.what ?? null,
           imageUrl: await ctx.storage.getUrl(r.storageId),
           lineKey: r.reactionKey ?? null,
           takenAt: r.takenAt,

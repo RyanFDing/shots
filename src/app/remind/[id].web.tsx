@@ -7,6 +7,8 @@ import type { Id } from "../../../convex/_generated/dataModel";
 import { fixtureShot } from "@/components/remind/fixture";
 import { isConvexId } from "@/components/remind/ids";
 import { defaultReminder, demoNow, whenLabel } from "@/components/remind/plan";
+import { calendarCaption, calendarLabel } from "@/components/today/model";
+import { localDay } from "../../../convex/lib/time";
 import { PsstButton, radius, space, text, usePalette } from "@/design/psst";
 import { buildIcs, googleCalendarUrl, safeEventTitle } from "@/lib/calendar-links";
 import { downloadText } from "@/lib/download";
@@ -55,7 +57,16 @@ export default function RemindWeb() {
     setState("google");
   }
 
-  const when = plan ? `${plan.day.slice(0, 3)} ${plan.clock}` : "";
+  const money = shot?.category === "money";
+  const keeper = ({ deadlines: "tock", chats: "murmur", money: "penny", ideas: "mote" } as const)[(shot?.category ?? "") as "deadlines"];
+  const caption = plan
+    ? calendarCaption({
+        time: `${plan.day.slice(0, 3)} ${plan.clock}`,
+        sameDay: localDay(plan.dueAt, tz()) === plan.date.when.slice(0, 10),
+        closes: /clos/i.test(plan.date.what),
+        money,
+      })
+    : "";
   // The file or page only offers the event; nothing is saved until the person adds it there.
   const note =
     state === "sample"
@@ -95,9 +106,9 @@ export default function RemindWeb() {
         ) : null}
         {plan ? (
           <View style={{ gap: space.s }}>
-            <PsstButton kind="filled" label={`Add to Calendar\n${when}`} onPress={addToCalendar} />
+            <PsstButton kind="filled" label={calendarLabel(money)} keeper={keeper} onPress={addToCalendar} />
             <PsstButton kind="outline" label="Google Calendar" onPress={google} />
-            <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>Your calendar does the reminding.</Text>
+            <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{caption}</Text>
             {note ? (
               <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink, textAlign: "center" }]}>
                 {note}

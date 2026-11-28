@@ -1,15 +1,15 @@
 import { Text, View } from "react-native";
 import { KeeperFace, text, usePalette } from "@/design/psst";
-import { rowSubtitle, type Item } from "./model";
+import { calendarLabel, rowSubtitle, type Item } from "./model";
 import { Row } from "./Row";
 import { Thumb } from "./Thumb";
 
 const WEB = process.env.EXPO_OS === "web";
 
 // The one visible verb on a row: what the primary action does, in the same words as the hero button.
-const verb = (item: Item) => (item.actions.primary === "remind" ? (WEB ? "Add to Calendar" : "Remind me") : item.actions.primary === "see" ? "See it" : item.actions.primary === "done" ? "Done" : "Keep");
+const verb = (item: Item) => (item.actions.primary === "remind" ? (WEB ? (item.keeper === "penny" ? calendarLabel(true) : "Add to Calendar") : "Remind me") : item.actions.primary === "see" ? "See it" : item.actions.primary === "done" ? "Done" : "Keep");
 // The chip is a short word so the title keeps the row; the full verb stays as the accessibility label.
-const chipVerb = (item: Item) => (item.actions.primary === "remind" ? (WEB ? "Add" : "Remind") : verb(item));
+const chipVerb = (item: Item) => (item.actions.primary === "remind" ? (WEB ? "Add date" : "Remind") : verb(item));
 
 export function HandfulRows({
   rows,

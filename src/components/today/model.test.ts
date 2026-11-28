@@ -96,10 +96,10 @@ describe("screen", () => {
     expect(s.rows.map((r) => r.id)).toEqual(["a", "c"]);
     expect(captionFor(s)).toBe("1 done · 2 left");
   });
-  test("just in comes first and says so", () => {
+  test("just in comes first and the caption leaves \"Just in\" to the pill", () => {
     const s = buildScreen(today({ justIn: [card("flyer")], handful: [card("b")] }), new Set()).screen;
     if (s.kind !== "focus") throw new Error(s.kind);
-    expect(captionFor(s)).toBe("Just in · 2 for today");
+    expect(captionFor(s)).toBe("2 for today");
   });
   test("reading while a screenshot is pending and nothing is just in", () => {
     expect(buildScreen(today({ handful: [card("b")], reading: { read: 2, total: 3, pending: 1, failed: 0 } }), new Set()).screen.kind).toBe("reading");

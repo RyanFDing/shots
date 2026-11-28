@@ -32,4 +32,8 @@ describe("room groups", () => {
     const g = groupRoom("week", [{ takenAt: now - 86400000 }, { takenAt: now - 9 * 86400000 }], now);
     expect(g.map((x) => [x.label, x.items.length])).toEqual([["This week", 1], ["Earlier", 1]]);
   });
+  it("a receipt or refund dated today is a record, not due soon", () => {
+    const g = groupRoom("due", [{ id: "coffee", takenAt: now, date: day(0), dateWhat: "Bramble & Bean purchase" }, { id: "bill", takenAt: now, date: day(0), dateWhat: "Energy bill due" }], now);
+    expect(g.map((x) => [x.label, x.items.map((i) => i.id)])).toEqual([["Due soon", ["bill"]], ["Earlier", ["coffee"]]]);
+  });
 });

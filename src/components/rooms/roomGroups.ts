@@ -1,7 +1,11 @@
 import { daysFromToday, type Category } from "./format";
 
 export type RoomGrouping = "due" | "week";
-type Item = { takenAt: number; date?: string | null };
+type Item = { takenAt: number; date?: string | null; dateWhat?: string | null };
+
+// A date that records something already done (a purchase, a refund, a payment) is never "due", even today.
+const RECORD = /\b(purchase[d]?|paid|payment received|completed|refund(ed)?|receipt|bought|charged|ordered)\b/i;
+const isRecord = (i: Item) => !!i.dateWhat && RECORD.test(i.dateWhat) && !/\bdue\b/i.test(i.dateWhat);
 export type RoomGroup<T> = { key: string; label: string; items: T[] };
 
 // Deadlines and Money group by when they are due; Chats and Ideas by when they were taken. Unsorted and All keep the date lines.
@@ -30,7 +34,7 @@ export function groupRoom<T extends Item>(grouping: RoomGrouping, items: T[], no
     if (grouping === "week") buckets[now - i.takenAt < WEEK_MS ? 0 : 1].items.push(i);
     else {
       const d = days(i);
-      buckets[d === null ? 3 : d < 0 ? 2 : d <= SOON_DAYS ? 0 : 1].items.push(i);
+      buckets[d === null ? 3 : d < 0 || isRecord(i) ? 2 : d <= SOON_DAYS ? 0 : 1].items.push(i);
     }
   }
   if (grouping === "due") {

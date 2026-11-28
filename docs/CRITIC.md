@@ -64,3 +64,48 @@
 8. Money "Due soon" only for real future due dates (`roomGroups.ts`). Give the Money header a real keeper line. One clock for the hero and the rooms.
 9. Sample banner: on `fill` with `ink` caption 13/18 instead of an inverted slab that glares white in dark mode, and column-width on desktop (`SampleBanner.tsx`).
 10. About and Privacy: add a close control, drop the sparkle card and the duplicate credits, use `ink2` instead of `ink3`, and fold Privacy into Settings or give it content. Then recapture all 90 screens from HEAD.
+
+## Second pass (after fixes)
+
+2026-11-28, from the 80 recaptured PNGs (one build, fe76b2c) against D9 and PRO-BAR.
+
+**Overall: 6.5/10 (was 5.5).** The bugs that read as broken are mostly gone. The things holding it back now are wrong facts in the sample data, one action shown three different ways, and a Money room that still files a coffee receipt as "Due soon".
+
+**Evidence gaps.** The recapture dropped `today-full` and `room-unsorted`, so fix 2 and the Unsorted Move chip can't be seen. Import was captured with a non-iPhone user agent, so the phone capture shows the desktop line ("drop screenshots on this page") and never the picker hint (`bring.web.tsx:167-168`). Recapture those with an iPhone UA.
+
+### Scores (was → now)
+
+welcome 6 → **7.5** · welcome-sample-only 6.5 → **7.5** · today 5 → **6.5** · rooms 7 → **7.5** · room-deadlines 6.5 → **6.5** · room-chats 6.5 → **6** · room-money 5.5 → **5** · shot 5 → **6.5** · shot-bill 4.5 → **5.5** · act 6 → **6** · remind 3 → **6** · ask 6 → **7** · ask-answer 6.5 → **6.5** · ask-notfound 4 → **6.5** · settings 7 → **7** · about 5 → **6.5** · privacy 4 → **4.5** · import 5 → **6** · recover 5.5 → **7** · not-found (new) **3**
+
+### Did the ten fixes land?
+
+1. **Yes.** The dark-mode label is ink on amber, there's one `PsstButton`, 48px with no border.
+2. **Partly, unverified.** `Row.tsx` now has `minWidth: 140` and the chip is capped at 104, but no capture shows the rows. The chip now just says "Add" (`HandfulRows.tsx:12`), so add what?
+3. **Partly.** Paper footer, hairline and a 45vh image all landed, and the summary reads. "Filed in · Move" and the provenance are still below the fold on all 8 captures. The footer (two-line keeper line, button, caption) is about 150px, 18% of the phone screen.
+4. **Mostly.** There's a headline, a thumbnail and the buttons under them. The primary crams "Add to Calendar\nThu 9:00 AM" into a 48px button with no vertical padding. It's ink, while Today's button for the same action is amber, and the 64×88 thumbnail shows only a sliver.
+5. **Yes.** Everything is top-aligned. Privacy is top-aligned too, but it's still three lines over 650px of nothing.
+6. **Partly.** The gutter is fixed. The bordered "Back" pill (radius 22) is still there, not a chevron plus "Rooms". Dismiss is now × on Settings, Remind, Privacy and About, but Act still shows underlined "Close" (`act/[id].tsx:144`, `act/flight-status.tsx:25`) and Recover shows "Not now".
+7. **Yes.** One sample entry, an outlined "Use my own", and 400px widths that match.
+8. **Partly.** The clock now agrees (9:12 AM everywhere). Money still lists **Coffee receipt and Refund complete under "Due soon" in green, "Sun, Nov 15"**: dated today counts as soon. The header line is still "6 screenshots." and the headline still wraps to 3 lines.
+9. **Partly.** It's on `fill` with an ink 13/18 label, but still full-bleed across 1280px instead of the column width.
+10. **Partly.** About has the ×, the sparkle card is gone and the credits appear once. Privacy has no new content and wasn't folded into Settings. The centred "BUILT WITH Expo / Expo Router / React Native…" list reads as a hackathon slide.
+
+### New or newly visible problems
+
+- **The not-found page is unreachable.** `_layout.tsx:85` sends every path that isn't in `NO_ACCOUNT_PATHS` to `/welcome` for a visitor with no account. So `not-found-*.png` shows the Welcome page, with no hint that the link was bad.
+- **The sample weekdays are wrong.** Nov 21, 2026 is a Saturday. The app says "Sat, Nov 21" right beside images and summaries that say "Friday, Nov 21": Lantern Build (room-deadlines), Friday dinner (room-chats), and the Energy bill, whose summary reads "due Friday, November 21, 2026" above the fact row "Sat, Nov 21". A judge reading one card sees the app disagree with itself.
+- **One action, three renderings.** Today shows amber "Add to Calendar" with the reminder note two blocks below, under "Already signed up". Remind shows an ink button with a two-line label. Ask shows amber "Add to Calendar · Thu 9:00 AM" with a different caption.
+- On desktop Welcome, the column hairlines frame a phone-shaped box around a marketing page.
+
+### Next 8 fixes, ranked
+
+1. **Fix the sample weekdays.** In `demo-screenshots/manifest.json` (entries 06, 07, 15), change "Friday, November 21" and "Friday, Nov 21" to "Saturday" in both `summary` and `text`. Make the same edit in `demo-screenshots/src/06-hackathon-post.html`, `07-dinner-chat.html` and `15-utility-bill.html`, and check `32-trial-ending.html`. Regenerate the three PNGs. Add a test that parses every "Weekday, Mon D" in the manifest and checks it against `dates[].when`.
+2. **Don't call a receipt "due".** In `src/components/rooms/roomGroups.ts`, add `what` to `Item`. In the "due" grouping, send any item whose `what` doesn't match `/\b(due|clos|deadline|expir|ends?|renew)/i` to `Earlier` when `d <= 0` (and to `Later`, not "Due soon", otherwise). Use the same predicate for `upcoming` in `roomLine` (`rooms/format.ts:104`), so Money reads "6 screenshots. The next one is due Sat, Nov 21." The receipt, the refund and the lamp delivery leave "Due soon".
+3. **Make not-found reachable.** In `src/app/_layout.tsx:85`, redirect only known app routes: `const APP_ROUTE = /^\/(today|rooms|ask|room\/|shot\/|act\/|remind\/|keeper)/;` then `if (deferred && !offline && APP_ROUTE.test(pathname)) return <Redirect href="/welcome" />;`. Then recapture `not-found-*`.
+4. **Show the calendar action one way.** The button reads "Add to Calendar" with the keeper colour, and directly under it comes the caption "Reminder Thu 9:00 AM, the day before it closes. Your calendar does the reminding." In `remind/[id].web.tsx:98`, change `label={\`Add to Calendar\n${when}\`}` to `label="Add to Calendar" keeper={keeper}` and move `when` into the caption on line 100. In `ask/AnswerBlock.tsx`, drop "· {time}" from the label and use the same caption. In `today/FocusCard.tsx`, put the note directly under the primary button, above "Already signed up".
+5. **Fix the shot page order.** In `src/app/shot/[id].tsx`, move the keeper line out of the sticky footer to just above the fact rows, so the footer is the button plus its caption (about 90px). Put "Filed in {room} · Move" directly under the summary. For money, add `<PsstButton kind="text" label="Open the bill" …/>` under the primary (B1). Give the generic `lines.json:137` ("I keep prices and receipts…") a bill-specific line.
+6. **One back control and one close control.** Rewrite `src/components/BackButton.tsx` as a chevron plus the previous screen's name ("Rooms", or the room name) with no border, a 44px hit area and `body-strong`. Pull the 40px × circle out of `remind/[id].web.tsx:76` into a `CloseButton`, and use it in place of the text "Close" at `act/[id].tsx:144` and `act/flight-status.tsx:25`.
+7. **Clean up the Today hero.** `today/model.ts:176` should return just `count` ("3 for today"), because the pill already says "Just in · 9:12 AM". Rename the row chip in `HandfulRows.tsx:12` from "Add" to "Add date". The keeper line shouldn't repeat the headline. Cut "Pottery night closes Friday." and keep "I already started worrying for you."
+8. **Calm the Ask answer.** In `ask/AnswerBlock.tsx:137`, make "Wrong date?" `kind="text"`. Hide the source card's subtitle when it matches the answer sentence. Separately, remove `marginLeft: space.xs` from `SectionLabel` (`settings/rows.tsx:10`) so the Settings group labels line up with the cards.
+
+After that, recapture from one build with an iPhone UA, adding `today-full` and `room-unsorted` back.

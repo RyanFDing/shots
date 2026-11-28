@@ -169,12 +169,26 @@ export function buildScreen(
 
 // shown: how many things Today shows in all (the main card, drafts and rows; budget.ts), when known.
 export function captionFor(screen: Extract<Screen, { kind: "focus" }>, shown?: number): string {
-  const { focus, position } = screen;
+  const { position } = screen;
   const total = shown ?? screen.total;
   // "1 of 3" read as "item 1 of 3" (docs/PRO-BAR.md): say how many are for today, then how many are left.
   const count = position <= 1 ? `${total} for today` : `${position - 1} done · ${total - position + 1} left`;
-  return focus.section === "justIn" ? `Just in · ${count}` : count;
+  // The hero card's pill already says "Just in", so the caption does not repeat it.
+  return count;
 }
+
+// One calendar action everywhere (docs/CRITIC.md fix 4): the same button labels and the same caption under it.
+export const calendarLabel = (money: boolean) => (money ? "Add due date to Calendar" : "Add to Calendar");
+export const calendarCaption = (o: { time: string; sameDay: boolean; closes: boolean; money: boolean }) =>
+  `Reminder ${o.time}, ${o.sameDay ? "an hour before" : "the day before"}${o.closes ? " it closes" : ""}. ${o.money ? "Shots never pays or moves money." : "Your calendar does the reminding."}`;
+
+// The hero already shows the title and date, so a keeper line that starts by restating them loses that first sentence.
+export const heroLine = (item: Item): string | null => {
+  const line = item.line?.trim();
+  if (!line) return null;
+  const parts = line.split(/(?<=[.!?])\s+/);
+  return parts.length > 1 && parts[0]!.toLowerCase().includes(item.title.trim().toLowerCase()) ? parts.slice(1).join(" ") : line;
+};
 
 export function actionsFor(item: Item, now: number, tz: number) {
   const label = remindLabel(item, now, tz);
@@ -189,11 +203,11 @@ export function actionsFor(item: Item, now: number, tz: number) {
     // does (puts it in your calendar), the line under it says when. A bill is never "Pay".
     return web
       ? {
-          primary: item.keeper === "penny" ? "Add due date to Calendar" : "Add to Calendar",
+          primary: calendarLabel(item.keeper === "penny"),
           primaryKind: "remind" as const,
           secondary: item.keeper === "penny" ? "Open the bill" : doneLabel,
           secondaryKind: item.keeper === "penny" ? ("see" as const) : ("done" as const),
-          note: `Reminder ${label}, ${when}${closes}. ${item.keeper === "penny" ? "Shots never pays or moves money." : "Your calendar does the reminding."}`,
+          note: calendarCaption({ time: label, sameDay, closes: closes !== "", money: item.keeper === "penny" }),
         }
       : {
           primary: `Remind me ${label}`,

@@ -8,7 +8,7 @@ import { buildRows, type Row } from "./gridRows";
 import { radius, Skeleton, space, text, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
 import { groupRoom, type RoomGrouping } from "./roomGroups";
 
-export type GridItem = { id: string; title: string; imageUrl: string | null; takenAt: number; sub: string | null; date?: string | null };
+export type GridItem = { id: string; title: string; imageUrl: string | null; takenAt: number; sub: string | null; date?: string | null; dateWhat?: string | null };
 
 const GUTTER = space.l;
 const GAP = space.m;

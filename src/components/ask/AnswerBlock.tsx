@@ -14,6 +14,8 @@ import { isConvexId } from "@/components/remind/ids";
 import { defaultReminder, dueParts, nextConfidentDate, savedLabel, whenLabel } from "@/components/remind/plan";
 import { KEEPERS, KeeperFace, KeeperLine, PsstButton, ShotSticker, radius, shadow, text, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
+import { calendarCaption, calendarLabel } from "@/components/today/model";
+import { localDay } from "../../../convex/lib/time";
 import { askNext, reminderNote } from "./askNext";
 
 const Decor = ({ children }: { children: ReactNode }) => (
@@ -69,7 +71,7 @@ function useShot(id: Id<"screenshots"> | undefined, shots?: Shots) {
   return given ?? fetched;
 }
 
-function SourceRow({ source, card, shots }: { source: AskSource; card: boolean; shots?: Shots }) {
+function SourceRow({ source, card, shots, answer }: { source: AskSource; card: boolean; shots?: Shots; answer?: string }) {
   const p = usePalette();
   const go = useGo();
   const shot = useShot(source.screenshotId, shots);
@@ -77,7 +79,9 @@ function SourceRow({ source, card, shots }: { source: AskSource; card: boolean; 
   const date = shot ? nextConfidentDate(shot.dates, now, tz()) ?? shot.dates.find((d) => d.confident) ?? null : null;
   const room = shot?.category ?? null;
   const dot = room && ROOM_KEEPER[room] ? KEEPERS[ROOM_KEEPER[room]].main : p.hair2;
-  const subtitle = date ? `${date.what} ${whenLabel(date.when)}` : shot?.summary || null;
+  const rawSub = date ? `${date.what} ${whenLabel(date.when)}` : shot?.summary || null;
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const subtitle = rawSub && answer && norm(answer).includes(norm(rawSub)) ? null : rawSub;
   const saved = shot ? `saved ${savedLabel(shot.takenAt, now, tz())}` : null;
   return (
     <Pressable
@@ -123,18 +127,18 @@ function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; late
     <View style={{ gap: 14 }}>
       <Text selectable style={[text.body, { color: p.ink }]}>{result.answer}</Text>
       {result.sources.map((s) => (
-        <SourceRow key={s.screenshotId} source={s} card shots={shots} />
+        <SourceRow key={s.screenshotId} source={s} card shots={shots} answer={result.answer} />
       ))}
       {latest && source && reminder ? (
         <View style={{ gap: 8 }}>
           <PsstButton
             kind={isSet ? "outline" : "filled"}
             keeper={keeper ?? "tock"}
-            label={isSet ? `Reminder set for ${reminder.label}` : (process.env.EXPO_OS === "web" ? `Add to Calendar · ${reminder.label}` : `Remind me ${reminder.label}`)}
+            label={isSet ? `Reminder set for ${reminder.label}` : (process.env.EXPO_OS === "web" ? calendarLabel(shot?.category === "money") : `Remind me ${reminder.label}`)}
             onPress={() => router.push(`/remind/${source.screenshotId}` as never)}
           />
-          <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{process.env.EXPO_OS === "web" ? "Your calendar does the reminding." : reminderNote(reminder.date.what)}</Text>
-          <PsstButton kind="outline" label="Wrong date?" onPress={() => (demo ? setSampleNote(true) : go(`/shot/${source.screenshotId}`))} />
+          <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{process.env.EXPO_OS === "web" ? calendarCaption({ time: reminder.label, sameDay: localDay(reminder.dueAt, tz()) === reminder.date.when.slice(0, 10), closes: /clos/i.test(reminder.date.what), money: shot?.category === "money" }) : reminderNote(reminder.date.what)}</Text>
+          <PsstButton kind="text" label="Wrong date?" onPress={() => (demo ? setSampleNote(true) : go(`/shot/${source.screenshotId}`))} />
           {sampleNote ? (
             <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
               This is a sample screenshot, so its date can&apos;t be changed.
