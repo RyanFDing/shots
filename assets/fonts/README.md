@@ -1,6 +1,6 @@
 # Fonts
 
-`ShantellSans_500Medium-latin.ttf` is Shantell Sans Medium (SIL Open Font License 1.1, from `@expo-google-fonts/shantell-sans`) subset to Latin, Latin Extended, general punctuation, currency signs, arrows, math symbols and ✓ ✕ ✦, with every layout feature kept (the bounce comes from contextual alternates). It is the keepers' voice and shows on every first screen, so the subset saves about 80 KB gzipped on first load.
+`ShantellSans_500Medium-latin.ttf` (web only; the iPhone app ships the full font, see `src/design/psst/shantell.ts`) is Shantell Sans Medium (SIL Open Font License 1.1, from `@expo-google-fonts/shantell-sans`) subset to Latin, Latin Extended, general punctuation, currency signs, arrows, math symbols and ✓ ✕ ✦, with every layout feature kept (the bounce comes from contextual alternates). It is the keepers' voice and shows on every first screen, so the subset saves about 80 KB gzipped on first load.
 
 To rebuild it (needs `pip install fonttools`):
 

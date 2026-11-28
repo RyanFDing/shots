@@ -163,3 +163,7 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
   - Rooms and the screenshot page pick the same next date as Today; deadline labels with "paid / charged / completed by" aren't records.
   - Lows: "Just in" survives a tab switch; iPhone picks without a real date say "Brought in"; HEIC a browser can't open is named; an unfinished pick is mentioned.
   - Psychologist review of the new copy (`docs/PSYCH-REVIEW-REAL.md`) applied. L4, L5, L9 need a device or a product call (Needs Ryan).
+- 2026-11-28 07:57 PST (app session): security pass 2, a web smoke test, iPhone regressions.
+  - Security pass 2 (`docs/SECURITY.md`): one account over its question limit no longer uses up everyone's Ask budget (tested); titles capped before the money pattern; an open web tab still counts as active every 12 hours.
+  - `npm run smoke:web` (`scripts/smoke-web.cjs`): every main sample screen, no errors, key lines present, forbidden wording absent, every Ask suggestion answers. Passes on the current build.
+  - iPhone review of today's shared changes (`docs/REVIEW-NATIVE.md`): reading line restored, Back inset web-only, draft-row action sheet, demo pizza labelled as a sample, full Shantell Sans on iPhone. iOS bundle exports.
