@@ -88,7 +88,7 @@ Reviewed 2026-11-28: `git diff dad33fb HEAD -- convex` (commits 0eb65f4 through 
 - **`shots.remove` / `detail`** (`convex/shots.ts:108-111`, `:22-27`). `remove` goes through `mine()` (throws unless `row.userId` matches). Then the `removedAssets`, to-do and question cleanup is scoped to `row.userId` or that screenshot's id. `detail` returns null for someone else's row. `takenAtUnknown` is only that row's own boolean. Making `remove` reachable from the web adds no new path. `removedAssets` growth is the caller's own (L6).
 - **Retention after the lifecycle change** (`convex/retention.ts:30-44`, `:76-90`, `:94`). Active users are still spared. `lastTouched` takes the latest of `lastOpenedAt`, account creation, the newest screenshot, question and auth session. The web now calls `appOpened` at least once per page load (and after 30 min hidden, or 12 h), far more often than the 30-day window needs (see P2-L3 for the one gap). Only anonymous, unpaid accounts with no email or phone are touched. `startErase` checks again inside its own transaction. `deleteSome` removes only rows created before `before`, and `eraseAccount` stops if `lastOpenedAt > before`, so a person who comes back mid-delete keeps their account and new library. `users.me` exposes `libraryClearedAt` only to its owner.
 
-### Pass 2 status (07:55 PST)
+### Pass 2 status (07:42 PST)
 
 - Medium fixed: `allowQuestion` counts only when both limits allow (`peekRateLimit`), tested in `convex/ask-cap.test.ts`.
 - Lows fixed: titles are capped at 200 characters before the money pattern; a visible web tab calls `appOpened` every 12 hours.
