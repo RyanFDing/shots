@@ -192,7 +192,7 @@ export const heroLine = (item: Item): string | null => {
 
 export function actionsFor(item: Item, now: number, tz: number) {
   const label = remindLabel(item, now, tz);
-  const doneLabel = item.keeper === "penny" ? "Already paid" : noun(item.title, item.date?.what) === "sign-up" ? "Already signed up" : "Already done";
+  const doneLabel = item.keeper === "penny" ? "I already paid" : noun(item.title, item.date?.what) === "sign-up" ? "I already signed up" : "Already done";
   const sameDay = item.date ? localDay(computeDueAt(item.date.when, now, tz), tz) === item.date.when.slice(0, 10) : false;
   const when = sameDay ? "an hour before" : "the day before";
   const closes = item.section === "justIn" && noun(item.title, item.date?.what) === "sign-up" ? " it closes" : "";

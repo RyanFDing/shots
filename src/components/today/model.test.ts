@@ -69,7 +69,7 @@ describe("actions", () => {
   test("money never pays", () => {
     const a = actionsFor(item({ keeper: "penny", title: "Rent due Dec 1", date: { when: "2026-12-01", what: "rent", confident: true } }), NOW, TZ);
     expect(a.primary).toBe("Remind me Nov 30, 9:00 AM");
-    expect(a.secondary).toBe("Already paid");
+    expect(a.secondary).toBe("I already paid");
     expect(a.note).toContain("never pays or moves money");
   });
   test("no date keeps and can wait", () => {
