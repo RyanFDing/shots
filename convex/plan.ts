@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { internalMutation, internalQuery, query } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
+import { whopApiBase } from "./whop";
 
 export const myPlan = query({
   args: {},
@@ -11,6 +12,14 @@ export const myPlan = query({
     const user = await ctx.db.get(userId);
     return user === null ? null : (user.plan ?? "free");
   },
+});
+
+// Whether this deployment can sell the upgrade. Without every Whop setting, checkout is off and the app shows no
+// upgrade screen.
+export const upgradeAvailable = query({
+  args: {},
+  handler: async () =>
+    Boolean(process.env.WHOP_API_KEY && process.env.WHOP_ACCOUNT_ID && process.env.WHOP_WEBHOOK_SECRET && whopApiBase()),
 });
 
 export const currentUser = internalQuery({

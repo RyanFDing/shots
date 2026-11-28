@@ -219,7 +219,8 @@ async function deleteAndContinue(ctx: MutationCtx, userId: Id<"users">, before: 
   if (!done) await ctx.scheduler.runAfter(0, internal.shots.removeAllRest, { userId, before });
 }
 
-// "Delete everything": every screenshot, reminder, answer, to-do and album, and the user's memory.
+// "Delete everything": every screenshot, reminder, answer, to-do and album, the user's memory, their Siri key
+// and their other-device link.
 // The first pass runs here, so a failure reaches the person; the rest follow by themselves.
 // The user row stays, so a paid plan is not lost.
 export const removeAll = mutation({
@@ -227,6 +228,11 @@ export const removeAll = mutation({
   handler: async (ctx) => {
     const userId = await requireUserId(ctx);
     await ctx.scheduler.runAfter(0, internal.memory.forgetAll, { userId });
+    // The Siri / upload key and the other-device link would otherwise still reach the emptied account.
+    for (const table of ["siriKeys", "recoveryCodes"] as const) {
+      const rows = await ctx.db.query(table).withIndex("by_user", (q) => q.eq("userId", userId)).collect();
+      for (const row of rows) await ctx.db.delete(row._id);
+    }
     // A row's creation time carries fractions of a millisecond and Date.now() does not, so a row created
     // just before this call can read as slightly later than "now". The extra millisecond covers that.
     await deleteAndContinue(ctx, userId, Date.now() + 1);

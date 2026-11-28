@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import { internalAction } from "./_generated/server";
 import { addMemory, removeDocuments, removeNamespace } from "./lib/memoryClient";
+import { memoryEnabled } from "./lib/memoryConfig";
 
 // A failed delete is tried again after each of these waits, then given up on and logged.
 // Deleting is a promise to the user, so one bad network moment must not leave their text in memory.
@@ -10,10 +11,13 @@ export const FORGET_RETRY_MS = [60_000, 10 * 60_000, 60 * 60_000, 6 * 60 * 60_00
 const failed = (what: string, e: unknown, attempt: number) =>
   console.error(`Supermemory ${what} failed (attempt ${attempt + 1} of ${FORGET_RETRY_MS.length + 1})`, e instanceof Error ? e.message : String(e));
 
+// Without SUPERMEMORY_API_KEY each of these does nothing (lib/memoryConfig.ts).
+
 // Removes documents from the user's namespace (the bare Convex user id): a screenshot's reading, or chat turns. Never throws.
 export const forgetDocs = internalAction({
   args: { userId: v.id("users"), docIds: v.array(v.string()), attempt: v.optional(v.number()) },
   handler: async (ctx, { userId, docIds, attempt = 0 }) => {
+    if (!memoryEnabled()) return;
     try {
       await removeDocuments(userId, docIds);
     } catch (e) {
@@ -32,6 +36,7 @@ export const forgetDocs = internalAction({
 export const forgetAll = internalAction({
   args: { userId: v.id("users") },
   handler: async (_ctx, { userId }) => {
+    if (!memoryEnabled()) return;
     try {
       await removeNamespace(userId);
     } catch (e) {
@@ -53,6 +58,7 @@ export const store = internalAction({
     dates: v.array(v.object({ when: v.string(), what: v.string(), confident: v.boolean() })),
   },
   handler: async (ctx, args) => {
+    if (!memoryEnabled()) return;
     try {
       const dates = args.dates.map((d) => `${d.what}: ${d.when}${d.confident ? "" : " (not certain)"}`);
       await addMemory(args.userId, {

@@ -8,7 +8,7 @@ const PRICE_USD = 9;
 // WHOP_ENVIRONMENT must say which Whop this deployment talks to: "production" (real money) or "sandbox" (test cards).
 // Unset or anything else means payments are off. It used to mean sandbox, so a production deployment that
 // forgot the variable would have sold upgrades for test cards.
-function whopApiBase() {
+export function whopApiBase() {
   const env = process.env.WHOP_ENVIRONMENT;
   if (env === "production") return "https://api.whop.com/api/v1";
   if (env === "sandbox") return "https://sandbox-api.whop.com/api/v1";

@@ -22,6 +22,8 @@ const get = (t: ReturnType<typeof convexTest>, q: string, key: string) =>
   t.fetch("/siri/ask", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ key, q }).toString() });
 
 beforeEach(() => {
+  // These tests are about Shots with Supermemory set up. ask-search.test.ts covers it without.
+  vi.stubEnv("SUPERMEMORY_API_KEY", "test-key");
   model.mockReset();
   search.mockReset();
   search.mockResolvedValue([]);

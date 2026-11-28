@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
 import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
+import type { MemoryHit } from "./lib/memoryClient";
 import { readText } from "./lib/shotText";
 
 export type Source = { screenshotId: Doc<"screenshots">["_id"]; title: string | null; imageUrl: string | null };
@@ -47,6 +48,39 @@ export const context = internalQuery({
     }
     const user = await ctx.db.get(userId);
     return { recent, library, liveHitIds, timeZone: user?.timeZone ?? null };
+  },
+});
+
+// Convex's search allows at most this many terms in a query; the rest of a long question is left out.
+const SEARCH_TERMS = 16;
+const SEARCH_HITS = 8;
+
+// Ask's search when Supermemory is not set up: the person's screenshots whose text or summary match the question,
+// best first, shaped like memory search results so answerQuestion treats both the same.
+export const search = internalQuery({
+  args: { userId: v.id("users"), query: v.string() },
+  handler: async (ctx, { userId, query }): Promise<MemoryHit[]> => {
+    const terms = query.split(/\s+/).filter(Boolean).slice(0, SEARCH_TERMS).join(" ");
+    if (terms === "") return [];
+    const byText = await ctx.db
+      .query("screenshotTexts")
+      .withSearchIndex("search_text", (q) => q.search("text", terms).eq("userId", userId))
+      .take(SEARCH_HITS);
+    const bySummary = await ctx.db
+      .query("screenshots")
+      .withSearchIndex("search_summary", (q) => q.search("summary", terms).eq("userId", userId))
+      .take(SEARCH_HITS);
+    const hits: MemoryHit[] = [];
+    const seen = new Set<string>();
+    for (const id of [...byText.map((r) => r.screenshotId), ...bySummary.map((r) => r._id)]) {
+      if (seen.has(id) || hits.length >= SEARCH_HITS) continue;
+      seen.add(id);
+      const row = await ctx.db.get(id);
+      if (row === null || row.userId !== userId || row.status !== "ready" || row.hidden === true) continue;
+      const b = await brief(ctx, row);
+      hits.push({ text: `${b.title}. ${b.summary}${b.dates.length ? ` Dates: ${b.dates.join("; ")}.` : ""} Text: ${b.text}`, screenshotId: id, kind: "screenshot" });
+    }
+    return hits;
   },
 });
 

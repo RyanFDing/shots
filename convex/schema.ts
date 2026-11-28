@@ -39,6 +39,8 @@ export default defineSchema({
     // Imports counted against the free plan's daily allowance: when the current day's count began, and the count.
     importWindowStart: v.optional(v.number()),
     importCount: v.optional(v.number()),
+    // When the person's first screenshot was accepted. The first 24 hours from here have the larger allowance.
+    firstImportAt: v.optional(v.number()),
   })
     .index("email", ["email"])
     .index("phone", ["phone"]),
@@ -88,7 +90,9 @@ export default defineSchema({
     .index("by_user_deviceAssetId", ["userId", "deviceAssetId"])
     .index("by_user_importance", ["userId", "importance"])
     .index("by_user_takenAt", ["userId", "takenAt"])
-    .index("by_storageId", ["storageId"]),
+    .index("by_storageId", ["storageId"])
+    // Ask's own search, used when Supermemory is not set up.
+    .searchIndex("search_summary", { searchField: "summary", filterFields: ["userId"] }),
 
   // Everything readable in a screenshot, one row per screenshot. Kept apart from screenshots so that listing
   // screenshots does not read their full text. See lib/shotText.ts.
@@ -96,7 +100,9 @@ export default defineSchema({
     screenshotId: v.id("screenshots"),
     userId: v.id("users"),
     text: v.string(),
-  }).index("by_screenshot", ["screenshotId"]),
+  })
+    .index("by_screenshot", ["screenshotId"])
+    .searchIndex("search_text", { searchField: "text", filterFields: ["userId"] }),
 
   // Screenshots the person removed from Shots. The photo is still on the phone, so without this row
   // the next sync would see it as new and import it again. "Delete everything" clears these too.
@@ -160,6 +166,30 @@ export default defineSchema({
   })
     .index("by_keyHash", ["keyHash"])
     .index("by_user", ["userId"]),
+
+  // A one-time code that signs another device in as the same person. Only its SHA-256 hash is kept, at most one per person.
+  recoveryCodes: defineTable({
+    codeHash: v.string(),
+    userId: v.id("users"),
+    createdAt: v.number(),
+  })
+    .index("by_codeHash", ["codeHash"])
+    .index("by_user", ["userId"]),
+
+  // Fixed-window counters for public endpoints, one row per key (such as "upload:ip:1.2.3.4"). See rateLimit.ts.
+  rateLimits: defineTable({
+    key: v.string(),
+    windowStart: v.number(),
+    count: v.number(),
+  }).index("by_key", ["key"]),
+
+  // Screenshot reads started on the whole deployment per UTC day ("2026-11-28"), for the global daily cap.
+  // resumeScheduled is set once the queue has booked its restart after midnight, so it is booked only once.
+  dailyReads: defineTable({
+    day: v.string(),
+    count: v.number(),
+    resumeScheduled: v.optional(v.boolean()),
+  }).index("by_day", ["day"]),
 
   albums: defineTable({
     userId: v.id("users"),

@@ -12,7 +12,10 @@ vi.mock("./lib/memoryClient", () => ({
 }));
 
 const modules = import.meta.glob("./**/*.ts");
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
 
 const reply = {
   title: "Bill",
@@ -26,6 +29,7 @@ const reply = {
 };
 
 test("a read screenshot is stored in memory under the user id and flagged", async () => {
+  vi.stubEnv("SUPERMEMORY_API_KEY", "test-key");
   add.mockReset().mockResolvedValue(undefined);
   vi.stubGlobal(
     "fetch",

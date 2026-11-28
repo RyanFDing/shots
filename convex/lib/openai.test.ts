@@ -3,6 +3,7 @@ import { OPENAI_TIMEOUT_MS, isRateLimit, respond } from "./openai";
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
@@ -33,6 +34,27 @@ describe("respond", () => {
     const pending = expect(call()).rejects.toThrow("OpenAI timed out after 60s");
     await vi.advanceTimersByTimeAsync(OPENAI_TIMEOUT_MS + 1);
     await pending;
+  });
+});
+
+describe("OPENAI_BASE_URL", () => {
+  const urlCalled = async () => {
+    const fetchMock = vi.fn(async (_url: string, _init: RequestInit) => new Response(JSON.stringify({ output_text: "{}" })));
+    vi.stubGlobal("fetch", fetchMock);
+    await call();
+    return fetchMock.mock.calls[0][0];
+  };
+
+  test("unset, requests go to OpenAI", async () => {
+    vi.stubEnv("OPENAI_BASE_URL", undefined);
+    expect(await urlCalled()).toBe("https://api.openai.com/v1/responses");
+  });
+
+  test("set, requests go to that endpoint, with or without a trailing slash", async () => {
+    vi.stubEnv("OPENAI_BASE_URL", "https://models.example.com/openai/v1/");
+    expect(await urlCalled()).toBe("https://models.example.com/openai/v1/responses");
+    vi.stubEnv("OPENAI_BASE_URL", "https://models.example.com/v1");
+    expect(await urlCalled()).toBe("https://models.example.com/v1/responses");
   });
 });
 

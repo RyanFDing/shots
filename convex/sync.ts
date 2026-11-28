@@ -1,15 +1,26 @@
 import { query } from "./_generated/server";
-import { FREE_IMPORT_LIMIT, importsUnlimited } from "./lib/importPlan";
+import { FREE_IMPORT_LIMIT, globalDailyCap, importAllowance, importsUnlimited } from "./lib/importPlan";
 import { requireUserId } from "./lib/auth";
 import { getPlan } from "./lib/plan";
+import { readsToday } from "./extract";
 
-// How many of the newest library screenshots this user may import. null means no cap.
+// limit: how many of the newest library screenshots the app offers this user. null means no cap.
+// remaining: how many more the server accepts now (null: unlimited). resetsAt: when the current allowance
+// window ends and more can come in (null: unlimited, or no window running). globalPaused: the deployment has
+// read its daily total, so new screenshots wait, still uploaded, until after the next UTC midnight.
+// shortcut: Date.now() in a query is fixed when the query runs, so an open screen does not tick over at resetsAt
+// by itself; the app should re-run the query (or compare resetsAt to its own clock) if that matters.
 export const importInfo = query({
   args: {},
   handler: async (ctx) => {
     const userId = await requireUserId(ctx);
     const plan = await getPlan(ctx, userId);
-    return { plan, limit: importsUnlimited(plan) ? null : FREE_IMPORT_LIMIT };
+    const now = Date.now();
+    const unlimited = importsUnlimited(plan);
+    const user = await ctx.db.get(userId);
+    const allowance = unlimited ? { remaining: null, resetsAt: null } : importAllowance(user ?? {}, now);
+    const globalPaused = (await readsToday(ctx, now)) >= globalDailyCap();
+    return { plan, limit: unlimited ? null : FREE_IMPORT_LIMIT, ...allowance, globalPaused };
   },
 });
 

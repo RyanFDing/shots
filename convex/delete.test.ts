@@ -22,6 +22,8 @@ const TZ = 480;
 const tomorrow = () => new Date(Date.now() - TZ * 60000 + 86400000).toISOString().slice(0, 10);
 
 beforeEach(() => {
+  // These tests are about Shots with Supermemory set up. ask-search.test.ts covers it without.
+  vi.stubEnv("SUPERMEMORY_API_KEY", "test-key");
   vi.useFakeTimers();
   addMemory.mockReset().mockResolvedValue(undefined);
   removeDocuments.mockReset().mockResolvedValue(undefined);

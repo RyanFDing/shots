@@ -48,9 +48,9 @@ afterEach(() => {
 describe("developer switch", () => {
   test("DEV_UNLIMITED_IMPORT=1 lifts the import limit for every user", async () => {
     const { me } = await setup("free");
-    expect(await me.query(api.sync.importInfo, {})).toEqual({ plan: "free", limit: 50 });
+    expect(await me.query(api.sync.importInfo, {})).toMatchObject({ plan: "free", limit: 50 });
     process.env.DEV_UNLIMITED_IMPORT = "1";
-    expect(await me.query(api.sync.importInfo, {})).toEqual({ plan: "free", limit: null });
+    expect(await me.query(api.sync.importInfo, {})).toMatchObject({ plan: "free", limit: null, remaining: null });
     process.env.DEV_UNLIMITED_IMPORT = "0";
     expect((await me.query(api.sync.importInfo, {})).limit).toBe(50);
   });

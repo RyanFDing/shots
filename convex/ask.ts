@@ -8,6 +8,7 @@ import { askModel } from "./lib/llm";
 import { suggestionsFrom } from "./lib/suggestions";
 import { addMemory, searchMemory, type MemoryHit } from "./lib/memoryClient";
 import { chatDocId } from "./lib/memoryDocs";
+import { memoryEnabled } from "./lib/memoryConfig";
 import { todayPhrase } from "./lib/time";
 
 export type { Source };
@@ -26,11 +27,13 @@ export const MAX_QUESTION = 1000;
 type AskResult = { questionId: Id<"questions">; answer: string; found: boolean; sources: Source[] };
 
 export async function answerQuestion(ctx: ActionCtx, userId: Id<"users">, q: string): Promise<AskResult> {
+  const useMemory = memoryEnabled();
   let hits: MemoryHit[] = [];
   try {
-    hits = await searchMemory(userId, q);
+    // Without Supermemory, Convex's own full-text search over the stored readings stands in for it.
+    hits = useMemory ? await searchMemory(userId, q) : await ctx.runQuery(internal.askData.search, { userId, query: q });
   } catch (e) {
-    console.error("Supermemory search failed", e instanceof Error ? e.message : String(e));
+    console.error(useMemory ? "Supermemory search failed" : "Search failed", e instanceof Error ? e.message : String(e));
   }
   const data = await ctx.runQuery(internal.askData.context, {
     userId,
@@ -80,9 +83,11 @@ export async function answerQuestion(ctx: ActionCtx, userId: Id<"users">, q: str
       content: `${role === "user" ? "User asked" : "Assistant answered"}: ${content}`,
       metadata: { kind: "chat", role, questionId },
     });
-  const added = await Promise.allSettled([turn("user", q), turn("assistant", answer)]);
-  for (const r of added)
-    if (r.status === "rejected") console.error("Supermemory add failed", String(r.reason));
+  if (useMemory) {
+    const added = await Promise.allSettled([turn("user", q), turn("assistant", answer)]);
+    for (const r of added)
+      if (r.status === "rejected") console.error("Supermemory add failed", String(r.reason));
+  }
 
   return { questionId, answer, found, sources };
 }

@@ -83,9 +83,9 @@ describe("import cap", () => {
   test("free users are capped and a paid webhook lifts the cap", async () => {
     const { t, userId } = await setup();
     const me = t.withIdentity({ subject: `${userId}|s` });
-    expect(await me.query(api.sync.importInfo, {})).toEqual({ plan: "free", limit: FREE_IMPORT_LIMIT });
+    expect(await me.query(api.sync.importInfo, {})).toMatchObject({ plan: "free", limit: FREE_IMPORT_LIMIT });
     await deliver(t, userId);
-    expect(await me.query(api.sync.importInfo, {})).toEqual({ plan: "paid", limit: null });
+    expect(await me.query(api.sync.importInfo, {})).toMatchObject({ plan: "paid", limit: null, remaining: null, resetsAt: null });
   });
 });
 
@@ -208,5 +208,22 @@ describe("which Whop a deployment talks to", () => {
     const production = await checkout("production");
     await production.run;
     expect(production.fetchMock.mock.calls[0][0]).toBe("https://api.whop.com/api/v1/checkout_configurations");
+  });
+});
+
+describe("upgradeAvailable", () => {
+  test("is false unless every Whop setting is there, and true when they are", async () => {
+    const t = convexTest(schema, modules);
+    vi.stubEnv("WHOP_API_KEY", "");
+    vi.stubEnv("WHOP_ACCOUNT_ID", "");
+    vi.stubEnv("WHOP_ENVIRONMENT", "");
+    expect(await t.query(api.plan.upgradeAvailable, {})).toBe(false);
+    vi.stubEnv("WHOP_API_KEY", "k");
+    vi.stubEnv("WHOP_ACCOUNT_ID", "a");
+    expect(await t.query(api.plan.upgradeAvailable, {})).toBe(false);
+    vi.stubEnv("WHOP_ENVIRONMENT", "sandbox");
+    expect(await t.query(api.plan.upgradeAvailable, {})).toBe(true);
+    vi.stubEnv("WHOP_WEBHOOK_SECRET", "");
+    expect(await t.query(api.plan.upgradeAvailable, {})).toBe(false);
   });
 });

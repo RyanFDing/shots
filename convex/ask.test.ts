@@ -49,6 +49,8 @@ async function setup() {
 }
 
 beforeEach(() => {
+  // These tests are about Shots with Supermemory set up. ask-search.test.ts covers it without.
+  vi.stubEnv("SUPERMEMORY_API_KEY", "test-key");
   calls.length = 0;
   add.mockReset().mockResolvedValue(undefined);
   search.mockReset().mockResolvedValue([]);

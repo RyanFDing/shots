@@ -150,15 +150,19 @@ describe("the phone's time zone", () => {
 describe("the free plan's daily allowance", () => {
   test("counts imports, stops at the allowance, and starts again a day later", () => {
     const start = 1_000_000;
-    let counter: { importWindowStart?: number; importCount?: number } = {};
+    let counter: { importWindowStart?: number; importCount?: number; firstImportAt?: number } = {};
     for (let i = 0; i < FREE_DAILY_IMPORTS; i++) {
-      const { allowed, ...next } = countImport(counter, start + i);
-      expect(allowed).toBe(true);
-      counter = next;
+      const next = countImport(counter, start + i);
+      expect(next.allowed).toBe(true);
+      counter = next.counter;
     }
-    expect(counter).toEqual({ importWindowStart: start, importCount: FREE_DAILY_IMPORTS });
+    expect(counter).toEqual({ importWindowStart: start, importCount: FREE_DAILY_IMPORTS, firstImportAt: start });
     expect(countImport(counter, start + 23 * 3600 * 1000).allowed).toBe(false);
-    expect(countImport(counter, start + 24 * 3600 * 1000)).toEqual({ allowed: true, importWindowStart: start + 24 * 3600 * 1000, importCount: 1 });
+    expect(countImport(counter, start + 24 * 3600 * 1000)).toEqual({
+      allowed: true,
+      resetsAt: start + 48 * 3600 * 1000,
+      counter: { importWindowStart: start + 24 * 3600 * 1000, importCount: 1, firstImportAt: start },
+    });
   });
 
   test("a free user over the allowance imports nothing and the upload is discarded; a paid user is not limited", async () => {

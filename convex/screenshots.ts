@@ -52,47 +52,65 @@ export const unknownDeviceAssetIds = query({
   },
 });
 
+export type AddResult =
+  | { kind: "added"; id: Id<"screenshots"> }
+  | { kind: "exists"; id: Id<"screenshots"> }
+  | { kind: "removed" }
+  | { kind: "capped"; resetsAt: number };
+
+// The one way a screenshot comes into Shots, from the app or from /upload: skips one already here or removed by
+// the person, counts it against their allowance, and queues it to be read. Every refusal deletes the upload.
+export async function addScreenshot(
+  ctx: MutationCtx,
+  userId: Id<"users">,
+  { deviceAssetId, storageId, takenAt }: { deviceAssetId: string; storageId: Id<"_storage">; takenAt: number },
+): Promise<AddResult> {
+  const existing = await ctx.db
+    .query("screenshots")
+    .withIndex("by_user_deviceAssetId", (q) =>
+      q.eq("userId", userId).eq("deviceAssetId", deviceAssetId),
+    )
+    .first();
+  if (existing !== null) {
+    if (existing.storageId !== storageId) await discardUpload(ctx, storageId);
+    return { kind: "exists", id: existing._id };
+  }
+  // Removed by the person: drop the upload and create nothing.
+  if (await wasRemoved(ctx, userId, deviceAssetId)) {
+    await discardUpload(ctx, storageId);
+    return { kind: "removed" };
+  }
+  // Over the free allowance (see lib/importPlan.ts): nothing is imported.
+  const user = await ctx.db.get(userId);
+  if (!importsUnlimited(user?.plan === "paid" ? "paid" : "free")) {
+    const { allowed, resetsAt, counter } = countImport(user ?? {}, Date.now());
+    await ctx.db.patch(userId, counter);
+    if (!allowed) {
+      await discardUpload(ctx, storageId);
+      return { kind: "capped", resetsAt };
+    }
+  }
+  const id = await ctx.db.insert("screenshots", {
+    userId,
+    deviceAssetId,
+    storageId,
+    takenAt,
+    status: "uploaded",
+  });
+  await ctx.scheduler.runAfter(0, internal.extract.kick, {});
+  return { kind: "added", id };
+}
+
+// Returns the screenshot's id, or null when it was not imported (removed by the person, or over the allowance).
 export const create = mutation({
   args: {
     deviceAssetId: v.string(),
     storageId: v.id("_storage"),
     takenAt: v.number(),
   },
-  handler: async (ctx, { deviceAssetId, storageId, takenAt }) => {
+  handler: async (ctx, args) => {
     const userId = await requireUserId(ctx);
-    const existing = await ctx.db
-      .query("screenshots")
-      .withIndex("by_user_deviceAssetId", (q) =>
-        q.eq("userId", userId).eq("deviceAssetId", deviceAssetId),
-      )
-      .first();
-    if (existing !== null) {
-      if (existing.storageId !== storageId) await discardUpload(ctx, storageId);
-      return existing._id;
-    }
-    // Removed by the person: drop the upload and create nothing. null tells the caller it was not imported.
-    if (await wasRemoved(ctx, userId, deviceAssetId)) {
-      await discardUpload(ctx, storageId);
-      return null;
-    }
-    // Over today's free allowance: same answer as above, nothing is imported.
-    const user = await ctx.db.get(userId);
-    if (!importsUnlimited(user?.plan === "paid" ? "paid" : "free")) {
-      const { allowed, ...counter } = countImport(user ?? {}, Date.now());
-      await ctx.db.patch(userId, counter);
-      if (!allowed) {
-        await discardUpload(ctx, storageId);
-        return null;
-      }
-    }
-    const id = await ctx.db.insert("screenshots", {
-      userId,
-      deviceAssetId,
-      storageId,
-      takenAt,
-      status: "uploaded",
-    });
-    await ctx.scheduler.runAfter(0, internal.extract.kick, {});
-    return id;
+    const result = await addScreenshot(ctx, userId, args);
+    return result.kind === "added" || result.kind === "exists" ? result.id : null;
   },
 });

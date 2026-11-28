@@ -6,11 +6,14 @@ import {
   internalQuery,
   mutation,
 } from "./_generated/server";
+import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { EXTRACTION_SCHEMA, albumKey, buildPrompt, parseExtraction } from "./lib/extraction";
 import type { AlbumBrief } from "./lib/albumModel";
 import { requireUserId } from "./lib/auth";
 import { isRateLimit, respond, visionModel } from "./lib/openai";
 import { fairOrder } from "./lib/queue";
+import { globalDailyCap, nextUtcMidnight, utcDay } from "./lib/importPlan";
+import { memoryEnabled } from "./lib/memoryConfig";
 import { category } from "./schema";
 import { writeText } from "./lib/shotText";
 import { dayInZone } from "./lib/time";
@@ -27,6 +30,20 @@ const OLDEST_WINDOW = 200;
 const NEWEST_WINDOW = 50;
 const STALE_MS = 3 * 60 * 1000;
 const backoffMs = (attempts: number) => 5000 * 2 ** (attempts - 1);
+
+const todaysRow = (ctx: QueryCtx, now: number) =>
+  ctx.db.query("dailyReads").withIndex("by_day", (q) => q.eq("day", utcDay(now))).unique();
+
+// Reads started on the whole deployment today (UTC), for the SHOTS_GLOBAL_DAILY_CAP circuit breaker.
+export async function readsToday(ctx: QueryCtx, now: number) {
+  return (await todaysRow(ctx, now))?.count ?? 0;
+}
+
+async function updateToday(ctx: MutationCtx, now: number, change: { count?: number; resumeScheduled?: boolean }) {
+  const row = await todaysRow(ctx, now);
+  if (row === null) await ctx.db.insert("dailyReads", { day: utcDay(now), count: 0, ...change });
+  else await ctx.db.patch(row._id, change);
+}
 
 // Starts extraction for waiting screenshots, at most MAX_PARALLEL at a time across the deployment.
 // Each user's own screenshots go oldest creation first, which is the newest photo first because import creates
@@ -70,11 +87,24 @@ export const kick = internalMutation({
     const seen = new Set(oldest.map((r) => r._id));
     const waiting = [...oldest, ...newest.reverse().filter((r) => !seen.has(r._id))];
     const due = fairOrder(waiting.filter((r) => (r.retryAt ?? 0) <= now));
-    for (const row of due.slice(0, Math.max(0, MAX_PARALLEL - active))) {
+    // The global daily cap. A read is counted when it starts, not when it completes: starting is the moment
+    // the model call is paid for, and counting then means the reads in flight can never take the day past the cap.
+    // A retry is another model call, so it counts again.
+    const today = await todaysRow(ctx, now);
+    const readsLeft = Math.max(0, globalDailyCap() - (today?.count ?? 0));
+    const starting = due.slice(0, Math.min(Math.max(0, MAX_PARALLEL - active), readsLeft));
+    for (const row of starting) {
       await ctx.db.patch(row._id, { status: "processing", startedAt: now });
       await ctx.scheduler.runAfter(0, internal.extract.run, { screenshotId: row._id });
       // If the action is killed by a timeout, this kick reclaims the row.
       await ctx.scheduler.runAfter(STALE_MS + 1000, internal.extract.kick, {});
+    }
+    if (starting.length > 0) await updateToday(ctx, now, { count: (today?.count ?? 0) + starting.length });
+    // Out of reads for today with screenshots still waiting: they stay uploaded, and the queue starts again just
+    // after the next UTC midnight. Booked once a day, however many times kick runs in the meantime.
+    if (starting.length === readsLeft && due.length > starting.length && today?.resumeScheduled !== true) {
+      await ctx.scheduler.runAfter(nextUtcMidnight(now) - now + 1000, internal.extract.kick, {});
+      await updateToday(ctx, now, { resumeScheduled: true });
     }
     const later = waiting.filter((r) => (r.retryAt ?? 0) > now);
     if (later.length > 0) {
@@ -256,7 +286,7 @@ export const run = internalAction({
           matched: target.albums.filter((_, i) => albums.includes(albumKey(i))).map((a) => a._id),
         },
       });
-      if (saved) {
+      if (saved && memoryEnabled()) {
         await ctx.runAction(internal.memory.store, {
           screenshotId,
           userId: target.userId,
