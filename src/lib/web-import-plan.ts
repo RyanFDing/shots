@@ -1,0 +1,48 @@
+// Pure decisions for choosing screenshots on the web. No browser or React Native imports, so it runs under vitest.
+
+export const MAX_SIDE = 1280;
+export const TARGET_BYTES = 150_000;
+
+// The size to draw an image at so its long side is at most MAX_SIDE. Never scales up.
+export function fitWithin(width: number, height: number, max = MAX_SIDE): { width: number; height: number } {
+  const long = Math.max(width, height);
+  if (long <= max || long === 0) return { width, height };
+  const scale = max / long;
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
+}
+
+// The qualities to try, best first, until a file comes in under TARGET_BYTES. The last one is kept regardless.
+export const QUALITIES = [0.82, 0.7, 0.58, 0.46] as const;
+
+export type Picked = { key: string; modified: number };
+
+// Which picked files to bring in: drop duplicates within the pick, then keep the newest that fit the allowance.
+// remaining null means no cap. Returns the kept ones newest first, and how many were left out by the cap.
+export function planPicked<T extends Picked>(picked: readonly T[], remaining: number | null): { keep: T[]; leftOut: number } {
+  const seen = new Set<string>();
+  const unique: T[] = [];
+  for (const p of picked) {
+    if (seen.has(p.key)) continue;
+    seen.add(p.key);
+    unique.push(p);
+  }
+  unique.sort((a, b) => b.modified - a.modified);
+  if (remaining === null) return { keep: unique, leftOut: 0 };
+  const room = Math.max(0, remaining);
+  return { keep: unique.slice(0, room), leftOut: Math.max(0, unique.length - room) };
+}
+
+export const assetIdFor = (sha256Hex: string) => `web:${sha256Hex}`;
+
+export function hex(bytes: ArrayBuffer): string {
+  return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// "9:14 AM tomorrow" style, for "You can add more after …". now and at are ms timestamps.
+export function whenLabel(at: number, now: number, locale?: string): string {
+  const time = new Date(at).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
+  const day = (t: number) => new Date(t).toDateString();
+  if (day(at) === day(now)) return `${time} today`;
+  if (day(at) === day(now + 24 * 60 * 60 * 1000)) return `${time} tomorrow`;
+  return `${new Date(at).toLocaleDateString(locale, { weekday: "short", month: "short", day: "numeric" })}, ${time}`;
+}

@@ -3,6 +3,7 @@ import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useConvexAuth } from "convex/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
+import { Platform } from "react-native";
 import { BackButton } from "@/components/BackButton";
 import { OfflineBoundary } from "@/components/OfflineBoundary";
 import { SampleBanner } from "@/components/SampleBanner";
@@ -16,6 +17,8 @@ import { AppLifecycle } from "@/lib/lifecycle";
 import { SAMPLE_DATA_WHEN_OFFLINE, setOffline, useOffline } from "@/lib/offline";
 import { preloadSfx } from "@/lib/sfx";
 import { secureStorage } from "@/lib/secure-storage";
+import { useImportStarted } from "@/lib/import-started";
+import { markAuthReady } from "@/lib/auth-ready";
 
 // How long sign-in may take before the app stops waiting. A demo build then switches to sample data;
 // every other build shows a retry screen, and carries on by itself if sign-in finishes late.
@@ -29,6 +32,16 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
   const offline = useOffline();
   const [failed, setFailed] = useState(false);
   const signingIn = useRef(false);
+  // On the web the account is made only when someone chooses screenshots of their own (or opens a recovery link),
+  // so a visitor who only looks around, or only tries the sample, never gets one. Until then the welcome screens
+  // render without a session; none of them query the server.
+  const { started } = useImportStarted();
+  const [waited, setWaited] = useState(false);
+  if (Platform.OS === "web" && started === false && !isAuthenticated && !waited) setWaited(true);
+  // Once this page load has shown screens without a session, it keeps showing them while the account is made,
+  // so choosing screenshots flows straight into the import screen (which waits for the session) without a reload.
+  const deferred = waited && !isAuthenticated && started !== true;
+  const signingInLate = waited && !isAuthenticated && started === true;
 
   const giveUp = useCallback((message: string) => {
     setConnectionError(message);
@@ -38,25 +51,29 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
 
   // One sign-in at a time: a second anonymous sign-in while the first is still on its way would create a second, empty user.
   useEffect(() => {
-    if (isLoading || isAuthenticated || offline || failed || signingIn.current) return;
+    if (isLoading || isAuthenticated || offline || failed || deferred || started === null || signingIn.current) return;
     signingIn.current = true;
     signIn("anonymous")
       .catch((e: unknown) => giveUp(e instanceof Error ? e.message : String(e)))
       .finally(() => {
         signingIn.current = false;
       });
-  }, [isLoading, isAuthenticated, offline, failed, signIn, giveUp]);
+  }, [isLoading, isAuthenticated, offline, failed, deferred, started, signIn, giveUp]);
 
   useEffect(() => {
-    if (isAuthenticated || offline || failed) return;
+    if (isAuthenticated || offline || failed || deferred) return;
     const timer = setTimeout(() => giveUp("Timed out while signing in"), SIGN_IN_TIMEOUT_MS);
     return () => clearTimeout(timer);
-  }, [isAuthenticated, offline, failed, giveUp]);
+  }, [isAuthenticated, offline, failed, deferred, giveUp]);
+
+  useEffect(() => {
+    if (isAuthenticated) markAuthReady();
+  }, [isAuthenticated]);
 
   // Signed in after all (a slow sign-in that finished late): forget the failure, so losing the session later starts a fresh sign-in.
   if (isAuthenticated && failed) setFailed(false);
 
-  if (isAuthenticated || offline) return <>{children}</>;
+  if (isAuthenticated || offline || deferred || (signingInLate && !failed)) return <>{children}</>;
   if (failed) return <MessageView title="Can't reach Shots." body="Check your connection, then try again." actionLabel="Try again" onAction={() => setFailed(false)} />;
   return <LoadingView label="Getting things ready…" />;
 }

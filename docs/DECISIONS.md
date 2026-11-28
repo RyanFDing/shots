@@ -16,7 +16,8 @@ Kept by the app session (see `HANDOFF.md`). Product decisions D1 to D10 live in 
 - **Caps kept as D6 words them** (150 in the first day, then 20 a day). The psychologist suggested a first batch of about 20 with the daily allowance accruing to 150 (`docs/PSYCH-RESEARCH.md` F2); not adopted because D6 is worded. It is a one-function change in `convex/lib/importPlan.ts` if Ryan prefers it.
 - **Add to Home Screen hint comes before the first real import** on iPhone Safari, not after two sample screens, because a home-screen app may not share storage with Safari (F1). Sample visitors never see it.
 - **"In the picker, tap Collections or Albums, then Screenshots."** D4 says "Albums → Screenshots"; iOS 18 moved Screenshots under Collections, so the line names both.
-- **`.env` still points at the disabled `frugal-grasshopper-744` deployment**, so local builds and EAS profiles are unchanged. The Pages build gets its URL from the repo variable, and an empty variable means sample mode.
+- **`.env` and `eas.json` now point at `wandering-salamander-695`**, the deployment Ryan's local session created. An empty `EXPO_PUBLIC_CONVEX_URL` still means a sample-only web build.
+- **Screenshots over the day's allowance are left out, not held.** The spec audit suggested keeping up to 150 waiting and reading 20 a day (`docs/PSYCH-AUDIT-SPEC.md` M6). Not built: it costs storage and a second queue. The page names how many were left out, their dates, and when to choose them again.
 
 ## Needs Ryan
 

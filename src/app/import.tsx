@@ -1,4 +1,4 @@
-import { useQuery } from "convex/react";
+import { useConvexAuth, useQuery } from "convex/react";
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -30,8 +30,11 @@ export default function BringIn() {
     return () => clearTimeout(timer);
   }, [playing, played]);
   const demoRead = FIXTURES && demo !== undefined ? (playing ? played : Math.min(DEMO_COUNTS.total, Math.max(0, Number(demo) || 0))) : null;
-  const liveProgress = useQuery(api.sync.progress, demoRead === null ? {} : "skip");
-  const liveRooms = useQuery(api.rooms.list, demoRead === null ? {} : "skip");
+  // On the web the account is still being made when this screen first opens (bring.web.tsx), so wait for it.
+  const { isAuthenticated } = useConvexAuth();
+  const live = demoRead === null && isAuthenticated;
+  const liveProgress = useQuery(api.sync.progress, live ? {} : "skip");
+  const liveRooms = useQuery(api.rooms.list, live ? {} : "skip");
   const progress = demoRead === null ? liveProgress : { total: DEMO_COUNTS.total, read: demoRead, failed: 0, pending: DEMO_COUNTS.total - demoRead, uploaded: DEMO_COUNTS.total };
   const rooms =
     demoRead === null

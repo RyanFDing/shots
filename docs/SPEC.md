@@ -42,11 +42,12 @@ Sources: every Ask answer lists the screenshot ids it used; the app shows those 
 ## First run: real mode
 
 1. On iPhone Safari outside a home-screen install, **Use my own screenshots** first shows **Add Shots to your Home Screen first** with the two steps (Share, then Add to Home Screen) and why ("so your screenshots stay with you": a home-screen app keeps its own storage, and Safari may clear a site's storage after 7 days without a visit; PSYCH-RESEARCH F1). "Continue in Safari" is one tap away. Other browsers skip this step.
+   When Shots is opened from the Home Screen with no account yet, it skips Welcome and lands here on Choose screenshots, with "You're set. Now choose your screenshots." (PSYCH-AUDIT-SPEC M4.)
 2. A one-screen **Choose screenshots** page says, before the picker opens: "We read only the screenshots you choose." then the rule 9 facts word for word; the cap and order ("Up to 150 now, newest first, then 20 a day"; when someone returns: "You can add N more now. We skip ones already added."); the picker path ("In the picker, tap Collections or Albums, then Screenshots." — iOS 18 moved Screenshots under Collections, older iOS has Albums); and "Your phone may pause for a few seconds after you choose many." On desktop the page is also a drop zone and accepts paste.
 3. The anonymous account is created only now (not for sample visitors).
 4. Picked images are resized in the browser (long side ≤ 1280 px, WebP or JPEG, aim < 150 KB), hashed (SHA-256 of the original file), and skipped if that hash is already in Shots or was removed. The hash is the screenshot's `deviceAssetId` (`web:<hash>`), so the server's existing de-dup and "removed" list work unchanged.
-5. If more were picked than the allowance, the newest by the file's date are kept and the page says how many were left out and when more can be added. The count shows the moment the files arrive.
-6. **Reading** screen: the existing reveal (`src/app/import.tsx`) with a live count. Then Today.
+5. If more were picked than the allowance, the newest by the file's date are kept and the page says how many were left out, which dates they span, and when more can be added ("12 older ones were left out, from Nov 2 to Nov 9. Choose them again after 9:14 AM tomorrow."). The count shows the moment the files arrive. (PSYCH-AUDIT-SPEC M6; holding them to read later is logged for Ryan.)
+6. **Reading** screen: the existing reveal (`src/app/import.tsx`) with a live count. Then Today. If nothing in the first batch is due soon, Today's empty state shows how many went into each room and one Ask chip built from her newest screenshot's title (PSYCH-AUDIT-SPEC M5).
 7. Right after the first import finishes: a one-time card "Keep a way back to your screenshots" offering the recovery link (F1).
 8. **Settings** has: Choose more screenshots, **Open Shots on another device** (D5), **Send screenshots from your iPhone** (the Shortcut key, D4), Delete everything, Privacy.
 
@@ -56,13 +57,13 @@ Sources: every Ask answer lists the screenshot ids it used; the app shows those 
 |---|---|---|
 | 1. The link opens | `build:web` (static, `single` output), `EXPO_BASE_URL` base path, `vercel.json`, PWA manifest + icons + Apple meta, sample mode, web tab bar, web storage for the session | `npm run build:web`; the site served from `/shots` loads Today, Rooms, Ask in sample mode at 390×844 with no console errors; Pages workflow green |
 | 2. Real mode | Picker, resize, hash de-dup, upload, reading, Today, Ask with source, delete everything; backend: `OPENAI_BASE_URL`, optional Supermemory (Convex search fallback), optional Whop, caps, global cap, rate limits, upload HTTP endpoint, recovery link | `convex-test` tests with a mocked model: caps, no-Supermemory Ask, recovery flow, upload key check |
-| 3. Acting and reminders | `sms:` / `mailto:` with drafts, `.ics` download and Google Calendar link for reminders and events, all after a tap | Unit tests for the link and `.ics` builders |
+| 3. Acting and reminders | `sms:` / `mailto:` with drafts, `.ics` download and Google Calendar link for reminders and events, all after a tap. On the web "Remind me …" becomes **"Add to Calendar · Thu 9:00 AM"** with "Your calendar does the reminding."; after the tap it says "Opened in Calendar", never "Reminder set"; in sample mode "Sample: no reminder was made." (PSYCH-AUDIT-SPEC B1, rule 8) | Unit tests for the link and `.ics` builders |
 | 4. Looks | Web equivalents for SF Symbols, glass and the tab bar; desktop centred layout; Reduce Motion; contrast | Screenshots of every screen at 390×844 and 1280×800, light and dark, in `docs/screens/`; critic and psychologist reviews |
 
 ## Accounts (D5)
 
 - Anonymous sign-in stays. On web the session token lives in `localStorage` (`expo-secure-store` has no web implementation, `docs/AUDIT.md` W4).
-- **Recovery link.** Settings → "Open Shots on another device" makes a one-time-use link `…/shots/recover#<code>` (the code is in the fragment, so it never reaches a server log). Opening it signs that browser in as the same account through a Convex Auth credentials provider (`recovery`). Only a SHA-256 hash of the code is stored; making a new link ends the old one; using a link ends it and shows a fresh one in Settings on the new device. Attempts are rate-limited.
+- **Recovery link.** Settings → "Open Shots on another device" makes a one-time-use link `…/shots/recover#<code>` (the code is in the fragment, so it never reaches a server log). Opening it signs that browser in as the same account through a Convex Auth credentials provider (`recovery`). Only a SHA-256 hash of the code is stored; making a new link ends the old one, and the screen says so before and after: "Only your newest link works. Making a new one turns the old one off." Using a link ends it; the new device's Settings offers a fresh one. A dead link opens a page that says "This link has already been used or replaced" and what to do. Attempts are rate-limited. (PSYCH-AUDIT-SPEC M3.)
 - Email or Google sign-in: **Next** (needs accounts only Ryan can create).
 
 ## iPhone "send to Shots" (D4)
@@ -72,7 +73,7 @@ Sources: every Ask answer lists the screenshot ids it used; the app shows those 
 ## Costs and caps (D6)
 
 - Per user: **150 reads in the first 24 hours after the first import, then 20 per rolling 24 hours.** Convex env vars `SHOTS_FIRST_IMPORT_CAP` (150), `SHOTS_DAILY_CAP` (20).
-- Whole deployment: `SHOTS_GLOBAL_DAILY_CAP` (default 1,000 reads per UTC day). Over it, new uploads wait with the message "Shots is resting for today. Your screenshots will be read tomorrow." No screenshot is lost: it stays `uploaded` and the queue picks it up the next day.
+- Whole deployment: `SHOTS_GLOBAL_DAILY_CAP` (default 1,000 reads per UTC day). Over it, new uploads wait with the message "Shots has read all it can for today. Yours will be read after 4:00 PM." (the reset time shown in the person's own time zone, since the day ends at UTC midnight; never worded as her fault). No screenshot is lost: it stays `uploaded` and the queue picks it up the next day.
 - Model: `OPENAI_API_KEY`, optional `OPENAI_BASE_URL` (any OpenAI-compatible endpoint with the Responses API), `OPENAI_VISION_MODEL`, `OPENAI_ASK_MODEL`.
 - Supermemory and Whop are optional. Without `SUPERMEMORY_API_KEY`, Ask uses a Convex full-text search index over the stored text. Without Whop keys, there is no upgrade screen.
 - Numbers per screenshot and per 10 / 100 friends: `docs/COSTS.md`.
@@ -84,6 +85,8 @@ Sources: every Ask answer lists the screenshot ids it used; the app shows those 
 - "Screenshots are sent to our server and an AI model to be read."
 - "We don't sell your data."
 - "Delete everything anytime."
+
+Calendar events (`.ics` and Google Calendar) are seen on lock screens, so their title is the screenshot's title with money amounts removed, a Chats screenshot is titled "A message to answer", and the event body carries no screenshot text and no link (a link would open Safari, which on iPhone may not share the home-screen app's storage; PSYCH-AUDIT-SPEC M2).
 
 No provider names, retention or training claims, and no "securely" (not a rule 9 fact; `src/content/lines.json` `priming.body` is changed). Never "never leaves your phone". `.ics` and calendar titles carry the screenshot's title only, never amounts or chat text.
 
@@ -114,4 +117,5 @@ The keepers joke about filing and success, never about reading the person's priv
 | 11-28 | Recovery via a Convex Auth credentials provider and a one-time link | No external service, no key from Ryan | Remove the provider in `convex/auth.ts` |
 | 11-28 | Kept D6's caps (150 first day, then 20 a day) rather than PSYCH-RESEARCH's "first batch 20, allowance accrues to 150" | HANDOFF rule 4: D6 is worded; the alternative is logged for Ryan | `convex/lib/importPlan.ts` |
 | 11-28 | Add to Home Screen hint before the first real import, not after two sample screens | F1: storage may not carry from Safari into a home-screen app | `src/app/bring.web.tsx` |
+| 11-28 | Spec audit (`docs/PSYCH-AUDIT-SPEC.md`, CHANGES 8): acted on B1 and M2–M6 above; M6's "hold over-allowance screenshots and read 20 a day" logged for Ryan instead | Keeps D6 simple; dropping costs Ryan nothing | — |
 | 11-28 | Caps counted when a screenshot is accepted, not when read | Every accepted screenshot is read; counting earlier means a refused upload costs nothing | `convex/lib/importPlan.ts` |

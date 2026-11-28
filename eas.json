@@ -12,7 +12,7 @@
         "simulator": false
       },
       "env": {
-        "EXPO_PUBLIC_CONVEX_URL": "https://frugal-grasshopper-744.convex.cloud",
+        "EXPO_PUBLIC_CONVEX_URL": "https://wandering-salamander-695.convex.cloud",
         "EXPO_PUBLIC_DEV_TOOLS": "1"
       }
     },
@@ -23,7 +23,7 @@
         "simulator": false
       },
       "env": {
-        "EXPO_PUBLIC_CONVEX_URL": "https://frugal-grasshopper-744.convex.cloud"
+        "EXPO_PUBLIC_CONVEX_URL": "https://wandering-salamander-695.convex.cloud"
       }
     }
   }
