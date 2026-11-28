@@ -83,7 +83,7 @@ Exactly these three facts (`HANDOFF.md` rule 9), and the sample comes first:
 - "Never leaves your phone", "private by design", which AI provider, how long anything is kept (rule 9).
 - User numbers we do not have. As of the hackathon, Shots had not been tested with real users (hackathon README at `c8c3612`, "What we learned").
 - Anything about other teams beyond the facts in `HANDOFF-LAUNCH.md`.
-- That sample mode "sorts a pile of screenshots in front of you" until the app session's `docs/SPEC.md` says it does (pending SPEC).
+- That sample mode "sorts a pile of screenshots in front of you" SPEC does not say it does.
 
 ## Audit log
 

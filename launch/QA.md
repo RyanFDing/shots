@@ -27,12 +27,12 @@ By our estimate from list prices, about $0.004 to read one screenshot and about 
 *Source: `docs/COSTS.md` (prices from search summaries, marked "re-check"); `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps".*
 
 **7. Why would anyone come back tomorrow?**
-Today's handful: at most three things that matter today, each with one action, built from whatever you've added. To be honest, nothing nudges you yet: "Add to Calendar" hands a date to your calendar, and web push comes next.
+Today's handful: at most three things that matter today, each with its next step, built from whatever you've added. To be honest, nothing nudges you yet: "Add to Calendar" hands a date to your calendar, and web push comes next.
 *Source: `HANDOFF.md` "Where things stand", D7, D10.*
 
 **8. What is real and what is scripted?**
 Everything on your own screenshots is real: reading, filing, Today, Ask with sources, and drafts written for you to send. In sample mode, two flows are scripted to show where this goes (Mom's pizza order and the flight-delay claim); sample mode is labelled on every screen and nothing in it is ordered, paid or sent.
-*Source: `HANDOFF.md` rule 8, D3; `docs/SPEC.md` "First run: sample mode"; `launch/DEMO.md` claim C9.*
+*Source: `HANDOFF.md` rule 8, D3; `docs/SPEC.md` "First run: sample mode"; `launch/DEMO.md` claim C8.*
 
 **9. How accurate is it? What happens when it reads a screenshot wrong?**
 We don't have an accuracy number yet, because it hasn't been tested on real people's screenshots; that is the first thing we'll measure. When it can't read one, it goes to Unsorted and you decide, and a date it isn't sure of is left out rather than guessed.
@@ -51,7 +51,7 @@ They can copy the features; Apple could ship screenshot search tomorrow. What's 
 *Source: README at `c8c3612` ("What we learned"); `HANDOFF.md` rule 8. Judgment, and said as one.*
 
 **13. Who pays, and why would they?**
-Everyone starts free under a cap; a paid tier lifts the daily cap for people who screenshot a lot. We haven't priced it, because we won't charge before we've measured what a read costs us.
+Nobody yet: everyone is free under a cap, and a paid tier for people who screenshot a lot is an idea, not a decision; nothing is priced or built. We won't charge before we've measured what a read really costs us.
 *Source: `HANDOFF.md` D6, D10; deck slide 9.*
 
 **14. Isn't the cartoon cast a bit young for an app that reads your money and messages?**

@@ -42,14 +42,14 @@ Then the review round (runs while you render):
   # serve dist/ at /shots and launch/site at /shots/launch (a 20-line node server; 404s fall back to /shots/404.html)
   # open /shots/today?sample=1 etc. and screenshot; keep them in launch/site/assets/screens/ with a README
   ```
-  Using the real screens matters: the judge critic's first question about Shots' slide 4 was "is this the real app or a drawing?"
+  Using the real screens matters: shown a mock-up, a judge's first question is whether it is the real app.
 
 ## Render and check (10 minutes, scripted)
 
 - Every slide and page at **390×844** and **1920×1080**, light and dark, with a script that flags any slide whose content is taller than the screen. Look at montages, not single shots.
 - Projector test: body text at least about 2.8 vmin; nothing that carries honesty (the scripted line, privacy) in small grey type.
 - On phones, hide the QR code (you can't scan your own screen) and show the URL as a button.
-- Click the friend page's buttons against a local build of the app. Shots' review found that the button labelled "Use my own screenshots" opened a screen that asked the same question again.
+- Click the friend page's buttons against a local build of the app; check that each lands where its label says.
 
 ## Lessons from doing it for Shots
 

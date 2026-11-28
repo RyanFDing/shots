@@ -16,7 +16,7 @@ Choose the screenshots you saved for later. Shots files them, finds them, and br
 
 Everyone has a camera roll full of screenshots taken "for later": the party address, the sign-up that closes Friday, the text from Mom you still owe a reply. The screenshot did its job. Then it sank.
 
-Shots is **a to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list.** It reads each one and files it into one of four rooms, each looked after by a keeper: **Tock** (deadlines), **Murmur** (chats), **Penny Pocket** (money) and **Mote** (ideas). The home screen, **Today's handful**, shows at most three things that matter today, each with one action. **Ask** answers in one line with the source screenshot attached, so you can check it. When there's a next step, like a reply to Mom or a calendar event, Shots writes it for you to send.
+Shots is **a to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list.** It reads each one and files it into one of four rooms, each looked after by a keeper: **Tock** (deadlines), **Murmur** (chats), **Penny Pocket** (money) and **Mote** (ideas). The home screen, **Today's handful**, shows at most three things that matter today, each with its next step. **Ask** answers in one line with the source screenshot attached, so you can check it. When there's a next step, like a reply to Mom or a calendar event, Shots writes it for you to send.
 
 ### What you can do in the next 60 seconds
 
@@ -32,7 +32,7 @@ Shots is **a to-do list you never write: pick the screenshots you saved for late
 
 ### Where we are, honestly
 
-On the day, Shots was an iPhone app that only installed from a Mac with Xcode or through Expo Go, and our "Live app" link pointed at GitHub. The finished version is a web app anyone can open from a link and add to their home screen. It's built from the same Expo code, and the iPhone build still compiles. Sample mode works for anyone. Real mode reads your own screenshots, within caps, because every read costs us money: 150 in your first day, then 20 a day, plus a daily cap across all users. Not built yet: web push reminders, email sign-in, payments, and the native app on TestFlight.
+On the day, Shots was an iPhone app that only installed from a Mac with Xcode or through Expo Go, and our "Live app" link pointed at GitHub. The finished version is a web app anyone can open from a link and add to their home screen. It's built from the same Expo code, which is kept compiling for iPhone; it has not been rebuilt on a phone since the web work. Sample mode works for anyone. Real mode reads your own screenshots, within caps, because every read costs us money: 150 in your first day, then 20 a day, plus a daily cap across all users. Not built yet: web push reminders, email sign-in, payments, and the native app on TestFlight.
 
 ### What is scripted
 
@@ -48,7 +48,7 @@ Your screenshots go to our server and an AI model to be read. We don't sell your
 
 ### Money
 
-Free to start, with the caps above. A paid tier would lift the daily cap. Its price waits until we've measured what a read really costs us; our estimate from list prices is about $0.004 per screenshot read (`docs/COSTS.md`). We won't quote a price we haven't measured.
+Free to start, with the caps above. A paid tier is an idea, not a decision: nothing is priced or built, and nothing will be until we've measured what a read really costs us; our estimate from list prices is about $0.004 per screenshot read (`docs/COSTS.md`). We won't quote a price we haven't measured.
 
 ### What's next
 

@@ -251,7 +251,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     <h2>Ask. Get the answer and the screenshot it came from.</h2>
     <div class="bubble q">When does the pottery sign-up close?</div>
     <div class="bubble a">Pottery class sign-up closes Fri, Nov 20.<small>From the screenshot right under it →</small></div>
-    <p class="sub">The real Ask screen, in sample mode. From here, Add to Calendar hands the date to your calendar.</p>
+    <p class="sub">The real Ask screen, in sample mode. With your own screenshots, Add to Calendar hands the date to your calendar.</p>
   </div>
   <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-answer-phone-dark.png"><img src="../assets/screens/ask-answer-phone-light.png" alt="The Ask screen in sample mode: the question When does the pottery sign-up close?, the answer Pottery class sign-up closes Fri, Nov 20, the pottery flyer it came from, and an Add to Calendar button."></picture></div>
   <aside class="notes">The demo moment. Run it live on the phone: Ask tab, sample mode, tap or type "When does the pottery sign-up close?"; the answer comes back with the flyer under it and an Add to Calendar button. This is a real screen, not a mock-up.</aside>
@@ -297,7 +297,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
 <section class="slide split" aria-label="8: Why people come back">
   <div class="text">
     <h2>Up to three things that matter today.</h2>
-    <p class="lede"><b>Today’s handful:</b> at most three, each with one action.</p>
+    <p class="lede"><b>Today’s handful:</b> at most three, each with its next step.</p>
     <p class="sub">Add new screenshots and the handful updates. No list to write, no inbox to clear. A nudge comes later, with web push.</p>
   </div>
   <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/today-phone-dark.png"><img src="../assets/screens/today-phone-light.png" alt="The Today screen in sample mode: Tock filed a sign-up that closes Friday, Pottery night, with Add to Calendar · Thu 9:00 AM; also in today’s handful, Dental cleaning and Energy bill."></picture></div>
@@ -306,17 +306,17 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
 
 <!-- 9. money -->
 <section class="slide" aria-label="9: Money">
-  <h2>Free up to a cap. We price the paid tier once we’ve measured a real bill.</h2>
+  <h2>Free up to a cap. No paid tier until we’ve measured a real bill.</h2>
   <table>
     <thead><tr><th></th><th>What you get</th><th>Price</th></tr></thead>
     <tbody>
       <tr><td><b>Free</b></td><td>150 screenshots read in your first day, then 20 a day</td><td>$0</td></tr>
-      <tr><td><b>Paid</b></td><td>A higher daily cap</td><td>Not set yet</td></tr>
-      <tr><td><b>Our cost</b></td><td>To read one screenshot (estimate from list prices, still to check against a real bill)</td><td>≈ $0.004</td></tr>
+      <tr><td><b>Paid</b></td><td>Not decided (payments are not built)</td><td>Not set yet</td></tr>
+      <tr><td><b>Our cost</b></td><td>To read one screenshot (estimate from list prices, still to check against a real bill)</td><td>under 1¢ (est.)</td></tr>
     </tbody>
   </table>
   <p class="sub">Caps, because every read costs us money. A cap across everyone (1,000 reads a day to start) stops a stranger running up the bill; over it, Shots says it has read all it can for today.</p>
-  <aside class="notes">Say out loud: "About four tenths of a cent a read by our estimate; we'll check it against a real bill before we price anything." Source: docs/COSTS.md. The caps are the backend's defaults (HANDOFF D6, docs/SPEC.md "Costs and caps").</aside>
+  <aside class="notes">Say out loud: "Under a cent a read by our estimate; we'll check it against a real bill before we price anything." Source: docs/COSTS.md (about $0.002 to $0.0065 a read depending on price and image size). The caps are the backend's defaults (HANDOFF D6, docs/SPEC.md "Costs and caps").</aside>
 </section>
 
 <!-- 10. why us, why now -->
@@ -341,7 +341,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     <h2>What’s next</h2>
     <ul class="list">
       <li><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>Reminders that ring</b><span>“Add to Calendar” first, so your calendar does the reminding; then web push for home-screen installs.</span></div></li>
-      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>Screenshots that arrive on their own</b><span>A native iPhone app that reads the Screenshots album. The same code already builds for iPhone.</span></div></li>
+      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>Screenshots that arrive on their own</b><span>A native iPhone app that reads the Screenshots album, from the same code, which is kept compiling for iPhone.</span></div></li>
       <li><img src="../assets/keepers/murmur-avatar.svg" alt=""><div><b>Email sign-in</b><span>Today it is anonymous, with a private link to move to a new phone.</span></div></li>
       <li><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Real merchants and airlines</b><span>Behind the same confirm tap, replacing the two scripted demos.</span></div></li>
     </ul>
@@ -353,9 +353,9 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
 <!-- 12. the ask -->
 <section class="slide split" aria-label="12: The ask">
   <div class="text">
-    <h2>Open it now. Ask it one question.</h2>
+    <h2>Open it now. Tap a question on Ask.</h2>
     <a class="url" href="https://www.rding.dev/shots/">rding.dev/shots</a>
-    <p class="lede">Try it on the sample screenshots tonight, then tell us what it missed.</p>
+    <p class="lede">Try it on the sample screenshots tonight: go to Ask and tap a question. Then tell us what it missed.</p>
     <p class="sub">Feedback: <a href="https://github.com/RyanFDing/shots/issues">github.com/RyanFDing/shots/issues</a> · Ryan Ding · Derek Sun · Bradley Tsou</p>
     <div class="keepers row" aria-hidden="true"><img src="../assets/keepers/tock-rest-smile.svg" alt=""><img src="../assets/keepers/murmur-rest-smile.svg" alt=""><img src="../assets/keepers/penny-rest-smile.svg" alt=""><img src="../assets/keepers/mote-rest-smile.svg" alt=""></div>
   </div>

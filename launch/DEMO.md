@@ -1,6 +1,6 @@
 # Shots: demo scripts
 
-Status: draft 3, 2026-11-28, launch session. Draft 1 went through a psychologist review (2 blockers, 3 major, 2 minor) and draft 2 through a fact-check against the app session's docs and a local build of the app; see "Review log" at the bottom.
+Status: draft 4, 2026-11-28, launch session. Draft 1 went through a psychologist review (2 blockers, 3 major, 2 minor) and draft 2 through a fact-check against the app session's docs and a local build of the app; see "Review log" at the bottom.
 Built on `launch/POSITIONING.md` (tagline plus subhead, the one feeling, what we never say). Every beat maps to `HANDOFF.md` D1 to D10, the app session's `docs/SPEC.md`, and what a local build of the web app at commit `4737837` actually showed (paths in the claim map). **Re-check every row against the live site before recording**, because the app keeps changing.
 
 Two modes, never mixed:
@@ -34,11 +34,11 @@ Narrated, unlike the 49-second wordless film we submitted. Recorded on a real iP
 | Time | Spoken | On screen |
 |---|---|---|
 | 0:00–0:03 | "This is Shots. You screenshot it, Shots remembers it." | Cream card: **shots.** in Fraunces, the tagline, the four keepers in a row. Caption: *You screenshot it. Shots remembers it.* Under it, small: *Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.* |
-| 0:03–0:10 **(the first-10-seconds wow)** | "When does the pottery sign-up close? Ask, and Shots answers with the screenshot it came from." | iPhone, sample mode, Ask tab, banner visible. Tap **Try: When does the pottery sign-up close?** The answer "Pottery class sign-up closes Fri, Nov 20." lands with the flyer under it. Caption: *Every answer shows its source.* |
+| 0:03–0:10 **(the first-10-seconds wow)** | "When does the pottery sign-up close? Ask, and Shots answers with the screenshot it came from." | iPhone, sample mode, Ask tab, banner visible. Tap **Try: When does the pottery sign-up close?** The answer "Pottery class sign-up closes Fri, Nov 20." lands with the flyer card under it. **In post, zoom 2× on the answer and the source card for the last 3 seconds**, so the source is the biggest thing on screen. Do not tap through to the screenshot's own screen until its copy says Add to Calendar (`docs/screens/shot-*` still showed "Remind me"). Caption: *Every answer shows its source.* |
 | 0:10–0:16 | "We all do this. Screenshots saved for later, and later never comes." | Photos app, Screenshots album on a test phone: the 24 sample screenshots scrolling past, then stopping on nothing. Caption: *"I know I screenshotted that."* |
 | 0:16–0:27 | "Shots gives each one a home. Tock keeps deadlines, Murmur keeps chats, Penny Pocket keeps money, Mote keeps ideas." | Rooms tab: the four rooms with their keepers; tap Chats, Murmur's room; back. Caption: *Four rooms. Four keepers.* |
-| 0:27–0:36 | "Today shows up to three things that matter, each with one action." | Today: Tock's card "Pottery night", **Add to Calendar · Thu 9:00 AM**, "Your calendar does the reminding.", then "Also in today's handful". Caption: *Up to three a day.* |
-| 0:36–0:45 **(the wordless cause-and-effect)** | *(no voice; music only)* | **Real mode on a test phone** whose Screenshots album holds the sample PNGs, imported once beforehand (sample mode only says "Sample: no reminder was made."). Tap **Add to Calendar** on a deadline card, then exactly what iPhone Safari shows (counted in rehearsal), ending on the calendar event with its title filled in, **held 2 seconds**. Tap **Add**. Caption only: *Tap Add to Calendar → it's in your calendar.* **If no backend:** cut this beat and give its 9 seconds to the Rooms beat. |
+| 0:27–0:36 | "Today shows up to three things that matter, each with its next step." | Today: Tock's card "Pottery night", **Add to Calendar · Thu 9:00 AM**, "Your calendar does the reminding.", then "Also in today's handful". Caption: *Up to three a day.* |
+| 0:36–0:45 **(the wordless cause-and-effect)** | *(no voice; music only)* | **Real mode on a test phone**, imported once beforehand (sample mode only says "Sample: no reminder was made."). Use a test screenshot dated after the recording day: the sample PNGs' dates are in November 2026 and have passed, so real mode may not put them in Today. Tap **Add to Calendar** on a deadline card, then exactly what iPhone Safari shows (counted in rehearsal), ending on the calendar event with its title filled in, **held 2 seconds**. Tap **Add**. Caption only: *Tap Add to Calendar → it's in your calendar.* **If no backend:** cut this beat and give its 9 seconds to the Rooms beat. |
 | 0:45–0:54 **(the second-device moment)** | "Try it yourself: rding.dev slash shots." | Filmed over the shoulder: a friend's phone, Safari, typing rding.dev/shots, tapping **Try it with sample screenshots**, the same Today appearing. Caption: *rding.dev/shots. No sign-up, no install.* |
 | 0:54–1:05 | "With your own, you pick the screenshots. They go to our server and an AI model to be read. We don't sell your data. Delete everything anytime." | Test phone, real mode, opened from its Home Screen icon: the Choose screenshots page with its privacy lines, the picker, Collections → Screenshots, five selected, **Add**. The reading screen counts up. Caption: the privacy lines, verbatim from the page. **If no backend:** the Choose screenshots page only. |
 | 1:05–1:18 **(the honesty beat, said before the scripted flow plays)** | "Next is a scripted sample, to show where this goes: Mom's text becomes a reply, Mom answers, and a pizza order is ready. Nothing is sent or ordered." | Sample mode: **Review text to Mom**, the draft, **Send to Mom**, "Sent to Mom.", Mom's reply "Pepperoni, large", the order card, **Place order · $24.75**, "Order placed", the tracker. Caption for the whole beat, large: *Scripted sample. Nothing is sent, ordered or paid.* |
@@ -49,7 +49,7 @@ If it runs long, shorten the 0:10 graveyard beat to 4 seconds. Never cut the hon
 
 ## The 3-minute stage script
 
-One presenter talks; a driver works two phones. Phone A is mirrored on the projector next to the deck (`launch/site/deck/`); phone B is a second phone that can be mirrored in its place. About 285 spoken words, which leaves room for the silent beat and the scan.
+One presenter talks; a driver works two phones. Phone A is mirrored on the projector next to the deck (`launch/site/deck/`); phone B is a second phone that can be mirrored in its place. About 300 spoken words, which leaves room for the silent beat and the scan.
 
 | Time | Spoken | On screen |
 |---|---|---|
@@ -57,15 +57,15 @@ One presenter talks; a driver works two phones. Phone A is mirrored on the proje
 | 0:08–0:25 | "Think of the last time you scrolled for a screenshot you knew you took. The party address. The sign-up that closes Friday. The text from Mom you still owe a reply. The screenshot did its job. Then it sank." | Slide 2: the faded wall, the party address in front. |
 | 0:25–0:40 | "Shots reads each screenshot you give it and files it into one of four rooms. Each room has a keeper: Tock, Murmur, Penny Pocket and Mote. Search finds a screenshot; Shots answers from it." | Slide 3, then phone A: Rooms tab in sample mode, tap Chats, Murmur's room, back. |
 | 0:40–0:57 **(demo moment)** | "Ask it something. When does the pottery sign-up close?" *(wait for the answer)* "Friday, November 20, and here is the flyer it came from, with Add to Calendar under it. Every answer carries its source." | Phone A: Ask tab, tap the "Try:" question, the answer with the flyer under it. Slide 4 behind it shows the same screen. |
-| 0:57–1:05 | "Next is a scripted sample: Mom's pizza text. The draft and everything after it are staged." | Phone A: Today, "Ready for you". |
-| 1:05–1:20 **(wordless cause-and-effect)** | *(silence: let the room watch)* | Phone A: **Review text to Mom**, the draft, **Send to Mom**, "Sent to Mom.", Mom's reply "Pepperoni, large" arrives, the order card appears. Stop before **Place order**. |
-| 1:20–1:35 | "That's the loop: you choose, the keepers file, you send. We read only the screenshots you choose. They go to our server and an AI model to be read. We don't sell your data. Delete everything anytime." | Slide 5: the three steps and the privacy line. |
-| 1:35–1:55 **(second-device moment)** | "It's live. Watch." *(phone B scans)* "That's the same link. Open it now." | Slide 6 with the QR code. The driver scans it with phone B and switches the mirror to phone B: Safari opens rding.dev/shots, taps **Try it with sample screenshots**, lands on Today. Keep the QR on the big screen for anyone scanning. |
+| 0:57–1:05 | "Next is a scripted sample of where this goes: Mom's pizza text. It's all made up. Nothing is sent or ordered." | Phone A: Today, "Ready for you". |
+| 1:05–1:15 **(cause-and-effect, one line over it)** | *(when "Send this to Mom?" appears)* "It always stops and asks you first." | Phone A: **Review text to Mom**, the draft, "Send this to Mom?", **Send to Mom**, "Sent to Mom.", Mom's reply "Pepperoni, large", the order card. Stop on the order card, before **Place order**. |
+| 1:15–1:30 | "That's the loop: you choose, the keepers file, you send. We read only the screenshots you choose. They go to our server and an AI model to be read. We don't sell your data. Delete everything anytime." | Slide 5: the three steps and the privacy line. |
+| 1:30–1:55 **(second-device moment)** | "It's live. Watch." *(phone B scans)* "That's the same link. Open it now." | Slide 6 with the QR code. The driver scans it with phone B and switches the mirror to phone B: Safari opens rding.dev/shots, taps **Try it with sample screenshots**, lands on Today. Keep the QR on the big screen for anyone scanning. |
 | 1:55–2:08 | "Three of us built it in one day: 108 pull requests, 474 tests. We have not tested it with real users yet; that is what this week is for." | Slide 7. |
 | 2:08–2:20 | "Why open it tomorrow? Today's handful: up to three things that matter today. Every screenshot you add feeds it." | Slide 8. |
-| 2:20–2:35 | "It's free to start: 150 screenshots in your first day, then 20 a day, because every read costs us money, about four tenths of a cent by our estimate. We'll price a paid tier once we've measured it for real." | Slide 9. |
-| 2:35–2:50 | "Next: reminders that ring, screenshots that arrive on their own in a native app, and real merchants and airlines behind the same confirm tap." | Slide 11 (slide 10 is for Q&A). |
-| 2:50–3:00 | "Open it now and ask it one question. rding.dev/shots." | Slide 12: the link, the QR, the keepers. |
+| 2:20–2:35 | "It's free to start: 150 screenshots in your first day, then 20 a day, because every read costs us money, under a cent by our estimate. No paid tier until we've measured a real bill." | Slide 9. |
+| 2:35–2:50 | "Next: reminders that ring, screenshots that arrive on their own in a native app, and real merchants and airlines behind the same confirm tap." | Slide 11 (slide 10, Why us, why now, is skipped on stage and kept for Q&A). |
+| 2:50–3:00 | "Open it now, go to Ask, and tap a question. rding.dev/shots." | Slide 12: the link, the QR, the keepers. |
 
 If a judge asks to see a second device with real data: in real mode, Settings → "Open Shots on another device" on phone A, open the private link on phone B, show the same library (C11). Only if the backend is live.
 
@@ -87,7 +87,7 @@ Three slides, `launch/site/deck/60/` (press `N` for the spoken lines). 0:00–0:
 | 8 | Choose screenshots page → picker → reading | iPhone screen recording, real mode, from the Home Screen icon | 11 s | **If no backend:** the Choose screenshots page only. |
 | 9 | Pizza flow from Review text to Mom to the tracker | iPhone screen recording, sample mode | 13 s | The caption covers the whole shot. |
 | 10 | Numbers card | Rendered from deck slide 7 | 7 s | |
-| 11 | End card | Rendered from deck slide 12 | 5 s | |
+| 11 | End card | Rendered from deck slide 12, with the shots. wordmark and the subhead added | 5 s | |
 
 Captions: Figtree, bottom third, never over the app's own text. Music: one quiet track, ducked under the voice, up for shot 6.
 
@@ -96,8 +96,8 @@ Captions: Figtree, bottom third, never over the app's own text. Music: one quiet
 Before the day:
 - [ ] Every row of the claim map checked against the live site. A row that fails is cut from both scripts, not reworded to fit.
 - [ ] Sample Ask: the pottery question answers with the flyer. If the app session has widened sample Ask (free-form questions answered "I can't reach your screenshots right now." in the local build), a warmer question such as the party address can replace it; test it first.
-- [ ] The pizza flow in sample mode still plays as C8 describes. Match video 1:05 and stage 0:57–1:20 to it.
-- [ ] Real mode on the test phone: **Add to Calendar** on iPhone Safari; write down each sheet that appears, in order, and script exactly those.
+- [ ] The pizza flow in sample mode still plays as C8 describes. Match video 1:05 and stage 0:57–1:15 to it.
+- [ ] Real mode on the test phone, with a test screenshot dated after the recording day: **Add to Calendar** on iPhone Safari; write down each sheet that appears, in order, and script exactly those.
 - [ ] Deck slide 6's QR opens `https://www.rding.dev/shots/` on three phones, including one Android.
 - [ ] Real mode, only if the backend is live: choose five screenshots, see them filed, delete everything, see them gone.
 - [ ] Stopwatch: the 90-second read-through under 1:30; the 3-minute run under 2:50.
@@ -116,4 +116,5 @@ On the day:
 
 - Psychologist review of draft 1 → draft 2: the honesty beat now describes the real fixture sequence and is spoken before the flow; no line implies Shots collects screenshots on its own; the subhead travels with the tagline; the second-device beat has a mirrored second phone; the calendar beat claims only what is counted; pace and prices fixed.
 - Fact-check and local build of draft 2 → draft 3: the web button is **Add to Calendar**, not "Remind me"; sample mode's calendar tap only says "Sample: no reminder was made.", so the wordless calendar beat is filmed in real mode; in sample mode the pizza draft is scripted too, so the opening wow is now the pottery answer (not scripted) and the stage disclosure says "the draft and everything after it are staged"; free-form sample Ask fails, so only the pottery question is used; the over-cap message is "Shots has read all it can for today."; no tap counts ("one tap away" removed).
+- Psychologist review of draft 3 → draft 4: the close says "tap a question" (free-form sample Ask fails); zoom on the source in the opening; the stage disclosure says "It's all made up. Nothing is sent or ordered."; the scripted flow is 10 seconds with one line ("It always stops and asks you first.") instead of 15 silent ones; "under a cent" instead of a precise estimate; "each with its next step".
 - Requests for the app session are in `HANDOFF-LAUNCH.md` Progress (the launch session cannot edit app code).
