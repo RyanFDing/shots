@@ -45,14 +45,14 @@ type Phase = "idle" | "pending" | "done";
 // On the web nothing can remind the person but their own calendar (docs/SPEC.md, slice 3).
 const WEB = process.env.EXPO_OS === "web";
 
-// The screenshot first, at the full column width, tap to zoom. A tall phone capture is held to 60% of the window
-// height (60vh) and centred at its own shape, never stretched; the border hugs the picture.
+// The screenshot first, at the full column width, tap to zoom. A tall phone capture is held to 45% of the window
+// height on a phone and 360px in the desktop column and centred at its own shape, never stretched; the border hugs the picture.
 function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; onOpen: () => void }) {
   const p = usePalette();
-  const { height: windowH } = useWindowDimensions();
+  const { height: windowH, width: windowW } = useWindowDimensions();
   const [colW, setColW] = useState(0);
   const [ratio, setRatio] = useState(0.5);
-  const maxH = windowH * 0.6;
+  const maxH = windowW > 600 ? 360 : windowH * 0.45;
   const h = colW > 0 ? Math.min(colW / ratio, maxH) : maxH;
   const w = Math.min(colW || h * ratio, h * ratio);
   return (
@@ -132,6 +132,7 @@ export default function Detail() {
   );
 
   const top = Platform.OS === "ios" ? 8 : 64;
+  const [footerH, setFooterH] = useState(0);
 
   if (shot === undefined)
     return (
@@ -188,7 +189,7 @@ export default function Detail() {
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: space.l, paddingTop: top, paddingBottom: space.xxl, gap: space.l }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: space.l, paddingTop: top, paddingBottom: footerH + space.l, gap: space.l }}>
         <ShotImage uri={shot.imageUrl} title={shot.title || "Screenshot"} onOpen={() => setZoomOpen(true)} />
 
         {retryNode}
@@ -254,7 +255,7 @@ export default function Detail() {
       </ScrollView>
 
       {shot.status === "ready" ? (
-        <View style={{ paddingHorizontal: space.l, paddingBottom: Math.max(insets.bottom, space.m), paddingTop: space.s, gap: space.s }}>
+        <View onLayout={(e) => setFooterH(e.nativeEvent.layout.height)} style={{ paddingHorizontal: space.l, paddingBottom: Math.max(insets.bottom, space.m), paddingTop: space.s, gap: space.s, backgroundColor: p.paper, borderTopWidth: 1, borderTopColor: p.hair }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: space.m, marginBottom: 4 }}>
               <KeeperFace id={keeper} size={36} />
               <View style={{ flex: 1 }}>

@@ -8,6 +8,8 @@ const WEB = process.env.EXPO_OS === "web";
 
 // The one visible verb on a row: what the primary action does, in the same words as the hero button.
 const verb = (item: Item) => (item.actions.primary === "remind" ? (WEB ? "Add to Calendar" : "Remind me") : item.actions.primary === "see" ? "See it" : item.actions.primary === "done" ? "Done" : "Keep");
+// The chip is a short word so the title keeps the row; the full verb stays as the accessibility label.
+const chipVerb = (item: Item) => (item.actions.primary === "remind" ? (WEB ? "Add" : "Remind") : verb(item));
 
 export function HandfulRows({
   rows,
@@ -41,7 +43,7 @@ export function HandfulRows({
           thumb={<Thumb uri={item.imageUrl} title={item.title} width={48} height={48} round={6} />}
           title={item.title}
           subtitle={rowSubtitle(item, now, tz)}
-          chip={item.handled ? undefined : { label: verb(item), a11yLabel: `${verb(item)}: ${item.title}`, onPress: () => onPrimary(item) }}
+          chip={item.handled ? undefined : { label: chipVerb(item), a11yLabel: `${verb(item)}: ${item.title}`, onPress: () => onPrimary(item) }}
           trailing={item.handled ? <KeeperFace id={item.keeper} size={28} muted /> : undefined}
           onOpen={() => onOpen(item)}
           nativeMenu={() => onMenu(item)}

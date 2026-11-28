@@ -1,12 +1,13 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Image } from "expo-image";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { fixtureShot } from "@/components/remind/fixture";
 import { isConvexId } from "@/components/remind/ids";
 import { defaultReminder, demoNow, whenLabel } from "@/components/remind/plan";
-import { PsstButton, text, usePalette } from "@/design/psst";
+import { PsstButton, radius, space, text, usePalette } from "@/design/psst";
 import { buildIcs, googleCalendarUrl, safeEventTitle } from "@/lib/calendar-links";
 import { downloadText } from "@/lib/download";
 import { SAMPLE_MODE } from "@/lib/sample-mode";
@@ -67,16 +68,34 @@ export default function RemindWeb() {
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 28, gap: 16, flexGrow: 1 }}>
+      <ScrollView contentContainerStyle={{ padding: space.l, paddingBottom: space.xxl, gap: space.l }}>
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: space.m }}>
+          <Text accessibilityRole="header" aria-level={1} maxFontSizeMultiplier={1.84} style={[text.headline, { flex: 1, color: p.ink }]}>
+            Add it to your calendar
+          </Text>
+          <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={close} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: radius.pill, backgroundColor: pressed ? p.fill2 : p.fill, alignItems: "center", justifyContent: "center" })}>
+            <Text style={[text.bodyBold, { color: p.ink, fontSize: 20, lineHeight: 22 }]}>{"\u00d7"}</Text>
+          </Pressable>
+        </View>
         {shot === undefined ? <Text style={[text.lead, { color: p.ink2 }]}>Opening your screenshot.</Text> : null}
         {shot === null ? <Text style={[text.lead, { color: p.ink2 }]}>I can&apos;t find that screenshot. It may have been deleted.</Text> : null}
         {shot && !plan ? <Text style={[text.lead, { color: p.ink2 }]}>This screenshot has no upcoming date, so there is nothing to put in your calendar.</Text> : null}
-        {shot && plan ? <Text style={[text.lead, { color: p.ink2 }]}>{`${plan.date.what} ${whenLabel(plan.date.when)}.`}</Text> : null}
-      </ScrollView>
-      <View style={{ padding: 16, paddingBottom: 42, gap: 8 }}>
+        {shot && plan ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: space.m }}>
+            <View style={{ width: 64, height: 88, borderRadius: radius.md, borderWidth: 1, borderColor: p.hair, backgroundColor: p.fill, overflow: "hidden" }}>
+              {shot.imageUrl ? <Image source={{ uri: shot.imageUrl }} accessibilityLabel={shot.title} contentFit="cover" style={{ flex: 1 }} /> : null}
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[text.bodyBold, { color: p.ink }]} numberOfLines={2}>
+                {shot.title || "Screenshot"}
+              </Text>
+              <Text style={[text.body, { color: p.ink2 }]}>{`${plan.date.what} ${whenLabel(plan.date.when)}.`}</Text>
+            </View>
+          </View>
+        ) : null}
         {plan ? (
-          <>
-            <PsstButton kind="filled" label={`Add to Calendar · ${when}`} onPress={addToCalendar} />
+          <View style={{ gap: space.s }}>
+            <PsstButton kind="filled" label={`Add to Calendar\n${when}`} onPress={addToCalendar} />
             <PsstButton kind="outline" label="Google Calendar" onPress={google} />
             <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>Your calendar does the reminding.</Text>
             {note ? (
@@ -84,10 +103,9 @@ export default function RemindWeb() {
                 {note}
               </Text>
             ) : null}
-          </>
+          </View>
         ) : null}
-        <PsstButton kind="text" label="Done" onPress={close} />
-      </View>
+      </ScrollView>
     </View>
   );
 }

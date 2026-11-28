@@ -13,6 +13,12 @@ import { ActCard } from "./ActCard";
 import { isReminderStep, reminderCopy } from "./pages";
 import { Fade } from "./Motion";
 
+// Short chip word for a draft's cta ("Review live flight status" -> "Review"); the full cta stays the accessibility label.
+const chipWord = (cta: string) => {
+  const w = cta.trim().split(/\s+/)[0] ?? cta;
+  return w.length <= 8 ? w : "Open";
+};
+
 function ActRow({ scenario }: { scenario: ActScenario }) {
   const open = () => router.push(`/act/${scenario.id}` as never);
   return (
@@ -20,7 +26,7 @@ function ActRow({ scenario }: { scenario: ActScenario }) {
       thumb={<Thumb uri={scenario.source.image} title={scenario.source.title} width={48} height={48} round={6} />}
       title={scenario.noticed}
       subtitle={scenario.ready}
-      chip={{ label: scenario.cta, a11yLabel: `${scenario.noticed} ${scenario.cta}`, onPress: open }}
+      chip={{ label: chipWord(scenario.cta), a11yLabel: `${scenario.noticed} ${scenario.cta}`, onPress: open }}
       onOpen={open}
       menu={[
         { label: "Not now", onPress: () => dismissAct(scenario.id) },

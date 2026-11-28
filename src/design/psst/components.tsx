@@ -28,11 +28,12 @@ export function PsstButton({ kind, label, onPress, keeper, disabled = false, dan
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => {
-        const shape = { minHeight: kind === "text" ? 44 : 50, borderRadius: 10, paddingHorizontal: 16, alignItems: "center", justifyContent: "center" } as const;
+        // One button for the whole app: 48px, radius 10, no border on filled; text on a keeper colour is always ink (pal.kl).
+        const shape = { minHeight: kind === "text" ? 44 : 48, borderRadius: 10, paddingHorizontal: 16, alignItems: "center", justifyContent: "center" } as const;
         if (kind === "text") return [shape, style];
         if (kind === "outline") return [shape, { borderWidth: 1.5, borderColor: pal.hair2, backgroundColor: pressed ? pal.fill : "transparent" }, style];
         if (disabled) return [shape, { backgroundColor: pal.fill2 }, style];
-        if (keyed) return [shape, { borderWidth: 1.5, borderColor: pal.kl, backgroundColor: pressed ? mix(colors.main, pal.kl, 0.78) : colors.main }, style];
+        if (keyed) return [shape, { backgroundColor: pressed ? mix(colors.main, pal.kl, 0.78) : colors.main }, style];
         return [shape, { backgroundColor: pressed ? mix(pal.ink, pal.paper, 0.82) : pal.ink }, style];
       }}
     >

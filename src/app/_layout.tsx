@@ -3,7 +3,7 @@ import { Redirect, Stack, usePathname } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useConvexAuth } from "convex/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
 import { BackButton } from "@/components/BackButton";
 import { OfflineBoundary } from "@/components/OfflineBoundary";
 import { SampleBanner } from "@/components/SampleBanner";
@@ -105,7 +105,7 @@ type SheetOptions = NonNullable<ComponentProps<typeof Stack.Screen>["options"]>;
 
 // A solid "Back" pill in the native stack header, over a transparent bar; the header keeps it inside the safe area.
 // headerTitle renders nothing (not an empty title), so the web gets no empty <h1> above the screen's own headline.
-const backHeader: SheetOptions = { headerShown: true, headerTransparent: true, title: "", headerTitle: () => null, headerShadowVisible: false, headerLeft: () => <BackButton /> };
+const backHeader: SheetOptions = { headerShown: true, headerTransparent: true, title: "", headerTitle: () => null, headerShadowVisible: false, headerLeft: () => <View style={{ paddingLeft: 16 }}><BackButton /></View> };
 
 const devModal: SheetOptions = { presentation: "modal", headerShown: false };
 

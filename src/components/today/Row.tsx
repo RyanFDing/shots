@@ -35,7 +35,7 @@ export function Row({
     <View style={{ borderTopWidth: 1, borderTopColor: p.hair }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 64, paddingVertical: 8 }}>
         {thumb}
-        <Pressable accessibilityRole="button" accessibilityLabel={`Open ${title}`} onPress={onOpen} onLongPress={nativeMenu} style={{ flex: 1, gap: 2 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Open ${title}`} onPress={onOpen} onLongPress={nativeMenu} style={{ flex: 1, minWidth: 140, gap: 2 }}>
           <Text numberOfLines={big ? undefined : 2} style={[text.bodyBold, { color: p.ink }]}>{title}</Text>
           <Text numberOfLines={big ? undefined : 2} style={[text.caption, { color: p.ink2 }]}>{subtitle}</Text>
         </Pressable>
