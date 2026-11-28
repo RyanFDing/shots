@@ -14,17 +14,26 @@ export function MessageView({
   body,
   actionLabel,
   onAction,
+  secondaryLabel,
+  onSecondary,
 }: {
   title: string;
   body?: string;
   actionLabel?: string;
   onAction?: () => void;
+  secondaryLabel?: string;
+  onSecondary?: () => void;
 }) {
   return (
     <View style={styles.center}>
       <Text style={styles.title}>{title}</Text>
       {body ? <Text style={styles.muted}>{body}</Text> : null}
       {actionLabel && onAction ? <Button label={actionLabel} onPress={onAction} /> : null}
+      {secondaryLabel && onSecondary ? (
+        <Pressable accessibilityRole="button" onPress={onSecondary} style={{ minHeight: 44, justifyContent: "center" }}>
+          <Text style={[styles.muted, { textDecorationLine: "underline" }]}>{secondaryLabel}</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }

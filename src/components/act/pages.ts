@@ -79,9 +79,19 @@ export function realEnd(step: ActStep | undefined) {
   return { title: "Nothing was sent.", body: "Sending isn't connected in this version." };
 }
 
+// On the public web sample, a finished flow says what would have happened, never that it did (HANDOFF rule 8;
+// docs/QA.md): the banner at the top is too easy to miss at the moment something seems to be sent or paid.
+export function sampleDone(step: ActStep | undefined) {
+  if (step?.kind === "draft-message") return `Sample: Messages would open with this for ${firstName(step.to)}. Nothing was sent.`;
+  if (step?.kind === "order") return "Sample: this is how ordering would look. Nothing was ordered or paid.";
+  if (step?.kind === "calendar") return "Sample: nothing was added to your calendar.";
+  return "Sample: Mail would open with this draft. Nothing was sent.";
+}
+
 // The one place that decides how an act ends. Real and detected acts never claim anything happened.
-export function doneLine(scenario: ActScenario, step: ActStep | undefined, fixtures: boolean) {
+export function doneLine(scenario: ActScenario, step: ActStep | undefined, fixtures: boolean, sample = false) {
   if (!fixtures) return scenario.done;
+  if (sample) return sampleDone(step);
   return scenario.doneFixture ?? (step ? stepDone(step) : scenario.done);
 }
 

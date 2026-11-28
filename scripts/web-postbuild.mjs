@@ -128,4 +128,10 @@ for (const { route, title } of pages) {
 }
 fs.writeFileSync(path.join(dist, "manifest.webmanifest"), JSON.stringify(manifest, null, 2));
 fs.writeFileSync(path.join(dist, ".nojekyll"), "");
+
+// The JavaScript chunks the service worker keeps for offline use (public/sw.js). Their names carry a content hash,
+// so a cached copy is never stale; a new deploy has new names.
+const jsDir = path.join(dist, "_expo", "static", "js", "web");
+const chunks = fs.existsSync(jsDir) ? fs.readdirSync(jsDir).filter((f) => f.endsWith(".js")).map((f) => at(`_expo/static/js/web/${f}`)) : [];
+fs.writeFileSync(path.join(dist, "precache.json"), JSON.stringify(chunks));
 console.log(`web-postbuild: base "${base || "/"}", origin ${origin}, manifest, 404.html and ${pages.length} route pages written`);

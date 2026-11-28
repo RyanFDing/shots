@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useEffect, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Text, View } from "react-native";
 import { PsstButton, SoftCard, text, useKeeperColors, usePalette } from "@/design/psst";
@@ -151,7 +152,17 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
   return (
     <View style={{ gap: 16 }}>
       <Text accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>
-        {placed ? "Order placed" : phase === "order" ? `${O.replyFrom} wants a large pepperoni.` : `Sent to ${O.replyFrom}.`}
+        {SAMPLE_MODE
+          ? placed
+            ? "Sample order. Nothing was ordered or paid."
+            : phase === "order"
+              ? `${O.replyFrom} wants a large pepperoni.`
+              : `Sample: ${O.replyFrom} would get this. Nothing was sent.`
+          : placed
+            ? "Order placed"
+            : phase === "order"
+              ? `${O.replyFrom} wants a large pepperoni.`
+              : `Sent to ${O.replyFrom}.`}
       </Text>
       <View style={{ gap: 8 }}>
         <Bubble mine keeper={scenario.keeper}>

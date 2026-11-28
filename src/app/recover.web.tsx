@@ -49,7 +49,8 @@ export default function RecoverWeb() {
         await removeAll({});
         deleted = true;
       }
-      await signIn("recovery", { code });
+      // A sign-in that never answers (no connection) ends after 20 seconds with the connection message.
+      await Promise.race([signIn("recovery", { code }), new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 20_000))]);
       await markImportStarted();
       router.replace("/today");
     } catch (e) {

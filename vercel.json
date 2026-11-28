@@ -3,5 +3,5 @@
   "buildCommand": "npm run build:web",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "rewrites": [{ "source": "/((?!_expo/|assets/|icons/|manifest.webmanifest|og.png|favicon.ico|sw.js).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!_expo/|assets/|icons/|manifest.webmanifest|og.png|favicon.ico|sw.js|precache.json).*)", "destination": "/index.html" }]
 }

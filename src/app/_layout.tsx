@@ -1,5 +1,5 @@
 import { ConvexAuthProvider, useAuthActions } from "@convex-dev/auth/react";
-import { Stack } from "expo-router";
+import { Redirect, Stack, usePathname } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useConvexAuth } from "convex/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
@@ -21,6 +21,10 @@ import { registerShareTarget } from "@/lib/shared-files";
 import { secureStorage } from "@/lib/secure-storage";
 import { useImportStarted } from "@/lib/import-started";
 import { markAuthReady } from "@/lib/auth-ready";
+import { enterSampleMode } from "@/lib/sample-mode";
+
+// Web screens that work before someone has an account.
+const NO_ACCOUNT_PATHS = new Set(["/", "/welcome", "/bring", "/import", "/recover", "/settings", "/about", "/privacy"]);
 
 // How long sign-in may take before the app stops waiting. A demo build then switches to sample data;
 // every other build shows a retry screen, and carries on by itself if sign-in finishes late.
@@ -38,6 +42,7 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
   // so a visitor who only looks around, or only tries the sample, never gets one. Until then the welcome screens
   // render without a session; none of them query the server.
   const { started } = useImportStarted();
+  const pathname = usePathname();
   const [waited, setWaited] = useState(false);
   if (Platform.OS === "web" && started === false && !isAuthenticated && !waited) setWaited(true);
   // Once this page load has shown screens without a session, it keeps showing them while the account is made,
@@ -75,8 +80,22 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
   // Signed in after all (a slow sign-in that finished late): forget the failure, so losing the session later starts a fresh sign-in.
   if (isAuthenticated && failed) setFailed(false);
 
+  // A deep link to a library screen (Today, a room, a screenshot) on a browser with no account yet has nothing to
+  // show: send it to the welcome screen instead of an endless skeleton (docs/QA.md).
+  if (deferred && !offline && !NO_ACCOUNT_PATHS.has(pathname)) return <Redirect href="/welcome" />;
   if (isAuthenticated || offline || deferred || (signingInLate && !failed)) return <>{children}</>;
-  if (failed) return <MessageView title="Can't reach Shots." body="Check your connection, then try again." actionLabel="Try again" onAction={() => setFailed(false)} />;
+  if (failed)
+    return (
+      <MessageView
+        title="Can't reach Shots."
+        body={Platform.OS === "web" ? "Check your connection, then try again. Nothing you chose was sent." : "Check your connection, then try again."}
+        actionLabel="Try again"
+        onAction={() => setFailed(false)}
+        // The web can always fall back to the sample, which needs no server (docs/QA.md).
+        secondaryLabel={Platform.OS === "web" ? "Look around with sample screenshots" : undefined}
+        onSecondary={Platform.OS === "web" ? enterSampleMode : undefined}
+      />
+    );
   return <LoadingView label="Getting things ready…" />;
 }
 

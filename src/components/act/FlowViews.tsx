@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useEffect, useState, type ReactNode } from "react";
 import { Text, TextInput, View } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
@@ -229,7 +230,7 @@ function Timeline({ timeline }: { timeline: NonNullable<ActScenario["timeline"]>
   }, [shown, total]);
   return (
     <View style={{ alignSelf: "stretch", gap: 8 }}>
-      <Text style={[text.caption, { color: p.ink2 }]}>{timeline.caption}</Text>
+      <Text style={[text.caption, { color: p.ink2 }]}>{SAMPLE_MODE ? "Sample: how a claim like this usually goes. Days count from landing." : timeline.caption}</Text>
       <SoftCard style={{ gap: 12 }}>
         {timeline.rows.map((row, i) =>
           i < shown ? (
@@ -252,7 +253,7 @@ export function DonePage({ scenario, fixture, end: effectEnd, onClose }: { scena
   const p = usePalette();
   const big = useBigText();
   const last = lastAction(scenario.steps);
-  const line = doneLine(scenario, last, fixture);
+  const line = doneLine(scenario, last, fixture, SAMPLE_MODE);
   const end = effectEnd ?? realEnd(last);
   return (
     <View style={{ gap: 16, alignItems: "center" }}>
