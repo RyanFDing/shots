@@ -174,3 +174,6 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
   - An empty first Today says "Nothing needs you today." and, on the web, that Shots won't ping and calendar dates will remind; Bring asks for screenshots with a date; the sample flight and pizza say Shots doesn't do those for real.
   - The link preview shows "You saved these for a reason." and og:title "Shots: what's due in your screenshots".
   - A missing screenshot may be in another browser (with "Paste my link"); the iPhone link card sits after the first result; after reading, straight to Today; the picker path mentions Collections; the sample says it was read ahead of time.
+- 2026-11-28 09:03 PST (app session): QA pass 3 (`docs/QA-3.md`) on the latest build, and its fixes.
+  - Fixed a crash opening an act's screenshot on the web; act thumbnails open the sample screenshot; honest sample notes for Move, delete and share; the sample claim timeline and reply say they're samples; zoom close clear of the status time.
+  - One row menu at a time (Escape, outside press); focus moves to the next card after removing one; Move sheet at column width; Escape closes About, Bring and Recover; hidden routes behave in sample mode; Privacy linked from Settings; "Not now" everywhere.
