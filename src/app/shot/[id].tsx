@@ -45,14 +45,14 @@ type Phase = "idle" | "pending" | "done";
 // On the web nothing can remind the person but their own calendar (docs/SPEC.md, slice 3).
 const WEB = process.env.EXPO_OS === "web";
 
-// The screenshot first, at the full column width, tap to zoom. A tall phone capture is held to 45% of the window
-// height on a phone and 360px in the desktop column and centred at its own shape, never stretched; the border hugs the picture.
+// The screenshot first, at the full column width, tap to zoom. A tall phone capture is held to 36% of the window
+// height on a phone and 280px in the desktop column and centred at its own shape, never stretched; the border hugs the picture.
 function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; onOpen: () => void }) {
   const p = usePalette();
   const { height: windowH, width: windowW } = useWindowDimensions();
   const [colW, setColW] = useState(0);
   const [ratio, setRatio] = useState(0.5);
-  const maxH = windowW > 600 ? 360 : windowH * 0.45;
+  const maxH = windowW > 600 ? 280 : windowH * 0.36;
   const h = colW > 0 ? Math.min(colW / ratio, maxH) : maxH;
   const w = Math.min(colW || h * ratio, h * ratio);
   return (
@@ -172,6 +172,12 @@ export default function Detail() {
       ? "Sent"
       : "Off";
   const finished = phase !== "idle";
+  const isBill = category === "money" && !!primary;
+  const keeperText = finished
+    ? doneLine(keeper, primary?.when)
+    : isBill
+      ? `${shot.title || "This bill"} is due ${dateLabel(primary.when)}.${shot.amount ? ` ${shot.amount}.` : ""}`
+      : (line ?? "");
 
   const retryNode =
     shot.status === "failed" ? (
@@ -205,6 +211,22 @@ export default function Detail() {
             </View>
 
             <View>
+              <Row
+                label="Filed in"
+                value={`${roomLabel}${shot.reason ? ` · ${`Because ${shot.reason.charAt(0).toLowerCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : shot.userMoved ? " · Moved by you." : ""}`}
+                action="Move"
+                onAction={() => setMoveOpen(true)}
+              />
+            </View>
+
+            <View style={{ flexDirection: "row", alignItems: "center", gap: space.m }}>
+              <KeeperFace id={keeper} size={32} />
+              <View style={{ flex: 1 }}>
+                <KeeperLine id={keeper}>{keeperText}</KeeperLine>
+              </View>
+            </View>
+
+            <View>
               {dates.map((d) => (
                 <Row key={d.when + d.what} label={d.what} value={dateLabel(d.when)} />
               ))}
@@ -219,12 +241,6 @@ export default function Detail() {
                 }}
               />
               )}
-              <Row
-                label="Filed in"
-                value={`${roomLabel}${shot.reason ? ` · ${`Because ${shot.reason.charAt(0).toLowerCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : shot.userMoved ? " · Moved by you." : ""}`}
-                action="Move"
-                onAction={() => setMoveOpen(true)}
-              />
               {!isDemo && albums ? (
                 <Row
                   label="Albums"
@@ -256,13 +272,6 @@ export default function Detail() {
 
       {shot.status === "ready" ? (
         <View onLayout={(e) => setFooterH(e.nativeEvent.layout.height)} style={{ paddingHorizontal: space.l, paddingBottom: Math.max(insets.bottom, space.m), paddingTop: space.s, gap: space.s, backgroundColor: p.paper, borderTopWidth: 1, borderTopColor: p.hair }}>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: space.m, marginBottom: 4 }}>
-              <KeeperFace id={keeper} size={36} />
-              <View style={{ flex: 1 }}>
-                <KeeperLine id={keeper}>{finished ? doneLine(keeper, primary?.when) : (line ?? "")}</KeeperLine>
-              </View>
-            </View>
-
           {finished ? (
             <>
               <UndoToast
@@ -313,6 +322,7 @@ export default function Detail() {
                   if (primary) router.push(`/remind/${id}` as never);
                 }}
               />
+              {WEB && isBill ? <PsstButton kind="text" label="Open the bill" onPress={() => setZoomOpen(true)} /> : null}
               <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
                 {WEB && primary
                   ? `${suggestion ? `Reminder ${suggestion.short}. ` : ""}${category === "money" ? "Shots never pays or moves money." : "Your calendar does the reminding."}`

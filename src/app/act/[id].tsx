@@ -15,6 +15,7 @@ import { PIZZA_ORDER } from "@/lib/act/scenarios/pizzaOrder";
 import { completeAct, setReminderMoved, useActState } from "@/lib/act/store";
 import { getDetectedAct } from "@/lib/act/useDetectedActs";
 import { FIXTURES } from "@/lib/fixtures";
+import { CloseButton } from "@/components/CloseButton";
 
 const close = () => (router.canGoBack() ? router.back() : router.replace("/today"));
 const finish = () => router.dismissTo("/today");
@@ -141,7 +142,7 @@ export default function Act() {
               <KeeperFace id={scenario.keeper} size={32} />
               <Text style={[text.caption, { color: p.ink2 }]}>{ordering ? "Pizza for tonight" : fixture ? "" : page.kind === "done" ? "Finished" : `Step ${index + 1} of ${pages.length - 1}`}</Text>
             </View>
-            {page.kind !== "done" ? <PsstButton kind="text" label="Close" onPress={close} /> : null}
+            {page.kind !== "done" ? <CloseButton onPress={close} /> : null}
           </View>
           <Fade key={ordering ? "order" : index}>{body()}</Fade>
         </ScrollView>

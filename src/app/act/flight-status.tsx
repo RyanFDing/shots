@@ -2,11 +2,12 @@ import { router, useLocalSearchParams } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { FlightStatusView } from "@/components/act/FlightStatusView";
-import { KeeperFace, PsstButton, text, usePalette } from "@/design/psst";
+import { KeeperFace, text, usePalette } from "@/design/psst";
 import { FLIGHT_UPDATES } from "@/lib/act/scenarios/flightStatus";
 import { DEV_TOOLS } from "@/lib/dev-flags";
 import { onlyWhen } from "@/components/dev/onlyWhen";
 import { FIXTURES } from "@/lib/fixtures";
+import { CloseButton } from "@/components/CloseButton";
 
 const close = () => (router.canGoBack() ? router.back() : router.replace("/today"));
 
@@ -22,7 +23,7 @@ function FlightStatus() {
             <KeeperFace id="tock" size={32} />
             <Text style={[text.caption, { color: p.ink2 }]}>Live flight status</Text>
           </View>
-          <PsstButton kind="text" label="Close" onPress={close} />
+          <CloseButton onPress={close} />
         </View>
         <FlightStatusView onClose={close} startAt={DEV_TOOLS && at ? Math.max(0, Math.min(FLIGHT_UPDATES.length - 1, Number(at) || 0)) : 0} />
       </ScrollView>
