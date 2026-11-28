@@ -1,5 +1,6 @@
 import * as Haptics from "expo-haptics";
-import { SAMPLE_MODE } from "@/lib/sample-mode";
+// Scripted flows exist only on sample screenshots (the web sample, the iPhone demo build), so every one is labelled.
+import { FIXTURES as SAMPLE_MODE } from "@/lib/fixtures";
 import { useEffect, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Text, View } from "react-native";
 import { PsstButton, SoftCard, text, useKeeperColors, usePalette } from "@/design/psst";

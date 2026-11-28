@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useEffect } from "react";
-import { AppState, Pressable, Text, View } from "react-native";
+import { Alert, AppState, Pressable, Text, View } from "react-native";
 import { KEEPERS, space, text, usePalette } from "@/design/psst";
 import { Row } from "@/components/today/Row";
 import { Thumb } from "@/components/today/Thumb";
@@ -31,6 +31,13 @@ function ActRow({ scenario, undone }: { scenario: ActScenario; undone: boolean }
       subtitle={did ?? scenario.ready}
       chip={{ label: scenario.steps[0]?.kind === "draft-message" ? "See reply" : chipWord(scenario.cta), a11yLabel: `${scenario.noticed} ${scenario.cta}`, onPress: open }}
       onOpen={open}
+      nativeMenu={() =>
+        Alert.alert(scenario.noticed, undefined, [
+          { text: "Not now", onPress: () => dismissAct(scenario.id) },
+          { text: "Open", onPress: open },
+          { text: "Cancel", style: "cancel" },
+        ])
+      }
       menu={[
         { label: "Not now", onPress: () => dismissAct(scenario.id) },
         { label: "Open", onPress: open },

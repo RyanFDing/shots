@@ -108,7 +108,8 @@ type SheetOptions = NonNullable<ComponentProps<typeof Stack.Screen>["options"]>;
 
 // A solid "Back" pill in the native stack header, over a transparent bar; the header keeps it inside the safe area.
 // headerTitle renders nothing (not an empty title), so the web gets no empty <h1> above the screen's own headline.
-const backHeader: SheetOptions = { headerShown: true, headerTransparent: true, title: "", headerTitle: () => null, headerShadowVisible: false, headerLeft: () => <View style={{ paddingLeft: 16 }}><BackButton /></View> };
+const backHeader: SheetOptions = { headerShown: true, headerTransparent: true, title: "", headerTitle: () => null, headerShadowVisible: false, // The web header has no inset of its own, so Back gets the 16px gutter there; iOS already insets it.
+  headerLeft: () => (process.env.EXPO_OS === "web" ? <View style={{ paddingLeft: 16 }}><BackButton /></View> : <BackButton />) };
 
 const devModal: SheetOptions = { presentation: "modal", headerShown: false };
 

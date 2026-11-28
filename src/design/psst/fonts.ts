@@ -4,9 +4,7 @@ import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
 import { useFonts } from "expo-font";
 import type { TextStyle } from "react-native";
 
-// Shantell Sans subset to Latin, Latin Extended and common symbols (assets/fonts/README.md): 222 KB instead of 398 KB,
-// and it is on every first screen. A character outside the subset falls back to the system font.
-const ShantellSans_500Medium = require("../../../assets/fonts/ShantellSans_500Medium-latin.ttf") as number;
+import { ShantellSans_500Medium } from "./shantell";
 
 export const fonts = {
   display: "Fraunces_600SemiBold",
