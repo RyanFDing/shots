@@ -22,6 +22,15 @@ const finish = () => router.dismissTo("/today");
 
 export default function Act() {
   const p = usePalette();
+  // Web: Escape closes the sheet, like the × button.
+  useEffect(() => {
+    if (process.env.EXPO_OS !== "web") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const found = (FIXTURES ? DEMO_ACTS.find((a) => a.id === id) : undefined) ?? getDetectedAct(id);
@@ -139,6 +148,11 @@ export default function Act() {
         <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingTop: insets.top + 16, gap: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44 }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              {process.env.EXPO_OS === "web" ? (
+                <Text accessibilityRole="header" aria-level={1} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>
+                  {scenario.source.title}
+                </Text>
+              ) : null}
               <KeeperFace id={scenario.keeper} size={32} />
               <Text style={[text.caption, { color: p.ink2 }]}>{ordering ? "Pizza for tonight" : fixture ? "" : page.kind === "done" ? "Finished" : `Step ${index + 1} of ${pages.length - 1}`}</Text>
             </View>

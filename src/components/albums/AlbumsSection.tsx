@@ -68,7 +68,7 @@ function AlbumRow({ album }: { album: Album }) {
           {status}
         </Text>
       </View>
-      <Text style={[text.body, { color: p.ink3 }]}>›</Text>
+      <Text aria-hidden style={[text.body, { color: p.ink2 }]}>›</Text>
     </Pressable>
   );
 }

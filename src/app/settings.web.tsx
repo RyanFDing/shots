@@ -1,6 +1,6 @@
 import { useAction, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { router } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { api } from "../../convex/_generated/api";
 import { ActionRow, Footer, Group, GroupBody, SectionLabel } from "@/components/settings/rows";
@@ -164,6 +164,18 @@ const ISSUES_URL = "https://github.com/RyanFDing/shots/issues";
 
 export default function SettingsWeb() {
   const pal = usePalette();
+  // Web: Escape closes the sheet, like the × button.
+  useEffect(() => {
+    if (process.env.EXPO_OS !== "web") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (router.canGoBack()) router.back();
+        else router.replace("/today");
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   const { isAuthenticated } = useConvexAuth();
   return (
     <ScrollView style={{ flex: 1, backgroundColor: pal.paper }} contentContainerStyle={{ padding: space.l, paddingTop: space.xxl, paddingBottom: space.x48, gap: space.section, width: "100%", maxWidth: 640, alignSelf: "center" }}>

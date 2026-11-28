@@ -24,7 +24,7 @@ export function RecentlyFiled({ items, now, tz, onOpen }: { items: FiledItem[]; 
               <Text numberOfLines={1} style={[text.bodyBold, { color: p.ink }]}>{item.title}</Text>
               <Text style={[text.caption, { color: p.ink2 }]}>{line}</Text>
             </View>
-            <Text style={[text.body, { color: p.ink3 }]}>›</Text>
+            <Text aria-hidden style={[text.body, { color: p.ink2 }]}>›</Text>
           </Pressable>
         );
       })}

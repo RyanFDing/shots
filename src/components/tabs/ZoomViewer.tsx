@@ -69,11 +69,11 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
   }));
 
   return (
-    <Modal visible={visible} animationType="fade" onRequestClose={onClose} onShow={() => reset()}>
+    <Modal aria-label="Full-size screenshot" aria-modal visible={visible} animationType="fade" onRequestClose={onClose} onShow={() => reset()}>
       <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.ink }}>
         <GestureDetector gesture={gesture}>
           <Animated.View style={[{ flex: 1 }, style]}>
-            <Image source={{ uri }} style={{ flex: 1 }} contentFit="contain" />
+            <Image source={{ uri }} accessibilityLabel="Full-size screenshot" style={{ flex: 1 }} contentFit="contain" />
           </Animated.View>
         </GestureDetector>
         <SafeAreaView edges={["top"]} pointerEvents="box-none" style={{ position: "absolute", top: 0, left: 0, right: 0 }}>

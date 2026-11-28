@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Image } from "expo-image";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { api } from "../../../convex/_generated/api";
@@ -22,6 +22,15 @@ const close = () => (router.canGoBack() ? router.back() : router.replace("/today
 // own calendar and never calls the reminder mutation or touches notifications.
 export default function RemindWeb() {
   const p = usePalette();
+  // Web: Escape closes the sheet, like the × button.
+  useEffect(() => {
+    if (process.env.EXPO_OS !== "web") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   const { id } = useLocalSearchParams<{ id: string }>();
   const real = isConvexId(id) && !SAMPLE_MODE;
   const fetched = useSafeQuery(api.shots.detail, real ? { id: id as Id<"screenshots"> } : "skip", null);

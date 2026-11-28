@@ -75,51 +75,64 @@ export function PhotoGrid({
     runOnJS(onPinchEnd)(e.scale);
   });
 
-  const renderCell = (i: GridItem) => (
+  const open = (i: GridItem, children: React.ReactNode) => (
     <Pressable
-      key={i.id}
       accessibilityRole="button"
       accessibilityLabel={i.sub ? `${i.title}, ${i.sub}` : i.title || "Screenshot"}
       onPress={() => onOpen(i.id)}
       style={{ width: cell }}
     >
-      {level === "day" ? (
-        <>
-          <View style={{ width: cell, height: Math.round((cell * 4) / 3), borderRadius: radius.sm, overflow: "hidden", backgroundColor: p.fill2, borderWidth: 1, borderColor: p.hair }}>
-            {i.imageUrl ? (
-              <Image source={{ uri: i.imageUrl }} style={{ width: cell, height: Math.round((cell * 4) / 3) }} contentFit="cover" contentPosition="top" recyclingKey={i.id} />
-            ) : (
-              <Text numberOfLines={4} style={[text.caption, { color: p.ink, padding: space.s }]}>
-                {i.title}
-              </Text>
-            )}
-          </View>
-          <Text style={[text.bodyBold, { color: p.ink, marginTop: space.xs }]} numberOfLines={1}>
-            {i.title}
-          </Text>
-          {i.sub ? (
-            <Text numberOfLines={1} style={[text.caption, { color: i.date ? deep : p.ink2 }]}>
-              {i.sub}
-            </Text>
-          ) : null}
-          {onMove ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`Move ${i.title || "Screenshot"}`}
-              onPress={() => onMove(i.id)}
-              style={{ height: 32, alignSelf: "flex-start", justifyContent: "center", paddingHorizontal: space.m, marginTop: space.xs, borderRadius: radius.pill, backgroundColor: p.fill }}
-            >
-              <Text style={[text.caption, { color: p.ink, fontWeight: "700" }]}>Move</Text>
-            </Pressable>
-          ) : null}
-        </>
-      ) : (
-        <View style={{ width: cell, height: Math.round(cell * 1.7), borderRadius: radius.xs, overflow: "hidden", backgroundColor: p.fill2, borderWidth: 1, borderColor: p.hair }}>
-          {i.imageUrl ? <Image source={{ uri: i.imageUrl }} style={{ width: cell, height: Math.round(cell * 1.7) }} contentFit="cover" recyclingKey={i.id} /> : null}
-        </View>
-      )}
+      {children}
     </Pressable>
   );
+
+  // The card and its Move pill are siblings, so no button is nested in another.
+  const renderCell = (i: GridItem) =>
+    level === "day" ? (
+      <View key={i.id} style={{ width: cell }}>
+        {open(
+          i,
+          <>
+            <View style={{ width: cell, height: Math.round((cell * 4) / 3), borderRadius: radius.sm, overflow: "hidden", backgroundColor: p.fill2, borderWidth: 1, borderColor: p.hair }}>
+              {i.imageUrl ? (
+                <Image source={{ uri: i.imageUrl }} style={{ width: cell, height: Math.round((cell * 4) / 3) }} contentFit="cover" contentPosition="top" recyclingKey={i.id} />
+              ) : (
+                <Text numberOfLines={4} style={[text.caption, { color: p.ink, padding: space.s }]}>
+                  {i.title}
+                </Text>
+              )}
+            </View>
+            <Text style={[text.bodyBold, { color: p.ink, marginTop: space.xs }]} numberOfLines={1}>
+              {i.title}
+            </Text>
+            {i.sub ? (
+              <Text numberOfLines={1} style={[text.caption, { color: i.date ? deep : p.ink2 }]}>
+                {i.sub}
+              </Text>
+            ) : null}
+          </>,
+        )}
+        {onMove ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Move ${i.title || "Screenshot"}`}
+            onPress={() => onMove(i.id)}
+            style={{ height: 32, alignSelf: "flex-start", justifyContent: "center", paddingHorizontal: space.m, marginTop: space.xs, borderRadius: radius.pill, backgroundColor: p.fill }}
+          >
+            <Text style={[text.caption, { color: p.ink, fontWeight: "700" }]}>Move</Text>
+          </Pressable>
+        ) : null}
+      </View>
+    ) : (
+      <View key={i.id} style={{ width: cell }}>
+        {open(
+          i,
+          <View style={{ width: cell, height: Math.round(cell * 1.7), borderRadius: radius.xs, overflow: "hidden", backgroundColor: p.fill2, borderWidth: 1, borderColor: p.hair }}>
+            {i.imageUrl ? <Image source={{ uri: i.imageUrl }} style={{ width: cell, height: Math.round(cell * 1.7) }} contentFit="cover" recyclingKey={i.id} /> : null}
+          </View>,
+        )}
+      </View>
+    );
 
   const renderRow = ({ item: row }: { item: Row<GridItem> }) =>
     row.type === "header" ? (

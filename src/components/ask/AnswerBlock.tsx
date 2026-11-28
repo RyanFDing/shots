@@ -107,7 +107,7 @@ function SourceRow({ source, card, shots, answer }: { source: AskSource; card: b
           <Text style={[text.caption, { color: p.ink2 }]}>{saved[0]!.toUpperCase() + saved.slice(1)}</Text>
         ) : null}
       </View>
-      <SymbolView name="chevron.right" size={13} weight="semibold" tintColor={p.ink3} fallback={<Text style={{ color: p.ink3 }}>›</Text>} />
+      <SymbolView name="chevron.right" size={13} weight="semibold" tintColor={p.ink2} fallback={<Text aria-hidden style={{ color: p.ink2 }}>›</Text>} />
     </Pressable>
   );
 }
@@ -186,7 +186,7 @@ function SampleTries({ onAsk }: { onAsk?: OnAsk }) {
           style={({ pressed }) => ({ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8, borderTopWidth: i === 0 ? 1 : 0, borderBottomWidth: 1, borderColor: p.hair, backgroundColor: pressed ? p.fill : "transparent" })}
         >
           <Text style={[text.body, { color: p.ink, flex: 1 }]}>{q}</Text>
-          <Text style={[text.body, { color: p.ink3 }]}>›</Text>
+          <Text aria-hidden style={[text.body, { color: p.ink2 }]}>›</Text>
         </Pressable>
       ))}
     </View>

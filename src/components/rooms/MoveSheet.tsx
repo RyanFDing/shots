@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { KEEPERS, KeeperFace, keeperForRoom, PsstButton, text, usePalette } from "@/design/psst";
 import { ROOM_KEYS, ROOM_LABEL } from "./RoomsParts";
@@ -11,18 +11,35 @@ export function MoveSheet({ visible, current, onClose, onMove }: { visible: bool
   const p = usePalette();
   const [picked, setPicked] = useState<RoomKey | null>(null);
   const target = picked && picked !== current ? picked : null;
+  const web = process.env.EXPO_OS === "web";
+  const radios = useRef<Partial<Record<RoomKey, unknown>>>({});
+  const selected = picked ?? (ROOM_KEYS.includes(current as RoomKey) ? (current as RoomKey) : ROOM_KEYS[0]);
+  // Web: arrow keys move the choice (and focus) within the group, which has one Tab stop (the selected radio).
+  const onRadioKey = (e: { key: string; preventDefault: () => void }) => {
+    const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = ROOM_KEYS[(ROOM_KEYS.indexOf(selected) + step + ROOM_KEYS.length) % ROOM_KEYS.length];
+    setPicked(next);
+    (radios.current[next] as { focus?: () => void } | null | undefined)?.focus?.();
+  };
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onDismiss={() => setPicked(null)}>
+    <Modal aria-label="Move to another room" aria-modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onDismiss={() => setPicked(null)}>
       <View style={{ flex: 1, backgroundColor: p.paper, padding: 16, paddingTop: 24, paddingBottom: 32, gap: 8 }}>
         <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink, marginBottom: 8 }]}>
           Move to another room
         </Text>
+        <View accessibilityRole="radiogroup" accessibilityLabel="Room" style={{ gap: 8 }}>
         {ROOM_KEYS.map((room) => {
           const id = keeperForRoom(room);
           const on = (picked ?? current) === room;
           return (
             <Pressable
               key={room}
+              ref={(node) => {
+                radios.current[room] = node;
+              }}
+              {...(web ? ({ tabIndex: room === selected ? 0 : -1, onKeyDown: onRadioKey } as object) : null)}
               accessibilityRole="radio"
               accessibilityState={{ selected: on }}
               onPress={() => setPicked(room)}
@@ -41,6 +58,7 @@ export function MoveSheet({ visible, current, onClose, onMove }: { visible: bool
             </Pressable>
           );
         })}
+        </View>
         <Text style={[text.caption, { color: p.ink2, borderTopWidth: 1, borderColor: p.hair, paddingTop: 12 }]}>{"It stays where you put it. Shots won't move it back."}</Text>
         <View style={{ flex: 1 }} />
         <PsstButton kind="filled"

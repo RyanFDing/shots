@@ -62,7 +62,7 @@ export function UnsortedRow({ count, newest, onPress }: { count: number; newest:
           {count === 1 ? "1 screenshot didn't fit a room. You decide where it goes." : `${count} screenshots didn't fit a room. You decide where they go.`}
         </Text>
       </View>
-      <Text style={[text.body, { color: p.ink3 }]}>›</Text>
+      <Text aria-hidden style={[text.body, { color: p.ink2 }]}>›</Text>
     </Pressable>
   );
 }
