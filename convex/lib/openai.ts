@@ -4,6 +4,8 @@
 const DEFAULT_MODEL = "gpt-6.1-terra";
 export const visionModel = () => process.env.OPENAI_VISION_MODEL ?? DEFAULT_MODEL;
 export const askModelName = () => process.env.OPENAI_ASK_MODEL ?? DEFAULT_MODEL;
+// Any OpenAI-compatible endpoint (for example an Azure resource's /openai/v1). Read per call so tests can set it.
+const baseUrl = () => (process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1").replace(/\/+$/, "");
 
 // A call that has not answered by now is given up, so one hung request cannot hold a queue slot or a person's question.
 export const OPENAI_TIMEOUT_MS = 60_000;
@@ -17,7 +19,7 @@ export async function respond(opts: { model: string; input: Input[]; schemaName:
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), timeoutMs);
   try {
-    const res = await fetch("https://api.openai.com/v1/responses", {
+    const res = await fetch(`${baseUrl()}/responses`, {
       method: "POST",
       signal: abort.signal,
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },

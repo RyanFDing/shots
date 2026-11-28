@@ -99,9 +99,9 @@ Write the plan before code, like the team's winning competitors did: a decision 
 
 ## Needs Ryan (cannot be done from the cloud; keep this list current in `docs/DECISIONS.md`)
 
-- A Convex project on his account and its deploy key as the repo secret `CONVEX_DEPLOY_KEY`, plus the repo variable `EXPO_PUBLIC_CONVEX_URL`. His local session may do this while you work; if the workflow starts deploying the backend, that is why.
-- A model key in the Convex env (`OPENAI_API_KEY`, optionally `OPENAI_BASE_URL`). Until then the live site is sample mode only, which is fine.
-- Convex Auth keys (`JWT_PRIVATE_KEY`, `JWKS`, `SITE_URL`) on the new deployment. Write the exact commands for him.
+- DONE 2026-11-28 04:00 PST by Ryan's local session: the backend exists. Convex project `shots`, production deployment `https://wandering-salamander-695.convex.cloud`. The repo secret `CONVEX_DEPLOY_KEY` and the repo variable `EXPO_PUBLIC_CONVEX_URL` are set, so `web.yml` now runs `npx convex deploy -y` on every push to `finish` before it builds the site: a push with a broken `convex/` folder or a non-additive schema change fails the deploy, so keep typecheck green and schema changes additive. The committed `.env` still points at a teammate's old deployment; point it at the new URL.
+- DONE: Ryan chose his Azure resource. `OPENAI_API_KEY` and `OPENAI_BASE_URL` (`https://ryanfding.openai.azure.com/openai/v1`) are set on the deployment, and `convex/lib/openai.ts` now reads `OPENAI_BASE_URL` (commit by the local session; keep it). The default model `gpt-6.1-terra` exists there and answered a test call on `/responses`. Real mode can go live, which makes the caps in D6 urgent: Ryan pays for every read, and today the only limit is 150 imports a day per anonymous user with no global cap. Build the global daily cap before anything else in Slice 2.
+- DONE: Convex Auth keys `JWT_PRIVATE_KEY`, `JWKS` and `SITE_URL` (`https://www.rding.dev/shots`) are set on the deployment.
 - Building the Apple Shortcut on an iPhone and sharing its link.
 - Importing the repo into Vercel, if he wants it there as well.
 - Testing on real phones.
