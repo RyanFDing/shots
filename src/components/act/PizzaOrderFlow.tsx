@@ -93,7 +93,7 @@ function Tracker({ keeper, stage, eta }: { keeper: ActScenario["keeper"]; stage:
     <SoftCard style={{ gap: 14 }}>
       <View style={{ gap: 2 }}>
         <Text style={[text.caption, { color: p.ink2 }]}>{O.merchant}</Text>
-        <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink, fontSize: 18 }]}>{SAMPLE_MODE ? "In a real order you'd see the tracking here." : `Arrives around ${eta}`}</Text>
+        <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink, fontSize: 18 }]}>{SAMPLE_MODE ? "Sample only. Shots doesn't place real orders." : `Arrives around ${eta}`}</Text>
       </View>
       <View style={{ flexDirection: "row", gap: 6 }}>
         {O.stages.map((s, i) => (

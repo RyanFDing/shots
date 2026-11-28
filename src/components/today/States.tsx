@@ -97,15 +97,19 @@ export function FailedLine({ count, onRetry }: { count: number; onRetry: () => P
   );
 }
 
-export function DoneView({ children }: { children?: React.ReactNode }) {
+// nothing: Today had nothing to show at all (a first pick with no dates), so it doesn't say "that's today's handful".
+export function DoneView({ children, nothing = false }: { children?: React.ReactNode; nothing?: boolean }) {
   const p = usePalette();
   return (
     <View style={{ alignItems: "center", gap: 12 }}>
       <Keeper id="tock" size={128} sticker boop />
       <Text accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink, textAlign: "center" }]}>
-        {"That's today's handful."}
+        {nothing ? "Nothing needs you today." : "That's today's handful."}
       </Text>
-      <Text style={[text.lead, { color: p.ink2, textAlign: "center" }]}>Quiet from here until something needs you.</Text>
+      <Text style={[text.lead, { color: p.ink2, textAlign: "center" }]}>
+        {/* The web sends no notifications, so it doesn't promise to speak up; the calendar events people add do. */}
+        {WEB ? "Shots won't ping you on the web. A date you add to your calendar will remind you." : "Quiet from here until something needs you."}
+      </Text>
       <View style={{ alignSelf: "stretch", marginTop: 8 }}>{children}</View>
     </View>
   );

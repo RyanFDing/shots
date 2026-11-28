@@ -82,7 +82,7 @@ export function FlightStatusView({ onClose, startAt = 0 }: { onClose: () => void
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <LiveDot live={!done} />
-          <Text style={[text.caption, { color: p.ink2 }]}>{SAMPLE_MODE ? (done ? "Sample status · In a real flight, Tock would keep checking" : "Sample status · this next update is made up for the demo") : done ? "Updated just now · Tock keeps watching" : "Updated just now · checking again"}</Text>
+          <Text style={[text.caption, { color: p.ink2 }]}>{SAMPLE_MODE ? (done ? "Sample status · Shots doesn't check real flights" : "Sample status · this next update is made up for the demo") : done ? "Updated just now · Tock keeps watching" : "Updated just now · checking again"}</Text>
         </View>
       </Wash>
 

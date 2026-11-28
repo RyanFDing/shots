@@ -178,7 +178,7 @@ export default function BringWeb() {
           <PsstButton kind="outline" label="Already started in Safari? Paste your link" onPress={() => router.push("/recover")} />
         ) : null}
         <Headline>{standaloneNew ? "You're set. Pick 5 screenshots you saved for a reason" : "Pick 5 screenshots you saved for a reason"}</Headline>
-        <Lead>A ticket, a bill, a chat. Shots reads them and files each one into a room.</Lead>
+        <Lead>Ones with a date work best: a bill, a sign-up, a ticket for this week. Shots reads them and files each one into a room.</Lead>
         {allowance ? <Text style={[text.body, { color: p.ink }]}>{allowance}</Text> : null}
         {globalStatus?.paused ?? info?.globalPaused ? (
           <Text style={[text.body, { color: p.ink }]}>{`Shots has read all it can for today. Screenshots you choose now will be saved and read after ${whenLabel(globalStatus?.resetsAt ?? nextUtcMidnight(now), now)}.`}</Text>
