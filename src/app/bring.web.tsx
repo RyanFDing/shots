@@ -1,5 +1,5 @@
 import { useConvexAuth, useQuery } from "convex/react";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { api } from "../../convex/_generated/api";
@@ -9,6 +9,7 @@ import { useImportStarted } from "@/lib/import-started";
 import { queuePicked, readPicked, type PickedFile } from "@/lib/web-import";
 import { planPicked, whenLabel } from "@/lib/web-import-plan";
 import { isDesktop, isIPhoneLike, isStandalone } from "@/lib/web-env";
+import { takeSharedFiles } from "@/lib/shared-files";
 import * as kv from "@/lib/kv";
 
 // Choose screenshots, the web's way in (docs/SPEC.md, "First run: real mode"). There is no Screenshots album on the
@@ -66,6 +67,13 @@ export default function BringWeb() {
     },
     [remaining],
   );
+
+  // Android "Share → Shots": the service worker kept the shared images and opened this page with ?shared=1.
+  const { shared } = useLocalSearchParams<{ shared?: string }>();
+  useEffect(() => {
+    if (shared !== "1" || remaining === undefined) return;
+    void takeSharedFiles().then((files) => (files.length > 0 ? take(files) : undefined));
+  }, [shared, remaining, take]);
 
   // Desktop: drop files anywhere on the page, or paste a copied screenshot.
   useEffect(() => {

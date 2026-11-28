@@ -22,6 +22,13 @@ const manifest = {
   display: "standalone",
   background_color: PAPER,
   theme_color: PAPER,
+  // Android: "Share → Shots" from the gallery. public/sw.js receives the POST (a static host cannot).
+  share_target: {
+    action: at("share-target"),
+    method: "POST",
+    enctype: "multipart/form-data",
+    params: { files: [{ name: "shots", accept: ["image/*"] }] },
+  },
   icons: [
     { src: at("icons/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
     { src: at("icons/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },

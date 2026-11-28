@@ -16,6 +16,7 @@ import { setConnectionError } from "@/lib/connection-error";
 import { AppLifecycle } from "@/lib/lifecycle";
 import { SAMPLE_DATA_WHEN_OFFLINE, setOffline, useOffline } from "@/lib/offline";
 import { preloadSfx } from "@/lib/sfx";
+import { registerShareTarget } from "@/lib/shared-files";
 import { secureStorage } from "@/lib/secure-storage";
 import { useImportStarted } from "@/lib/import-started";
 import { markAuthReady } from "@/lib/auth-ready";
@@ -90,6 +91,7 @@ export default function RootLayout() {
   usePsstFonts();
   useEffect(() => {
     preloadSfx();
+    registerShareTarget();
   }, []);
   const pal = usePalette();
   const sheet = useMemo<SheetOptions>(
