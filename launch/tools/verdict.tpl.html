@@ -12,14 +12,14 @@
 @font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_700Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
-  --paper: #FBFAF7; --card: #FFFFFF; --ink: #211D2B; --ink2: rgba(33,29,43,.74); --ink3: rgba(33,29,43,.56); --hair: rgba(33,29,43,.14);
+  --paper: #FBFAF7; --card: #FFFFFF; --ink: #211D2B; --ink2: rgba(33,29,43,.74); --ink3: rgba(33,29,43,.7); --hair: rgba(33,29,43,.14);
   --tock: #F6B23C; --murmur: #F58CA5; --penny: #63C598; --mote: #9FA8F7; --mote-t: #ECEEFD; --tock-t: #FDF0D8; --dot: #211D2B;
   --shadow: 0 1px 2px rgba(33,29,43,.06), 0 8px 24px rgba(33,29,43,.08);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.76); --ink3: rgba(242,239,233,.58); --hair: rgba(242,239,233,.15); --mote-t: #323249; --tock-t: #443423; --dot: #F2EFE9; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.76); --ink3: rgba(242,239,233,.68); --hair: rgba(242,239,233,.15); --mote-t: #323249; --tock-t: #443423; --dot: #F2EFE9; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
 } }
-:root[data-theme="dark"] { --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.76); --ink3: rgba(242,239,233,.58); --hair: rgba(242,239,233,.15); --mote-t: #323249; --tock-t: #443423; --dot: #F2EFE9; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); }
+:root[data-theme="dark"] { --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.76); --ink3: rgba(242,239,233,.68); --hair: rgba(242,239,233,.15); --mote-t: #323249; --tock-t: #443423; --dot: #F2EFE9; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); }
 * { box-sizing: border-box; }
 html { background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.55 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
