@@ -26,6 +26,7 @@ import { useWindUp } from "@/components/tabs/WindUp";
 import { useOffline } from "@/lib/offline";
 import { cancelDismissed } from "@/lib/reminders";
 import { runSync } from "@/lib/sync";
+import { WayBack } from "@/components/today/WayBack";
 import { useSafeMutation, useSafeQuery } from "@/lib/useSafeQuery";
 
 // The web has no Screenshots album: people choose screenshots themselves (bring.web.tsx).
@@ -192,6 +193,7 @@ export default function Today() {
         <View style={{ gap: 16 }}>
           <Header />
           {windUp.banner}
+          <WayBack />
           {screen.kind === "loading" ? <LoadingView /> : null}
           {screen.kind === "reading" ? (
             <Pressable accessibilityRole="button" accessibilityHint="Shows reading progress" onPress={() => router.push("/import")}>
@@ -224,7 +226,7 @@ export default function Today() {
             <RememberCard item={resurfaced} onOpen={() => open(resurfaced)} onKeep={() => act(resurfaced, "keep")} onDelete={() => confirmRemove(resurfaced, "Delete from Shots?")} />
           ) : null}
           <TodoSection day={today?.day} shown={rendered.map((i) => i.id)} demo={FIXTURES && preview ? previewTodos(preview) : null} />
-          {removed ? <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>Reading removed from Shots. Your original screenshot stays in Photos.</Text> : null}
+          {removed ? <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{WEB ? "Reading removed from Shots. Your original screenshot stays on your device." : "Reading removed from Shots. Your original screenshot stays in Photos."}</Text> : null}
           {!FIXTURES && failed ? <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{"That didn't work. Try again in a moment."}</Text> : null}
           {!FIXTURES && today && today.reading.failed > 0 ? <FailedLine count={today.reading.failed} onRetry={() => run(() => retryAll({}))} /> : null}
         </View>

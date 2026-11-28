@@ -15,6 +15,9 @@ import { DEMO_COUNTS, FIXTURES } from "@/lib/fixtures";
 import { useSync } from "@/lib/sync";
 
 
+// On the web, screenshots are chosen by hand (bring.web.tsx), so "take a screenshot" is not the way in.
+const WEB = process.env.EXPO_OS === "web";
+
 const FIXTURE_COUNTS = { deadlines: DEMO_COUNTS.tock, money: DEMO_COUNTS.penny, chats: DEMO_COUNTS.murmur, ideas: DEMO_COUNTS.mote, unsorted: DEMO_COUNTS.unsorted };
 
 export default function BringIn() {
@@ -110,11 +113,12 @@ export default function BringIn() {
     return (
       <SafeAreaView style={[styles.screen, { backgroundColor: p.paper }]}>
         <View style={styles.center}>
-          <Text maxFontSizeMultiplier={1.67} style={[text.headline, { color: p.ink }]}>No screenshots to read yet.</Text>
-          <Text style={[text.body, { color: p.ink2 }]}>Take a screenshot and Shots reads it.</Text>
+          <Text maxFontSizeMultiplier={1.67} style={[text.headline, { color: p.ink }]}>{WEB ? "No screenshots were added." : "No screenshots to read yet."}</Text>
+          <Text style={[text.body, { color: p.ink2 }]}>{WEB ? "They may already be in Shots, or you've added all you can for today." : "Take a screenshot and Shots reads it."}</Text>
         </View>
         <View style={styles.footer}>
-          <PsstButton kind="filled" label="Continue" onPress={() => router.replace("/today")} />
+          {WEB ? <PsstButton kind="filled" label="Choose screenshots" onPress={() => router.replace("/bring")} /> : null}
+          <PsstButton kind={WEB ? "text" : "filled"} label={WEB ? "Go to Today" : "Continue"} onPress={() => router.replace("/today")} />
         </View>
       </SafeAreaView>
     );
@@ -155,7 +159,9 @@ export default function BringIn() {
             ? unsorted > 0
               ? unsorted === 1 ? "1 couldn't be read. It's in Unsorted, and you decide where it goes." : `${unsorted} couldn't be read. They're in Unsorted, and you decide where they go.`
               : "You can meet the keepers again in Rooms."
-            : "You can go to Today while they read. No notification is sent when it finishes."}
+            : WEB
+              ? "You can go to Today while they read. Keep Shots open until they're all uploaded."
+              : "You can go to Today while they read. No notification is sent when it finishes."}
         </Text>
         <PsstButton kind="filled"
           label={done ? "See your keepers card" : "Skip to Today"}
