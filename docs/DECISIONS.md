@@ -16,6 +16,8 @@ Kept by the app session (see `HANDOFF.md`). Product decisions D1 to D10 live in 
 - **Caps kept as D6 words them** (150 in the first day, then 20 a day). The psychologist suggested a first batch of about 20 with the daily allowance accruing to 150 (`docs/PSYCH-RESEARCH.md` F2); not adopted because D6 is worded. It is a one-function change in `convex/lib/importPlan.ts` if Ryan prefers it.
 - **Add to Home Screen hint comes before the first real import** on iPhone Safari, not after two sample screens, because a home-screen app may not share storage with Safari (F1). Sample visitors never see it.
 - **"In the picker, tap Collections or Albums, then Screenshots."** D4 says "Albums → Screenshots"; iOS 18 moved Screenshots under Collections, so the line names both.
+- **Ask questions have caps too** (`SHOTS_DAILY_QUESTIONS` 50 per person, `SHOTS_GLOBAL_DAILY_QUESTIONS` 2000 for everyone, per 24 hours). D6 named only reads, but `docs/COSTS.md` found questions were the one uncapped cost.
+- **One Shortcut key for Siri and for sending screenshots** (`siriKeys`), shown in web Settings as "Make a Shortcut key". Split later if one leak exposing both matters.
 - **`.env` and `eas.json` now point at `wandering-salamander-695`**, the deployment Ryan's local session created. An empty `EXPO_PUBLIC_CONVEX_URL` still means a sample-only web build.
 - **Screenshots over the day's allowance are left out, not held.** The spec audit suggested keeping up to 150 waiting and reading 20 a day (`docs/PSYCH-AUDIT-SPEC.md` M6). Not built: it costs storage and a second queue. The page names how many were left out, their dates, and when to choose them again.
 
@@ -24,4 +26,5 @@ Kept by the app session (see `HANDOFF.md`). Product decisions D1 to D10 live in 
 (Things that cannot be done from the cloud.)
 
 - **Decide the honest answer to "can Ryan see my screenshots?"** Whoever runs the Convex deployment can open stored files from the Convex dashboard. Copy says nothing about it until you decide what to say (`docs/PSYCH-RESEARCH.md` F3).
+- **Pages deploys get cancelled while both cloud sessions push often.** `web.yml` has `concurrency: { group: pages, cancel-in-progress: true }`, so a newer push cancels a run, possibly in the middle of `npx convex deploy`. Exact change, if you want every backend deploy to finish: in `.github/workflows/web.yml` set `cancel-in-progress: false`. (Rule 6: not edited by the cloud session.)
 - **Check on a real iPhone (iOS 26):** import in Safari, Add to Home Screen, open the icon: is the library there? The design assumes it is not (F1).

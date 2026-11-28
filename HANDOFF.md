@@ -113,3 +113,9 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
 ## Progress
 
 - 2026-11-28 03:50 PST: branch `finish` created from team `main` `6239faf`; this file, `HANDOFF-LAUNCH.md`, `.claude/agents/psychologist.md` and `.github/workflows/web.yml` added. No product code changed yet.
+- 2026-11-28 04:15 PST (app session): steps 1–6 done and pushed to `finish`.
+  - Step 1: `docs/AUDIT.md`. Step 2: `docs/PSYCH-RESEARCH.md`. Step 3: `docs/SPEC.md` (after `docs/PSYCH-AUDIT-SPEC.md`), `docs/DECISIONS.md`.
+  - Slice 1: `npm run build:web` (static, `EXPO_BASE_URL`), `vercel.json`, manifest + icons + Apple tags, sample mode (`src/lib/sample-mode.web.ts`), web tab bar, session in localStorage. Checked in headless Chromium at 390×844 under `/shots`: Today, Rooms, Ask, Settings, a shot, a scripted flow, no console errors. Pages runs keep being cancelled by newer pushes (`concurrency: cancel-in-progress`); see "Needs Ryan".
+  - Slice 2: Choose screenshots on the web (picker, drop, paste, resize to 1280 px WebP under ~150 KB, SHA-256 de-dup), account only on real use, Add to Home Screen first on iPhone Safari, recovery link, Shortcut key, Android share target. Backend: global daily read cap, per-user caps (150 then 20 a day), question caps, optional Supermemory (Convex search) and Whop, `OPENAI_BASE_URL` (kept the local session's code), `POST /upload`, recovery sign-in, rate limits. No route to any Convex backend from this sandbox, so real mode is proven by convex-test (619 tests green), not in a browser.
+  - Slice 3: sms:/mailto:/.ics acting, "Add to Calendar" reminders on the web. `docs/COSTS.md`, `docs/SHORTCUT.md`.
+  - Next: step 7 (looks, `docs/screens/`), step 8 (README), step 9 (security pass).
