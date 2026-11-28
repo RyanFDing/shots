@@ -170,3 +170,7 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
 - 2026-11-28 08:11 PST (app session): accessibility pass 2 (`docs/A11Y-2.md`).
   - Screen readers hear the undo toast, Ask answers and the status notes (always-mounted live regions); the screenshot is a named button; the Move sheet is a named dialog with a radiogroup; the zoom is named; no nested buttons; Escape closes the route sheets; an h1 on act screens; one <main> landmark; a 3px focus ring; the screenshot page's footer scrolls with the page on a short window (200% zoom).
   - Left: moving focus on route change, rem-based type for the browser's font-size setting, word joiners in the Today h1.
+- 2026-11-28 08:21 PST (app session): holistic first-visit audit (`docs/PSYCH-AUDIT-FINAL.md`), all nine changes applied.
+  - An empty first Today says "Nothing needs you today." and, on the web, that Shots won't ping and calendar dates will remind; Bring asks for screenshots with a date; the sample flight and pizza say Shots doesn't do those for real.
+  - The link preview shows "You saved these for a reason." and og:title "Shots: what's due in your screenshots".
+  - A missing screenshot may be in another browser (with "Paste my link"); the iPhone link card sits after the first result; after reading, straight to Today; the picker path mentions Collections; the sample says it was read ahead of time.
