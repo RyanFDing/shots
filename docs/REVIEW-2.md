@@ -71,6 +71,6 @@ The button was renamed from "Place order" to "Preview the order · $41.75", but 
 - **Copy rules.** Act chips come from the first word of the cta: every cta starts with "Review" or "Draft", so no chip says Pay, Send or Book. Real detected drafts still say "Shots can't send it yet." `/privacy` on the web renders exactly `PRIVACY_FACTS`. "Ask a question" links to the public issues page and makes no data claim.
 - **Platform splits.** Every new `WEB` branch (about, page, shot "Open the bill", `CountLine`) leaves the iOS path as it was, or only drops web-only UI. `localDay` imported from `convex/lib/time` is pure.
 
-## Status (06:50 PST)
+## Status (06:28 PST)
 
 H1, M1–M3 and L1–L7, L9 fixed (commits 2a15d10 and the next). L8 left as is: the sample's "moved your reminder" line now shows when the act is opened, not on Today's row. It is sample-only and the critic asked for one hero on Today.
