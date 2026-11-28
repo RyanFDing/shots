@@ -42,4 +42,17 @@ describe("rooms filed", () => {
     ];
     expect(dueSoon(cards, now)).toEqual({ deadlines: 2 });
   });
+  it("a flight or a delivery tomorrow is coming up, not due soon, matching the room's own groups", () => {
+    const day = (n: number) => {
+      const d = new Date(now);
+      d.setDate(d.getDate() + n);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+    const cards = [
+      { category: "deadlines", date: { when: day(1), what: "Skyloom flight SL 208 boarding" } },
+      { category: "money", date: { when: day(1), what: "Cloudstep lamp estimated delivery" } },
+      { category: "money", date: { when: day(2), what: "Willow Grid Energy bill due" } },
+    ];
+    expect(dueSoon(cards, now)).toEqual({ money: 1 });
+  });
 });

@@ -36,7 +36,7 @@ export function groupRoom<T extends Item>(grouping: RoomGrouping, items: T[], no
     if (grouping === "week") buckets[now - i.takenAt < WEEK_MS ? 0 : 1].items.push(i);
     else {
       const d = days(i);
-      const at = d === null ? 4 : d < 0 || isRecord(i) ? 3 : !isDeadline(i.dateWhat) ? 1 : d <= SOON_DAYS ? 0 : 2;
+      const at = d === null ? 4 : d < 0 || (d === 0 && isRecord(i)) ? 3 : !isDeadline(i.dateWhat) ? 1 : d <= SOON_DAYS ? 0 : 2;
       buckets[at].items.push(i);
     }
   }

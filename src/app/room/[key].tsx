@@ -95,6 +95,7 @@ function SingleRoom({ category }: { category: Category }) {
       : undefined;
   const [checking, setChecking] = useState(false);
   const [moving, setMoving] = useState<string | null>(null);
+  const [moveNote, setMoveNote] = useState<string | null>(null);
   const move = useSafeMutation(api.shots.move);
   const isRoom = category !== "unsorted";
   const keeper: KeeperId = isRoom ? keeperForRoom(category) : "mote";
@@ -120,6 +121,11 @@ function SingleRoom({ category }: { category: Category }) {
           <Skeleton w={200} h={26} />
         )}
         {rows ? <KeeperLine id={keeper}>{roomLine(category, rows, now === undefined ? undefined : new Date(now))}</KeeperLine> : <Skeleton w={160} h={14} />}
+        {moveNote ? (
+          <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink }]}>
+            {moveNote}
+          </Text>
+        ) : null}
       </View>
       <Keeper id={keeper} size={88} boop />
     </RoomWash>
@@ -146,8 +152,10 @@ function SingleRoom({ category }: { category: Category }) {
           onMove={(room) => {
             const id = moving;
             setMoving(null);
-            if (demo || !id) return;
-            move({ id: id as Id<"screenshots">, category: room }).catch(() => undefined);
+            if (!id) return;
+            if (demo) return setMoveNote("This is a sample, so it stays put.");
+            setMoveNote(null);
+            move({ id: id as Id<"screenshots">, category: room }).catch(() => setMoveNote("That didn't save. Try again in a moment."));
           }}
         />
       </View>

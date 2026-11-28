@@ -11,6 +11,7 @@ import { dateLabel, defaultReminder, isDeadline, monthDay, reminderLabel } from 
 import { calendarCaption } from "@/components/today/model";
 import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
+import { demoNow } from "@/components/remind/plan";
 import { shareScreenshot } from "@/lib/share";
 import { demoById, isDemoId, useDemoFallback, type DemoRow } from "@/components/rooms/demo";
 import { useSafeMutation, useSafeQuery } from "@/lib/useSafeQuery";
@@ -133,7 +134,6 @@ export default function Detail() {
   );
 
   const top = Platform.OS === "ios" ? 8 : 64;
-  const [footerH, setFooterH] = useState(0);
 
   if (shot === undefined)
     return (
@@ -165,8 +165,10 @@ export default function Detail() {
   const line = demoRow ? demoRow.keeperLine : lineFor(shot.lineKey);
   const dates = shot.dates.filter((d) => d.confident);
   const withReminder = dates.find((d) => d.reminder?.state === "scheduled");
-  const primary = withReminder ?? dates.find((d) => defaultReminder(d.when)) ?? dates[0] ?? null;
-  const suggestion = primary && !withReminder ? defaultReminder(primary.when) : null;
+  // A sample screenshot runs on the sample clock (Sun, Nov 15), like Rooms and the remind sheet.
+  const clock = isDemo ? new Date(demoNow(new Date().getTimezoneOffset())) : undefined;
+  const primary = withReminder ?? dates.find((d) => defaultReminder(d.when, clock)) ?? dates[0] ?? null;
+  const suggestion = primary && !withReminder ? defaultReminder(primary.when, clock) : null;
   const reminderRow = withReminder?.reminder
     ? reminderLabel(withReminder.reminder.dueAt, withReminder.when)
     : dates.some((d) => d.reminder?.state === "sent")
@@ -198,7 +200,7 @@ export default function Detail() {
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: space.l, paddingTop: top, paddingBottom: footerH + space.l, gap: space.l }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: space.l, paddingTop: top, paddingBottom: space.xxl, gap: space.l }}>
         <ShotImage uri={shot.imageUrl} title={shot.title || "Screenshot"} onOpen={() => setZoomOpen(true)} />
 
         {retryNode}
@@ -279,7 +281,7 @@ export default function Detail() {
       </ScrollView>
 
       {shot.status === "ready" ? (
-        <View onLayout={(e) => setFooterH(e.nativeEvent.layout.height)} style={{ paddingHorizontal: space.l, paddingBottom: Math.max(insets.bottom, space.m), paddingTop: space.s, gap: space.s, backgroundColor: p.paper, borderTopWidth: 1, borderTopColor: p.hair }}>
+        <View style={{ paddingHorizontal: space.l, paddingBottom: Math.max(insets.bottom, space.m), paddingTop: space.s, gap: space.s, backgroundColor: p.paper, borderTopWidth: 1, borderTopColor: p.hair }}>
           {finished ? (
             <>
               <UndoToast
@@ -297,7 +299,9 @@ export default function Detail() {
                 label={`Back to ${roomLabel}`}
                 onPress={async () => {
                   await commitDone();
-                  router.back();
+                  // Opened cold (a calendar link, a refresh) there is nothing to go back to.
+                  if (router.canGoBack()) router.back();
+                  else router.replace(`/room/${category}` as never);
                 }}
               />
             </>
