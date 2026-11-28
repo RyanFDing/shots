@@ -7,7 +7,7 @@ const WEB = process.env.EXPO_OS === "web";
 export function ScreenTitle({ children }: { children: string }) {
   const p = usePalette();
   return (
-    <Text accessibilityRole="header" style={[text.headline, { color: p.ink }]}>
+    <Text accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
       {children}
     </Text>
   );
@@ -69,7 +69,7 @@ export function DoneView({ children }: { children?: React.ReactNode }) {
   return (
     <View style={{ alignItems: "center", gap: 12 }}>
       <Keeper id="tock" size={128} sticker boop />
-      <Text accessibilityRole="header" style={[text.headline, { color: p.ink, textAlign: "center" }]}>
+      <Text accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink, textAlign: "center" }]}>
         {"That's today's handful."}
       </Text>
       <Text style={[text.lead, { color: p.ink2, textAlign: "center" }]}>Quiet from here until something needs you.</Text>
@@ -83,7 +83,7 @@ export function EmptyView() {
   return (
     <View style={{ alignItems: "center", gap: 12, paddingTop: 48 }}>
       <Keeper id="murmur" size={128} sticker boop />
-      <Text accessibilityRole="header" style={[text.headline, { color: p.ink, textAlign: "center" }]}>
+      <Text accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink, textAlign: "center" }]}>
         {WEB ? "Nothing due today." : "No screenshots to keep yet."}
       </Text>
       <Text style={[text.lead, { color: p.ink2, textAlign: "center" }]}>

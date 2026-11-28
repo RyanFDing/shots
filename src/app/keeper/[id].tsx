@@ -65,7 +65,7 @@ function Profile({ id }: { id: KeeperId }) {
       </Wash>
 
       <View style={{ gap: 6 }}>
-        <Text accessibilityRole="header" maxFontSizeMultiplier={1.67} style={[text.headline, { color: pal.ink, fontSize: 36, lineHeight: 40 }]}>
+        <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.67} style={[text.headline, { color: pal.ink, fontSize: 36, lineHeight: 40 }]}>
           {keeper.name}
         </Text>
         <Text maxFontSizeMultiplier={2} style={[text.voice, { color: deep, fontSize: 18, lineHeight: 24 }]}>
@@ -94,7 +94,7 @@ function Profile({ id }: { id: KeeperId }) {
       <ListCard title="What I never do" items={profile.never} symbol="hand.raised.fill" color={pal.ink3} />
 
       <View style={{ gap: 10, paddingTop: 4 }}>
-        <Text accessibilityRole="header" maxFontSizeMultiplier={1.8} style={[text.bodyBold, { color: pal.ink }]}>
+        <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.8} style={[text.bodyBold, { color: pal.ink }]}>
           Meet the others
         </Text>
         <KeeperChips current={id} />
@@ -110,7 +110,7 @@ function Missing() {
       <Wash keeper="mote" style={{ alignItems: "center", paddingVertical: 24, gap: 12, borderRadius: 24 }}>
         <Keeper name="mote" state="sleeping" size={140} />
       </Wash>
-      <Text accessibilityRole="header" maxFontSizeMultiplier={1.67} style={[text.headline, { color: pal.ink }]}>
+      <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.67} style={[text.headline, { color: pal.ink }]}>
         No keeper by that name
       </Text>
       <Text maxFontSizeMultiplier={2.2} style={[text.lead, { color: pal.ink2 }]}>

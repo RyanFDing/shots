@@ -122,7 +122,7 @@ export function DaySection({ label, items }: { label: string; items: ActivityIte
   const motion = useMotion();
   return (
     <Animated.View {...motion} style={{ marginHorizontal: 20, marginTop: 20 }}>
-      <Text accessibilityRole="header" maxFontSizeMultiplier={1.8} style={{ fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 18, letterSpacing: 0.4, textTransform: "uppercase", color: pal.ink3, marginBottom: 4 }}>
+      <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.8} style={{ fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 18, letterSpacing: 0.4, textTransform: "uppercase", color: pal.ink3, marginBottom: 4 }}>
         {label}
       </Text>
       <View style={{ backgroundColor: pal.white, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1, borderColor: pal.hair }}>
@@ -141,7 +141,7 @@ export function EmptyActivity({ filter }: { filter: ActivityFilter }) {
   return (
     <Animated.View {...motion} style={{ alignItems: "center", gap: 10, paddingHorizontal: 40, paddingTop: 64 }}>
       <KeeperAvatar name={e.keeper} size={64} />
-      <Text accessibilityRole="header" maxFontSizeMultiplier={2} style={[text.bodyBold, { color: pal.ink, textAlign: "center" }]}>
+      <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={2} style={[text.bodyBold, { color: pal.ink, textAlign: "center" }]}>
         {e.title}
       </Text>
       <KeeperLine id={e.keeper} style={{ textAlign: "center" }}>

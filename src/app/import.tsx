@@ -127,7 +127,7 @@ export default function BringIn() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: p.paper }]}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" style={[text.headline, { color: p.ink }]}>
+        <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
           {done ? `${screenshotsIn(total)} in.\nMeet your keepers.` : "Reading your screenshots."}
         </Text>
         {done ? null : (

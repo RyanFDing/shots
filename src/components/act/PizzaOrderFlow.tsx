@@ -150,7 +150,7 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
   const placed = phase === "placed";
   return (
     <View style={{ gap: 16 }}>
-      <Text accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>
+      <Text accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>
         {placed ? "Order placed" : phase === "order" ? `${O.replyFrom} wants a large pepperoni.` : `Sent to ${O.replyFrom}.`}
       </Text>
       <View style={{ gap: 8 }}>

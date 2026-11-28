@@ -22,7 +22,7 @@ export function CreditsRoll() {
           <Animated.Text
             entering={enter()}
             maxFontSizeMultiplier={1.6}
-            accessibilityRole="header"
+            accessibilityRole="header" aria-level={2}
             style={{ fontFamily: fonts.uiBold, fontSize: 12, letterSpacing: 1.2, textTransform: "uppercase", color: pal.ink3 }}
           >
             {s.title}

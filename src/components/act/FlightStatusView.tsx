@@ -61,7 +61,7 @@ export function FlightStatusView({ onClose, startAt = 0 }: { onClose: () => void
   return (
     <View style={{ gap: 16 }}>
       <View style={{ gap: 4 }}>
-        <Text accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>{`${FLIGHT.number} is delayed ${u.delay}`}</Text>
+        <Text accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>{`${FLIGHT.number} is delayed ${u.delay}`}</Text>
         <Text style={[text.body, { color: p.ink2 }]}>{`${FLIGHT.airline} · ${FLIGHT.from.city} to ${FLIGHT.to.city}`}</Text>
       </View>
 

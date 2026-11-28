@@ -48,7 +48,7 @@ export function AlbumForm({ visible, album, onClose, onSaved }: { visible: boole
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onShow={reset}>
       <View style={{ flex: 1, backgroundColor: p.paper, padding: 16, paddingTop: 24, paddingBottom: 32, gap: 16 }}>
-        <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>
+        <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>
           {album ? "Edit album" : "New album"}
         </Text>
         <View style={{ gap: 6 }}>

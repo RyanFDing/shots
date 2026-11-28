@@ -1,4 +1,5 @@
 import { Tabs } from "expo-router/tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { fonts, usePalette } from "@/design/psst";
 
@@ -45,6 +46,7 @@ function AskIcon({ color, focused }: IconProps) {
 
 export default function TabsLayoutWeb() {
   const pal = usePalette();
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
@@ -53,8 +55,12 @@ export default function TabsLayoutWeb() {
         tabBarLabelPosition: "below-icon",
         tabBarActiveTintColor: pal.ink,
         tabBarInactiveTintColor: pal.ink2,
-        tabBarStyle: { backgroundColor: pal.paper, borderTopColor: pal.hair },
-        tabBarLabelStyle: { fontFamily: fonts.uiBold, fontSize: 11, lineHeight: 15 },
+        // 56 px plus the home-indicator inset, label 11/14 SemiBold with room under it (docs/PRO-BAR.md gap 7).
+        // fontWeight is set to match the family, so the browser doesn't fake a weight.
+        // 56 tall plus the home-indicator inset. Each tab already pads itself by 5 on every side, so the bar adds no
+        // padding of its own, or the label is squeezed to a few pixels.
+        tabBarStyle: { backgroundColor: pal.paper, borderTopColor: pal.hair, height: 56 + insets.bottom, paddingTop: 0, paddingBottom: insets.bottom },
+        tabBarLabelStyle: { fontFamily: fonts.uiSemi, fontWeight: "600", fontSize: 11, lineHeight: 14, marginTop: 2 },
         sceneStyle: { backgroundColor: pal.paper },
       }}
     >

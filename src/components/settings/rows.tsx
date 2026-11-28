@@ -7,7 +7,7 @@ const ROW_PADDING = 16;
 export function SectionLabel({ children }: { children: string }) {
   const pal = usePalette();
   return (
-    <Text accessibilityRole="header" maxFontSizeMultiplier={2.25} style={[text.caption, { fontFamily: fonts.uiBold, color: pal.ink2, marginLeft: 4 }]}>
+    <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={2.25} style={[text.caption, { fontFamily: fonts.uiBold, color: pal.ink2, marginLeft: 4 }]}>
       {children}
     </Text>
   );

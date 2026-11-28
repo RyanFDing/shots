@@ -80,7 +80,7 @@ export function ActCards({ limit = Infinity }: { limit?: number }) {
     <View style={{ gap: 16 }}>
       {first ? (
         <>
-          <Text accessibilityRole="header" style={[text.caption, { color: p.ink2 }]}>Ready for you</Text>
+          <Text accessibilityRole="header" aria-level={2} style={[text.caption, { color: p.ink2 }]}>Ready for you</Text>
           <Fade key={first.id}>
             <ActCard scenario={first} />
           </Fade>

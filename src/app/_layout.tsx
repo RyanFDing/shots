@@ -83,7 +83,8 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
 type SheetOptions = NonNullable<ComponentProps<typeof Stack.Screen>["options"]>;
 
 // A solid "Back" pill in the native stack header, over a transparent bar; the header keeps it inside the safe area.
-const backHeader: SheetOptions = { headerShown: true, headerTransparent: true, title: "", headerShadowVisible: false, headerLeft: () => <BackButton /> };
+// headerTitle renders nothing (not an empty title), so the web gets no empty <h1> above the screen's own headline.
+const backHeader: SheetOptions = { headerShown: true, headerTransparent: true, title: "", headerTitle: () => null, headerShadowVisible: false, headerLeft: () => <BackButton /> };
 
 const devModal: SheetOptions = { presentation: "modal", headerShown: false };
 

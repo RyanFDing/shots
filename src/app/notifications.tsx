@@ -59,7 +59,7 @@ function Notifications() {
   return (
     <View style={{ flex: 1, backgroundColor: pal.paper }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 24, paddingHorizontal: 20, paddingBottom: 8 }}>
-        <Text accessibilityRole="header" maxFontSizeMultiplier={1.6} style={[text.largeTitle, { flex: 1, color: pal.ink }]}>
+        <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.6} style={[text.largeTitle, { flex: 1, color: pal.ink }]}>
           Notifications
         </Text>
         <Pressable

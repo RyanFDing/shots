@@ -1,4 +1,4 @@
-import { Figtree_500Medium, Figtree_700Bold } from "@expo-google-fonts/figtree";
+import { Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold } from "@expo-google-fonts/figtree";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces";
 import { ShantellSans_500Medium } from "@expo-google-fonts/shantell-sans";
 import { useFonts } from "expo-font";
@@ -8,11 +8,12 @@ export const fonts = {
   display: "Fraunces_600SemiBold",
   ui: "Figtree_500Medium",
   uiBold: "Figtree_700Bold",
+  uiSemi: "Figtree_600SemiBold",
   voice: "ShantellSans_500Medium",
 } as const;
 
 export function usePsstFonts() {
-  const [loaded] = useFonts({ Fraunces_600SemiBold, Figtree_500Medium, Figtree_700Bold, ShantellSans_500Medium });
+  const [loaded] = useFonts({ Fraunces_600SemiBold, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, ShantellSans_500Medium });
   return loaded;
 }
 

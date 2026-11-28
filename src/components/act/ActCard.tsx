@@ -19,7 +19,7 @@ export function ActCard({ scenario }: { scenario: ActScenario }) {
 
   return (
     <Wash keeper={scenario.keeper} style={{ gap: 12 }}>
-      <View accessible accessibilityRole="header" style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <View accessible accessibilityRole="header" aria-level={2} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         {big ? null : <KeeperFace id={scenario.keeper} size={40} />}
         <Text style={[text.bodyBold, { flex: 1, fontSize: 18, lineHeight: 23, color: p.ink }]}>{scenario.noticed}</Text>
       </View>

@@ -160,7 +160,7 @@ export default function SettingsWeb() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: pal.paper }} contentContainerStyle={{ padding: 20, paddingTop: 28, paddingBottom: 48, gap: 24, width: "100%", maxWidth: 640, alignSelf: "center" }}>
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
-        <Text accessibilityRole="header" style={[text.headline, { flex: 1, color: pal.ink }]}>
+        <Text accessibilityRole="header" aria-level={1} style={[text.headline, { flex: 1, color: pal.ink }]}>
           Settings
         </Text>
         <Close />

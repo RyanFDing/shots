@@ -119,7 +119,7 @@ export default function Detail() {
     return (
       <View style={{ flex: 1, backgroundColor: p.paper }}>
         <View style={{ flex: 1, padding: 16, justifyContent: "center", gap: 12 }}>
-          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>{"I can't find that screenshot."}</Text>
+          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headlineCard, { color: p.ink }]}>{"I can't find that screenshot."}</Text>
           <Text style={[text.lead, { color: p.ink2 }]}>It may have been deleted.</Text>
           <PsstButton kind="filled" label="Back to Today" onPress={() => router.replace("/today")} />
         </View>
@@ -175,7 +175,7 @@ export default function Detail() {
         {shot.status === "ready" ? (
           <>
             <View style={{ gap: 6, marginTop: 4 }}>
-              <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>
+              <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headlineCard, { color: p.ink }]}>
                 {shot.title || "Screenshot"}
               </Text>
               {shot.summary ? <Text style={[text.lead, { color: p.ink }]}>{shot.summary}</Text> : null}

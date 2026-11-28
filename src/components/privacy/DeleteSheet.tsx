@@ -9,7 +9,7 @@ export function DeleteSheet({ visible, onCancel, onConfirm }: Props) {
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onCancel}>
       <View style={{ flex: 1, backgroundColor: pal.paper }}>
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 24, paddingTop: 36, gap: 16 }}>
-          <Text accessibilityRole="header" maxFontSizeMultiplier={1.67} style={[text.headline, { color: pal.ink }]}>
+          <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.67} style={[text.headline, { color: pal.ink }]}>
             Delete everything?
           </Text>
           <Text maxFontSizeMultiplier={2} style={[text.lead, { color: pal.ink2 }]}>

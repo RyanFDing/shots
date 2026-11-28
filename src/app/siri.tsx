@@ -22,7 +22,7 @@ function Value({ label, value, onShare }: { label: string; value: string; onShar
   const pal = usePalette();
   return (
     <SoftCard style={{ gap: 8 }}>
-      <Text accessibilityRole="header" style={[text.caption, { fontFamily: fonts.uiBold, color: pal.ink2 }]}>
+      <Text accessibilityRole="header" aria-level={2} style={[text.caption, { fontFamily: fonts.uiBold, color: pal.ink2 }]}>
         {label}
       </Text>
       <Text selectable maxFontSizeMultiplier={1.6} style={[text.body, { color: pal.ink }]}>
@@ -129,7 +129,7 @@ export default function Siri() {
               </>
             ) : (
               <View style={{ gap: 10 }}>
-                <Text accessibilityRole="header" style={[text.bodyBold, { color: pal.ink }]}>
+                <Text accessibilityRole="header" aria-level={2} style={[text.bodyBold, { color: pal.ink }]}>
                   Set up the Shortcut
                 </Text>
                 {STEPS.map((step, i) => (

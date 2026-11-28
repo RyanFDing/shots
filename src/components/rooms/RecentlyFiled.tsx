@@ -8,7 +8,7 @@ export function RecentlyFiled({ items, now, tz, onOpen }: { items: FiledItem[]; 
   if (items.length === 0) return null;
   return (
     <View style={{ gap: 4 }}>
-      <Text accessibilityRole="header" style={[text.caption, { color: p.ink2 }]}>Recently filed</Text>
+      <Text accessibilityRole="header" aria-level={2} style={[text.caption, { color: p.ink2 }]}>Recently filed</Text>
       {items.map((item) => {
         const line = `Filed in ${ROOM_LABEL[item.category as keyof typeof ROOM_LABEL]} · ${filedWhen(item.takenAt, now, tz)}`;
         return (

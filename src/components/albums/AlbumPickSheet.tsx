@@ -24,7 +24,7 @@ export function AlbumPickSheet({ visible, screenshotId, onClose }: { visible: bo
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: p.paper, padding: 16, paddingTop: 24, paddingBottom: 32, gap: 8 }}>
-        <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" style={[text.headlineCard, { color: p.ink, marginBottom: 8 }]}>
+        <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink, marginBottom: 8 }]}>
           Albums
         </Text>
         <ScrollView style={{ flexGrow: 0 }}>

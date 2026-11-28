@@ -38,7 +38,7 @@ export function ListCard({ title, items, symbol, color }: { title: string; items
   const pal = usePalette();
   return (
     <SoftCard style={{ gap: 12 }}>
-      <Text accessibilityRole="header" maxFontSizeMultiplier={1.8} style={[text.bodyBold, { color: pal.ink }]}>
+      <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.8} style={[text.bodyBold, { color: pal.ink }]}>
         {title}
       </Text>
       {items.map((item) => (

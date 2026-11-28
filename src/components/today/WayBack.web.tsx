@@ -47,7 +47,7 @@ function WayBackCard() {
     <SoftCard style={{ gap: 10 }}>
       {iPhoneTab ? (
         <>
-          <Text accessibilityRole="header" style={[text.bodyBold, { color: p.ink }]}>
+          <Text accessibilityRole="header" aria-level={2} style={[text.bodyBold, { color: p.ink }]}>
             Add Shots to your Home Screen so Safari keeps your screenshots here.
           </Text>
           <Text style={[text.body, { color: p.ink2 }]}>Share → Add to Home Screen.</Text>
@@ -61,7 +61,7 @@ function WayBackCard() {
         </>
       ) : (
         <>
-          <Text accessibilityRole="header" style={[text.bodyBold, { color: p.ink }]}>
+          <Text accessibilityRole="header" aria-level={2} style={[text.bodyBold, { color: p.ink }]}>
             Keep a way back to your screenshots.
           </Text>
           <Text style={[text.body, { color: p.ink2 }]}>

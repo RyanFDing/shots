@@ -23,7 +23,7 @@ export function AlbumsSection({ libraryEmpty }: { libraryEmpty: boolean }) {
 
   return (
     <View style={{ gap: 4 }}>
-      <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" style={[text.headline, { color: p.ink, marginTop: 8, marginBottom: 4 }]}>
+      <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={2} style={[text.headline, { color: p.ink, marginTop: 8, marginBottom: 4 }]}>
         Albums
       </Text>
       {albums === undefined ? (

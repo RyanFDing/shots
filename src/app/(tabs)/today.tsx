@@ -74,7 +74,7 @@ function Header() {
   );
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44 }}>
-      <Text accessibilityRole="header" allowFontScaling={false} style={[text.headline, { fontSize: 24, color: p.ink }]}>
+      <Text allowFontScaling={false} style={[text.headline, { fontSize: 24, color: p.ink }]}>
         shots.
       </Text>
       {glass ? (

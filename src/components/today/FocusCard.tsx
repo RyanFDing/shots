@@ -8,7 +8,7 @@ export function Headline({ item, now, tz }: { item: Item; now: number; tz: numbe
   const big = useBigText();
   const h = headline(item, now, tz);
   return (
-    <Text accessibilityRole="header" style={{ fontFamily: fonts.uiBold, fontSize: 20, lineHeight: 27, color: p.ink }}>
+    <Text accessibilityRole="header" aria-level={1} style={{ fontFamily: fonts.uiBold, fontSize: 20, lineHeight: 27, color: p.ink }}>
       {h.name}
       {big ? " " : "  "}
       {big ? null : (

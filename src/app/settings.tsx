@@ -127,7 +127,7 @@ export default function Settings() {
         contentInsetAdjustmentBehavior="automatic"
       >
         <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
-          <Text accessibilityRole="header" maxFontSizeMultiplier={1.67} style={[text.headline, { flex: 1, color: pal.ink }]}>
+          <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.67} style={[text.headline, { flex: 1, color: pal.ink }]}>
             Choose what Shots does for you.
           </Text>
           <CloseButton />
@@ -197,7 +197,7 @@ export default function Settings() {
             <ActionRow title="Change in iOS Settings" onPress={() => openSettings()} />
           </Group>
           <SoftCard style={{ gap: 8, marginTop: 8 }}>
-            <Text accessibilityRole="header" style={[text.bodyBold, { color: pal.ink }]}>
+            <Text accessibilityRole="header" aria-level={2} style={[text.bodyBold, { color: pal.ink }]}>
               What leaves your phone
             </Text>
             {PRIVACY_LINES.map((line) => (

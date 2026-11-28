@@ -122,7 +122,7 @@ export function MovePage({ scenario, step, moved, nextLabel, onToggle, onNext }:
   const p = usePalette();
   return (
     <View style={{ gap: 16 }}>
-      <Text accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>
+      <Text accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>
         {moved ? copy.done : copy.reverted}
       </Text>
       <WhyRow scenario={scenario} />
@@ -143,7 +143,7 @@ export function EditPage({ scenario, step, edit, fixture, onChange, onNext }: { 
     step.kind === "draft-message" ? `Text to ${step.to}` : step.kind === "email-draft" ? `Email to ${step.to}` : step.kind === "order" ? "Pizza for tonight, ready to order" : "Event, ready to add";
   return (
     <View style={{ gap: 16 }}>
-      <Text accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>{title}</Text>
+      <Text accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>{title}</Text>
       <WhyRow scenario={scenario} />
       {step.kind === "email-draft" ? (
         <TextInput accessibilityLabel="Subject" value={edit.subject} onChangeText={(subject) => onChange({ ...edit, subject })} style={field} />
@@ -190,7 +190,7 @@ export function ConfirmPage({ scenario, step, final, edit, fixture, openLabel, r
         </Text>
       ) : null}
       <WhyRow scenario={scenario} />
-      <Text accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>{c.title}</Text>
+      <Text accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>{c.title}</Text>
       <Receipt step={step} edit={edit} fixture={fixture} />
       {c.lines.map((l) => (
         <Text key={l} style={[text.body, { color: p.ink2 }]}>{l}</Text>
@@ -263,10 +263,10 @@ export function DonePage({ scenario, fixture, end: effectEnd, onClose }: { scena
         </View>
       </View>
       {fixture ? (
-        <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={[text.headlineCard, { color: p.ink, textAlign: "center" }]}>{line}</Text>
+        <Text accessibilityRole="header" aria-level={2} accessibilityLiveRegion="polite" style={[text.headlineCard, { color: p.ink, textAlign: "center" }]}>{line}</Text>
       ) : (
         <>
-          <Text accessibilityRole="header" style={[text.headlineCard, { color: p.ink, textAlign: "center" }]}>{end.title}</Text>
+          <Text accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink, textAlign: "center" }]}>{end.title}</Text>
           <Text accessibilityLiveRegion="polite" style={[text.body, { color: p.ink2, textAlign: "center" }]}>{end.body}</Text>
         </>
       )}

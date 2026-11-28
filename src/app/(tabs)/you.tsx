@@ -40,7 +40,7 @@ export default function You() {
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 16, paddingBottom: 24, gap: 16, flexGrow: 1 }}>
-        <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" style={[text.largeTitle, { color: p.ink }]}>
+        <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={2} style={[text.largeTitle, { color: p.ink }]}>
           You
         </Text>
         {you === undefined ? (

@@ -142,7 +142,7 @@ function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; late
       ) : null}
       {source && shot && next.length > 0 ? (
         <View style={{ gap: 8 }}>
-          <Text style={[text.caption, { color: p.ink2 }]} accessibilityRole="header">Ask next</Text>
+          <Text style={[text.caption, { color: p.ink2 }]} accessibilityRole="header" aria-level={2}>Ask next</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
             {next.map((n) => (
               <Pressable

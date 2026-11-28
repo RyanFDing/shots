@@ -43,7 +43,7 @@ export function DevPanel({ onClose, openRoute }: { onClose: () => void; openRout
   return (
     <ScrollView style={{ flex: 1, backgroundColor: pal.paper }} contentContainerStyle={{ padding: 20, paddingTop: 56, paddingBottom: 48, gap: 24 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Text accessibilityRole="header" maxFontSizeMultiplier={1.67} style={[text.headline, { flex: 1, color: pal.ink }]}>
+        <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.67} style={[text.headline, { flex: 1, color: pal.ink }]}>
           Developer
         </Text>
         <Pressable

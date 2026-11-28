@@ -9,7 +9,7 @@ export function CaughtUp() {
   return (
     <Animated.View entering={reduce ? undefined : FadeIn.duration(400)} style={{ alignItems: "center", paddingTop: 32, paddingHorizontal: 32, gap: 10 }}>
       <Keeper name="mote" state="sleeping" size={140} />
-      <Text accessibilityRole="header" maxFontSizeMultiplier={1.8} style={[text.headlineCard, { color: pal.ink, textAlign: "center" }]}>
+      <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.8} style={[text.headlineCard, { color: pal.ink, textAlign: "center" }]}>
         All caught up.
       </Text>
       <View style={{ maxWidth: 280 }}>

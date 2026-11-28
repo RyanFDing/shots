@@ -21,7 +21,7 @@ export default function Notes() {
 
   const header = (
     <View style={{ gap: 4, marginBottom: 8 }}>
-      <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" style={[text.largeTitle, { color: p.ink }]}>
+      <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={2} style={[text.largeTitle, { color: p.ink }]}>
         Notes
       </Text>
       {notes === undefined ? (

@@ -27,7 +27,7 @@ export default function AlbumScreen() {
       <View style={{ flex: 1, backgroundColor: p.paper }}>
         {header}
         <View style={{ flex: 1, padding: 16, justifyContent: "center", gap: 12 }}>
-          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>{"I can't find that album."}</Text>
+          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>{"I can't find that album."}</Text>
           <Text style={[text.lead, { color: p.ink2 }]}>It may have been deleted. Its screenshots are still in their rooms.</Text>
           <PsstButton kind="filled" label="Back to Rooms" onPress={() => router.replace("/rooms")} />
         </View>
@@ -39,7 +39,7 @@ export default function AlbumScreen() {
     <View style={{ gap: 8 }}>
       {album ? (
         <>
-          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>
+          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>
             {album.name}
           </Text>
           {album.description ? <Text style={[text.lead, { color: p.ink2 }]}>{album.description}</Text> : null}

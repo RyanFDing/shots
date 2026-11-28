@@ -45,7 +45,7 @@ function AllScreen() {
       : undefined;
   const header = (
     <View style={{ gap: 4 }}>
-      <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" style={[text.headline, { color: p.ink }]}>
+      <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
         All screenshots
       </Text>
       {all?.count !== undefined ? <Text style={[text.caption, { color: p.ink2 }]}>{countLabel(all.count)}</Text> : <Skeleton w={96} h={14} />}
@@ -101,9 +101,13 @@ function SingleRoom({ category }: { category: Category }) {
   const wash = (
     <RoomWash keeper={keeper} muted={!isRoom} style={{ padding: 16, flexDirection: "row", alignItems: "center", gap: 8 }}>
       <View style={{ flex: 1, gap: 6 }}>
-        <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" style={[text.headlineCard, { color: p.ink }]}>
-          {headline}
-        </Text>
+        {headline ? (
+          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headlineCard, { color: p.ink }]}>
+            {headline}
+          </Text>
+        ) : (
+          <Skeleton w={200} h={26} />
+        )}
         {rows ? <KeeperLine id={keeper}>{roomLine(category, rows)}</KeeperLine> : <Skeleton w={160} h={14} />}
       </View>
       <Keeper id={keeper} size={88} boop />
@@ -135,7 +139,7 @@ function SingleRoom({ category }: { category: Category }) {
         {isEmpty && isRoom ? (
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12, paddingHorizontal: 8 }}>
             <SleepyKeeper id={keeper} size={128} />
-            <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" style={[text.headlineCard, { color: p.ink, textAlign: "center", marginTop: 12 }]}>
+            <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink, textAlign: "center", marginTop: 12 }]}>
               Nothing in {ROOM_LABEL[category]} yet.
             </Text>
             <Text style={[text.lead, { color: p.ink2, textAlign: "center" }]}>{EMPTY[category].body}</Text>

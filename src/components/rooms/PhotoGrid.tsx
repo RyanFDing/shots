@@ -79,7 +79,7 @@ export function PhotoGrid({
 
   const renderRow = ({ item: row }: { item: Row<GridItem> }) =>
     row.type === "header" ? (
-      <Text accessibilityRole="header" style={[text.bodyBold, { color: p.ink, marginTop: 16, marginBottom: 12 }]}>
+      <Text accessibilityRole="header" aria-level={2} style={[text.bodyBold, { color: p.ink, marginTop: 16, marginBottom: 12 }]}>
         {row.label}
       </Text>
     ) : (

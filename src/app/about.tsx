@@ -31,7 +31,7 @@ export default function About() {
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 64, gap: 28 }}
       >
         <View style={{ alignItems: "center", gap: 4, paddingTop: 8 }}>
-          <Text maxFontSizeMultiplier={1.4} accessibilityRole="header" style={{ fontFamily: fonts.display, fontSize: 56, lineHeight: 62, letterSpacing: -1.4, color: pal.ink }}>
+          <Text maxFontSizeMultiplier={1.4} accessibilityRole="header" aria-level={1} style={{ fontFamily: fonts.display, fontSize: 56, lineHeight: 62, letterSpacing: -1.4, color: pal.ink }}>
             shots.
           </Text>
           <Text maxFontSizeMultiplier={2} style={[text.lead, { color: pal.ink2, textAlign: "center" }]}>
