@@ -167,3 +167,6 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
   - Security pass 2 (`docs/SECURITY.md`): one account over its question limit no longer uses up everyone's Ask budget (tested); titles capped before the money pattern; an open web tab still counts as active every 12 hours.
   - `npm run smoke:web` (`scripts/smoke-web.cjs`): every main sample screen, no errors, key lines present, forbidden wording absent, every Ask suggestion answers. Passes on the current build.
   - iPhone review of today's shared changes (`docs/REVIEW-NATIVE.md`): reading line restored, Back inset web-only, draft-row action sheet, demo pizza labelled as a sample, full Shantell Sans on iPhone. iOS bundle exports.
+- 2026-11-28 08:11 PST (app session): accessibility pass 2 (`docs/A11Y-2.md`).
+  - Screen readers hear the undo toast, Ask answers and the status notes (always-mounted live regions); the screenshot is a named button; the Move sheet is a named dialog with a radiogroup; the zoom is named; no nested buttons; Escape closes the route sheets; an h1 on act screens; one <main> landmark; a 3px focus ring; the screenshot page's footer scrolls with the page on a short window (200% zoom).
+  - Left: moving focus on route change, rem-based type for the browser's font-size setting, word joiners in the Today h1.
