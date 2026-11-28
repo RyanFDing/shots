@@ -16,6 +16,7 @@ import { completeAct, setReminderMoved, useActState } from "@/lib/act/store";
 import { getDetectedAct } from "@/lib/act/useDetectedActs";
 import { FIXTURES } from "@/lib/fixtures";
 import { CloseButton } from "@/components/CloseButton";
+import { useEscapeClose } from "@/lib/useEscapeClose";
 
 const close = () => (router.canGoBack() ? router.back() : router.replace("/today"));
 const finish = () => router.dismissTo("/today");
@@ -23,14 +24,7 @@ const finish = () => router.dismissTo("/today");
 export default function Act() {
   const p = usePalette();
   // Web: Escape closes the sheet, like the × button.
-  useEffect(() => {
-    if (process.env.EXPO_OS !== "web") return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  useEscapeClose(close);
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const found = (FIXTURES ? DEMO_ACTS.find((a) => a.id === id) : undefined) ?? getDetectedAct(id);

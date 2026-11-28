@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { router, useLocalSearchParams } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -9,20 +8,14 @@ import { DEV_TOOLS } from "@/lib/dev-flags";
 import { onlyWhen } from "@/components/dev/onlyWhen";
 import { FIXTURES } from "@/lib/fixtures";
 import { CloseButton } from "@/components/CloseButton";
+import { useEscapeClose } from "@/lib/useEscapeClose";
 
 const close = () => (router.canGoBack() ? router.back() : router.replace("/today"));
 
 function FlightStatus() {
   const p = usePalette();
   // Web: Escape closes the sheet, like the × button.
-  useEffect(() => {
-    if (process.env.EXPO_OS !== "web") return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  useEscapeClose(close);
   const insets = useSafeAreaInsets();
   const { at } = useLocalSearchParams<{ at?: string }>();
   return (

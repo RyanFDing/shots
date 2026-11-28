@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Image } from "expo-image";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { api } from "../../../convex/_generated/api";
@@ -14,6 +14,7 @@ import { buildIcs, eventAt, googleCalendarUrl, safeEventTitle } from "@/lib/cale
 import { downloadText } from "@/lib/download";
 import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useSafeQuery } from "@/lib/useSafeQuery";
+import { useEscapeClose } from "@/lib/useEscapeClose";
 
 const tz = () => new Date().getTimezoneOffset();
 const close = () => (router.canGoBack() ? router.back() : router.replace("/today"));
@@ -23,14 +24,7 @@ const close = () => (router.canGoBack() ? router.back() : router.replace("/today
 export default function RemindWeb() {
   const p = usePalette();
   // Web: Escape closes the sheet, like the × button.
-  useEffect(() => {
-    if (process.env.EXPO_OS !== "web") return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  useEscapeClose(close);
   const { id } = useLocalSearchParams<{ id: string }>();
   const real = isConvexId(id) && !SAMPLE_MODE;
   const fetched = useSafeQuery(api.shots.detail, real ? { id: id as Id<"screenshots"> } : "skip", null);
