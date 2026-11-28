@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shots demo storyboard</title>
+<meta name="description" content="A click-through storyboard of the 90-second Shots demo video, one frame per beat. A storyboard, not the app.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/keepers/tock-avatar.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/Fraunces_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_700Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Shantell Sans"; src: url(../assets/fonts/ShantellSans_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  --paper: #FBFAF7; --card: #FFFFFF; --ink: #211D2B; --ink2: rgba(33,29,43,.72); --ink3: rgba(33,29,43,.55); --hair: rgba(33,29,43,.14);
+  --sketch: #8A8496; --tock: #F6B23C; --murmur: #F58CA5; --penny: #63C598; --mote: #9FA8F7;
+  --tock-t: #FDF0D8; --murmur-t: #FDE8ED; --penny-t: #E0F3EA; --mote-t: #ECEEFD;
+  --shadow: 0 1px 2px rgba(33,29,43,.08), 0 10px 30px rgba(33,29,43,.12);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.74); --ink3: rgba(242,239,233,.56); --hair: rgba(242,239,233,.15); --sketch: #A7A2B3;
+  --tock-t: #443423; --murmur-t: #432D38; --penny-t: #263836; --mote-t: #323249; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.4);
+} }
+:root[data-theme="dark"] {
+  --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.74); --ink3: rgba(242,239,233,.56); --hair: rgba(242,239,233,.15); --sketch: #A7A2B3;
+  --tock-t: #443423; --murmur-t: #432D38; --penny-t: #263836; --mote-t: #323249; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.4);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font: 500 16px/1.45 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1 { font: 600 clamp(26px, 6vw, 40px)/1.08 Fraunces, Georgia, serif; letter-spacing: -0.015em; margin: 0; }
+a { color: inherit; }
+button { font: 700 15px Figtree, sans-serif; color: var(--ink); background: var(--card); border: 1px solid var(--hair); border-radius: 999px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--mote); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: max(env(safe-area-inset-top), 20px) 16px 40px; }
+header { display: grid; gap: 8px; margin-bottom: 18px; }
+.banner { display: inline-flex; gap: 8px; align-items: center; justify-self: start; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); border: 1.5px dashed var(--sketch); border-radius: 999px; padding: 4px 12px; }
+.intro { color: var(--ink2); max-width: 60ch; margin: 0; }
+.stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 760px) { .stage { grid-template-columns: 1fr; justify-items: center; } .info { width: 100%; max-width: 420px; } .intro { font-size: 14px; } h1 { font-size: 24px; } header { margin-bottom: 12px; } .frame { height: calc(100svh - 175px); } }
+
+/* the storyboard frame: a phone outline drawn in pencil */
+.frame { position: relative; height: min(700px, calc(100svh - 190px)); min-height: 460px; max-width: calc(100vw - 32px); aspect-ratio: 9 / 17.5; border: 2px dashed var(--sketch); border-radius: 40px; padding: 14px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+.frame .tc { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font: 700 12px Figtree; letter-spacing: .05em; color: var(--ink3); background: var(--card); padding: 2px 10px; border-radius: 999px; border: 1px solid var(--hair); z-index: 3; }
+.frame .label { position: absolute; top: 40px; left: 18px; font: 700 11px Figtree; letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); z-index: 3; }
+.screen { position: absolute; inset: 14px; border-radius: 28px; overflow: hidden; background: var(--paper); display: grid; align-content: center; justify-items: center; gap: 12px; padding: 56px 16px 96px; text-align: center; }
+.caption { position: absolute; left: 22px; right: 22px; bottom: 26px; z-index: 3; background: rgba(33,29,43,.86); color: #fff; border-radius: 14px; padding: 9px 12px; font: 700 15px/1.3 Figtree; text-align: center; }
+.sketchnote { font: 500 14px/1.35 "Shantell Sans", Figtree, sans-serif; color: var(--sketch); }
+.sketchbox { border: 1.5px dashed var(--sketch); border-radius: 14px; padding: 12px; width: 100%; text-align: left; background: var(--paper); }
+
+/* pieces used inside frames */
+.word { font: 600 56px/1 Fraunces, serif; letter-spacing: -0.03em; }
+.keepers { display: flex; justify-content: center; gap: 2px; }
+.keepers img { width: 70px; height: auto; }
+.appimg { width: 100%; border-radius: 16px; border: 1px solid var(--hair); display: block; background: #fff; }
+.crop { width: 100%; max-height: 100%; overflow: hidden; border-radius: 16px; border: 1px solid var(--hair); }
+.wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; }
+.wall img { width: 100%; aspect-ratio: 9/19.5; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--hair); opacity: .8; }
+.bubble { border-radius: 18px; padding: 10px 14px; font-size: 15px; text-align: left; }
+.q { justify-self: end; background: var(--ink); color: var(--paper); border-bottom-right-radius: 4px; }
+.a { justify-self: start; background: var(--card); box-shadow: var(--shadow); border-bottom-left-radius: 4px; display: grid; gap: 8px; width: 100%; }
+.a img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--hair); }
+.a small { color: var(--ink3); font-size: 12px; }
+.card { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; width: 100%; background: var(--card); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow); text-align: left; font-size: 14px; }
+.card img { width: 40px; height: 40px; }
+.card .act { font-weight: 700; font-size: 12px; border: 1px solid var(--hair); border-radius: 999px; padding: 4px 10px; }
+.card.tap .act { background: var(--ink); color: var(--paper); }
+.qr { width: 150px; height: 150px; background: #fff; padding: 8px; border-radius: 10px; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; text-align: left; }
+.nums b { display: block; font: 600 40px/1 Fraunces, serif; }
+.nums span { font-size: 13px; color: var(--ink2); }
+.twophones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; align-items: center; }
+
+/* the info column */
+.info { display: grid; gap: 16px; }
+.beat { font: 700 13px Figtree; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); }
+.beat-title { font: 600 26px/1.1 Fraunces, serif; margin: 0; }
+.block { border-top: 1px solid var(--hair); padding-top: 12px; }
+.block h2 { font: 700 13px Figtree; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); margin: 0 0 6px; }
+.block p { margin: 0; }
+.spoken { font-size: 19px; line-height: 1.4; }
+.spoken.silent { font-style: italic; color: var(--ink2); }
+.real { font-size: 14px; color: var(--ink2); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls .count { color: var(--ink3); font-size: 14px; margin-right: auto; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dots button { min-height: 32px; min-width: 32px; padding: 0 8px; font-size: 13px; }
+.dots button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+footer { margin-top: 32px; color: var(--ink3); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+@media (prefers-reduced-motion: no-preference) { .screen > * { animation: in .35s ease both; } @keyframes in { from { opacity: 0; transform: translateY(6px); } } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="banner">✎ Storyboard · not the app</span>
+    <h1>The 90-second Shots demo, frame by frame</h1>
+    <p class="intro">One frame per beat of the 90-second video in <a href="https://github.com/RyanFDing/shots/blob/finish/launch/DEMO.md">launch/DEMO.md</a>. Real app pictures where we have them; dashed boxes are sketches. The app itself is at <a href="https://www.rding.dev/shots/">rding.dev/shots</a>.</p>
+  </header>
+
+  <div class="stage">
+    <div class="frame" id="frame" role="img" aria-live="polite">
+      <span class="tc" id="tc"></span>
+      <span class="label" id="label"></span>
+      <div class="screen" id="screen"></div>
+      <div class="caption" id="caption"></div>
+    </div>
+    <div class="info">
+      <div class="controls">
+        <span class="count" id="count"></span>
+        <button id="prev" aria-label="Previous frame">←</button>
+        <button id="play" aria-pressed="false">▶ Play at real speed</button>
+        <button id="next" aria-label="Next frame">→</button>
+      </div>
+      <div>
+        <div class="beat" id="beat"></div>
+        <h2 class="beat-title" id="title"></h2>
+      </div>
+      <div class="block"><h2>Spoken</h2><p class="spoken" id="spoken"></p></div>
+      <div class="block"><h2>On screen</h2><p id="onscreen"></p></div>
+      <div class="block"><h2>Why it is true</h2><p class="real" id="real"></p></div>
+      <nav class="dots" id="dots" aria-label="Jump to frame"></nav>
+    </div>
+  </div>
+
+  <footer>
+    <a href="../">Shots launch kit</a><a href="../deck/">Pitch deck</a><a href="../verdict/">The verdict</a>
+    <span>Arrow keys or swipe to move. Space plays.</span>
+  </footer>
+</div>
+
+<script>
+const K = (n, pose = 'rest') => `../assets/keepers/${n}-${pose}.svg`;
+const S = (f) => `../assets/shots/${f}.jpg`;
+const QR = `<svg class="qr" viewBox="-2 -2 33 33" role="img" aria-label="QR code that opens https://www.rding.dev/shots/" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#211D2B" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM12,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM18,1h1v1h-1zM19,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM11,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM8,7h1v1h-1zM14,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM0,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM28,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM7,9h1v1h-1zM9,9h1v1h-1zM12,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM0,10h1v1h-1zM1,10h1v1h-1zM6,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM28,10h1v1h-1zM1,11h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM0,12h1v1h-1zM1,12h1v1h-1zM3,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM27,12h1v1h-1zM3,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM22,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM2,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM0,15h1v1h-1zM1,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM17,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM1,16h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM23,16h1v1h-1zM27,16h1v1h-1zM0,17h1v1h-1zM1,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM7,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM3,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM9,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM8,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM0,20h1v1h-1zM1,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM21,25h1v1h-1zM23,25h1v1h-1zM27,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM10,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM20,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM27,28h1v1h-1z"/></svg>`;
+const FRAMES = [
+  { t: [0, 3], title: 'Name and verb', label: 'Title card',
+    spoken: 'This is Shots. You screenshot it, Shots remembers it.',
+    caption: 'You screenshot it. Shots remembers it.',
+    onscreen: 'Cream title card: shots. in Fraunces, the tagline, and under it the subhead “Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.” The four keepers in a row.',
+    real: 'A title card, rendered from deck slide 1. The subhead is there so nobody expects screenshots to arrive on their own (on the web you choose them, HANDOFF D4).',
+    html: `<div class="word">shots.</div><p style="margin:0;font-weight:700">You screenshot it.<br>Shots remembers it.</p><p style="margin:0;font-size:13px;opacity:.75">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p><div class="keepers"><img src="${K('tock')}" alt=""><img src="${K('murmur')}" alt=""><img src="${K('penny')}" alt=""><img src="${K('mote')}" alt=""></div>` },
+  { t: [3, 10], title: 'The first-10-seconds wow', label: 'iPhone · sample mode',
+    spoken: 'Mom texted at five. You screenshotted it and forgot. Shots read it and drafted the reply.',
+    caption: 'Drafted from her text. You send it.',
+    onscreen: 'Today in sample mode. Murmur’s card “Mom asked about pizza.” Tap. The draft: “Which pizza do you want? Pepperoni again?” and “I wrote a reply. Nothing is sent.” A small “Sample screenshots” label stays top-left for the whole video.',
+    real: 'The draft and its wording come from the app’s pizza flow (src/lib/act/scenarios/pizza.ts). On the web the confirm tap opens Messages with the draft filled in (HANDOFF D8).',
+    html: `<img class="appimg" src="../assets/app/act-pizza.jpg" alt="The Shots screen titled Text to Mom, with the drafted reply: Which pizza do you want? Pepperoni again?">` },
+  { t: [10, 16], title: 'The feeling', label: 'iPhone · Photos app',
+    spoken: 'We all do this. Screenshots saved for later, and later never comes.',
+    caption: '“I know I screenshotted that.”',
+    onscreen: 'The Screenshots album on a test phone: the 24 sample screenshots scrolling past, then stopping on nothing.',
+    real: 'The 24 made-up sample screenshots from demo-screenshots/, saved to a test phone. Never a personal camera roll.',
+    html: `<div class="wall">${['10-party-address','01-pottery-flyer','09-rent-chat','15-utility-bill','07-dinner-chat','18-miso-pasta','14-boarding-pass','08-wifi-chat','05-visa-email','12-coffee-receipt','20-map-recommendation','03-concert-ticket','22-ai-answer','17-refund','11-book-dm','23-workout-plan'].map(f => `<img src="${S(f)}" alt="">`).join('')}</div>` },
+  { t: [16, 27], title: 'Four rooms, four keepers', label: 'iPhone · Rooms tab',
+    spoken: 'Shots gives each one a home. Tock keeps deadlines, Murmur keeps chats, Penny Pocket keeps money, Mote keeps ideas.',
+    caption: 'Four rooms. Four keepers.',
+    onscreen: 'The Rooms tab with the four keepers. Tap Chats: Murmur’s room with Lena’s party text and Rae’s Wi-Fi text. Back.',
+    real: 'Every reading has one of four rooms (HANDOFF “Where things stand”). The picture is the real Rooms screen from the hackathon build.',
+    html: `<img class="appimg" src="../assets/app/rooms.jpg" alt="The Rooms screen: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket, Ideas with Mote.">` },
+  { t: [27, 37], title: 'Ask, with the source', label: 'iPhone · Ask tab',
+    spoken: 'Ask it anything. What’s the Wi-Fi password at Rae’s? The answer comes with the screenshot it came from.',
+    caption: 'Every answer shows its source.',
+    onscreen: 'Typing the question. The answer “maple-sun-84” with Rae’s chat screenshot under it.',
+    real: 'In sample mode Ask answers from the precomputed readings, with no model call (HANDOFF D3). The password is in sample screenshot 08. The bubble layout here is a sketch; the live app’s layout is the real one.',
+    html: `<div class="bubble q">What’s the Wi-Fi password at Rae’s?</div><div class="bubble a"><b>maple-sun-84</b><img src="../assets/crops/wifi-chat.jpg" alt="Rae’s chat screenshot with the Wi-Fi password"><small>From your screenshot: Wi-Fi password</small></div>` },
+  { t: [37, 46], title: 'The wordless moment', label: 'iPhone · Today',
+    spoken: '', silent: true,
+    caption: 'Tap Remind me → it’s in your calendar.',
+    onscreen: 'Tock’s deadline card, Remind me. Tap. Exactly the sheets iPhone Safari shows (counted in rehearsal), ending on the calendar event with its title filled in, held 2 seconds. Tap Add. Music only.',
+    real: '“Remind me” hands off to your calendar with an .ics event or Google Calendar (HANDOFF D7). Shots does not ring yet and cannot tell whether you saved the event, so the video never shows the card changing.',
+    html: `<div class="card tap"><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>A deadline from your screenshots</b><div style="font-size:12px;opacity:.7">Tock filed it</div></div><span class="act">Remind me</span></div><div class="sketchbox"><div class="sketchnote">sketch: the iPhone calendar sheet, title filled in</div><b>[event title from the screenshot]</b><br>[date] · [time]<br><span class="sketchnote">[ Add ]</span></div>` },
+  { t: [46, 55], title: 'The second device', label: 'A friend’s phone, filmed',
+    spoken: 'Try it yourself: rding.dev slash shots.',
+    caption: 'rding.dev/shots. No account, no install.',
+    onscreen: 'Filmed over the shoulder: a friend’s phone, Safari, typing rding.dev/shots, tapping “Try it with sample screenshots”, the same Today appearing. No cut.',
+    real: 'The site is static and runs sample mode with no backend and no account (HANDOFF D1 to D3, D5). On stage, the driver scans this QR with a second, mirrored phone instead.',
+    html: `<div class="sketchnote">sketch: a second phone in a friend’s hand</div>${QR}<b style="font-size:20px">rding.dev/shots</b>` },
+  { t: [55, 66], title: 'Your own screenshots', label: 'iPhone · real mode',
+    spoken: 'Tap Choose screenshots and pick from Albums, Screenshots. They go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.',
+    caption: 'Our server and an AI model read them. We don’t sell your data. Delete everything anytime.',
+    onscreen: 'Choose screenshots, the iPhone photo picker, Albums, Screenshots, five selected, Add. The keepers file them. If the backend is not live yet: the picker, then the Privacy screen with the same three lines.',
+    real: 'The picker and the one-line Albums hint are HANDOFF D4. The three privacy lines are the only ones allowed (HANDOFF rule 9).',
+    html: `<div class="sketchbox"><div class="sketchnote">sketch: iPhone photo picker</div><b>Albums › Screenshots</b><div class="wall" style="margin-top:8px">${['13-order-confirmation','02-course-syllabus','16-headphones-product','06-hackathon-post'].map(f => `<img src="${S(f)}" alt="" style="opacity:1">`).join('')}</div><div class="sketchnote" style="margin-top:6px">5 selected · [ Add ]</div></div><div class="keepers"><img src="${K('penny','holding')}" alt="" style="width:80px"><img src="${K('mote','holding')}" alt="" style="width:80px"></div>` },
+  { t: [66, 78], title: 'The honesty beat, then the scripted flow', label: 'iPhone · sample mode',
+    spoken: 'Next is a scripted sample, to show where this goes: Mom answers, and a pizza order is ready to place. Nothing is really ordered.',
+    caption: 'Scripted sample. No real order, no real payment.',
+    onscreen: 'Said before it plays. Then the sample pizza flow: “Sent to Mom.”, Mom’s scripted reply “Pepperoni, large”, the order card from Tony’s Pizza Napoletana, $24.75, Place order, “Order placed”, the tracker. The caption stays up for the whole beat.',
+    real: 'Every step after the draft is a fixture (src/lib/act/scenarios/pizzaOrder.ts, src/components/act/PizzaOrderFlow.tsx). Nothing is ordered or paid. Scripted flows live only in sample mode (HANDOFF rule 8, D3).',
+    html: `<div class="sketchbox"><div class="sketchnote">sketch: sample pizza flow</div><div class="bubble" style="background:var(--murmur-t)">Mom: Pepperoni, large</div><b>Tony’s Pizza Napoletana</b><br>1 large pepperoni · delivery · tip<br><b>Place order · $24.75</b></div><div class="sketchbox" style="border-style:solid;background:var(--ink);color:var(--paper)"><b>Scripted sample. No real order, no real payment.</b></div>` },
+  { t: [78, 85], title: 'The numbers', label: 'Numbers card',
+    spoken: 'Three of us built it in one day: 108 pull requests, 474 tests.',
+    caption: 'Built at the YC hackathon, Nov 15, 2026. Finished so friends can use it.',
+    onscreen: 'Numbers card: 108 pull requests, 474 tests, 1 day, 3 people.',
+    real: 'Hackathon-day facts from HANDOFF-LAUNCH “What we know about the day”.',
+    html: `<div class="nums"><div><b>108</b><span>pull requests</span></div><div><b>474</b><span>tests</span></div><div><b>1</b><span>day</span></div><div><b>3</b><span>people</span></div></div>` },
+  { t: [85, 90], title: 'End card', label: 'End card',
+    spoken: 'Shots. You screenshot it, Shots remembers it.',
+    caption: 'rding.dev/shots',
+    onscreen: 'shots., the subhead, rding.dev/shots in large type, the four keepers smiling.',
+    real: 'The live link (HANDOFF D2).',
+    html: `<div class="word" style="font-size:44px">shots.</div><p style="margin:0;font-size:13px;opacity:.75">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p><b style="font-size:22px">rding.dev/shots</b><div class="keepers"><img src="${K('tock','rest-smile')}" alt="" style="width:60px"><img src="${K('murmur','rest-smile')}" alt="" style="width:60px"><img src="${K('penny','rest-smile')}" alt="" style="width:60px"><img src="${K('mote','rest-smile')}" alt="" style="width:60px"></div>` },
+];
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+let i = 0, timer = null;
+FRAMES.forEach((f, k) => { const b = document.createElement('button'); b.textContent = k + 1; b.setAttribute('aria-label', `Frame ${k + 1}: ${f.title}`); b.onclick = () => { stop(); show(k); }; $('dots').appendChild(b); });
+function show(n) {
+  i = Math.max(0, Math.min(FRAMES.length - 1, n));
+  const f = FRAMES[i];
+  $('tc').textContent = `${fmt(f.t[0])}–${fmt(f.t[1])}`;
+  $('label').textContent = f.label;
+  $('screen').innerHTML = f.html;
+  $('caption').textContent = f.caption;
+  $('frame').setAttribute('aria-label', `Storyboard frame ${i + 1}: ${f.onscreen} Caption: ${f.caption}`);
+  $('count').textContent = `Frame ${i + 1} of ${FRAMES.length}`;
+  $('beat').textContent = `Beat ${i + 1} · ${fmt(f.t[0])}–${fmt(f.t[1])} · ${f.t[1] - f.t[0]} s`;
+  $('title').textContent = f.title;
+  $('spoken').textContent = f.silent ? 'No voice. Music only; the picture tells it.' : `“${f.spoken}”`;
+  $('spoken').classList.toggle('silent', !!f.silent);
+  $('onscreen').textContent = f.onscreen;
+  $('real').textContent = f.real;
+  [...$('dots').children].forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  history.replaceState(null, '', '#' + (i + 1));
+}
+function stop() { clearTimeout(timer); timer = null; $('play').textContent = '▶ Play at real speed'; $('play').setAttribute('aria-pressed', 'false'); }
+function play() {
+  if (timer) return stop();
+  $('play').textContent = '❚❚ Pause'; $('play').setAttribute('aria-pressed', 'true');
+  if (i === FRAMES.length - 1) show(0);
+  const tick = () => { const f = FRAMES[i]; timer = setTimeout(() => { if (i < FRAMES.length - 1) { show(i + 1); tick(); } else stop(); }, (f.t[1] - f.t[0]) * 1000); };
+  tick();
+}
+$('prev').onclick = () => { stop(); show(i - 1); };
+$('next').onclick = () => { stop(); show(i + 1); };
+$('play').onclick = play;
+addEventListener('keydown', (e) => {
+  if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.key === 'ArrowRight') { stop(); show(i + 1); } else if (e.key === 'ArrowLeft') { stop(); show(i - 1); } else if (e.key === ' ') { e.preventDefault(); play(); }
+});
+let x0 = null;
+$('frame').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+$('frame').addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { stop(); show(i + (dx < 0 ? 1 : -1)); } x0 = null; }, { passive: true });
+const h = parseInt(location.hash.slice(1), 10);
+show(h >= 1 && h <= FRAMES.length ? h - 1 : 0);
+</script>
+</body>
+</html>

@@ -158,6 +158,42 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
   body { overflow: visible; } .deck { position: static; } .bar, .nav { display: none; }
   .slide { position: relative; opacity: 1; visibility: visible; height: 100vh; page-break-after: always; }
 }
+
+/* v2 additions after the psychologist and critic reviews */
+.wall { opacity: .32; }
+.found { position: absolute; left: 50%; top: 50%; width: 58%; transform: translate(-50%, -50%) rotate(2deg); border-radius: 2vmin; border: .7vmin solid var(--murmur); box-shadow: var(--shadow); z-index: 2; }
+.wallwrap { mask-image: none; -webkit-mask-image: none; }
+.phone.big { max-width: 50vmin; }
+.keeperlist li { align-items: center; font-size: 1.1em; }
+.keeperlist li span { display: inline; }
+.text .bubble { max-width: 90%; }
+.proof { position: relative; justify-self: center; width: min(100%, 62vmin); }
+.proof img { display: block; width: 100%; border-radius: 2vmin; box-shadow: var(--shadow); border: 1px solid var(--hair); }
+.proof .mark { position: absolute; left: 5.5%; top: 57.5%; width: 75%; height: 19%; border: .7vmin solid var(--tock); border-radius: 2vmin; }
+.a { display: block; }
+.fan { position: relative; height: 30vmin; }
+.fan img { position: absolute; top: 0; height: 30vmin; width: auto; border-radius: 1.4vmin; border: 1px solid var(--hair); box-shadow: var(--shadow); background: #fff; }
+.fan img:nth-child(1) { left: 0; transform: rotate(-6deg); } .fan img:nth-child(2) { left: 22%; transform: rotate(1deg); z-index: 1; } .fan img:nth-child(3) { left: 44%; transform: rotate(7deg); }
+.step img:not(.fan img) { height: 30vmin; width: auto; max-width: 100%; object-fit: contain; object-position: left top; border-radius: 1.8vmin; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6vmin; }
+.cols > div { display: grid; gap: 2.4vmin; align-content: start; }
+.keepers.row { justify-content: flex-start; } .keepers.row img { width: 12vmin; }
+.honest { font-size: clamp(16px, 2.9vmin, 40px); }
+.pending { color: var(--ink2); background: transparent; border: 1px dashed var(--ink3); font-weight: 500; }
+.nums { grid-template-columns: repeat(3, 1fr); }
+@media (max-aspect-ratio: 4/5) {
+  .found { width: 70%; } .wallwrap { height: 46vh; }
+  .phone.big { max-width: 56vw; }
+  .slide { grid-auto-rows: max-content; grid-template-rows: none; } .split { align-items: start; } .phone { width: 62vw; }
+  .proof { width: 82vw; }
+  .fan { display: none; } .step img:not(.fan img) { display: none; }
+  .cols { grid-template-columns: 1fr; gap: 18px; }
+  .qr { display: none; }
+  .url { display: inline-block; justify-self: start; font: 700 20px Figtree, sans-serif; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 12px 22px; }
+  .url::before { content: "Open "; }
+  .keepers.row img { width: 18vw; }
+  .nums { grid-template-columns: 1fr 1fr 1fr; } .num b { font-size: 13vw; }
+}
 </style>
 </head>
 <body>
@@ -165,15 +201,14 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
 
 <!-- 1. name and verb -->
 <section class="slide center" aria-label="1: Shots">
-  <p class="kicker">YC Consumer Mobile Hackathon · the finished version</p>
+  <p class="kicker">YC Consumer Mobile Hackathon · San Francisco</p>
   <h1>shots.</h1>
   <p class="lede"><b>You screenshot it. Shots remembers it.</b></p>
   <p class="sub">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
   <div class="keepers" aria-hidden="true">
     <img src="../assets/keepers/tock-rest.svg" alt=""><img src="../assets/keepers/murmur-rest.svg" alt=""><img src="../assets/keepers/penny-rest.svg" alt=""><img src="../assets/keepers/mote-rest.svg" alt="">
   </div>
-  <p class="small">Ryan Ding · Derek Sun · Bradley Tsou</p>
-  <aside class="notes">Say the name and the verb in the first two seconds: "This is Shots. You screenshot it, Shots remembers it." Then go straight to the feeling.</aside>
+  <aside class="notes">Say the name and the verb in the first two seconds: "This is Shots. You screenshot it, Shots remembers it." Then go straight to the feeling. Team names are on the last slide.</aside>
 </section>
 
 <!-- 2. the feeling -->
@@ -181,53 +216,55 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
   <div class="text">
     <h2>“I know I screenshotted that.”</h2>
     <p class="lede">The party address. The sign-up that closes Friday. The text from Mom you still owe a reply.</p>
-    <p class="lede">The screenshot did its job. Then it sank.</p>
+    <p class="lede"><b>The screenshot did its job. Then it sank.</b></p>
   </div>
   <div class="wallwrap" aria-hidden="true">
     <div class="wall"><img src="../assets/shots/01-pottery-flyer.jpg" alt="" loading="lazy"><img src="../assets/shots/02-course-syllabus.jpg" alt="" loading="lazy"><img src="../assets/shots/03-concert-ticket.jpg" alt="" loading="lazy"><img src="../assets/shots/04-dentist-text.jpg" alt="" loading="lazy"><img src="../assets/shots/05-visa-email.jpg" alt="" loading="lazy"><img src="../assets/shots/06-hackathon-post.jpg" alt="" loading="lazy"><img src="../assets/shots/07-dinner-chat.jpg" alt="" loading="lazy"><img src="../assets/shots/08-wifi-chat.jpg" alt="" loading="lazy"><img src="../assets/shots/09-rent-chat.jpg" alt="" loading="lazy"><img src="../assets/shots/10-party-address.jpg" alt="" loading="lazy"><img src="../assets/shots/11-book-dm.jpg" alt="" loading="lazy"><img src="../assets/shots/12-coffee-receipt.jpg" alt="" loading="lazy"><img src="../assets/shots/13-order-confirmation.jpg" alt="" loading="lazy"><img src="../assets/shots/14-boarding-pass.jpg" alt="" loading="lazy"><img src="../assets/shots/15-utility-bill.jpg" alt="" loading="lazy"><img src="../assets/shots/16-headphones-product.jpg" alt="" loading="lazy"><img src="../assets/shots/17-refund.jpg" alt="" loading="lazy"><img src="../assets/shots/18-miso-pasta.jpg" alt="" loading="lazy"><img src="../assets/shots/19-quote-card.jpg" alt="" loading="lazy"><img src="../assets/shots/20-map-recommendation.jpg" alt="" loading="lazy"><img src="../assets/shots/21-article-tip.jpg" alt="" loading="lazy"><img src="../assets/shots/22-ai-answer.jpg" alt="" loading="lazy"><img src="../assets/shots/23-workout-plan.jpg" alt="" loading="lazy"><img src="../assets/shots/24-blurry-meme.jpg" alt="" loading="lazy"></div>
+    <img class="found" src="../assets/crops/party-address.jpg" alt="">
   </div>
-  <aside class="notes">Pause on the highlighted one: the party address, somewhere in the pile. Everyone in the room has scrolled for one of these this week.</aside>
+  <aside class="notes">The one in front is the party address, from the pile behind it. Ask the room: when did you last scroll for one of these?</aside>
 </section>
 
 <!-- 3. product in one picture -->
-<section class="slide split" aria-label="3: Four rooms, four keepers">
+<section class="slide split" aria-label="3: Your screenshots, looked after">
   <div class="text">
-    <h2>Every screenshot gets a home.</h2>
-    <div class="rooms">
-      <div class="room r-tock"><div><b>Deadlines</b><span>Tock</span></div><img src="../assets/keepers/tock-holding.svg" alt=""></div>
-      <div class="room r-murmur"><div><b>Chats</b><span>Murmur</span></div><img src="../assets/keepers/murmur-holding.svg" alt=""></div>
-      <div class="room r-penny"><div><b>Money</b><span>Penny Pocket</span></div><img src="../assets/keepers/penny-holding.svg" alt=""></div>
-      <div class="room r-mote"><div><b>Ideas</b><span>Mote</span></div><img src="../assets/keepers/mote-holding.svg" alt=""></div>
-    </div>
-    <p class="small">Shots reads each screenshot you give it and files it into one of four rooms. Each room has a keeper who looks after it: Tock, Murmur, Penny Pocket and Mote.</p>
+    <h2>Your screenshots, looked after.</h2>
+    <ul class="list keeperlist">
+      <li><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>Tock</b> keeps deadlines</div></li>
+      <li><img src="../assets/keepers/murmur-avatar.svg" alt=""><div><b>Murmur</b> keeps chats</div></li>
+      <li><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Penny Pocket</b> keeps money</div></li>
+      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>Mote</b> keeps ideas</div></li>
+    </ul>
+    <p class="sub">Photos search finds a screenshot. Shots reads it, answers from it, and gets the reply or calendar event ready. You send it.</p>
   </div>
-  <div class="phone hide-portrait"><img src="../assets/app/rooms.jpg" alt="The Rooms screen of the Shots app: Deadlines, Chats, Money and Ideas, each with its keeper and a count of screenshots."></div>
-  <aside class="notes">One picture: the pile from the last slide, sorted. Four rooms, four characters. That's the whole mental model.</aside>
+  <div class="phone big"><img src="../assets/app/rooms.jpg" alt="The Rooms screen of the Shots app: Deadlines, Chats, Money and Ideas, each with its keeper and a count of screenshots."></div>
+  <aside class="notes">One picture: the pile from the last slide, sorted into four rooms, each with a keeper. Then the Photos line, because every judge is thinking it.</aside>
 </section>
 
 <!-- 4. the demo moment -->
 <section class="slide split" aria-label="4: Ask, and get the screenshot back">
   <div class="text">
     <h2>Ask. Get the answer and the screenshot it came from.</h2>
-    <p class="lede">Every answer carries its source, so you can check it yourself.</p>
+    <div class="bubble q">What’s the address for Lena’s party?</div>
+    <div class="bubble a">227 Juniper Street. Blue door, top floor.<small>From your screenshot: Party address →</small></div>
   </div>
-  <div class="ask">
-    <div class="bubble q">When does pottery sign-up close?</div>
-    <div class="bubble a"><img src="../assets/shots/01-pottery-flyer.jpg" alt="The pottery flyer screenshot"><div>Friday, Nov 20.<small>From your screenshot: Pottery night</small></div></div>
+  <div class="proof">
+    <img src="../assets/crops/party-address.jpg" alt="Lena's text with the party address, 227 Juniper Street, blue door, top floor, outlined.">
+    <span class="mark" aria-hidden="true"></span>
   </div>
-  <aside class="notes">This is the demo moment. Live: type the question in the Ask tab on sample mode, the answer comes back with the flyer under it. The slide shows the shape of it; the live app is on the next-but-one slide.</aside>
+  <aside class="notes">The demo moment. Run it live on the phone: Ask tab, sample mode, type the question; the answer comes back with Lena's text under it. It is the screenshot from slide 2, found.</aside>
 </section>
 
 <!-- 5. how it works -->
 <section class="slide" aria-label="5: How it works">
   <h2>How it works</h2>
   <div class="steps">
-    <div class="step"><b>Choose your screenshots.</b><span class="small">From the iPhone photo picker, or Share → Shots on Android. No App Store.</span><img src="../assets/shots/07-dinner-chat.jpg" alt=""></div>
-    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one lands in a room with a title, the dates in it and why it matters.</span><img src="../assets/app/rooms.jpg" alt=""></div>
-    <div class="step"><b>You confirm the next step.</b><span class="small">A reply or a calendar event, already written. You send it; nothing goes out on its own.</span><img src="../assets/app/act-pizza.jpg" alt=""></div>
+    <div class="step"><b>Choose your screenshots.</b><span class="small">From the iPhone photo picker. No App Store, no install.</span><div class="fan" aria-hidden="true"><img src="../assets/shots/01-pottery-flyer.jpg" alt=""><img src="../assets/shots/10-party-address.jpg" alt=""><img src="../assets/shots/15-utility-bill.jpg" alt=""></div></div>
+    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one gets a room, a title and the dates in it.</span><img src="../assets/crops/rooms-top.jpg" alt=""></div>
+    <div class="step"><b>You send the next step.</b><span class="small">A reply or a calendar event, already written. Nothing goes out on its own.</span><img src="../assets/crops/act-pizza-top.jpg" alt=""></div>
   </div>
-  <p class="small">Your screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.</p>
-  <aside class="notes">Three steps, one sentence each. Say step 1 honestly: on the web you choose the screenshots. Stress step 3: it prepares, you send. The privacy line stays on screen.</aside>
+  <p class="sub">Your screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.</p>
+  <aside class="notes">Three steps, one sentence each. Say step 1 honestly: on the web you choose the screenshots. Stress step 3: it prepares, you send. Read the privacy line out loud.</aside>
 </section>
 
 <!-- 6. live -->
@@ -236,67 +273,68 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     <h2>It’s live. Open it now.</h2>
     <a class="url" href="https://www.rding.dev/shots/">rding.dev/shots</a>
     <p class="lede">Tap <b>Try it with sample screenshots</b>. No account, no install.</p>
-    <p class="honest small">Sample mode runs on 24 made-up screenshots. Two flows there are scripted: the pizza order and the flight claim. Nothing is ordered, paid or filed.</p>
+    <p class="honest">Sample mode runs on 24 made-up screenshots. Two flows there are scripted: the pizza order and the flight claim. Nothing is ordered, paid or filed.</p>
   </div>
   <svg class="qr" viewBox="-2 -2 33 33" role="img" aria-label="QR code that opens https://www.rding.dev/shots/" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#211D2B" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM12,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM18,1h1v1h-1zM19,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM11,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM8,7h1v1h-1zM14,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM0,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM28,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM7,9h1v1h-1zM9,9h1v1h-1zM12,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM0,10h1v1h-1zM1,10h1v1h-1zM6,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM28,10h1v1h-1zM1,11h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM0,12h1v1h-1zM1,12h1v1h-1zM3,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM27,12h1v1h-1zM3,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM22,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM2,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM0,15h1v1h-1zM1,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM17,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM1,16h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM23,16h1v1h-1zM27,16h1v1h-1zM0,17h1v1h-1zM1,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM7,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM3,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM9,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM8,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM0,20h1v1h-1zM1,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM21,25h1v1h-1zM23,25h1v1h-1zM27,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM10,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM20,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM27,28h1v1h-1z"/></svg>
-  <aside class="notes">Hold this slide for ten seconds. Watch phones come out. The honesty line is on screen so nobody has to ask.</aside>
+  <aside class="notes">Hold this slide for ten seconds and let people scan. The honesty line is on screen so nobody has to ask.</aside>
 </section>
 
 <!-- 7. numbers -->
 <section class="slide" aria-label="7: Numbers">
-  <h2>One day. Three people.</h2>
+  <h2>Built in one day. Not tested with real users yet.</h2>
   <div class="nums">
     <div class="num"><b>108</b><span>merged pull requests</span></div>
     <div class="num"><b>474</b><span>tests passing</span></div>
-    <div class="num"><b>~20k</b><span>lines of TypeScript</span></div>
-    <div class="num"><b>4</b><span>original characters</span></div>
+    <div class="num"><b>3</b><span>people, one day</span></div>
   </div>
-  <p class="small">Counted on hackathon day, Nov 15, 2026. We have not tested it with real users yet. That is next.</p>
-  <aside class="notes">Lead with the build, then say the honest part out loud: no user numbers yet.</aside>
+  <p class="sub">Counted on hackathon day, Nov 15, 2026. Next: real screenshots from real people, and how often Shots files them right.</p>
+  <aside class="notes">Lead with the build, then say the honest part out loud: no user numbers yet, and here is the number we will measure first.</aside>
 </section>
 
 <!-- 8. why people come back -->
 <section class="slide split" aria-label="8: Why people come back">
   <div class="text">
-    <h2>A reason to open it each morning.</h2>
-    <p class="lede"><b>Today’s handful:</b> at most three things that matter today, each with one action.</p>
-    <p class="small">Every screenshot you take tomorrow feeds it. Nothing to type, no inbox to clear.</p>
+    <h2>Three things that matter today.</h2>
+    <p class="lede"><b>Today’s handful:</b> at most three, each with one action.</p>
+    <p class="sub">Add new screenshots and the handful updates. No list to write, no inbox to clear. A morning nudge comes later, with web push.</p>
   </div>
   <div class="today">
     <div class="card"><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>Pottery sign-up closes Friday</b><div class="small">Tock filed it</div></div><span class="act">Remind me</span></div>
     <div class="card"><img src="../assets/keepers/murmur-avatar.svg" alt=""><div><b>Mom asked about dinner</b><div class="small">Murmur filed it</div></div><span class="act">Reply</span></div>
     <div class="card"><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Energy bill is due</b><div class="small">Penny Pocket filed it</div></div><span class="act">Remind me</span></div>
   </div>
-  <aside class="notes">Three, not thirty. The cap is the product: it decides what is worth showing and when to stay quiet.</aside>
+  <aside class="notes">Three, not thirty. The cap is the product: it decides what is worth showing and when to stay quiet. Be straight about return: today the reason to reopen is the handful; the nudge comes with web push.</aside>
 </section>
 
 <!-- 9. money -->
 <section class="slide" aria-label="9: Money">
-  <h2>Free to start. Capped, because every read costs money.</h2>
+  <h2>Free up to a cap. We price the paid tier once we’ve measured a read.</h2>
   <table>
     <thead><tr><th></th><th>What you get</th><th>Price</th></tr></thead>
     <tbody>
-      <tr><td><b>Free</b></td><td>150 screenshots read on first import, then 20 a day</td><td>$0</td></tr>
-      <tr><td><b>Paid</b></td><td>More reads a day (not built yet)</td><td><span class="pending">pending COSTS.md</span></td></tr>
+      <tr><td><b>Free</b></td><td>150 screenshots read on your first import, then 20 a day</td><td>$0</td></tr>
+      <tr><td><b>Paid</b></td><td>A higher daily cap</td><td><span class="pending">pending COSTS.md</span></td></tr>
       <tr><td><b>Our cost</b></td><td>To read and store one screenshot</td><td><span class="pending">pending COSTS.md</span></td></tr>
     </tbody>
   </table>
-  <p class="small">The caps are defaults the server enforces, plus a daily cap across everyone so a stranger cannot run up the bill.</p>
-  <aside class="notes">Never quote a price before COSTS.md exists. The caps are real defaults in the finished backend.</aside>
+  <p class="sub">Caps, because every read costs us money. A daily cap across everyone stops a stranger running up the bill.</p>
+  <aside class="notes">Say out loud: "Costs are being measured; we won't quote a price we haven't measured." The caps are the finished backend's defaults (HANDOFF D6).</aside>
 </section>
 
 <!-- 10. why us, why now -->
-<section class="slide split" aria-label="10: Why us, why now">
-  <div class="text">
-    <h2>Why us. Why now.</h2>
-    <ul class="list">
-      <li><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>We wrote the honesty rules first.</b><span>Five plain privacy claims and a list of banned phrases. A critic checked 275 screens against them and 44 were rewritten.</span></div></li>
-      <li><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>We shipped the hard part in a day.</b><span>Reading, filing, Ask with sources and confirm-to-send, with 474 tests.</span></div></li>
-      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>A link is enough now.</b><span>It runs in the phone’s browser and sits on the home screen. No App Store between a friend and the app.</span></div></li>
-    </ul>
+<section class="slide" aria-label="10: Why us, why now">
+  <h2>Why us. Why now.</h2>
+  <div class="cols">
+    <div><p class="kicker">Why us</p>
+      <p class="lede"><b>We shipped the hard part in one day:</b> reading, filing, Ask with sources and confirm-to-send, with 474 tests.</p>
+      <p class="sub">We wrote the honesty rules before the features: plain privacy claims and a list of banned phrases. A critic flagged 44 of about 275 screen mockups against them; every one was rewritten.</p>
+    </div>
+    <div><p class="kicker">Why now</p>
+      <p class="lede"><b>It opens from a link.</b> Nothing to install between a group chat and the app.</p>
+      <p class="sub">That was the gap at the hackathon: judges had nothing to open. Now a friend is using it seconds after the link lands.</p>
+    </div>
   </div>
-  <div class="keepers hide-portrait" aria-hidden="true"><img src="../assets/keepers/murmur-rest-smile.svg" alt=""></div>
-  <aside class="notes">Why us: taste plus discipline, proven on the day. Why now: the web app installs to the home screen, so the distribution problem we had at the hackathon is gone.</aside>
+  <aside class="notes">Why us: taste plus discipline, shown on the day. Why now: distribution by link, which is what we lacked on Nov 15.</aside>
 </section>
 
 <!-- 11. what is next -->
@@ -305,24 +343,26 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     <h2>What’s next</h2>
     <ul class="list">
       <li><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>Reminders that ring</b><span>Web push for home-screen installs. Today it hands off to your calendar.</span></div></li>
+      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>Screenshots that arrive on their own</b><span>A native iPhone app that reads the Screenshots album. The same code already builds for iPhone.</span></div></li>
       <li><img src="../assets/keepers/murmur-avatar.svg" alt=""><div><b>Email sign-in</b><span>Today it is anonymous, with a private link to move to a new phone.</span></div></li>
-      <li><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Real integrations, behind the same tap</b><span>Merchants and airlines, replacing the scripted demos.</span></div></li>
-      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>Screenshots that arrive on their own</b><span>The native iPhone app on TestFlight reads the Screenshots album. Same code, already builds.</span></div></li>
+      <li><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Real merchants and airlines</b><span>Behind the same confirm tap, replacing the two scripted demos.</span></div></li>
     </ul>
   </div>
   <div class="keepers hide-portrait" aria-hidden="true"><img src="../assets/keepers/mote-holding-smile.svg" alt=""></div>
-  <aside class="notes">Each item is one sentence, and each keeps the rule: it prepares, you confirm.</aside>
+  <aside class="notes">Each item keeps the rule: it prepares, you confirm. The second item is the one judges asked for; say it plainly as not shipped yet.</aside>
 </section>
 
 <!-- 12. the ask -->
-<section class="slide center" aria-label="12: The ask">
-  <h2>Use it for a week.<br>Tell us what it missed.</h2>
-  <p class="lede">Open <a href="https://www.rding.dev/shots/"><b>rding.dev/shots</b></a> with your own screenshots tonight.</p>
-  <div class="keepers" aria-hidden="true">
-    <img src="../assets/keepers/tock-rest-smile.svg" alt=""><img src="../assets/keepers/murmur-rest-smile.svg" alt=""><img src="../assets/keepers/penny-rest-smile.svg" alt=""><img src="../assets/keepers/mote-rest-smile.svg" alt="">
+<section class="slide split" aria-label="12: The ask">
+  <div class="text">
+    <h2>Open it now. Ask it one question.</h2>
+    <a class="url" href="https://www.rding.dev/shots/">rding.dev/shots</a>
+    <p class="lede">Try it on the sample screenshots tonight, then tell us what it missed.</p>
+    <p class="sub">Feedback: <a href="https://github.com/RyanFDing/shots/issues">github.com/RyanFDing/shots/issues</a> · Ryan Ding · Derek Sun · Bradley Tsou</p>
+    <div class="keepers row" aria-hidden="true"><img src="../assets/keepers/tock-rest-smile.svg" alt=""><img src="../assets/keepers/murmur-rest-smile.svg" alt=""><img src="../assets/keepers/penny-rest-smile.svg" alt=""><img src="../assets/keepers/mote-rest-smile.svg" alt=""></div>
   </div>
-  <p class="small">Ryan Ding · Derek Sun · Bradley Tsou</p>
-  <aside class="notes">End on the link and the faces. Don't add a thank-you slide.</aside>
+  <svg class="qr" viewBox="-2 -2 33 33" role="img" aria-label="QR code that opens https://www.rding.dev/shots/" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#211D2B" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM12,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM18,1h1v1h-1zM19,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM11,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM8,7h1v1h-1zM14,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM0,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM28,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM7,9h1v1h-1zM9,9h1v1h-1zM12,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM0,10h1v1h-1zM1,10h1v1h-1zM6,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM28,10h1v1h-1zM1,11h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM0,12h1v1h-1zM1,12h1v1h-1zM3,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM27,12h1v1h-1zM3,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM22,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM2,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM0,15h1v1h-1zM1,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM17,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM1,16h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM23,16h1v1h-1zM27,16h1v1h-1zM0,17h1v1h-1zM1,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM7,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM3,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM9,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM8,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM0,20h1v1h-1zM1,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM21,25h1v1h-1zM23,25h1v1h-1zM27,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM10,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM20,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM27,28h1v1h-1z"/></svg>
+  <aside class="notes">End on the link, the QR and the faces. No thank-you slide.</aside>
 </section>
 
 </main>
