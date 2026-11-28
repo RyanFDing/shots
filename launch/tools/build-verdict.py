@@ -12,7 +12,7 @@ ROWS = [
     (None, f"Not described ({D} 4).")]),
   ("The demo moment", None, [
     (1, f"No narration, and no moment a judge could try for themselves ({D}s 2, 6)."),
-    (2, "Strong on paper (the Ask answer with its source, a second phone opening the link; launch/DEMO.md), but not filmed. The capture of the live site failed on Ask\u2019s own suggestion (docs/PRO-BAR.md gap 1); a local build (latest checked: fd58905) answers it, the live site is unchecked."),
+    (2, "Strong on paper (the Ask answer with its source, a second phone opening the link; launch/DEMO.md), but not filmed. The capture of the live site failed on Ask\u2019s own suggestion (docs/PRO-BAR.md gap 1); a local build (latest checked: dbc4b5c) answers it, the live site is unchecked."),
     (3, f"One cause-and-effect moment that worked on a real phone ({D} 3)."),
     (2, f"A narrated 80-second video that said the name and the verb in the first two seconds ({D} 4).")]),
   ("A live link", None, [
