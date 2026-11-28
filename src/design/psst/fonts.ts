@@ -1,6 +1,7 @@
-import { Figtree_500Medium, Figtree_600SemiBold } from "@expo-google-fonts/figtree";
-import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces";
-import { ShantellSans_500Medium } from "@expo-google-fonts/shantell-sans";
+import { Figtree_500Medium } from "@expo-google-fonts/figtree/500Medium";
+import { Figtree_600SemiBold } from "@expo-google-fonts/figtree/600SemiBold";
+import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
+import { ShantellSans_500Medium } from "@expo-google-fonts/shantell-sans/500Medium";
 import { useFonts } from "expo-font";
 import type { TextStyle } from "react-native";
 
