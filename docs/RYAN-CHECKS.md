@@ -52,3 +52,4 @@ Everything here needs your phone, your laptop or your accounts, so the cloud ses
 - **Cancelled deploys.** `.github/workflows/web.yml` cancels a running deploy when a newer push arrives, which can stop `convex deploy` part-way. Consider `cancel-in-progress: false`.
 - **A signed-out device** quietly becomes a new empty library (`docs/REVIEW-3.md` L4). Should it say so instead?
 - **Many anonymous accounts** can get around the per-person caps (`docs/SECURITY.md` M2). The global daily caps bound the cost.
+- **The shared rding.dev origin.** The Shots sign-in token is readable by any other project on `www.rding.dev`. Serve Shots from its own subdomain, or add a Content-Security-Policy on a host that can set headers (`docs/DECISIONS.md`).
