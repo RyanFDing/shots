@@ -33,6 +33,12 @@ export default function Act() {
   const { undone } = useActState();
   const pages = useMemo(() => buildPages(scenario?.steps ?? []), [scenario]);
   const [index, setIndex] = useState(0);
+  const [ordering, setOrdering] = useState(false);
+  const [orderingFor, setOrderingFor] = useState(id);
+  if (orderingFor !== id) {
+    setOrderingFor(id);
+    setOrdering(false);
+  }
   // Web: each step replaces the button that was pressed, so focus goes back to the sheet's heading (QA-4 #3).
   const firstStep = useRef(true);
   useEffect(() => {
@@ -42,16 +48,10 @@ export default function Act() {
     }
     const t = setTimeout(focusScreenHeading, 100);
     return () => clearTimeout(t);
-  }, [index]);
+  }, [index, ordering]);
   const [edits, setEdits] = useState<Record<number, Edit>>({});
   const [results, setResults] = useState<Record<number, EffectResult>>({});
   const [openLabels, setOpenLabels] = useState<Record<number, string | null>>({});
-  const [ordering, setOrdering] = useState(false);
-  const [orderingFor, setOrderingFor] = useState(id);
-  if (orderingFor !== id) {
-    setOrderingFor(id);
-    setOrdering(false);
-  }
   const page = pages[index];
   const fixture = scenario ? isFixtureAct(scenario, FIXTURES) : false;
   const confirmStep = scenario && page?.kind === "confirm" ? scenario.steps[page.step] : undefined;

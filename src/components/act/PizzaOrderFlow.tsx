@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Text, View } from "react-native";
 import { PsstButton, SoftCard, text, useKeeperColors, usePalette } from "@/design/psst";
 import { play as playSfx } from "@/lib/sfx";
+import { focusScreenHeading } from "@/lib/route-focus";
 import { arrivalTime, PIZZA_ORDER as O } from "@/lib/act/scenarios/pizzaOrder";
 import type { ActScenario } from "@/lib/act/types";
 import { Fade, TypingDots } from "./Motion";
@@ -152,6 +153,8 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
     setEta(arrivalTime(SAMPLE_MODE ? SAMPLE_NOW : new Date(), O.etaMinutes));
     setPhase("placed");
     onPlaced();
+    // Web: the pressed button is replaced, so focus goes to the sheet's heading rather than <body> (QA-4 #3).
+    setTimeout(focusScreenHeading, 100);
   };
 
   const placed = phase === "placed";
