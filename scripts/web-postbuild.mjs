@@ -69,7 +69,8 @@ const head = (title, route) =>
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${manifest.description}">`,
     `<meta name="twitter:image" content="${origin}${at("og.png")}">`,
-    `<style>html,body{background:${PAPER}}@media (prefers-color-scheme: dark){html,body{background:${PAPER_DARK}}}</style>`,
+    // A visible keyboard focus ring everywhere (docs/A11Y-2.md: the default was 1px and clipped in lists).
+    `<style>html,body{background:${PAPER}}@media (prefers-color-scheme: dark){html,body{background:${PAPER_DARK}}}:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}</style>`,
   ].join("\n    ");
 
 // ---- routes: the fixed ones come from src/app, the sample-mode dynamic ones are listed here ----
