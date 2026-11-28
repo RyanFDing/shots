@@ -9,10 +9,10 @@ Built in one day at the YC Consumer Mobile Hackathon (San Francisco, 2026-11-15)
 ## Use it (30 seconds)
 
 1. Open **https://www.rding.dev/shots/** on your phone.
-2. Tap **Try it with sample screenshots** to look around, or **Use my own screenshots**.
-3. Tap **Choose screenshots**. In the picker: **Albums → Screenshots**. Pick a few you saved for a reason: a ticket, a bill, a chat. Up to 150 to start, then 20 a day.
-4. Wait about a minute while the keepers read them. Then check **Today**, browse **Rooms**, or **Ask**.
-5. iPhone: add Shots to your Home Screen (**Share → Add to Home Screen**) so Safari keeps your screenshots there.
+2. Tap **See it work** to look around with sample screenshots, or **Use my own screenshots**.
+3. Tap **Choose screenshots**. In the picker, Screenshots is under **Albums** or **Collections**. Pick about 5 you saved for a reason; ones with a date work best (a bill, a sign-up, a ticket for this week). Up to 150 to start, then 20 a day.
+4. Wait a little while the keepers read them. Then check **Today**, browse **Rooms**, or **Ask**. Shots doesn't send notifications on the web: **Add to Calendar** puts a date in your own calendar, with an alert.
+5. iPhone: make your private link first (the card on Today, or **Settings → Open Shots on another device**), then add Shots to your Home Screen (**Share → Add to Home Screen**) and paste the link there. A Home Screen app may keep its own storage, separate from Safari.
 
 To keep your library when you switch phones or clear your browser: **Settings → Open Shots on another device → Make a link**, and treat that link like a password.
 
