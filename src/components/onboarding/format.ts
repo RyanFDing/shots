@@ -13,7 +13,7 @@ export function howManyLine(count: number, limit: number | null): string {
   return `All ${count} on this phone${limit === null ? "" : ` (up to ${limit})`} · about 1 minute`;
 }
 
-export type BringInResult = { uploaded: number; failed: number; skipped: number };
+export type BringInResult = { uploaded: number; failed: number; skipped: number; capped?: number; resetsAt?: number };
 
 export type BringInState =
   | { kind: "working" }

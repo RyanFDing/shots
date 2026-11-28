@@ -26,14 +26,19 @@ function subscribe(l: () => void) {
   return () => listeners.delete(l);
 }
 
-// Resolves false when the server did not take it (removed earlier, or over the day's allowance).
-async function uploadOne(picked: PickedFile): Promise<boolean> {
+// What the server did with one upload: took it, or did not (removed earlier, not usable), or declined it for the
+// day's allowance until resetsAt.
+type Outcome = { kind: "taken" | "skipped" } | { kind: "capped"; resetsAt: number };
+
+async function uploadOne(picked: PickedFile): Promise<Outcome> {
   const body = await shrink(picked.file);
   const uploadUrl = await convex.mutation(api.screenshots.generateUploadUrl, {});
   const res = await fetch(uploadUrl, { method: "POST", headers: { "Content-Type": body.type || "image/jpeg" }, body });
   if (!res.ok) throw new Error(`Upload failed (${res.status})`);
   const { storageId } = await res.json();
-  return (await convex.mutation(api.screenshots.create, { deviceAssetId: assetIdFor(picked.key), storageId, takenAt: picked.modified })) !== null;
+  const added = await convex.mutation(api.screenshots.add, { deviceAssetId: assetIdFor(picked.key), storageId, takenAt: picked.modified });
+  if (added.kind === "capped") return { kind: "capped", resetsAt: added.resetsAt };
+  return { kind: added.kind === "added" ? "taken" : "skipped" };
 }
 
 // Three at a time: quick on a phone connection without flooding it.
@@ -65,8 +70,12 @@ async function uploadQueued(): Promise<SyncResult> {
         while (next < todo.length) {
           const item = todo[next++];
           try {
-            if (await uploadOne(item)) result.uploaded++;
-            else result.skipped++;
+            const outcome = await uploadOne(item);
+            if (outcome.kind === "taken") result.uploaded++;
+            else if (outcome.kind === "capped") {
+              result.capped = (result.capped ?? 0) + 1;
+              result.resetsAt = outcome.resetsAt;
+            } else result.skipped++;
           } catch {
             result.failed++;
             failedPicks.push(item);

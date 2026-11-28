@@ -217,8 +217,17 @@ export const markMemoryStored = internalMutation({
 // Every retry is another paid read that the per-person import cap never saw, so retries have their own
 // allowance: SHOTS_DAILY_RETRIES (30) screenshots a person may send back for reading per 24 hours.
 export const DAILY_RETRIES = 30;
-const allowRetry = async (ctx: MutationCtx, userId: string) =>
-  (await checkRateLimit(ctx, `retry:${userId}`, envCount(process.env.SHOTS_DAILY_RETRIES, DAILY_RETRIES), DAY_MS)).ok;
+const allowRetry = (ctx: MutationCtx, userId: string) =>
+  checkRateLimit(ctx, `retry:${userId}`, envCount(process.env.SHOTS_DAILY_RETRIES, DAILY_RETRIES), DAY_MS);
+
+// What a retry tells the app: how many went back in the line, whether the day's allowance stopped it, and when
+// the allowance starts again (null unless limited).
+export type RetryResult = { queued: number; limited: boolean; resetsAt: number | null };
+const retryResult = (queued: number, limitedFor: number | null): RetryResult => ({
+  queued,
+  limited: limitedFor !== null,
+  resetsAt: limitedFor === null ? null : Date.now() + limitedFor,
+});
 
 // User taps "try again" on a failed screenshot.
 export const retry = mutation({
@@ -226,8 +235,9 @@ export const retry = mutation({
   handler: async (ctx, { screenshotId }) => {
     const userId = await requireUserId(ctx);
     const row = await ctx.db.get(screenshotId);
-    if (row === null || row.userId !== userId || row.status !== "failed") return;
-    if (!(await allowRetry(ctx, userId))) return;
+    if (row === null || row.userId !== userId || row.status !== "failed") return retryResult(0, null);
+    const allowed = await allowRetry(ctx, userId);
+    if (!allowed.ok) return retryResult(0, allowed.retryAfterMs);
     await ctx.db.patch(screenshotId, {
       status: "uploaded",
       attempts: 0,
@@ -236,6 +246,7 @@ export const retry = mutation({
       error: undefined,
     });
     await ctx.scheduler.runAfter(0, internal.extract.kick, {});
+    return retryResult(1, null);
   },
 });
 
@@ -248,12 +259,19 @@ export const retryAllFailed = mutation({
       .query("screenshots")
       .withIndex("by_user_takenAt", (q) => q.eq("userId", userId))
       .collect();
+    let queued = 0;
+    let limitedFor: number | null = null;
     for (const row of failed.filter((r) => r.status === "failed")) {
-      if (!(await allowRetry(ctx, userId))) break;
+      const allowed = await allowRetry(ctx, userId);
+      if (!allowed.ok) {
+        limitedFor = allowed.retryAfterMs;
+        break;
+      }
       await ctx.db.patch(row._id, { status: "uploaded", attempts: 0, rateLimits: 0, retryAt: undefined, error: undefined });
+      queued++;
     }
-    await ctx.scheduler.runAfter(0, internal.extract.kick, {});
-    return null;
+    if (queued > 0) await ctx.scheduler.runAfter(0, internal.extract.kick, {});
+    return retryResult(queued, limitedFor);
   },
 });
 

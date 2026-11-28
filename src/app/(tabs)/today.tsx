@@ -159,7 +159,16 @@ export default function Today() {
     if (kind === "keep") return run(() => keep({ id: asId(item.id) }).then(cancelDismissed));
     return run(() => done({ id: asId(item.id) }).then(cancelDismissed));
   };
-  const confirmRemove = (item: Item, title: string) =>
+  const confirmRemove = (item: Item, title: string) => {
+    // Alert.alert does nothing on the web (react-native-web), so the web asks with the browser's own confirm.
+    if (WEB) {
+      if (!window.confirm(`${title} This takes it out of Rooms, Ask and reminders. Your original file stays where it is.`)) return;
+      if (demo) return skip(item);
+      return run(async () => {
+        await cancelDismissed(await remove({ id: asId(item.id) }));
+        setRemoved(true);
+      });
+    }
     Alert.alert(title, "This takes it out of Rooms, Ask and reminders. Your original screenshot stays in Photos.", [
       { text: "Keep it", style: "cancel" },
       {
@@ -172,6 +181,7 @@ export default function Today() {
           }),
       },
     ]);
+  };
   const menu = (item: Item) =>
     Alert.alert(item.title, undefined, [
       item.actions.primary === "remind" ? { text: WEB ? "Add to Calendar" : "Remind me", onPress: () => remind(item) } : { text: "Not today", onPress: () => skip(item) },
@@ -241,7 +251,7 @@ export default function Today() {
           {screen.kind === "done" ? <DoneView /> : null}
           </View>
           {budget.dueSoon > 0 ? <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.dueSoon} due soon. Showing the first 3.`}</Text> : null}
-          <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onPrimary={(i) => act(i, i.actions.primary)} onSkip={skip} onMenu={menu} />
+          <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onRemove={(i) => confirmRemove(i, "Delete from Shots?")} onPrimary={(i) => act(i, i.actions.primary)} onSkip={skip} onMenu={menu} />
           <ActCards limit={budget.acts} />
           {budget.week.count > 0 ? (
             // One room: open it. More than one: the Rooms list, where each shows its count.
@@ -260,7 +270,7 @@ export default function Today() {
           <TodoSection day={today?.day} shown={rendered.map((i) => i.id)} demo={FIXTURES && preview ? previewTodos(preview) : null} />
           {removed ? <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{WEB ? "Reading removed from Shots. Your original screenshot stays on your device." : "Reading removed from Shots. Your original screenshot stays in Photos."}</Text> : null}
           {!FIXTURES && failed ? <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{"That didn't work. Try again in a moment."}</Text> : null}
-          {!FIXTURES && today && today.reading.failed > 0 ? <FailedLine count={today.reading.failed} onRetry={() => run(() => retryAll({}))} /> : null}
+          {!FIXTURES && today && today.reading.failed > 0 ? <FailedLine count={today.reading.failed} onRetry={() => retryAll({})} /> : null}
         </View>
         {footer}
       </ScrollView>

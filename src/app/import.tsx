@@ -1,4 +1,4 @@
-import { useConvexAuth, useQuery } from "convex/react";
+import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -13,6 +13,8 @@ import { FIXTURE_SHOT } from "@/components/reveal/demo-shots";
 import { ROOM_FOR, REACTION_GAP_MS, REVEAL_ORDER, keepersDue, screenshotsIn } from "@/components/reveal/model";
 import { DEMO_COUNTS, FIXTURES } from "@/lib/fixtures";
 import { useSync } from "@/lib/sync";
+import { FailedLine } from "@/components/today/States";
+import { whenLabel } from "@/lib/web-import-plan";
 
 
 // On the web, screenshots are chosen by hand (bring.web.tsx), so "take a screenshot" is not the way in.
@@ -43,6 +45,10 @@ export default function BringIn() {
     demoRead === null
       ? liveRooms
       : (Object.entries(FIXTURE_COUNTS).map(([category, count]) => ({ category, count: Math.ceil((count * demoRead) / DEMO_COUNTS.total), newest: null })) as NonNullable<typeof liveRooms>);
+  // The deployment's daily reading total: when it is used up, saved screenshots wait until after the next UTC midnight.
+  const globalStatus = useQuery(api.sync.globalStatus, demoRead === null ? {} : "skip");
+  const retryAll = useMutation(api.extract.retryAllFailed);
+  const [now] = useState(() => Date.now());
   const { syncNow } = useSync();
   const [result, setResult] = useState<BringInResult | null>(null);
   const [error, setError] = useState(false);
@@ -63,7 +69,14 @@ export default function BringIn() {
   const state = demoRead === null ? bringInState(result, error) : ({ kind: demoRead >= DEMO_COUNTS.total ? "done" : "working" } as const);
   const total = progress?.total ?? 0;
   const read = progress?.read ?? 0;
-  const done = state.kind === "done" && progress !== undefined && progress.pending === 0 && total > 0;
+  const failedReads = progress?.failed ?? 0;
+  // Nothing was added by this pick (web): every one was already in Shots or over the day's allowance. Decided from
+  // what the server said, not from the library size.
+  const noneAdded = WEB && state.kind === "done" && result !== null && result.uploaded === 0;
+  const settled = state.kind === "done" && progress !== undefined && progress.pending === 0;
+  // Done means at least one was read. If every one failed to be read there is nothing to meet.
+  const done = settled && read > 0 && !noneAdded;
+  const pausedUntil = globalStatus?.paused && progress !== undefined && progress.pending > 0 ? globalStatus.resetsAt : null;
 
   useEffect(() => {
     if (done) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -108,13 +121,20 @@ export default function BringIn() {
     );
   }
 
-  const empty = state.kind === "done" && progress !== undefined && progress.pending === 0 && total === 0;
+  const empty = settled && (total === 0 || noneAdded);
   if (empty) {
+    const capped = result?.capped ? result : null;
     return (
       <SafeAreaView style={[styles.screen, { backgroundColor: p.paper }]}>
         <View style={styles.center}>
           <Text maxFontSizeMultiplier={1.67} style={[text.headline, { color: p.ink }]}>{WEB ? "No screenshots were added." : "No screenshots to read yet."}</Text>
-          <Text style={[text.body, { color: p.ink2 }]}>{WEB ? "They may already be in Shots, or you've added all you can for today." : "Take a screenshot and Shots reads it."}</Text>
+          <Text style={[text.body, { color: p.ink2 }]}>
+            {!WEB
+              ? "Take a screenshot and Shots reads it."
+              : capped
+                ? `That's all for today. More after ${whenLabel(capped.resetsAt ?? now, now)}.`
+                : "They're already in Shots."}
+          </Text>
         </View>
         <View style={styles.footer}>
           {WEB ? <PsstButton kind="filled" label="Choose screenshots" onPress={() => router.replace("/bring")} /> : null}
@@ -124,15 +144,35 @@ export default function BringIn() {
     );
   }
 
+  // Everything was uploaded but none could be read.
+  if (settled && read === 0 && failedReads > 0) {
+    return (
+      <SafeAreaView style={[styles.screen, { backgroundColor: p.paper }]}>
+        <View style={styles.center}>
+          <Text maxFontSizeMultiplier={1.67} style={[text.headline, { color: p.ink }]}>
+            {failedReads === 1 ? "1 couldn't be read." : `${failedReads} couldn't be read.`}
+          </Text>
+          <Text style={[text.body, { color: p.ink2 }]}>{"They're saved in Shots. You can try reading them again."}</Text>
+          <FailedLine count={failedReads} onRetry={() => retryAll({})} />
+        </View>
+        <View style={styles.footer}>
+          <PsstButton kind="text" label="Go to Today" onPress={() => router.replace("/today")} />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: p.paper }]}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
-          {done ? `${screenshotsIn(total)} in.\nMeet your keepers.` : "Reading your screenshots."}
+          {done ? `${screenshotsIn(read)} in.\nMeet your keepers.` : pausedUntil !== null ? "Shots has read all it can for today." : "Reading your screenshots."}
         </Text>
         {done ? null : (
           <>
-            <Text style={[text.body, { color: p.ink2, marginTop: 8 }]}>{progress ? `${read} of ${total} read.` : " "}</Text>
+            <Text style={[text.body, { color: p.ink2, marginTop: 8 }]}>
+              {pausedUntil !== null ? `Yours are saved and will be read after ${whenLabel(pausedUntil, now)}. ${read} of ${total} read so far.` : progress ? `${read} of ${total} read.` : " "}
+            </Text>
             <View style={[styles.track, { backgroundColor: p.fill2 }]}>
               <View style={{ height: 4, borderRadius: 2, backgroundColor: barColor, width: `${total > 0 ? Math.round((read / total) * 100) : 0}%` }} />
             </View>
@@ -154,10 +194,16 @@ export default function BringIn() {
         </View>
       </ScrollView>
       <View style={styles.footer}>
+        {done && failedReads > 0 ? <FailedLine count={failedReads} onRetry={() => retryAll({})} /> : null}
+        {done && result?.capped ? (
+          <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
+            {`${result.capped} weren't added. That's all for today. More after ${whenLabel(result.resetsAt ?? now, now)}.`}
+          </Text>
+        ) : null}
         <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
           {done
             ? unsorted > 0
-              ? unsorted === 1 ? "1 couldn't be read. It's in Unsorted, and you decide where it goes." : `${unsorted} couldn't be read. They're in Unsorted, and you decide where they go.`
+              ? unsorted === 1 ? "1 didn't fit a room. It's in Unsorted, and you decide where it goes." : `${unsorted} didn't fit a room. They're in Unsorted, and you decide where they go.`
               : "You can meet the keepers again in Rooms."
             : WEB
               ? "You can go to Today while they read. Keep this page open until they're all uploaded. Reading carries on after."

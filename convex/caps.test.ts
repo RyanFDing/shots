@@ -125,6 +125,18 @@ describe("screenshots.create and importInfo", () => {
     expect(await me.query(api.sync.importInfo, {})).toMatchObject({ remaining: 0, resetsAt: (await windowStart()) + DAY_MS });
   });
 
+  test("add says why nothing came in: capped with when more can, then added", async () => {
+    vi.stubEnv("SHOTS_FIRST_IMPORT_CAP", "1");
+    const { t, userId, me } = await setup();
+    const add = async (deviceAssetId: string) =>
+      me.mutation(api.screenshots.add, { deviceAssetId, storageId: await t.run((ctx) => ctx.storage.store(new Blob(["x"]))), takenAt: 1 });
+    expect(await add("a")).toMatchObject({ kind: "added" });
+    const capped = await add("b");
+    const start = (await t.run((ctx) => ctx.db.get(userId)))!.importWindowStart!;
+    expect(capped).toEqual({ kind: "capped", resetsAt: start + DAY_MS });
+    expect(await add("a")).toMatchObject({ kind: "exists" });
+  });
+
   test("a paid plan and DEV_UNLIMITED_IMPORT=1 have no allowance", async () => {
     const paid = await setup({ plan: "paid" });
     expect(await paid.me.query(api.sync.importInfo, {})).toMatchObject({ remaining: null, resetsAt: null });
@@ -166,6 +178,17 @@ describe("the global daily cap", () => {
 
     vi.setSystemTime(nextUtcMidnight(T0) + 1);
     expect((await me.query(api.sync.importInfo, {})).globalPaused).toBe(false);
+  });
+
+  test("globalStatus needs no sign-in, says when reading resumes, and holds nothing about a person", async () => {
+    vi.stubEnv("SHOTS_GLOBAL_DAILY_CAP", "1");
+    const { t, statuses } = await waiting(2);
+    expect(await t.query(api.sync.globalStatus, {})).toEqual({ paused: false, resetsAt: null });
+    await t.mutation(internal.extract.kick, {});
+    expect(await statuses()).toEqual(["processing", "uploaded"]);
+    expect(await t.query(api.sync.globalStatus, {})).toEqual({ paused: true, resetsAt: nextUtcMidnight(T0) });
+    vi.setSystemTime(nextUtcMidnight(T0) + 1);
+    expect(await t.query(api.sync.globalStatus, {})).toEqual({ paused: false, resetsAt: null });
   });
 
   test("the waiting screenshots are read over the next UTC days, never more than the cap in a day", async () => {

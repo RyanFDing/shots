@@ -59,7 +59,7 @@ export function UnsortedRow({ count, newest, onPress }: { count: number; newest:
       <View style={{ flex: 1 }}>
         <Text style={[text.bodyBold, { color: p.ink }]}>Unsorted</Text>
         <Text style={[text.caption, { color: p.ink2 }]}>
-          {count === 1 ? "1 screenshot couldn't be read. You decide where it goes." : `${count} screenshots couldn't be read. You decide where they go.`}
+          {count === 1 ? "1 screenshot didn't fit a room. You decide where it goes." : `${count} screenshots didn't fit a room. You decide where they go.`}
         </Text>
       </View>
       <Text style={[text.body, { color: p.ink3 }]}>›</Text>

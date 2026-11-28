@@ -35,6 +35,29 @@ describe("retry allowance", () => {
   });
 });
 
+describe("retry answers", () => {
+  test("a retry over the day's allowance says it is limited and when it starts again", async () => {
+    vi.stubEnv("SHOTS_DAILY_RETRIES", "2");
+    const { t, me, failed } = await setup();
+    const [a, b, c, d] = [await failed(), await failed(), await failed(), await failed()];
+    const before = Date.now();
+    const all = await me.mutation(api.extract.retryAllFailed, {});
+    expect(all).toMatchObject({ queued: 2, limited: true });
+    expect(all.resetsAt).toBeGreaterThanOrEqual(before + 24 * 60 * 60 * 1000 - 1000);
+    // Tapping again changes nothing and says so.
+    const left = await t.run(async (ctx) => (await Promise.all([a, b, c, d].map(async (id) => ({ id, s: (await ctx.db.get(id))!.status })))).find((r) => r.s === "failed")!.id);
+    expect(await me.mutation(api.extract.retry, { screenshotId: left })).toMatchObject({ queued: 0, limited: true });
+    expect(await me.mutation(api.extract.retryAllFailed, {})).toMatchObject({ queued: 0, limited: true });
+  });
+
+  test("within the allowance nothing is limited", async () => {
+    const { me, failed } = await setup();
+    const a = await failed();
+    expect(await me.mutation(api.extract.retry, { screenshotId: a })).toEqual({ queued: 1, limited: false, resetsAt: null });
+    expect(await me.mutation(api.extract.retryAllFailed, {})).toEqual({ queued: 0, limited: false, resetsAt: null });
+  });
+});
+
 describe("album sort allowance", () => {
   test("SHOTS_HOURLY_ALBUM_SORTS sorts an hour, then a plain error and nothing changes", async () => {
     vi.stubEnv("SHOTS_HOURLY_ALBUM_SORTS", "2");

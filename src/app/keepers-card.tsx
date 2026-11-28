@@ -1,4 +1,4 @@
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { router, useLocalSearchParams } from "expo-router";
 import { ScrollView, StyleSheet, Text, useColorScheme, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -6,6 +6,7 @@ import { api } from "../../convex/_generated/api";
 import { KEEPERS, SHOT_ART, Keeper, PsstButton, Skeleton, text, usePalette, type KeeperId } from "@/design/psst";
 import { ROOM_FOR, screenshotsIn, stampLabel } from "@/components/reveal/model";
 import { StampSeal } from "@/components/reveal/StampSeal";
+import { FailedLine } from "@/components/today/States";
 import { DEMO_COUNTS, FIXTURES } from "@/lib/fixtures";
 
 const GRID: KeeperId[] = ["tock", "murmur", "penny", "mote"];
@@ -20,6 +21,7 @@ export default function KeepersCard() {
   const liveRooms = useQuery(api.rooms.list, preview ? "skip" : {});
   const progress = useQuery(api.sync.progress, preview ? "skip" : {});
   const rooms = preview ? [] : liveRooms;
+  const retryAll = useMutation(api.extract.retryAllFailed);
 
   const real: Record<string, number> | null = rooms ? Object.fromEntries(rooms.map((r) => [r.category, r.count])) : null;
   const hasReal = rooms?.some((r) => r.count > 0) ?? false;
@@ -30,6 +32,9 @@ export default function KeepersCard() {
   const ready = GRID.reduce((n, id) => n + (countOf(id) ?? 0), 0) + unsorted;
   const useFixtures = FIXTURES && !hasReal;
   const total = useFixtures ? DEMO_COUNTS.total : (progress?.total ?? ready);
+  // Filed means read and put in a room. One that could not be read is in no room, so it is not filed.
+  const read = useFixtures ? DEMO_COUNTS.total : (progress?.read ?? ready);
+  const failed = useFixtures ? 0 : (progress?.failed ?? 0);
   const now = new Date();
   const day = now.toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase();
 
@@ -57,9 +62,12 @@ export default function KeepersCard() {
             })}
           </View>
           {counts ? (
-            <Text style={[text.caption, { color: p.ink2, textAlign: "center", marginTop: 16 }]}>
-              {`${screenshotsIn(total)} brought in · ${total - unsorted} filed${unsorted > 0 ? ` · ${unsorted} in Unsorted` : ""}`}
-            </Text>
+            <View style={{ marginTop: 16, gap: 4 }}>
+              <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
+                {`${screenshotsIn(total)} brought in · ${Math.max(0, read - unsorted)} filed${unsorted > 0 ? ` · ${unsorted} didn't fit a room` : ""}`}
+              </Text>
+              {failed > 0 ? <FailedLine count={failed} onRetry={() => retryAll({})} /> : null}
+            </View>
           ) : (
             <Skeleton w={140} h={10} style={{ alignSelf: "center" }} />
           )}

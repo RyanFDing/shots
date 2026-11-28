@@ -13,6 +13,7 @@ import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, 
 import { FIXTURES } from "@/lib/fixtures";
 import { demoNow } from "@/components/remind/plan";
 import { filedWhen } from "@/components/rooms/filed";
+import { whenLabel } from "@/lib/web-import-plan";
 import { shareScreenshot } from "@/lib/share";
 import { demoById, isDemoId, useDemoFallback, type DemoRow } from "@/components/rooms/demo";
 import { useSafeMutation, useSafeQuery } from "@/lib/useSafeQuery";
@@ -209,7 +210,13 @@ export default function Detail() {
       <SoftCard style={{ gap: 8 }}>
         <Text style={[text.bodyBold, { color: p.ink }]}>{"Couldn't read this one."}</Text>
         <Text style={[text.body, { color: p.ink2 }]}>{process.env.EXPO_OS === "web" ? "Your original is untouched." : "Your screenshot is still on your phone."}</Text>
-        <PsstButton kind="outline" label="Try reading it again" onPress={() => (isDemo ? undefined : retry({ screenshotId: shotId }).catch(() => undefined))} />
+        <PsstButton kind="outline" label="Try reading it again" onPress={() =>
+            isDemo
+              ? undefined
+              : retry({ screenshotId: shotId })
+                  .then((r) => r?.limited && setError(`That's all the retries for today. Try again after ${whenLabel(r.resetsAt ?? Date.now(), Date.now())}.`))
+                  .catch(() => setError("That didn't work. Try again in a moment."))
+          } />
       </SoftCard>
     ) : shot.status !== "ready" ? (
       <SoftCard>

@@ -1,5 +1,9 @@
+import { useState } from "react";
 import { Text, View } from "react-native";
+import { api } from "../../../convex/_generated/api";
 import { Keeper, KeeperFace, PsstButton, Skeleton, text, usePalette } from "@/design/psst";
+import { useSafeQuery } from "@/lib/useSafeQuery";
+import { whenLabel } from "@/lib/web-import-plan";
 
 // The web has no Screenshots album and no automatic reading: people bring screenshots in themselves.
 const WEB = process.env.EXPO_OS === "web";
@@ -26,14 +30,20 @@ export function LoadingView() {
 
 export function ReadingView({ pending }: { pending: number }) {
   const p = usePalette();
+  // The deployment's daily reading total is used up: new screenshots are saved and wait until after the next UTC midnight.
+  const [now] = useState(() => Date.now());
+  const global = useSafeQuery(api.sync.globalStatus, {}, undefined);
+  const pausedUntil = global?.paused ? global.resetsAt : null;
   return (
     <View style={{ gap: 16 }}>
       <View style={{ gap: 8 }}>
-        <ScreenTitle>{`Reading ${pending} new ${pending === 1 ? "screenshot" : "screenshots"}.`}</ScreenTitle>
+        <ScreenTitle>{pausedUntil !== null ? "Shots has read all it can for today." : `Reading ${pending} new ${pending === 1 ? "screenshot" : "screenshots"}.`}</ScreenTitle>
         <Text style={[text.body, { color: p.ink2 }]}>
-          {WEB
-            ? "Usually a few seconds. Screenshots go to our server and an AI model to be read."
-            : "Usually a few seconds. Shots reads new screenshots when you open it. Screenshots are sent to our server and an AI model to be read. You can turn this off in Settings."}
+          {pausedUntil !== null
+            ? `${pending === 1 ? "Yours is" : "Yours are"} saved and will be read after ${whenLabel(pausedUntil, now)}.`
+            : WEB
+              ? "Usually a few seconds. Screenshots go to our server and an AI model to be read."
+              : "Usually a few seconds. Shots reads new screenshots when you open it. Screenshots are sent to our server and an AI model to be read. You can turn this off in Settings."}
         </Text>
       </View>
       <View style={{ backgroundColor: p.fill, borderRadius: 16, padding: 16, flexDirection: "row", gap: 16, minHeight: 150 }}>
@@ -51,15 +61,38 @@ export function ReadingView({ pending }: { pending: number }) {
   );
 }
 
-export function FailedLine({ count, onRetry }: { count: number; onRetry: () => void }) {
+// What api.extract.retryAllFailed answers: how many went back in the line, and whether the day's retries ran out.
+export type Retried = { queued: number; limited: boolean; resetsAt: number | null } | null | void;
+
+export function FailedLine({ count, onRetry }: { count: number; onRetry: () => Promise<Retried> }) {
   const p = usePalette();
   const one = count === 1;
+  const [note, setNote] = useState<string | null>(null);
+  const retry = async () => {
+    setNote(null);
+    try {
+      const r = await onRetry();
+      if (r && r.limited) {
+        const after = `That's all the retries for today. Try again after ${whenLabel(r.resetsAt ?? Date.now(), Date.now())}.`;
+        setNote(r.queued > 0 ? `${r.queued} sent to be read again. ${after}` : after);
+      }
+    } catch {
+      setNote("That didn't work. Try again in a moment.");
+    }
+  };
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", columnGap: 4 }}>
-      <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
-        {`Couldn't read ${count} new ${one ? "screenshot" : "screenshots"}. ${WEB ? "Your originals are untouched." : `${one ? "It's" : "They're"} still on your phone.`}`}
-      </Text>
-      <PsstButton kind="text" label="Try again" onPress={onRetry} />
+    <View style={{ gap: 4 }}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", columnGap: 4 }}>
+        <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
+          {`${count} couldn't be read. ${WEB ? "Your originals are untouched." : `${one ? "It's" : "They're"} still on your phone.`}`}
+        </Text>
+        <PsstButton kind="text" label="Try again" onPress={retry} />
+      </View>
+      {note ? (
+        <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink, textAlign: "center" }]}>
+          {note}
+        </Text>
+      ) : null}
     </View>
   );
 }

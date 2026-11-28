@@ -172,3 +172,17 @@ export const create = mutation({
     return result.kind === "added" || result.kind === "exists" ? result.id : null;
   },
 });
+
+// Same as create, but says why nothing was imported: { kind: "added" | "exists", id }, { kind: "removed" },
+// { kind: "refused" }, or { kind: "capped", resetsAt } when the allowance is used up until resetsAt.
+export const add = mutation({
+  args: {
+    deviceAssetId: v.string(),
+    storageId: v.id("_storage"),
+    takenAt: v.number(),
+  },
+  handler: async (ctx, args) => {
+    const userId = await requireUserId(ctx);
+    return await addScreenshot(ctx, userId, args);
+  },
+});

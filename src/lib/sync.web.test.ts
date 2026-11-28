@@ -20,7 +20,7 @@ vi.mock("./convex", () => ({
     mutation: vi.fn(async (_ref: unknown, args: { deviceAssetId?: string }) => {
       if (args.deviceAssetId === undefined) return "https://upload.example/x";
       server.created.push(args.deviceAssetId);
-      return "screenshot-id";
+      return { kind: "added", id: "screenshot-id" };
     }),
   },
 }));

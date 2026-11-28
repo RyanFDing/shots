@@ -39,6 +39,8 @@ export default function BringWeb() {
   const info = useQuery(api.sync.importInfo, isAuthenticated ? {} : "skip") as
     | { limit: number | null; remaining?: number | null; resetsAt?: number | null; globalPaused?: boolean }
     | undefined;
+  // Public: it says whether the whole deployment is paused, so a new person is told before they choose anything.
+  const globalStatus = useQuery(api.sync.globalStatus, {});
   const { started, markStarted } = useImportStarted();
   const [opening, setOpening] = useState(false);
   const [plan, setPlan] = useState<Plan | null>(null);
@@ -125,6 +127,7 @@ export default function BringWeb() {
           : null
         : `That's all for now. Your screenshots stay here and keep working.${resetsAt ? ` You can bring in more after ${whenLabel(resetsAt, now)}.` : ""}`;
   const full = remaining === 0;
+  const standaloneNew = isStandalone() && !started;
 
   if (plan)
     return (
@@ -163,11 +166,15 @@ export default function BringWeb() {
     >
       <View style={{ gap: 16 }}>
         <KeeperRow size={48} />
-        <Headline>{isStandalone() && !started ? "You're set. Pick 5 screenshots you saved for a reason" : "Pick 5 screenshots you saved for a reason"}</Headline>
+        {standaloneNew ? (
+          // Opened from the Home Screen with nothing here: the library may be in Safari, which this app can't see.
+          <PsstButton kind="outline" label="Already started in Safari? Paste your link" onPress={() => router.push("/recover")} />
+        ) : null}
+        <Headline>{standaloneNew ? "You're set. Pick 5 screenshots you saved for a reason" : "Pick 5 screenshots you saved for a reason"}</Headline>
         <Lead>A ticket, a bill, a chat. Shots reads them and files each one into a room.</Lead>
         {allowance ? <Text style={[text.body, { color: p.ink }]}>{allowance}</Text> : null}
-        {info?.globalPaused ? (
-          <Text style={[text.body, { color: p.ink }]}>{`Shots has read all it can for today. Screenshots you choose now will wait and be read after ${whenLabel(nextUtcMidnight(now), now)}.`}</Text>
+        {globalStatus?.paused ?? info?.globalPaused ? (
+          <Text style={[text.body, { color: p.ink }]}>{`Shots has read all it can for today. Screenshots you choose now will be saved and read after ${whenLabel(globalStatus?.resetsAt ?? nextUtcMidnight(now), now)}.`}</Text>
         ) : null}
         {isIPhoneLike() ? <Text style={[text.body, { color: p.ink2 }]}>In the picker: Albums → Screenshots.</Text> : null}
         {isDesktop() ? <Text style={[text.body, { color: p.ink2 }]}>You can also drop screenshots on this page, or paste one.</Text> : null}

@@ -1,5 +1,5 @@
 import { query } from "./_generated/server";
-import { FREE_IMPORT_LIMIT, globalDailyCap, importAllowance, importsUnlimited } from "./lib/importPlan";
+import { FREE_IMPORT_LIMIT, globalDailyCap, importAllowance, importsUnlimited, nextUtcMidnight } from "./lib/importPlan";
 import { requireUserId } from "./lib/auth";
 import { getPlan } from "./lib/plan";
 import { readsToday } from "./extract";
@@ -21,6 +21,18 @@ export const importInfo = query({
     const allowance = unlimited ? { remaining: null, resetsAt: null } : importAllowance(user ?? {}, now);
     const globalPaused = (await readsToday(ctx, now)) >= globalDailyCap();
     return { plan, limit: unlimited ? null : FREE_IMPORT_LIMIT, ...allowance, globalPaused };
+  },
+});
+
+// Whether the deployment has read its daily total, for people who have no account yet (bring) and for the
+// import and Today screens. Public and unauthenticated on purpose: it is one answer for everyone and says
+// nothing about any person. resetsAt is the next UTC midnight while paused, else null.
+export const globalStatus = query({
+  args: {},
+  handler: async (ctx) => {
+    const now = Date.now();
+    const paused = (await readsToday(ctx, now)) >= globalDailyCap();
+    return { paused, resetsAt: paused ? nextUtcMidnight(now) : null };
   },
 });
 

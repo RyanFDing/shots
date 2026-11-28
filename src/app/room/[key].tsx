@@ -107,7 +107,7 @@ function SingleRoom({ category }: { category: Category }) {
   const rows = items?.map((i) => ({ date: i.date, dateWhat: i.dateWhat, takenAt: i.takenAt }));
   // Sample rooms run on the sample clock, so the header and the groups agree with the sample dates.
   const now = demo ? previewToday("td-2", new Date().getTimezoneOffset()).now : undefined;
-  const headline = !isRoom && count !== null ? `${countLabel(count)} couldn't be read.` : roomHeadline(category);
+  const headline = !isRoom && count !== null ? `${countLabel(count)} didn't fit a room.` : roomHeadline(category);
   const isEmpty = items !== null && items.length === 0;
 
   const wash = (
