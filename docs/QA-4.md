@@ -42,4 +42,4 @@ Tested 2026-11-28 against http://localhost:4173/shots/ with Playwright Chromium.
 
 ## Status (09:37 PST)
 
-Fixed: 1 (aria-checked on the Move radios), 2 (the sample Move note sits under Filed in), 3 partly (the Ask input keeps focus after Enter; act step changes still drop focus), 4 (a real share error says try again), 5 (a draft about a screenshot already on Today is hidden). Checked in a browser; smoke test passes.
+Fixed: 1 (aria-checked on the Move radios), 2 (the sample Move note sits under Filed in), 3 mostly (the Ask input keeps focus after Enter; an act step change moves focus to the sheet heading, except the edit-to-confirm change inside one step), 4 (a real share error says try again), 5 (a draft about a screenshot already on Today is hidden). Checked in a browser; smoke test passes.

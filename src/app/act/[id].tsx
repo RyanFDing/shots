@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { ConfirmPage, DonePage, EditPage, MovePage, type Edit } from "@/components/act/FlowViews";
@@ -17,6 +17,7 @@ import { getDetectedAct } from "@/lib/act/useDetectedActs";
 import { FIXTURES } from "@/lib/fixtures";
 import { CloseButton } from "@/components/CloseButton";
 import { useEscapeClose } from "@/lib/useEscapeClose";
+import { focusScreenHeading } from "@/lib/route-focus";
 
 const close = () => (router.canGoBack() ? router.back() : router.replace("/today"));
 const finish = () => router.dismissTo("/today");
@@ -32,6 +33,16 @@ export default function Act() {
   const { undone } = useActState();
   const pages = useMemo(() => buildPages(scenario?.steps ?? []), [scenario]);
   const [index, setIndex] = useState(0);
+  // Web: each step replaces the button that was pressed, so focus goes back to the sheet's heading (QA-4 #3).
+  const firstStep = useRef(true);
+  useEffect(() => {
+    if (firstStep.current) {
+      firstStep.current = false;
+      return;
+    }
+    const t = setTimeout(focusScreenHeading, 100);
+    return () => clearTimeout(t);
+  }, [index]);
   const [edits, setEdits] = useState<Record<number, Edit>>({});
   const [results, setResults] = useState<Record<number, EffectResult>>({});
   const [openLabels, setOpenLabels] = useState<Record<number, string | null>>({});
