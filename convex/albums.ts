@@ -1,4 +1,4 @@
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { internalAction, internalMutation, internalQuery, mutation, query } from "./_generated/server";
@@ -6,6 +6,8 @@ import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
 import { matchAlbum } from "./lib/albumModel";
 import { readText } from "./lib/shotText";
+import { envCount } from "./lib/importPlan";
+import { checkRateLimit } from "./rateLimit";
 
 export const MAX_ALBUMS = 20;
 export const NAME_MAX = 40;
@@ -72,7 +74,13 @@ export async function sortIntoAlbums(
   }
 }
 
+// Each sort is up to 20 paid model calls, so a person may start SHOTS_HOURLY_ALBUM_SORTS (10) an hour.
+export const HOURLY_ALBUM_SORTS = 10;
+export const TOO_MANY_SORTS = "Albums were sorted a lot in the last hour. Try again in a little while.";
+
 async function startSort(ctx: MutationCtx, album: Doc<"albums">) {
+  const allowed = await checkRateLimit(ctx, `albumSort:${album.userId}`, envCount(process.env.SHOTS_HOURLY_ALBUM_SORTS, HOURLY_ALBUM_SORTS), 60 * 60 * 1000);
+  if (!allowed.ok) throw new ConvexError(TOO_MANY_SORTS);
   const run = album.sortRun + 1;
   await ctx.db.patch(album._id, { sortRun: run, sortStatus: "sorting" });
   await ctx.scheduler.runAfter(0, internal.albums.sort, { albumId: album._id, run, cursor: null, page: 0, attempt: 0 });

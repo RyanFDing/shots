@@ -12,7 +12,8 @@ import type { AlbumBrief } from "./lib/albumModel";
 import { requireUserId } from "./lib/auth";
 import { isRateLimit, respond, visionModel } from "./lib/openai";
 import { fairOrder } from "./lib/queue";
-import { globalDailyCap, nextUtcMidnight, utcDay } from "./lib/importPlan";
+import { DAY_MS, envCount, globalDailyCap, nextUtcMidnight, utcDay } from "./lib/importPlan";
+import { checkRateLimit } from "./rateLimit";
 import { memoryEnabled } from "./lib/memoryConfig";
 import { category } from "./schema";
 import { writeText } from "./lib/shotText";
@@ -213,6 +214,12 @@ export const markMemoryStored = internalMutation({
   },
 });
 
+// Every retry is another paid read that the per-person import cap never saw, so retries have their own
+// allowance: SHOTS_DAILY_RETRIES (30) screenshots a person may send back for reading per 24 hours.
+export const DAILY_RETRIES = 30;
+const allowRetry = async (ctx: MutationCtx, userId: string) =>
+  (await checkRateLimit(ctx, `retry:${userId}`, envCount(process.env.SHOTS_DAILY_RETRIES, DAILY_RETRIES), DAY_MS)).ok;
+
 // User taps "try again" on a failed screenshot.
 export const retry = mutation({
   args: { screenshotId: v.id("screenshots") },
@@ -220,6 +227,7 @@ export const retry = mutation({
     const userId = await requireUserId(ctx);
     const row = await ctx.db.get(screenshotId);
     if (row === null || row.userId !== userId || row.status !== "failed") return;
+    if (!(await allowRetry(ctx, userId))) return;
     await ctx.db.patch(screenshotId, {
       status: "uploaded",
       attempts: 0,
@@ -240,8 +248,10 @@ export const retryAllFailed = mutation({
       .query("screenshots")
       .withIndex("by_user_takenAt", (q) => q.eq("userId", userId))
       .collect();
-    for (const row of failed.filter((r) => r.status === "failed"))
+    for (const row of failed.filter((r) => r.status === "failed")) {
+      if (!(await allowRetry(ctx, userId))) break;
       await ctx.db.patch(row._id, { status: "uploaded", attempts: 0, rateLimits: 0, retryAt: undefined, error: undefined });
+    }
     await ctx.scheduler.runAfter(0, internal.extract.kick, {});
     return null;
   },

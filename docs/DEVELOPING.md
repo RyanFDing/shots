@@ -87,6 +87,7 @@ It serves the client API at `http://127.0.0.1:3210` and HTTP routes at `:3211`, 
 | `SHOTS_FIRST_IMPORT_CAP`, `SHOTS_DAILY_CAP` | Optional | Screenshots a person may add: in the first 24 hours (150), then per 24 hours (20). |
 | `SHOTS_GLOBAL_DAILY_CAP` | Optional | Reads per UTC day for the whole deployment (1000). Over it, reading waits for the next day. |
 | `SHOTS_DAILY_QUESTIONS`, `SHOTS_GLOBAL_DAILY_QUESTIONS` | Optional | Ask questions per person (50) and for everyone (2000) per 24 hours. |
+| `SHOTS_DAILY_RETRIES`, `SHOTS_HOURLY_ALBUM_SORTS` | Optional | Failed screenshots a person may send back for reading per 24 hours (30); album sorts a person may start per hour (10). Both are paid model calls. |
 | `WHOP_API_KEY`, `WHOP_ACCOUNT_ID`, `WHOP_WEBHOOK_SECRET` | Optional: Upgrade | Without them there is no upgrade (`plan.upgradeAvailable`). |
 | `WHOP_ENVIRONMENT` | Upgrade | Must be `sandbox` or `production`. Unset or anything else turns checkout off. |
 | `DEV_UNLIMITED_IMPORT=1` | Testing | Lifts the free plan's import limits for everyone on the deployment. |

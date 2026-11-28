@@ -16,7 +16,13 @@ export default function RecoverWeb() {
   const { signIn } = useAuthActions();
   const { isAuthenticated } = useConvexAuth();
   const { started } = useImportStarted();
-  const [fromAddress] = useState(() => (typeof location === "undefined" ? "" : codeFromLink(location.href)));
+  const [fromAddress] = useState(() => {
+    if (typeof location === "undefined") return "";
+    const code = codeFromLink(location.href);
+    // Take the code out of the address bar and history at once; it lives only in this page's memory now.
+    if (code) history.replaceState(null, "", location.pathname);
+    return code;
+  });
   const [pasted, setPasted] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,8 +36,6 @@ export default function RecoverWeb() {
     setError(null);
     try {
       await signIn("recovery", { code });
-      // The code is used up; drop it from the address and history.
-      history.replaceState(null, "", location.pathname);
       await markImportStarted();
       router.replace("/today");
     } catch (e) {
