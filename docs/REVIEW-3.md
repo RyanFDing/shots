@@ -187,3 +187,7 @@ this is a code read of client and server. `npm run typecheck` passes; `npm test`
   Safari this usually saves to Files rather than opening Add to Calendar, and in a Home Screen app it may do nothing. "Open
   it, then tap Add" may not match. Check on a device; if needed, serve the .ics from an HTTP action with
   `Content-Type: text/calendar` and navigate to it.
+
+## Status (07:40 PST)
+
+Fixed: H1–H4, M1–M7, L6, L7 (commits 8598c4a, ddeb639, b44abf0). L1–L3 and L8 are in progress. L4, L5 and L9 need a device or a product call and are listed under Needs Ryan in `docs/DECISIONS.md`.
