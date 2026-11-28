@@ -92,6 +92,10 @@ Static imports, one or two levels deep (barrels counted). `@/design/psst` pulls 
 | Today readable, desktop, no throttling | 0.7 s | 0.5 s |
 | Today readable, "slow phone" (4× CPU slowdown, 1.6 Mbps, 150 ms RTT), gzip | not measured | 5.9 s |
 
+After the PRO-BAR pass (05:35 PST, same method): 1.42 MB over the wire with gzip, Today readable in 0.6 s on desktop and 5.7 s on the throttled slow phone. The web also no longer loads `expo-notifications` (a stand-in, `metro.config.js`), and the service worker keeps the hashed chunks, so a second visit and offline sample mode skip the network for them.
+
+Not measured: PRO-BAR's target of "under 30 seconds from picking to the first filed card". It needs the live backend and the model, and this sandbox can reach neither (`docs/DECISIONS.md`). On the device, time it from the tap on "Read N screenshots" to the first keeper row on the import screen.
+
 What changed: on the web, `expo-symbols` resolves to a stand-in that draws each symbol's fallback (`metro.config.js`, `src/lib/expo-symbols-web.tsx`), because the real package downloads a 976 KB Material Symbols font the first time any `SymbolView` mounts; and the older design's fonts (Nunito ×4, Patrick Hand, 740 KB, `src/design/fonts.ts`) are not loaded on the web, which never shows the screens that use them.
 
 What is left: the JavaScript is 3.1 MB uncompressed (`__common` 2.0 MB, `entry` 1.1 MB; about 0.9 MB gzipped) and is most of the slow-phone time. Shantell Sans (398 KB, the keepers' lines) is the largest font. Sample screenshots load as each screen needs them (24 PNGs, 30–130 KB each). Next steps, in order of payoff: subset Shantell Sans to Latin, and look at what `__common` holds (react-native-web, Reanimated, the Convex client) for anything that can load per route.
