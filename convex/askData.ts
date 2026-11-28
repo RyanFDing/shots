@@ -126,8 +126,9 @@ export const TOO_MANY_QUESTIONS = "That's all the questions Shots can answer for
 export const allowQuestion = internalMutation({
   args: { userId: v.id("users") },
   handler: async (ctx, { userId }) => {
-    const mine = await checkRateLimit(ctx, `ask:${userId}`, envCount(process.env.SHOTS_DAILY_QUESTIONS, DAILY_QUESTIONS), DAY_MS);
-    if (!mine.ok) return false;
-    return (await checkRateLimit(ctx, "ask:all", envCount(process.env.SHOTS_GLOBAL_DAILY_QUESTIONS, GLOBAL_DAILY_QUESTIONS), DAY_MS)).ok;
+    // The shared cap first: when everyone's budget is used up, nobody's own allowance is spent on a refusal.
+    const all = await checkRateLimit(ctx, "ask:all", envCount(process.env.SHOTS_GLOBAL_DAILY_QUESTIONS, GLOBAL_DAILY_QUESTIONS), DAY_MS);
+    if (!all.ok) return false;
+    return (await checkRateLimit(ctx, `ask:${userId}`, envCount(process.env.SHOTS_DAILY_QUESTIONS, DAILY_QUESTIONS), DAY_MS)).ok;
   },
 });

@@ -18,7 +18,7 @@ describe("buildIcs", () => {
   });
   test("escapes text", () => {
     const ics = buildIcs({ title: "A, B; C\\D\nE", start, end, location: "Hall, Room 2" });
-    expect(ics).toContain("SUMMARY:A\\, B\; C\\\\D\\nE\r\n");
+    expect(ics).toContain("SUMMARY:A\\, B\\; C\\\\D\\nE\r\n");
     expect(ics).toContain("LOCATION:Hall\\, Room 2\r\n");
   });
   test("adds an alarm", () => {

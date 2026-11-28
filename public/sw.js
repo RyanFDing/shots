@@ -18,7 +18,21 @@ self.addEventListener("install", (event) => {
       .then(() => self.skipWaiting()),
   );
 });
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+// A new deploy has new chunk names: drop cached files the new build no longer lists, so old ones don't pile up.
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        const keep = new Set((await (await fetch(`${BASE}/precache.json`)).json()).map((u) => new URL(u, self.location.origin).href));
+        const cache = await caches.open(STATIC_CACHE);
+        for (const req of await cache.keys()) if (req.url.includes("/_expo/static/js/") && !keep.has(req.url)) await cache.delete(req);
+      } catch {
+        // Offline or no list: keep what is there.
+      }
+      await self.clients.claim();
+    })(),
+  );
+});
 
 const hashed = (url) => url.origin === self.location.origin && (url.pathname.startsWith(`${BASE}/_expo/static/`) || url.pathname.startsWith(`${BASE}/assets/`));
 

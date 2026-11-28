@@ -128,7 +128,7 @@ export function realEffectEnd(step: ActStep | undefined, result: EffectResult | 
 export function confirmNote(step: ActStep): string | null {
   if (step.kind === "draft-message") return "Messages opens with this ready. Nothing is sent until you press Send.";
   if (step.kind === "email-draft") return "Mail opens with this ready. Nothing is sent until you press Send.";
-  if (step.kind === "calendar" && onWeb()) return "Your calendar opens with this event. Nothing is saved until you add it there.";
+  if (step.kind === "calendar" && onWeb()) return "Shots makes a calendar file for this event. Nothing is saved until you add it.";
   if (step.kind === "calendar") return "Shots asks for calendar access, then adds this event.";
   return null;
 }
