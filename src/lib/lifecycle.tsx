@@ -68,6 +68,18 @@ export function AppLifecycle() {
       void listenToLibrary();
     };
     onActive();
+    // A web tab left visible for days never becomes "active" again, so check hourly for the 12-hour call
+    // (docs/SECURITY.md pass 2), so retention's lastOpenedAt still moves for someone who keeps Shots open.
+    const stale =
+      Platform.OS === "web"
+        ? setInterval(() => {
+            const now = Date.now();
+            if (hiddenAt === null && shouldCallAppOpened(now, lastAppOpened, null)) {
+              lastAppOpened = now;
+              appOpened({ tzOffsetMinutes: new Date().getTimezoneOffset(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }).catch(() => undefined);
+            }
+          }, 60 * 60 * 1000)
+        : undefined;
     const appState = AppState.addEventListener("change", (s) => {
       if (s === "active") onActive();
       else hiddenAt ??= Date.now();
@@ -76,6 +88,7 @@ export function AppLifecycle() {
       lastAppOpened = null;
       disposed = true;
       appState.remove();
+      if (stale) clearInterval(stale);
       library?.remove();
       clearTimeout(timer);
     };

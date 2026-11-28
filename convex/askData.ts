@@ -5,7 +5,7 @@ import type { QueryCtx } from "./_generated/server";
 import type { MemoryHit } from "./lib/memoryClient";
 import { readText } from "./lib/shotText";
 import { DAY_MS, envCount } from "./lib/importPlan";
-import { checkRateLimit } from "./rateLimit";
+import { checkRateLimit, peekRateLimit } from "./rateLimit";
 
 export type Source = { screenshotId: Doc<"screenshots">["_id"]; title: string | null; imageUrl: string | null };
 
@@ -126,9 +126,13 @@ export const TOO_MANY_QUESTIONS = "That's all the questions Shots can answer for
 export const allowQuestion = internalMutation({
   args: { userId: v.id("users") },
   handler: async (ctx, { userId }) => {
-    // The shared cap first: when everyone's budget is used up, nobody's own allowance is spent on a refusal.
+    // Count only when both allow (docs/SECURITY.md pass 2): a person over their own limit doesn't use up the shared
+    // budget, and when the shared budget is gone nobody's own allowance is spent on a refusal. One transaction.
+    const mine = `ask:${userId}`;
+    const myLimit = envCount(process.env.SHOTS_DAILY_QUESTIONS, DAILY_QUESTIONS);
+    if (!(await peekRateLimit(ctx, mine, myLimit, DAY_MS))) return false;
     const all = await checkRateLimit(ctx, "ask:all", envCount(process.env.SHOTS_GLOBAL_DAILY_QUESTIONS, GLOBAL_DAILY_QUESTIONS), DAY_MS);
     if (!all.ok) return false;
-    return (await checkRateLimit(ctx, `ask:${userId}`, envCount(process.env.SHOTS_DAILY_QUESTIONS, DAILY_QUESTIONS), DAY_MS)).ok;
+    return (await checkRateLimit(ctx, mine, myLimit, DAY_MS)).ok;
   },
 });

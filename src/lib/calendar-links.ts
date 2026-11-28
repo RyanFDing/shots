@@ -89,6 +89,7 @@ export const mailtoUrl = (to: string, subject: string, body: string) => `mailto:
 // A title that is safe on a lock screen: no money amounts, and chats become a generic line.
 export function safeEventTitle(title: string, room?: string | null): string {
   if (room === "chats") return "A message to answer";
-  const clean = title.replace(MONEY(), "").replace(/\s+/g, " ").trim();
+  // Capped first: the money pattern is quadratic on very long input (docs/SECURITY.md pass 2).
+  const clean = title.slice(0, 200).replace(MONEY(), "").replace(/\s+/g, " ").trim();
   return clean || "From your screenshots";
 }

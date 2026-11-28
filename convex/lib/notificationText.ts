@@ -29,7 +29,7 @@ export function notificationText(args: {
   what?: string;
 }) {
   const { title, category, when, at, tz, what } = args;
-  const thing = cleanTitle(title.replace(MONEY(), "")).replace(MONEY(), "").replace(/\s{2,}/g, " ").trim() || "screenshot";
+  const thing = cleanTitle(title.slice(0, 200).replace(MONEY(), "")).replace(MONEY(), "").replace(/\s{2,}/g, " ").trim() || "screenshot";
   if (when === null) return `Psst: your ${thing} is waiting. Want to see it?`;
   const day = dayPhrase(when, at, tz);
   const clock = clockPhrase(when, tz);

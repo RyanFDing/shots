@@ -47,4 +47,16 @@ describe("question caps", () => {
     expect(second.answer).toBe(TOO_MANY_QUESTIONS);
     expect(model).toHaveBeenCalledTimes(1);
   });
+  test("a person past their own limit doesn't use up everyone's (docs/SECURITY.md pass 2)", async () => {
+    vi.stubEnv("SHOTS_DAILY_QUESTIONS", "1");
+    vi.stubEnv("SHOTS_GLOBAL_DAILY_QUESTIONS", "3");
+    const t = convexTest(schema, modules);
+    const greedy = await user(t);
+    for (let i = 0; i < 10; i++) await greedy.action(api.ask.ask, { question: `q${i}` });
+    // Only the one allowed question counted toward the shared 3, so two other people still get answers.
+    const a = await user(t);
+    const b = await user(t);
+    expect((await a.action(api.ask.ask, { question: "hi" })).answer).not.toBe(TOO_MANY_QUESTIONS);
+    expect((await b.action(api.ask.ask, { question: "hi" })).answer).not.toBe(TOO_MANY_QUESTIONS);
+  });
 });

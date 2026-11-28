@@ -19,6 +19,12 @@ export async function checkRateLimit(ctx: MutationCtx, key: string, limit: numbe
   return { ok: true, retryAfterMs: 0 };
 }
 
+// Would one more hit be allowed? Counts nothing.
+export async function peekRateLimit(ctx: MutationCtx, key: string, limit: number, windowMs: number) {
+  const row = await ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", key)).unique();
+  return row === null || Date.now() - row.windowStart >= windowMs || row.count < limit;
+}
+
 // For HTTP actions, which cannot write to the database themselves.
 export const hit = internalMutation({
   args: { key: v.string(), limit: v.number(), windowMs: v.number() },
