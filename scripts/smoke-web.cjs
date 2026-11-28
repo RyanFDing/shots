@@ -32,7 +32,9 @@ const NEVER = [/\bPay now\b/, /^Send\b/m, /^Book\b/m, /never leaves your phone/i
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
-    page.on("console", (m) => m.type() === "error" && !/WebSocket|convex\.cloud/.test(m.text()) && errors.push(m.text().slice(0, 160)));
+    // The not-found route is served with HTTP 404 by GitHub Pages (and any honest static server); that one isn't an error.
+    const expected404 = route === "/nonsense" ? /status of 404/ : /$^/;
+    page.on("console", (m) => m.type() === "error" && !/WebSocket|convex\.cloud/.test(m.text()) && !expected404.test(m.text()) && errors.push(m.text().slice(0, 160)));
     await page.goto(base + route, { waitUntil: "load" });
     await page.waitForTimeout(3500);
     const body = await page.locator("body").innerText();
