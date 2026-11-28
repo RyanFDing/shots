@@ -4,6 +4,8 @@ import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
 import type { MemoryHit } from "./lib/memoryClient";
 import { readText } from "./lib/shotText";
+import { DAY_MS, envCount } from "./lib/importPlan";
+import { checkRateLimit } from "./rateLimit";
 
 export type Source = { screenshotId: Doc<"screenshots">["_id"]; title: string | null; imageUrl: string | null };
 
@@ -112,4 +114,20 @@ export const save = internalMutation({
   },
   handler: async (ctx, { sourceScreenshotIds, ...rest }) =>
     await ctx.db.insert("questions", { ...rest, sourceScreenshotIds, createdAt: Date.now() }),
+});
+
+// Every question is a paid model call, and the reading caps do not cover them, so questions have their own:
+// per person (SHOTS_DAILY_QUESTIONS, default 50) and for the whole deployment (SHOTS_GLOBAL_DAILY_QUESTIONS,
+// default 2000), each per 24-hour window. Both are counted in one transaction before the model is called.
+export const DAILY_QUESTIONS = 50;
+export const GLOBAL_DAILY_QUESTIONS = 2000;
+export const TOO_MANY_QUESTIONS = "That's all the questions Shots can answer for now. Ask again tomorrow.";
+
+export const allowQuestion = internalMutation({
+  args: { userId: v.id("users") },
+  handler: async (ctx, { userId }) => {
+    const mine = await checkRateLimit(ctx, `ask:${userId}`, envCount(process.env.SHOTS_DAILY_QUESTIONS, DAILY_QUESTIONS), DAY_MS);
+    if (!mine.ok) return false;
+    return (await checkRateLimit(ctx, "ask:all", envCount(process.env.SHOTS_GLOBAL_DAILY_QUESTIONS, GLOBAL_DAILY_QUESTIONS), DAY_MS)).ok;
+  },
 });

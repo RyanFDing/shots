@@ -22,13 +22,19 @@ const HOME_HINT_KEY = "shots.homeHintSeen";
 
 type Plan = { keep: PickedFile[]; leftOut: number; leftOutRange: string | null };
 
+// The deployment's daily reading budget resets at UTC midnight (convex/extract.ts).
+const nextUtcMidnight = (now: number) => {
+  const d = new Date(now);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+};
+
 const shortDate = (t: number) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
 export default function BringWeb() {
   const p = usePalette();
   const { isAuthenticated } = useConvexAuth();
   const info = useQuery(api.sync.importInfo, isAuthenticated ? {} : "skip") as
-    | { limit: number | null; remaining?: number | null; resetsAt?: number | null }
+    | { limit: number | null; remaining?: number | null; resetsAt?: number | null; globalPaused?: boolean }
     | undefined;
   const { started, markStarted } = useImportStarted();
   const askHome = isIPhoneLike() && !isStandalone();
@@ -183,6 +189,9 @@ export default function BringWeb() {
         <Headline>{isStandalone() && !started ? "You're set. Now choose your screenshots." : "Choose your screenshots."}</Headline>
         <Lead>We read only the screenshots you choose.</Lead>
         <Text style={[text.body, { color: p.ink }]}>{capLine}</Text>
+        {info?.globalPaused ? (
+          <Text style={[text.body, { color: p.ink }]}>{`Shots has read all it can for today. New ones will be read after ${whenLabel(nextUtcMidnight(now), now)}.`}</Text>
+        ) : null}
         {isIPhoneLike() ? <Text style={[text.caption, { color: p.ink2 }]}>In the picker, tap Collections or Albums, then Screenshots.</Text> : null}
         {isDesktop() ? <Text style={[text.caption, { color: p.ink2 }]}>You can also drop screenshots on this page, or paste one.</Text> : null}
         <View style={{ borderTopWidth: 1, borderColor: p.hair, paddingTop: 12, gap: 4 }}>

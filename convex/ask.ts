@@ -2,7 +2,7 @@ import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { action, internalAction, query, type ActionCtx } from "./_generated/server";
-import { askLibrary, toSources, type Source } from "./askData";
+import { askLibrary, toSources, TOO_MANY_QUESTIONS, type Source } from "./askData";
 import { requireUserId } from "./lib/auth";
 import { askModel } from "./lib/llm";
 import { suggestionsFrom } from "./lib/suggestions";
@@ -27,6 +27,10 @@ export const MAX_QUESTION = 1000;
 type AskResult = { questionId: Id<"questions">; answer: string; found: boolean; sources: Source[] };
 
 export async function answerQuestion(ctx: ActionCtx, userId: Id<"users">, q: string): Promise<AskResult> {
+  if (!(await ctx.runMutation(internal.askData.allowQuestion, { userId }))) {
+    const questionId = await ctx.runMutation(internal.askData.save, { userId, question: q, answer: TOO_MANY_QUESTIONS, found: false, sourceScreenshotIds: [] });
+    return { questionId, answer: TOO_MANY_QUESTIONS, found: false, sources: [] };
+  }
   const useMemory = memoryEnabled();
   let hits: MemoryHit[] = [];
   try {

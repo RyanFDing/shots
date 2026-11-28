@@ -55,7 +55,7 @@ Every function gets the current user through `requireUserId(ctx)` (`convex/lib/a
 
 ### Deployments
 
-There is one shared dev deployment, `frugal-grasshopper-744`, which `.env` and every EAS profile point at. There is no production deployment yet.
+The production deployment is `wandering-salamander-695` on Ryan's Convex account; `.env` and every EAS profile point at it. Every push to `finish` deploys `convex/` to it (`.github/workflows/web.yml`), so keep typecheck green and schema changes additive. The old shared dev deployment `frugal-grasshopper-744` is disabled.
 
 - `npx convex deploy -y` typechecks, regenerates `convex/_generated`, and pushes **every** function and the schema. Deploy only from an up-to-date `main`, or you push an older backend over someone else's.
 - Keep schema changes additive. A removed or tightened field fails validation against existing rows.
@@ -78,8 +78,12 @@ It serves the client API at `http://127.0.0.1:3210` and HTTP routes at `:3211`, 
 | `JWT_PRIVATE_KEY`, `JWKS`, `SITE_URL` | Sign-in | Regenerating them on a deployment signs everyone out, and an anonymous user cannot sign back in. |
 | `OPENAI_API_KEY` | Reading screenshots, Ask, album sorting | |
 | `OPENAI_VISION_MODEL`, `OPENAI_ASK_MODEL` | Optional | Model names. A default is used when unset (`convex/lib/openai.ts`). |
-| `SUPERMEMORY_API_KEY` | Ask's memory | One namespace per user id, so separate deployments need separate keys. |
-| `WHOP_API_KEY`, `WHOP_ACCOUNT_ID`, `WHOP_WEBHOOK_SECRET` | Upgrade | |
+| `OPENAI_BASE_URL` | Optional | Any OpenAI-compatible endpoint with the Responses API, such as an Azure resource's `/openai/v1`. Unset means OpenAI. |
+| `SUPERMEMORY_API_KEY` | Optional | Ask's memory. Without it, Ask uses Convex full-text search over the stored text. One namespace per user id. |
+| `SHOTS_FIRST_IMPORT_CAP`, `SHOTS_DAILY_CAP` | Optional | Screenshots a person may add: in the first 24 hours (150), then per 24 hours (20). |
+| `SHOTS_GLOBAL_DAILY_CAP` | Optional | Reads per UTC day for the whole deployment (1000). Over it, reading waits for the next day. |
+| `SHOTS_DAILY_QUESTIONS`, `SHOTS_GLOBAL_DAILY_QUESTIONS` | Optional | Ask questions per person (50) and for everyone (2000) per 24 hours. |
+| `WHOP_API_KEY`, `WHOP_ACCOUNT_ID`, `WHOP_WEBHOOK_SECRET` | Optional: Upgrade | Without them there is no upgrade (`plan.upgradeAvailable`). |
 | `WHOP_ENVIRONMENT` | Upgrade | Must be `sandbox` or `production`. Unset or anything else turns checkout off. |
 | `DEV_UNLIMITED_IMPORT=1` | Testing | Lifts the free plan's import limits for everyone on the deployment. |
 
@@ -113,7 +117,7 @@ Revyl cloud iPhone (simulator build, no signing). This is the recipe from the ha
 tools.mobile.build({ action: "start", platform: "ios", app: "cmhackathon", source: { type: "workspace", path: "cmhackathon", commands: [
   "npm ci",
   "npx expo prebuild --platform ios --clean",
-  "set -o pipefail && EXPO_PUBLIC_CONVEX_URL=https://frugal-grasshopper-744.convex.cloud EXPO_PUBLIC_DEV_TOOLS=1 EXPO_PUBLIC_READ_ALL_PHOTOS=1 xcodebuild -workspace ios/Shots.xcworkspace -scheme Shots -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGN_IDENTITY=- | tail -200"
+  "set -o pipefail && EXPO_PUBLIC_CONVEX_URL=https://wandering-salamander-695.convex.cloud EXPO_PUBLIC_DEV_TOOLS=1 EXPO_PUBLIC_READ_ALL_PHOTOS=1 xcodebuild -workspace ios/Shots.xcworkspace -scheme Shots -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGN_IDENTITY=- | tail -200"
 ], output_path: "ios/build/Build/Products/Release-iphonesimulator/Shots.app" } })
 ```
 
