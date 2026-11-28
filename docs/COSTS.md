@@ -8,7 +8,7 @@ Checked 2026-11-28. Tags: **LP** = list price as seen in search-result summaries
 - gpt-6.1-terra: **$1.00 in / $5.00 out per 1M tokens, cached input $0.05** (LP [1], third-party trackers, launched 2026-10-26). OpenAI's own pricing page snippet shows **$0.50 / $2.50** for the same name [2]. The two disagree; I use $1 / $5 (the higher) and show the halved figure where it matters.
 - Azure price for this deployment: not found. The Azure pricing pages came back with blank "$-" cells [3]. Check Ryan's Azure portal.
 - Closest public models: gpt-6.1-sol, $2 / $10 per [1] ($1 / $5 per [2]).
-- Images: the code sends `detail: "auto"` (`convex/extract.ts`, `callVision`). OpenAI's calculator [4] counts 32 px patches, with a 1.2x multiplier in its example (not confirmed for Terra). A 590x1280 image is 19 x 40 = 760 patches, so about 760-910 tokens (E: 912). The iPhone path (`prepareForUpload`) caps width at 1080 with no height cap, so a 1080x2337 image is about 2,500 patches, about 3,000 tokens: roughly 1.6x the read cost.
+- Images: the code sends `detail: "auto"` (`convex/extract.ts`, `callVision`). OpenAI's calculator [4] counts 32 px patches, with a 1.2x multiplier in its example (not confirmed for Terra). A 590x1280 image is 19 x 40 = 760 patches, so about 760-910 tokens (E: 912). The iPhone path (`prepareForUpload`) caps width at 1080 with no height cap, so a 1080x2337 image is about 2,500 patches, about 3,000 tokens: about 4,350 input tokens and $0.0061 a read, roughly 1.5x the read cost.
 
 **Convex** (third-party summaries [5][6]; official page unreadable): free plan includes 1M function calls, 0.5 GB database, 1 GB file storage, 1 GB bandwidth, 20 GB-hours action compute per month. Convex's docs say that over a hard limit the deployment is disabled and calls return an error, until the window rolls over or the limit is raised [6]. This is what happened at the hackathon. Starter is described as pay-as-you-go beyond the free amounts (about $2.20 per extra 1M calls, $0.22/GB database, $0.033/GB files [5]); Professional is $25 per member per month with 25M calls, 50 GB database, 100 GB files [5]. Sources conflict on which tier owns which number; confirm in the dashboard.
 
@@ -35,7 +35,9 @@ Light: 150 first, then 5 reads a week (22 a month), 3 questions a week (13). Hea
 | 100 light, month 1 (steady) | 17,200 | 1,300 | $75 ($15) | 1.7 GB |
 | 10 heavy | 7,300 | 900 | $34 | 730 MB |
 | 100 heavy, wanted 73,000 reads; global cap allows 30,000 | 30,000 | 9,000 | 30,000 x $0.004 + 9,000 x $0.005 = $165 | 3.0 GB |
-| Worst case: 1,000 reads x 30 | 30,000 | not capped | **$120 for reads** ($60 at the lower price), plus asks | 3.0 GB |
+| Worst case: every global cap hit every day | 30,000 | 60,000 (2,000 a day) | reads $120 + asks $300-660 + album sorts about $210 = **about $630-990** (half at the lower price) | 3.0 GB |
+
+Album sorts are text-only calls (E: 25 screenshots x about 120 tokens + 200 ≈ 3,200 in, 50 out ≈ $0.0035 each). A sort makes one call per 25 screenshots, and `SHOTS_GLOBAL_DAILY_ALBUM_SORTS` (100) caps sorts for everyone, so at most about 2,000 calls a day if every sort covers 500 screenshots. Asks dominate the worst case: lowering `SHOTS_GLOBAL_DAILY_QUESTIONS` to 300 brings asks to $45-100 a month.
 
 ## Where the Convex free tier ends
 

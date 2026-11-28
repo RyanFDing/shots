@@ -53,10 +53,10 @@ npx convex env set --prod OPENAI_VISION_MODEL -- <model name>                   
 
 Then pick a host:
 
-- **GitHub Pages:** in your fork, Settings → Pages → Source: **GitHub Actions**. Settings → Secrets and variables → Actions: add the secret `CONVEX_DEPLOY_KEY` (Convex dashboard → your project → Settings → Deploy key, production) and the variable `EXPO_PUBLIC_CONVEX_URL` (your `https://<name>.convex.cloud` address). Every push to `finish` deploys the backend and the site (`.github/workflows/web.yml`). Without the variable the site runs in sample mode only, which is a fine first step.
+- **GitHub Pages:** in your fork, Settings → Pages → Source: **GitHub Actions**. Settings → Secrets and variables → Actions: add the secret `CONVEX_DEPLOY_KEY` (Convex dashboard → your project → Settings → Deploy key, production) and the variable `EXPO_PUBLIC_CONVEX_URL` (your `https://<name>.convex.cloud` address). Every push to `finish` deploys the backend and the site (`.github/workflows/web.yml`). Without the variable the site runs in sample mode only, which is a fine first step. Link previews (og:image) use `https://www.rding.dev` unless the build sets `SHOTS_SITE_ORIGIN` to your site's origin (see "Needs Ryan" in `docs/DECISIONS.md` for the one-line workflow change).
 - **Vercel:** import the repo; `vercel.json` already sets the build (`npm run build:web`) and output (`dist`). Add `EXPO_PUBLIC_CONVEX_URL` as an environment variable.
 
-Limits you can change with `npx convex env set --prod NAME -- value`: `SHOTS_FIRST_IMPORT_CAP` (150), `SHOTS_DAILY_CAP` (20), `SHOTS_GLOBAL_DAILY_CAP` (1000 reads a day for everyone), `SHOTS_DAILY_QUESTIONS` (50), `SHOTS_GLOBAL_DAILY_QUESTIONS` (2000). What it costs: [docs/COSTS.md](docs/COSTS.md).
+Limits you can change with `npx convex env set --prod NAME -- value`: `SHOTS_FIRST_IMPORT_CAP` (150), `SHOTS_DAILY_CAP` (20), `SHOTS_GLOBAL_DAILY_CAP` (1000 reads a day for everyone), `SHOTS_DAILY_QUESTIONS` (50), `SHOTS_GLOBAL_DAILY_QUESTIONS` (2000), `SHOTS_GLOBAL_DAILY_ALBUM_SORTS` (100). What it costs: [docs/COSTS.md](docs/COSTS.md).
 
 Build the site locally:
 
