@@ -154,6 +154,8 @@ export default function Today() {
     if (kind === "remind") return remind(item);
     if (kind === "see") return open(item);
     if (kind === "skip") return skip(item);
+    // The sample saves nothing, so "done" just takes the card off this Today, the way a real one would leave it.
+    if (demo) return skip(item);
     if (kind === "keep") return run(() => keep({ id: asId(item.id) }).then(cancelDismissed));
     return run(() => done({ id: asId(item.id) }).then(cancelDismissed));
   };

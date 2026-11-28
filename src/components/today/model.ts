@@ -4,6 +4,7 @@ import { computeDueAt, localDay, parseWhen } from "../../../convex/lib/time";
 import { psstLine } from "../../design/psst/lines";
 import type { KeeperId } from "@/design/psst";
 import { chooseFocus, skippedToday, type FocusMemory } from "./focus";
+import { isDeadline } from "../rooms/format";
 
 export type TodayData = FunctionReturnType<typeof api.today.get>;
 type Card = TodayData["handful"][number];
@@ -76,14 +77,17 @@ export function headline(item: Item, now: number, tz: number): { name: string; r
   const days = when ? Math.round((Date.parse(when.day) - Date.parse(localDay(now, tz))) / 86400000) : null;
   const closes = days === null ? "" : days === 0 ? "today" : days === 1 ? "tomorrow" : days < 7 ? dow! : `${MONTHS[when!.mo - 1]} ${when!.d}`;
   if (item.section === "missed") return { name, rest: `reminded you about ${n ? `the ${n}` : "this one"}.` };
+  // What the date is: a sign-up closes, a bill is due, an appointment or a concert is just on a day.
+  const what = item.date?.what ?? "";
+  const kind = /\bclos(e|es|ing)\b/i.test(what) ? "closes" : isDeadline(what) ? "due" : "on";
   if (item.section === "justIn") {
-    if (n && closes) return { name, rest: noBreak(`filed a ${n} that closes ${closes}.`) };
+    if (n && closes) return { name, rest: noBreak(kind === "closes" ? `filed a ${n} that closes ${closes}.` : kind === "due" ? `filed a ${n} that's due ${closes}.` : `filed a ${n} for ${closes}.`) };
     return { name, rest: closes ? `filed one that's due ${closes}.` : `filed a new one in ${item.roomName}.` };
   }
   if (item.section === "thin") return { name, rest: "kept one worth another look." };
   if (item.keeper === "penny" && n && closes) return { name, rest: `says your ${n} is due ${closes}.` };
   if (n && dow && days !== null && days > 1 && days < 7) return { name, rest: noBreak(`found your ${dow} ${n}.`) };
-  if (n && closes) return { name, rest: noBreak(`found your ${n}, due ${closes}.`) };
+  if (n && closes) return { name, rest: noBreak(kind === "on" ? `found your ${n} for ${closes}.` : `found your ${n}, due ${closes}.`) };
   if (closes) return { name, rest: noBreak(`has one for ${closes}.`) };
   return { name, rest: "has one for you." };
 }
