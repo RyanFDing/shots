@@ -14,7 +14,7 @@ describe("room groups", () => {
     expect(groupingFor("ideas")).toBe("week");
     expect(groupingFor("unsorted")).toBeUndefined();
   });
-  it("groups by due date and drops empty groups", () => {
+  it("groups by due date, past dates under Earlier (a receipt is not due), and drops empty groups", () => {
     const items = [
       { id: "a", takenAt: now, date: day(30) },
       { id: "b", takenAt: now, date: day(5) },
@@ -23,8 +23,9 @@ describe("room groups", () => {
       { id: "e", takenAt: now, date: null },
     ];
     const g = groupRoom("due", items, now);
-    expect(g.map((x) => x.label)).toEqual(["Due soon", "Later", "No date"]);
-    expect(g[0].items.map((i) => i.id)).toEqual(["d", "b", "c"]);
+    expect(g.map((x) => x.label)).toEqual(["Due soon", "Later", "Earlier", "No date"]);
+    expect(g[0].items.map((i) => i.id)).toEqual(["d", "b"]);
+    expect(g[2].items.map((i) => i.id)).toEqual(["c"]);
     expect(groupRoom("due", [items[4]], now).map((x) => x.label)).toEqual(["No date"]);
   });
   it("groups by week", () => {

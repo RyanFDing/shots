@@ -90,7 +90,8 @@ function toShot(row: ManifestRow): DemoShot {
     reason: row.reason,
     date,
     amount,
-    savedAt: id.startsWith("01-") ? "2026-11-15T09:12:00-08:00" : "2026-11-14T10:00:00-08:00",
+    // Local times (no zone), so the sample day reads the same wherever it is opened.
+    savedAt: id.startsWith("01-") ? "2026-11-15T09:12:00" : "2026-11-14T10:00:00",
     keeperLine: keeperLineFor(row, date, amount),
     image: IMAGES[id],
   };

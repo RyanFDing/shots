@@ -56,7 +56,8 @@ export type DemoRow = {
   keeperLine: string | null;
 };
 
-const TODAY_9_12 = Date.parse("2026-11-15T09:12:00-08:00");
+// Local time, so the sample day reads the same in every time zone (Today says 9:12 AM; so must Rooms and Ask).
+const TODAY_9_12 = Date.parse("2026-11-15T09:12:00");
 
 const keeperLine = (category: Category, title: string, date: string | null): string | null => {
   if (category === "deadlines") return date ? psstLine("tock.handful.dated", { title, weekday: weekdayName(date) }) : null;

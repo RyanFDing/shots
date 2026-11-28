@@ -1,0 +1,66 @@
+# CRITIC: screen-by-screen score against D9 and PRO-BAR
+
+2026-11-28, from the 90 PNGs in `docs/screens/` against HANDOFF D9 and PRO-BAR.
+
+**Overall: 5.5/10.** The token system mostly holds. It reads unfinished because of a few plain bugs (an unreadable dark-mode button, a squashed row, text cut off under a sticky bar, a Back pill flush with the edge) and big empty areas on half the screens.
+
+**Fix the evidence first.** The captures come from four builds. `room-*.png` (no suffix) is still the 45f80cc baseline. `ask-notfound` dark, desktop light and desktop dark predate the 26f952f fix. `shot*`, `settings`, `room-chats` and `room-unsorted` are from fa364c4. Recapture from HEAD in one pass.
+
+## Screens
+
+**welcome: 6.** (1) Two filled ink buttons do the same thing: "See it work" in the card (y≈560) and "Try it with sample screenshots" (y≈722). Keep the card as the sample entry point; the bottom pair becomes the outlined "Use my own screenshots" only. (2) There is a ~95px empty band between the card and the buttons (phone y 600–698, desktop 580–654), against the 32px maximum block gap. Stack the buttons under the card in `src/app/welcome.web.tsx`. (3) On desktop the card is 480px wide and the buttons 400px, so the edges don't line up. Use one width.
+
+**welcome-sample-only: 6.5.** Same gap (y 645–758).
+
+**today: 5.** (1) **Dark mode "Add to Calendar" is cream text on amber at 1.6:1** (y≈522). It fails WCAG and the "text on main is always ink" rule. `src/components/today/Buttons.tsx:21` uses `p.ink`; it should use `p.kl`. (2) The Also-today row is broken (`today-full`, y 1070–1150): "NW 88 to / San …", "Tock is / watching the …", "Review live flight sta…". The chip (`maxWidth 160`) squeezes the title column to about 90px. Shorten the label ("Flight status", `src/lib/act/scenarios/flightStatus.ts:35`) or move the chip under the subtitle below 400px (`src/components/today/Row.tsx`). (3) There is redundancy. "Just in" appears in the subtitle and in the pill, the keeper line repeats the headline ("closes Friday" ×2), and the "Ready for you" card is a second hero, not one of two rows. Also, the hero says "Just in · 9:12 AM" while Rooms and Ask say "today, 5:12 PM" for the same screenshot (`src/lib/fixtures.ts:123` against the filed data).
+
+**rooms: 7.** (1) The headline sits about 16px under the banner and there's no `shots.` header or settings button, so it looks like a different app shell from Today. (2) The time is wrong in "Pottery night … today, 5:12 PM" (see Today).
+
+**room (stale baseline): n/a.** It shows the retired layout: date headers styled as titles, one 240px-tall thumbnail per date, and the #EFECE5 backdrop. Delete or recapture.
+
+**room-deadlines: 6.5. room-chats: 6.5.** (1) The Back pill sits at x=0 with no 16px gutter, and on desktop it hangs over the column's left edge. Add `headerLeftContainerStyle: { paddingLeft: 16 }` to `backHeader` in `src/app/_layout.tsx:108`. PRO-BAR wants a chevron plus "Rooms" here, not a pill with retired radius 22 (`src/components/BackButton.tsx`). (2) The cards are about 230px tall, so only 4 fit per phone screen and 2 per desktop viewport, and the bottom titles are cut off at the fold. Use 3:4 thumbnails of about 150px on phone and 3 columns on the 560px desktop column.
+
+**room-money: 5.5.** (1) "Due soon" holds a coffee receipt and a refund dated today, shown in green as if they were due dates. `src/components/rooms/roomGroups.ts:11` counts past and undated items as "soon". (2) The header's Shantell "line" is "6 screenshots.", a count and not a keeper line (D9). (3) The headline wraps to 3 lines and eats 160px.
+
+**room-unsorted: 5.5.** "You decide where each one goes", but the card shows no Move control. Add a "Move" chip per card.
+
+**shot: 5.** (1) **The summary is cut mid-glyph** under the fixed footer ("by Friday, November 20" at y≈690). The footer has no background, hairline or fade (`src/app/shot/[id].tsx` around line 254). Give it a `paper` background, a `hair` top border, and cap the image at about 45vh so the title, summary and "Filed in · Move" show above the fold. (2) The light-mode button has a 1.5px ink border, while the dark one and Today's have none. Two button implementations (`PsstButton` keyed, `design/psst/components.tsx:35`, and `today/Buttons.tsx`) are drifting apart; merge them. (3) The fact rows and provenance PRO-BAR asks for are below the fold on every capture, including desktop at 800px.
+
+**shot-15: 4.5.** Same clipping. The keeper line is generic ("I keep prices and receipts. Unclear amounts stay blank.") instead of being about this bill. The "Open the bill" secondary required by B1 is missing.
+
+**act: 6.** (1) "Review text to Mom" on Today leads to a screen whose button is "Review text to Mom" again, which feels like a loop. Rename this one "Open in Messages". (2) Dismiss controls differ: underlined "Close" here, × on Settings, "Done" on Privacy and Remind, a pill on rooms. Pick the 40px × circle for sheets.
+
+**remind: 3.** This is the weakest screen. There's no headline (D9), a single grey line at the top, a ~550px void, then two buttons and an underlined "Done". Add a `headline` ("Add it to your calendar"), the thumbnail and title, and the keeper line, and put the buttons under them (`src/app/remind/[id].web.tsx:70`; paddingTop 28 is off-grid).
+
+**ask: 6.** (1) The content is bottom-anchored, leaving a 350px empty band at the top on phone and 210px on desktop. Top-align it under the headline. (2) The placeholder "Ask Murmur anything…" is in Shantell, but D9 keeps Shantell for keepers' lines.
+
+**ask-starter: 6.5.** The answer is a raw OCR quote ("It says: 'Rae. Wi-Fi here…'") and the password isn't pulled out. Lead with `maple-sun-84` plus Copy.
+
+**ask-answer: 6.5.** The answer sentence is repeated word for word as the card subtitle. "Wrong date?" is a full 48px outlined button competing with the primary; make it a text button.
+
+**ask-notfound: 4 as captured.** In 3 of 4 captures (old build) "Try one of these:" is followed by 300px of nothing. Current phone-light shows the list, so recapture. The chips cut off at the right edge have no fade mask.
+
+**settings: 7.** (1) Group labels are inset 20px while the cards are at 16. Align them. (2) With `NO_BACKEND` the sample group has no action, so it's a dead end.
+
+**about: 5.** (1) There's no Back or close on the web, only a Figtree "About" title (`headerLargeTitle`, `src/app/about.tsx:15`), so it's a dead end. (2) The ✦ sparkle card (the SF Symbol fallback, `about.tsx:54`) is the most "AI-generated" thing in the app, and the names appear twice: in the card and under MADE BY. Drop the card. (3) "Version 1.0.0" and "Tap a keeper to say hello." are in `ink3`, at 2.6:1 in light mode; use `ink2`.
+
+**privacy: 4.** The three lines from Settings again, then a 550px void and an outlined "Done". Fold it into Settings or add real content (what the model sees, how long things are kept).
+
+**import: 5.** (1) The grey sleeping keepers read as disabled, broken assets, especially in dark mode. Use them in colour, or as one keeper. (2) There's a 330px void, then privacy and the button at the bottom; move them under the copy. The required hint "In the picker: Albums → Screenshots." is missing. (3) "Pick 5" next to "You can bring in 150" is a mixed message.
+
+**recover: 5.5.** The label is left-aligned but the helper is centred. There's a 400px void.
+
+**Contrast and motion summary.** Only one pair fails outright: the dark Today primary at 1.6:1. `ink3` body text is 2.6:1 light and 3.7:1 dark. `ink2` on tints passes (5.3 or more). There are no blank SF Symbol squares. Reduce Motion can't be judged from stills.
+
+## Ten fixes, ranked by impact on first impression
+
+1. Dark-mode primary label: `today/Buttons.tsx:21` should use `p.kl`. Merge it with `PsstButton` so there's one button: 48px, radius 10, no border.
+2. Today row: short chip labels or the chip under the subtitle (`Row.tsx`, `flightStatus.ts:35`). Never truncate the title to one word.
+3. Shot page footer: `paper` background, hairline, image capped at about 45vh, facts above the fold (`shot/[id].tsx`).
+4. Rebuild Remind as a real screen with a headline, thumbnail and buttons under the content (`remind/[id].web.tsx`).
+5. Kill the empty bands. Top-align Ask's empty state, stack the welcome, import, recover and privacy CTAs under their content, with at most 32px gaps.
+6. Back control: a 16px gutter now, then chevron plus "Rooms" (`_layout.tsx:108`, `BackButton.tsx`). Use one dismiss pattern for sheets (×).
+7. Welcome: one sample CTA (the card), outlined "Use my own" below it, matching widths.
+8. Money "Due soon" only for real future due dates (`roomGroups.ts`). Give the Money header a real keeper line. One clock for the hero and the rooms.
+9. Sample banner: on `fill` with `ink` caption 13/18 instead of an inverted slab that glares white in dark mode, and column-width on desktop (`SampleBanner.tsx`).
+10. About and Privacy: add a close control, drop the sparkle card and the duplicate credits, use `ink2` instead of `ink3`, and fold Privacy into Settings or give it content. Then recapture all 90 screens from HEAD.
