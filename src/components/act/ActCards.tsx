@@ -18,13 +18,17 @@ const chipWord = (cta: string) => {
   return w.length <= 8 ? w : "Open";
 };
 
-function ActRow({ scenario }: { scenario: ActScenario }) {
+// A draft that comes with something Shots already did on its own (the sample flight moves its reminder) says so in
+// the row, as the big card used to; Undo stays on the act screen.
+function ActRow({ scenario, undone }: { scenario: ActScenario; undone: boolean }) {
   const open = () => router.push(`/act/${scenario.id}` as never);
+  const step = scenario.steps.find(isReminderStep);
+  const did = step && !undone ? (scenario.didOnOwn ?? reminderCopy(step, KEEPERS[scenario.keeper].name).done) : null;
   return (
     <Row
       thumb={<Thumb uri={scenario.source.image} title={scenario.source.title} width={48} height={48} round={6} />}
       title={scenario.noticed}
-      subtitle={scenario.ready}
+      subtitle={did ?? scenario.ready}
       chip={{ label: chipWord(scenario.cta), a11yLabel: `${scenario.noticed} ${scenario.cta}`, onPress: open }}
       onOpen={open}
       menu={[
@@ -79,7 +83,7 @@ export function ActCards({ limit = Infinity }: { limit?: number }) {
           <View>
             {[first, ...rest].map((a) => (
               <Fade key={a.id}>
-                <ActRow scenario={a} />
+                <ActRow scenario={a} undone={lists.undone.has(a.id)} />
               </Fade>
             ))}
             <View style={{ borderTopWidth: 1, borderTopColor: p.hair }} />

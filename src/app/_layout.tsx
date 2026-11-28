@@ -136,8 +136,9 @@ export default function RootLayout() {
   );
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <SampleBanner />
       <WebFrame>
+        {/* Inside the column, so on a wide window the banner is as wide as the app, not the browser. */}
+        <SampleBanner />
         <ConvexAuthProvider client={convex} storage={secureStorage}>
           <DevHotspot>
             <AnonymousSession>
