@@ -78,7 +78,7 @@
   },
   "priming": {
     "title": "Can we look at your screenshots?",
-    "body": "The app reads only your Screenshots album. Images are sent securely to be read, and you can delete everything anytime in Settings.",
+    "body": "The app reads only your Screenshots album. Screenshots are sent to our server and an AI model to be read. Delete everything anytime in Settings.",
     "button": "Allow photo access",
     "lines": {
       "priming_01": "Just the screenshots, never the rest of your photos.",

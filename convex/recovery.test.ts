@@ -53,7 +53,8 @@ describe("the other-device link", () => {
     expect(await signInWith(t, code)).toBe(userId);
     expect(await t.run(async (ctx) => (await ctx.db.query("authSessions").collect()).map((s) => s.userId))).toEqual([userId]);
     await expect(signInWith(t, code)).rejects.toThrow(USED_OR_REPLACED);
-    expect(await me.query(api.recovery.status, {})).toEqual({ exists: false, since: null });
+    // The device that used the link is now signed in to this library, and Settings says so.
+    expect(await me.query(api.recovery.status, {})).toEqual({ exists: false, since: null, otherDevices: 1 });
   });
 
   test("only the hash is stored, and status never shows the code", async () => {

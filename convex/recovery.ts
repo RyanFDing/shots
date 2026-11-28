@@ -1,6 +1,9 @@
+import { getAuthSessionId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
+import type { Id } from "./_generated/dataModel";
 import { action, internalMutation, mutation, query } from "./_generated/server";
+import type { QueryCtx } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
 import { sha256Hex } from "./lib/hash";
 import { checkRateLimit } from "./rateLimit";
@@ -42,13 +45,40 @@ export const replace = internalMutation({
   },
 });
 
-// Whether the person has a code, and since when. Never the code.
+// The person's live sessions other than this one: each is another browser or phone signed in to the same
+// library, through a link that was used. A session lasts ten years (auth.ts), so this is how one is ended.
+async function otherSessions(ctx: QueryCtx, userId: Id<"users">) {
+  const current = await getAuthSessionId(ctx);
+  const now = Date.now();
+  const sessions = await ctx.db.query("authSessions").withIndex("userId", (q) => q.eq("userId", userId)).collect();
+  return sessions.filter((s) => s._id !== current && s.expirationTime > now);
+}
+
+// Whether the person has a code, and since when, and how many other devices are signed in. Never the code.
 export const status = query({
   args: {},
   handler: async (ctx) => {
     const userId = await requireUserId(ctx);
     const row = await ctx.db.query("recoveryCodes").withIndex("by_user", (q) => q.eq("userId", userId)).first();
-    return { exists: row !== null, since: row?.createdAt ?? null };
+    return { exists: row !== null, since: row?.createdAt ?? null, otherDevices: (await otherSessions(ctx, userId)).length };
+  },
+});
+
+// Signs every other device out of this library, and ends the link too. Their sessions and refresh tokens are
+// deleted, so they cannot renew; a token they already hold stops working when it expires, within an hour.
+export const signOutOthers = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await requireUserId(ctx);
+    const sessions = await otherSessions(ctx, userId);
+    for (const session of sessions) {
+      const tokens = await ctx.db.query("authRefreshTokens").withIndex("sessionId", (q) => q.eq("sessionId", session._id)).collect();
+      for (const token of tokens) await ctx.db.delete(token._id);
+      await ctx.db.delete(session._id);
+    }
+    const codes = await ctx.db.query("recoveryCodes").withIndex("by_user", (q) => q.eq("userId", userId)).collect();
+    for (const row of codes) await ctx.db.delete(row._id);
+    return { signedOut: sessions.length };
   },
 });
 

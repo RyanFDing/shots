@@ -91,6 +91,8 @@ export const upload = httpAction(async (ctx, req) => {
       return text("Already in Shots.");
     case "removed":
       return text("You removed this one from Shots, so it wasn't added again.");
+    case "refused":
+      return text(WRONG_TYPE, 415);
     case "capped": {
       const resetsAt = result.resetsAt as number;
       return text(

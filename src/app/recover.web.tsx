@@ -38,7 +38,14 @@ export default function RecoverWeb() {
       // The server's sentence comes as ConvexError data; production hides plain error messages.
       const data = (e as { data?: unknown } | null)?.data;
       const message = typeof data === "string" ? data : e instanceof Error ? e.message : "";
-      setError(message.includes("Too many tries") ? "Too many tries. Wait a minute and try again." : "This link has already been used or replaced. On the device that has your screenshots, open Settings and make a new link.");
+      // Only the server's own sentences blame the link; anything else is a connection problem.
+      setError(
+        message.includes("Too many tries")
+          ? "Too many tries. Wait a minute and try again."
+          : message.includes("already been used or replaced")
+            ? "This link has already been used or replaced. On the device that has your screenshots, open Settings and make a new link."
+            : "Couldn't reach Shots. Check your connection and try again. The link still works.",
+      );
     } finally {
       setBusy(false);
     }

@@ -61,6 +61,7 @@ function RealSettings() {
   const pal = usePalette();
   const recovery = useQuery(api.recovery.status, {});
   const makeRecovery = useAction(api.recovery.create);
+  const signOutOthers = useMutation(api.recovery.signOutOthers);
   const shortcut = useQuery(api.siri.status, {});
   const makeKey = useAction(api.siri.enable);
   const turnOffKey = useMutation(api.siri.disable);
@@ -88,6 +89,16 @@ function RealSettings() {
       const { code } = await makeRecovery({});
       setLink(recoveryLink(location.origin, BASE, code));
     });
+
+  const others = recovery?.otherDevices ?? 0;
+  const confirmSignOut = () => {
+    if (!window.confirm("Sign out your other devices? They stop showing this library, and your link stops working. This device stays signed in.")) return;
+    void run("signout", async () => {
+      await signOutOthers({});
+      setLink(null);
+      setMessage("Your other devices are signed out. It can take up to an hour to reach a device that has Shots open.");
+    });
+  };
 
   const confirmDelete = () => {
     if (!window.confirm("Delete everything? This removes every screenshot, reminder and answer from Shots and our server. Your photos stay where they are.")) return;
@@ -120,9 +131,19 @@ function RealSettings() {
             disabled={busy === "link"}
             chevron={false}
           />
+          {others > 0 ? (
+            <ActionRow
+              title="Sign out other devices"
+              detail={others === 1 ? "1 other device has this library open." : `${others} other devices have this library open.`}
+              tone="danger"
+              onPress={confirmSignOut}
+              disabled={busy === "signout"}
+              chevron={false}
+            />
+          ) : null}
         </Group>
         <Footer>Only your newest link works. Making a new one turns the old one off. Each link works once. Keep it somewhere private, like a note to yourself.</Footer>
-        {link ? <Secret label="Your link" value={link} note="Anyone with this link can open your screenshots once. It is shown only now." /> : null}
+        {link ? <Secret label="Your link" value={link} note="Anyone who opens this link first gets your screenshots on their device, until you sign other devices out. It is shown only now." /> : null}
       </View>
 
       <View style={{ gap: 8 }}>
