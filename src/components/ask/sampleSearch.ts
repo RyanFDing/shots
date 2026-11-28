@@ -24,6 +24,7 @@ const ALSO: Record<string, string[]> = {
   cafe: ["coffee"],
   coffee: ["latte", "cafe"],
   rent: ["split"],
+  owe: ["split", "half"],
   bill: ["due", "energy"],
   book: ["recommends", "cartographer"],
   party: ["address"],
@@ -69,6 +70,14 @@ export function sampleAnswerText(row: SampleRow): string {
 // Today shows "Mom asked about pizza", so a question about it answers with that text and opens the draft (QA-3 #12).
 export function isMomPizzaQuestion(question: string): boolean {
   return words(question).some((w) => w === "pizza" || w === "mom");
+}
+
+// The same for the scripted NW 88 delay on Today: "is my flight delayed?" means that flight, not the Skyloom pass.
+export function isFlightDelayQuestion(question: string): boolean {
+  const w = words(question);
+  const delay = w.some((x) => x === "delay" || x === "delayed" || x === "late" || x === "running");
+  const flight = w.some((x) => x === "flight" || x === "fly" || x === "plane" || x === "nw");
+  return (delay && flight) || w.some((x) => x === "88" || x === "nw88" || x === "lisbon" || x === "261" || x === "compensation");
 }
 
 export const NOT_IN_SAMPLES = "That isn't in these sample screenshots. Try one of these:";

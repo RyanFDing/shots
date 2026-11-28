@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import manifest from "../../../demo-screenshots/manifest.json";
 import { DEMO_STARTERS } from "./starters";
-import { searchSamples, sampleAnswerText, dueThisWeek, isMomPizzaQuestion } from "./sampleSearch";
+import { searchSamples, sampleAnswerText, dueThisWeek, isFlightDelayQuestion, isMomPizzaQuestion } from "./sampleSearch";
 import { suggestionsFrom } from "./suggestions";
 
 const rows = manifest.map((m) => ({ id: m.file.slice(4, -4), room: m.room, title: m.title, summary: m.summary, text: m.text, reason: m.reason }));
@@ -25,6 +25,10 @@ describe("sample-mode Ask", () => {
   it("sends questions about Mom's pizza text to the drafted reply, and no starter or chip there", () => {
     for (const q of ["pizza", "What did Mom ask?", "what pizza does mom want"]) expect(isMomPizzaQuestion(q), q).toBe(true);
     for (const q of [...DEMO_STARTERS, ...chips, "What's the Wi-Fi password?", "momentum"]) expect(isMomPizzaQuestion(q), q).toBe(false);
+  });
+  it("sends questions about the late NW 88 to that flight, not the Skyloom pass", () => {
+    for (const q of ["is my flight delayed", "Is the flight running late?", "NW 88", "EU 261 compensation"]) expect(isFlightDelayQuestion(q), q).toBe(true);
+    for (const q of [...DEMO_STARTERS, ...chips, "when do I fly", "What's on my boarding pass?", "is the rent late"]) expect(isFlightDelayQuestion(q), q).toBe(false);
   });
   it("says so when a question is not in the samples, rather than guessing", () => {
     expect(searchSamples("What is my passport number?", rows)).toBeNull();

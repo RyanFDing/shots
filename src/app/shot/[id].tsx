@@ -424,8 +424,9 @@ export default function Detail() {
                 kind="text"
                 label="Remove from Shots"
                 onPress={() => {
-                  if (!window.confirm("Delete from Shots? This takes it out of Rooms, Ask and Today, and deletes it from our server. Calendar events you already added stay. Your original file stays where it is.")) return;
+                  // A sample deletes nothing, so it says so without first asking about our server (QA-5 #10).
                   if (isDemo) return setShareNote("This is a sample, so nothing was removed.");
+                  if (!window.confirm("Delete from Shots? This takes it out of Rooms, Ask and Today, and deletes it from our server. Calendar events you already added stay. Your original file stays where it is.")) return;
                   setError(null);
                   removeShot({ id: shotId })
                     .then(() => (router.canGoBack() ? router.back() : router.replace("/today")))

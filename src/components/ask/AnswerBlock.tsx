@@ -16,7 +16,7 @@ import { defaultReminder, dueParts, nextConfidentDate, savedLabel, whenLabel } f
 import { KEEPERS, KeeperFace, KeeperLine, PsstButton, ShotSticker, radius, shadow, text, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
 import { calendarCaption, calendarLabel } from "@/components/today/model";
-import { isBillWhat } from "@/components/rooms/format";
+import { isBillWhat, isRecordWhat } from "@/components/rooms/format";
 import { localDay } from "../../../convex/lib/time";
 import { askNext, reminderNote } from "./askNext";
 
@@ -50,7 +50,7 @@ const useGo = () => {
   // Sample answers name screenshots "08-wifi-chat"; the screenshot page knows them as "demo-08".
   return (path: string) => {
     const to = demo ? path.replace(/^\/shot\/(\d{2})-[a-z0-9-]+$/, "/shot/demo-$1") : path;
-    if (!demo || /^\/(shot\/demo-|room\/|act\/mom-pizza$)/.test(to)) router.push(to as never);
+    if (!demo || /^\/(shot\/demo-|room\/|act\/(mom-pizza|flight-status)$)/.test(to)) router.push(to as never);
   };
 };
 const ROOM_KEEPER: Record<string, KeeperId> = { deadlines: "tock", chats: "murmur", money: "penny", ideas: "mote" };
@@ -123,7 +123,9 @@ function FoundAnswer({ result, latest, shots, onAsk, asked }: { result: AskResul
   const [sampleNote, setSampleNote] = useState(false);
   const shot = useShot(source?.screenshotId, shots);
   const now = useNow();
-  const fresh = shot ? defaultReminder(shot.dates, now, tz()) : null;
+  // A receipt or refund is a record: nothing to add to a calendar (same rule as the screenshot page).
+  const planned = shot ? defaultReminder(shot.dates, now, tz()) : null;
+  const fresh = planned && !isRecordWhat(planned.date.what) ? planned : null;
   const existing = fresh ? shot?.dates.find((d) => d.when === fresh.date.when)?.reminder : null;
   const reminder = fresh && existing?.state === "scheduled" ? { ...fresh, ...dueParts(existing.dueAt, tz()) } : fresh;
   const isSet = existing?.state === "scheduled";

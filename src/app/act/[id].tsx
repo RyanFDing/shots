@@ -13,6 +13,7 @@ import { play as playSfx } from "@/lib/sfx";
 import { effectLabel, realEffectEnd, runEffect, type EffectResult } from "@/lib/act/effects";
 import { DEMO_ACTS } from "@/lib/act/scenarios";
 import { PIZZA_ORDER } from "@/lib/act/scenarios/pizzaOrder";
+import { EU261_CLAIM_ACT_ID, scenario as FLIGHT_STATUS } from "@/lib/act/scenarios/flightStatus";
 import { completeAct, setReminderMoved, useActState } from "@/lib/act/store";
 import { getDetectedAct } from "@/lib/act/useDetectedActs";
 import { FIXTURES } from "@/lib/fixtures";
@@ -68,7 +69,11 @@ export default function Act() {
   }, [fixture, confirmStep, confirmIndex]);
 
   useEffect(() => {
-    if (scenario && page?.kind === "done") completeAct(scenario.id);
+    if (scenario && page?.kind === "done") {
+      completeAct(scenario.id);
+      // The claim is the end of the sample flight story: Today shouldn't still offer "NW 88 is running late".
+      if (scenario.id === EU261_CLAIM_ACT_ID) completeAct(FLIGHT_STATUS.id);
+    }
   }, [scenario, page?.kind]);
 
   if (!scenario)

@@ -1,10 +1,11 @@
 import { assetUri } from "@/components/remind/fixture";
+import { demoById } from "@/components/rooms/demo";
 import { DEMO_SHOTS, type DemoShot } from "@/lib/fixtures";
 import type { AskResult, Shots } from "./AnswerBlock";
 import { isSamBookQuestion } from "./focus";
 import { sampleNextAnswer } from "./sampleNext";
-import { MOM_PIZZA_IMAGE } from "@/lib/act/scenarios/images";
-import { dueThisWeek, isMomPizzaQuestion, NOT_IN_SAMPLES, sampleAnswerText, searchSamples } from "./sampleSearch";
+import { FLIGHT_LATE_IMAGE, MOM_PIZZA_IMAGE } from "@/lib/act/scenarios/images";
+import { dueThisWeek, isFlightDelayQuestion, isMomPizzaQuestion, NOT_IN_SAMPLES, sampleAnswerText, searchSamples } from "./sampleSearch";
 import { answerFrom, suggestionsFrom, type SuggestionRow } from "./suggestions";
 
 // Sample-data side of the Ask chips: suggestions and answers drawn from the demo screenshots, never from Convex.
@@ -25,7 +26,8 @@ function detail(shot: DemoShot) {
     lineKey: null,
     imageUrl: assetUri(shot.image),
     importance: shot.importance,
-    takenAt: Date.parse(shot.savedAt),
+    // The same saved time Rooms and the screenshot page show for this sample, so "saved Nov 11" agrees everywhere.
+    takenAt: demoById(`demo-${shot.id.slice(0, 2)}`)?.takenAt ?? Date.parse(shot.savedAt),
     error: null,
     dates: shot.dates.map((d) => ({ ...d, reminder: null })),
   };
@@ -56,6 +58,16 @@ export function fixtureAnswer(question: string): { result: AskResult; shots: Sho
         answer: "Mom asked which pizza you want tonight. A reply is drafted. Nothing is sent until you confirm.",
         found: true,
         sources: [{ screenshotId: "mom-pizza" as never, title: "Text from Mom", imageUrl: assetUri(MOM_PIZZA_IMAGE), href: "/act/mom-pizza" }],
+      },
+      shots: {} as Shots,
+    };
+  }
+  if (isFlightDelayQuestion(question)) {
+    return {
+      result: {
+        answer: "NW 88 to San Francisco is running late. Sample only. Shots doesn't check real flights.",
+        found: true,
+        sources: [{ screenshotId: "flight-status" as never, title: "Boarding pass", imageUrl: assetUri(FLIGHT_LATE_IMAGE), href: "/act/flight-status" }],
       },
       shots: {} as Shots,
     };
