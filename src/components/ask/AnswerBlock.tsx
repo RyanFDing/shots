@@ -1,6 +1,7 @@
 import { DEMO_STARTERS } from "./starters";
 import { NOT_IN_SAMPLES } from "./sampleSearch";
 import { useOffline } from "@/lib/offline";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
@@ -44,8 +45,10 @@ const useNow = () => {
 const useGo = () => {
   const demo = useContext(DemoCtx);
   // A sample answer still opens its sample screenshot and rooms, which work in sample mode; anything else stays put.
+  // Sample answers name screenshots "08-wifi-chat"; the screenshot page knows them as "demo-08".
   return (path: string) => {
-    if (!demo || /^\/(shot\/demo-|room\/)/.test(path)) router.push(path as never);
+    const to = demo ? path.replace(/^\/shot\/(\d{2})-[a-z0-9-]+$/, "/shot/demo-$1") : path;
+    if (!demo || /^\/(shot\/demo-|room\/)/.test(to)) router.push(to as never);
   };
 };
 const ROOM_KEEPER: Record<string, KeeperId> = { deadlines: "tock", chats: "murmur", money: "penny", ideas: "mote" };
@@ -110,7 +113,7 @@ function SourceRow({ source, card, shots, answer }: { source: AskSource; card: b
 }
 
 // Two-tone answer: the answer in ink, then the source in ink-2 in the same paragraph. No keeper in it.
-function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; latest: boolean; shots?: Shots; onAsk?: OnAsk }) {
+function FoundAnswer({ result, latest, shots, onAsk, asked }: { result: AskResult; latest: boolean; shots?: Shots; onAsk?: OnAsk; asked?: string }) {
   const p = usePalette();
   const source = result.sources[0];
   const go = useGo();
@@ -123,7 +126,8 @@ function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; late
   const reminder = fresh && existing?.state === "scheduled" ? { ...fresh, ...dueParts(existing.dueAt, tz()) } : fresh;
   const isSet = existing?.state === "scheduled";
   const keeper = shot?.category ? ROOM_KEEPER[shot.category] : undefined;
-  const next = latest && shot && onAsk ? askNext(shot, fresh?.date.when ?? null, FIXTURES || demo) : [];
+  // Never offer the question that was just asked.
+  const next = (latest && shot && onAsk ? askNext(shot, fresh?.date.when ?? null, FIXTURES || demo) : []).filter((n) => n.question.toLowerCase() !== asked?.trim().toLowerCase());
   return (
     <View style={{ gap: 14 }}>
       <Text selectable style={[text.body, { color: p.ink }]}>{result.answer}</Text>
@@ -227,13 +231,14 @@ function NoMatch({ result, shots, onAsk }: { result: AskResult; shots?: Shots; o
   );
 }
 
-export function AnswerBlock({ result, latest, shots, demo = false, onAsk }: { result: AskResult; latest: boolean; shots?: Shots; demo?: boolean; onAsk?: OnAsk }) {
+export function AnswerBlock({ result, latest, shots, demo = false, onAsk, asked }: { result: AskResult; latest: boolean; shots?: Shots; demo?: boolean; onAsk?: OnAsk; asked?: string }) {
   const p = usePalette();
   const offline = useOffline();
   return (
     <DemoCtx.Provider value={demo}>
-      {demo && offline ? <Text style={[text.caption, { color: p.ink2 }]}>Showing sample screenshots.</Text> : null}
-      {result.found ? <FoundAnswer result={result} latest={latest} shots={shots} onAsk={onAsk} /> : <NoMatch result={result} shots={shots} onAsk={onAsk} />}
+      {/* The web's sample banner already says so on every screen. */}
+      {demo && offline && !SAMPLE_MODE ? <Text style={[text.caption, { color: p.ink2 }]}>Showing sample screenshots.</Text> : null}
+      {result.found ? <FoundAnswer result={result} latest={latest} shots={shots} onAsk={onAsk} asked={asked} /> : <NoMatch result={result} shots={shots} onAsk={onAsk} />}
     </DemoCtx.Provider>
   );
 }

@@ -11,7 +11,7 @@ import { fixtureNextAnswer } from "@/components/ask/askNext";
 import { Composer } from "@/components/ask/Composer";
 import { demoResult, demoShots } from "@/components/ask/demo";
 import { CountLine, DEMO_STARTERS, EmptyAsk } from "@/components/ask/EmptyAsk";
-import { FIXTURE_SUGGESTIONS, fixtureAnswer, notInSamples } from "@/components/ask/fixtureAsk";
+import { FIXTURE_SUGGESTIONS, fixtureAnswer, fixtureFollowUp, notInSamples } from "@/components/ask/fixtureAsk";
 import { fixtureAnswerFits, isSamBookQuestion, shownQuestion, withFocus } from "@/components/ask/focus";
 import { SuggestionChips } from "@/components/ask/SuggestionChips";
 import { visibleChips } from "@/components/ask/suggestions";
@@ -64,7 +64,7 @@ export default function Ask() {
     if (!FIXTURES) return null;
     if (about) {
       const answer = fixtureNextAnswer(q, about.shotId);
-      return answer ? { result: { ...demoResult, answer }, shots: demoShots } : null;
+      return answer ? { result: { ...demoResult, answer }, shots: demoShots } : fixtureFollowUp(q, about.shotId);
     }
     return fixtureAnswerFits(q, focusTitle, DEMO_FLYER.title, FIXTURES) ? { result: demoResult, shots: demoShots } : fixtureAnswer(q);
   };
@@ -161,7 +161,7 @@ export default function Ask() {
               <QuestionBubble question={shownPending.question} />
               {shownPending.status === "looking" && slowFor === shownPending.sentAt ? <LookingBlock count={progress?.read} /> : null}
               {shownPending.status === "failed" ? <FailedBlock onRetry={() => send(shownPending.question, shownPending.about)} /> : null}
-              {shownPending.status === "done" && shownPending.result ? <AnswerBlock result={shownPending.result} latest demo={shownPending.demo} shots={shownPending.demo ? shownPending.shots : undefined} onAsk={send} /> : null}
+              {shownPending.status === "done" && shownPending.result ? <AnswerBlock result={shownPending.result} latest asked={shownPending.question} demo={shownPending.demo} shots={shownPending.demo ? shownPending.shots : undefined} onAsk={send} /> : null}
             </View>
           ) : null}
         </ScrollView>

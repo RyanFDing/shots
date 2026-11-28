@@ -78,7 +78,8 @@ function keeperLineFor(row: ManifestRow, date: string | undefined, amount: strin
 function toShot(row: ManifestRow): DemoShot {
   const id = row.file.slice(4, -4);
   const date = row.dates[0] ? dateLabel(row.dates[0].when) : undefined;
-  const amount = row.room === "money" ? row.text.match(/\$\d[\d,]*(?:\.\d{2})?/)?.[0] : undefined;
+  // The last amount on the screenshot: a bill or a receipt ends with its total ("Amount due $51.30").
+  const amount = row.room === "money" ? row.text.match(/\$\d[\d,]*(?:\.\d{2})?/g)?.at(-1) : undefined;
   return {
     id,
     title: row.title,

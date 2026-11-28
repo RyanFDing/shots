@@ -2,6 +2,7 @@ import { assetUri } from "@/components/remind/fixture";
 import { DEMO_SHOTS, type DemoShot } from "@/lib/fixtures";
 import type { AskResult, Shots } from "./AnswerBlock";
 import { isSamBookQuestion } from "./focus";
+import { sampleNextAnswer } from "./sampleNext";
 import { NOT_IN_SAMPLES, sampleAnswerText, searchSamples } from "./sampleSearch";
 import { answerFrom, suggestionsFrom, type SuggestionRow } from "./suggestions";
 
@@ -47,6 +48,17 @@ export function fixtureAnswer(question: string): { result: AskResult; shots: Sho
   if (!shot) return null;
   return {
     result: { answer: hit && chip ? hit.answer : sampleAnswerText(shot), found: true, sources: [{ screenshotId: shot.id as never, title: shot.title, imageUrl: assetUri(shot.image) }] },
+    shots: { [shot.id]: detail(shot) } as unknown as Shots,
+  };
+}
+
+// An "Ask next" chip about one sample screenshot: answered from that screenshot's own reading, shown with it.
+export function fixtureFollowUp(question: string, shotId: string): { result: AskResult; shots: Shots } | null {
+  const shot = DEMO_SHOTS.find((s) => s.id === shotId);
+  const answer = shot ? sampleNextAnswer(question, shot.id) : null;
+  if (!shot || !answer) return null;
+  return {
+    result: { answer, found: true, sources: [{ screenshotId: shot.id as never, title: shot.title, imageUrl: assetUri(shot.image) }] },
     shots: { [shot.id]: detail(shot) } as unknown as Shots,
   };
 }
