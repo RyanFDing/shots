@@ -27,9 +27,12 @@ export function UndoToast({ message, onUndo }: { message: string; onUndo?: () =>
       ) : null}
     </View>
   );
+  // announceForAccessibility does nothing on the web, so the toast is also a live region there (docs/A11Y-2.md M1).
   return glass ? (
     <GlassView style={{ borderRadius: 28 }}>{row}</GlassView>
   ) : (
-    <View style={{ borderRadius: 28, backgroundColor: p.ink }}>{row}</View>
+    <View accessibilityLiveRegion="polite" role={Platform.OS === "web" ? "status" : undefined} style={{ borderRadius: 28, backgroundColor: p.ink }}>
+      {row}
+    </View>
   );
 }

@@ -63,7 +63,7 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
   // Full column width, cropped from the top: a phone capture's top (the app, the headline) is what tells you what it is.
   const w = colW || h * ratio;
   return (
-    <Pressable accessibilityRole="imagebutton" accessibilityLabel="Open full size" disabled={!uri} onPress={onOpen} onLayout={(e) => setColW(e.nativeEvent.layout.width)} style={{ alignItems: "center" }}>
+    <Pressable accessibilityRole={process.env.EXPO_OS === "web" ? "button" : "imagebutton"} accessibilityLabel={`Open full size: ${title}`} disabled={!uri} onPress={onOpen} onLayout={(e) => setColW(e.nativeEvent.layout.width)} style={{ alignItems: "center" }}>
       <View style={{ width: w, height: h, borderRadius: radius.md, borderWidth: 1, borderColor: p.hair, backgroundColor: p.fill, overflow: "hidden" }}>
         {uri ? (
           <Image
@@ -95,6 +95,7 @@ export default function Detail() {
   const shotId = id as Id<"screenshots">;
   const p = usePalette();
   const insets = useSafeAreaInsets();
+  const short = useWindowDimensions().height < 560;
   const demoOn = useDemoFallback();
   const demoRow = demoOn && isDemoId(id) ? demoById(id) : null;
   const isDemo = demoOn && isDemoId(id);
@@ -228,117 +229,9 @@ export default function Detail() {
       </SoftCard>
     ) : null;
 
-  return (
-    <View style={{ flex: 1, backgroundColor: p.paper }}>
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: space.l, paddingTop: top, paddingBottom: space.xxl, gap: space.l }}>
-        <View style={{ gap: space.xs }}>
-          <ShotImage uri={shot.imageUrl} title={shot.title || "Screenshot"} onOpen={() => setZoomOpen(true)} />
-          {shot.imageUrl ? (
-            <SavedLine takenAt={shot.takenAt} demo={isDemo} unknown={"takenAtUnknown" in shot ? shot.takenAtUnknown : false} />
-          ) : null}
-        </View>
-
-        {retryNode}
-
-        {shot.status === "ready" ? (
-          <>
-            <View style={{ gap: space.s }}>
-              <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
-                {shot.title || "Screenshot"}
-              </Text>
-              {shot.summary ? <Text style={[text.body, { color: p.ink }]}>{shot.summary}</Text> : null}
-              {shot.amount ? <AmountText keeper={keeper} amount={shot.amount} /> : null}
-            </View>
-
-            {dates.length > 0 ? (
-              <View>
-                {dates.map((d) => (
-                  <Row key={d.when + d.what} label={d.what} value={dateLabel(d.when)} />
-                ))}
-              </View>
-            ) : null}
-
-            <View>
-              <Row
-                label="Filed in"
-                value={`${roomLabel}${shot.userMoved ? " · Moved by you." : shot.reason ? ` · ${`${shot.reason.charAt(0).toUpperCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : ""}`}
-                action="Move"
-                onAction={() => setMoveOpen(true)}
-              />
-            </View>
-
-            <View style={{ flexDirection: "row", alignItems: "center", gap: space.m }}>
-              <KeeperFace id={keeper} size={32} />
-              <View style={{ flex: 1 }}>
-                <KeeperLine id={keeper}>{keeperText}</KeeperLine>
-              </View>
-            </View>
-
-            <View>
-              {WEB ? null : (
-              <Row
-                label="Reminder"
-                value={reminderRow}
-                action={withReminder?.reminder ? "Turn off" : undefined}
-                onAction={() => {
-                  const id = withReminder?.reminder?.id;
-                  if (id && !isDemo) reminders.cancel(id).catch(() => setError("That didn't save. Try again in a moment."));
-                }}
-              />
-              )}
-              {!isDemo && albums ? (
-                <Row
-                  label="Albums"
-                  value={albums.filter((a) => a.inAlbum).map((a) => a.name).join(", ") || "Not in an album"}
-                  action={albums.some((a) => a.inAlbum) ? "Change" : "Add"}
-                  onAction={() => setAlbumsOpen(true)}
-                />
-              ) : null}
-            </View>
-            {shot.userMoved ? <Text style={[text.caption, { color: p.ink2 }]}>You moved it, so it stays where you put it.</Text> : null}
-
-            {shot.title || shot.summary ? (
-              <PsstButton
-                kind="text"
-                label="Share this screenshot"
-                onPress={() => {
-                  setError(null);
-                  setShareNote(null);
-                  shareScreenshot({ uri: isDemo ? shot.imageUrl : null, title: shot.title, message: shot.summary })
-                    .then((r) => r === "copied" && setShareNote("Copied the title and summary."))
-                    .catch(() => setError("That didn't work. Try again in a moment."));
-                }}
-              />
-            ) : null}
-            {shareNote ? (
-              <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
-                {shareNote}
-              </Text>
-            ) : null}
-            {!finished ? <PsstButton kind="text" label="Mark as done" onPress={() => beginDone()} /> : null}
-            {/* One screenshot out of Shots, from its own page (docs/REVIEW-3.md H2). The web confirms with the browser's dialog. */}
-            {WEB ? (
-              <PsstButton
-                kind="text"
-                label="Remove from Shots"
-                onPress={() => {
-                  if (!window.confirm("Delete from Shots? This takes it out of Rooms, Ask and Today, and deletes it from our server. Calendar events you already added stay. Your original file stays where it is.")) return;
-                  if (isDemo) return setShareNote("This is a sample, so nothing was removed.");
-                  setError(null);
-                  removeShot({ id: shotId })
-                    .then(() => (router.canGoBack() ? router.back() : router.replace("/today")))
-                    .catch(() => setError("That didn't work. Try again in a moment."));
-                }}
-              />
-            ) : null}
-            {FIXTURES && withReminder && !isDemo ? (
-              <PsstButton kind="text" label="Fire reminder now (dev)" onPress={() => reminders.fireNow(shotId).catch(() => setError("That didn't work. Try again in a moment."))} />
-            ) : null}
-          </>
-        ) : null}
-      </ScrollView>
-
-      {shot.status === "ready" ? (
+  // The actions: a sticky footer, except on a short window (a phone at 200% zoom), where it would leave little room for
+  // the screenshot and its facts, so it scrolls with them (docs/A11Y-2.md M8).
+  const footerNode = shot.status === "ready" ? (
         <View style={{ paddingHorizontal: space.l, paddingBottom: Math.max(insets.bottom, space.m), paddingTop: space.s, gap: space.s, backgroundColor: p.paper, borderTopWidth: 1, borderTopColor: p.hair }}>
           {finished ? (
             <>
@@ -418,7 +311,121 @@ export default function Detail() {
           )}
           {error ? <Text style={[text.caption, { color: p.danger, textAlign: "center" }]}>{error}</Text> : null}
         </View>
-      ) : null}
+      ) : null;
+
+  return (
+    <View style={{ flex: 1, backgroundColor: p.paper }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: space.l, paddingTop: top, paddingBottom: space.xxl, gap: space.l }}>
+        <View style={{ gap: space.xs }}>
+          <ShotImage uri={shot.imageUrl} title={shot.title || "Screenshot"} onOpen={() => setZoomOpen(true)} />
+          {shot.imageUrl ? (
+            <SavedLine takenAt={shot.takenAt} demo={isDemo} unknown={"takenAtUnknown" in shot ? shot.takenAtUnknown : false} />
+          ) : null}
+        </View>
+
+        {retryNode}
+
+        {shot.status === "ready" ? (
+          <>
+            <View style={{ gap: space.s }}>
+              <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
+                {shot.title || "Screenshot"}
+              </Text>
+              {shot.summary ? <Text style={[text.body, { color: p.ink }]}>{shot.summary}</Text> : null}
+              {shot.amount ? <AmountText keeper={keeper} amount={shot.amount} /> : null}
+            </View>
+
+            {dates.length > 0 ? (
+              <View>
+                {dates.map((d) => (
+                  <Row key={d.when + d.what} label={d.what} value={dateLabel(d.when)} />
+                ))}
+              </View>
+            ) : null}
+
+            <View>
+              <Row
+                label="Filed in"
+                value={`${roomLabel}${shot.userMoved ? " · Moved by you." : shot.reason ? ` · ${`${shot.reason.charAt(0).toUpperCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : ""}`}
+                action="Move"
+                onAction={() => setMoveOpen(true)}
+              />
+            </View>
+
+            <View style={{ flexDirection: "row", alignItems: "center", gap: space.m }}>
+              <KeeperFace id={keeper} size={32} />
+              <View style={{ flex: 1 }}>
+                <KeeperLine id={keeper}>{keeperText}</KeeperLine>
+              </View>
+            </View>
+
+            <View>
+              {WEB ? null : (
+              <Row
+                label="Reminder"
+                value={reminderRow}
+                action={withReminder?.reminder ? "Turn off" : undefined}
+                onAction={() => {
+                  const id = withReminder?.reminder?.id;
+                  if (id && !isDemo) reminders.cancel(id).catch(() => setError("That didn't save. Try again in a moment."));
+                }}
+              />
+              )}
+              {!isDemo && albums ? (
+                <Row
+                  label="Albums"
+                  value={albums.filter((a) => a.inAlbum).map((a) => a.name).join(", ") || "Not in an album"}
+                  action={albums.some((a) => a.inAlbum) ? "Change" : "Add"}
+                  onAction={() => setAlbumsOpen(true)}
+                />
+              ) : null}
+            </View>
+            {shot.userMoved ? <Text style={[text.caption, { color: p.ink2 }]}>You moved it, so it stays where you put it.</Text> : null}
+
+            <View style={{ gap: space.xs }}>
+              {shot.title || shot.summary ? (
+                <PsstButton
+                  kind="text"
+                  label="Share this screenshot"
+                  onPress={() => {
+                    setError(null);
+                    setShareNote(null);
+                    shareScreenshot({ uri: isDemo ? shot.imageUrl : null, title: shot.title, message: shot.summary })
+                      .then((r) => r === "copied" && setShareNote("Copied the title and summary."))
+                      .catch(() => setError("That didn't work. Try again in a moment."));
+                  }}
+                />
+              ) : null}
+              {/* Always mounted, so a screen reader hears the note when its text arrives (docs/A11Y-2.md M3). */}
+              <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
+                {shareNote ?? ""}
+              </Text>
+            </View>
+            {!finished ? <PsstButton kind="text" label="Mark as done" onPress={() => beginDone()} /> : null}
+            {/* One screenshot out of Shots, from its own page (docs/REVIEW-3.md H2). The web confirms with the browser's dialog. */}
+            {WEB ? (
+              <PsstButton
+                kind="text"
+                label="Remove from Shots"
+                onPress={() => {
+                  if (!window.confirm("Delete from Shots? This takes it out of Rooms, Ask and Today, and deletes it from our server. Calendar events you already added stay. Your original file stays where it is.")) return;
+                  if (isDemo) return setShareNote("This is a sample, so nothing was removed.");
+                  setError(null);
+                  removeShot({ id: shotId })
+                    .then(() => (router.canGoBack() ? router.back() : router.replace("/today")))
+                    .catch(() => setError("That didn't work. Try again in a moment."));
+                }}
+              />
+            ) : null}
+            {FIXTURES && withReminder && !isDemo ? (
+              <PsstButton kind="text" label="Fire reminder now (dev)" onPress={() => reminders.fireNow(shotId).catch(() => setError("That didn't work. Try again in a moment."))} />
+            ) : null}
+          </>
+        ) : null}
+        {short ? footerNode : null}
+      </ScrollView>
+
+      {short ? null : footerNode}
 
       <MoveSheet
         visible={moveOpen}

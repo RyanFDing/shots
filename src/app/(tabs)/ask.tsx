@@ -165,6 +165,10 @@ export default function Ask() {
             </View>
           ) : null}
         </ScrollView>
+        {/* One always-mounted live region with the newest answer, so a screen reader hears it (docs/A11Y-2.md M2). */}
+        <Text accessibilityLiveRegion="polite" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>
+          {shownPending?.status === "done" && shownPending.result ? `Answer: ${shownPending.result.answer}` : shownPending?.status === "failed" ? "That didn't work. Try again." : ""}
+        </Text>
         {/* The sample not-found answer lists its own three questions, so the chips would only repeat them. */}
         {!empty && FIXTURES && !lastFound && shownPending?.result?.answer !== NOT_IN_SAMPLES ? <SuggestionChips items={chips} onPick={send} /> : null}
         {empty && input.length === 0 ? <CountLine count={progress?.read} /> : null}
