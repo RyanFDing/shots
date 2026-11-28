@@ -1,0 +1,24 @@
+import { usePathname } from "expo-router";
+import { useEffect, useRef } from "react";
+
+// After a navigation, keyboard and screen-reader focus moves to the new screen's heading, so a keyboard user doesn't
+// start again from the top of the page (docs/A11Y-2.md). Not on the first load: the browser starts at the top anyway.
+export function useRouteFocus() {
+  const pathname = usePathname();
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const timer = setTimeout(() => {
+      const headings = Array.from(document.querySelectorAll<HTMLElement>('h1, [role="heading"][aria-level="1"]'));
+      // Earlier screens in the stack stay in the page, hidden; the new screen's heading is the last visible one.
+      const target = headings.reverse().find((h) => h.offsetParent !== null && h.getClientRects().length > 0);
+      if (!target) return;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [pathname]);
+}

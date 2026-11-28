@@ -18,6 +18,7 @@ import { AppLifecycle } from "@/lib/lifecycle";
 import { SAMPLE_DATA_WHEN_OFFLINE, setOffline, useOffline } from "@/lib/offline";
 import { preloadSfx } from "@/lib/sfx";
 import { registerShareTarget } from "@/lib/shared-files";
+import { useRouteFocus } from "@/lib/route-focus";
 import { secureStorage } from "@/lib/secure-storage";
 import { useImportStarted } from "@/lib/import-started";
 import { markAuthReady } from "@/lib/auth-ready";
@@ -118,6 +119,7 @@ export default function RootLayout() {
   // never shows those, so it skips about 740 KB of fonts.
   useStickerFonts(Platform.OS !== "web");
   usePsstFonts();
+  useRouteFocus();
   useEffect(() => {
     preloadSfx();
     registerShareTarget();
