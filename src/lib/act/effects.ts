@@ -1,3 +1,5 @@
+import { buildIcs, mailtoUrl, safeEventTitle, smsUrl } from "../calendar-links";
+import { downloadText } from "../download";
 import type { ActStep } from "./types";
 
 export type EffectResult = "done" | "opened" | "fallback";
@@ -9,6 +11,15 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const HOUR = 3600000;
 
 const onIOS = () => process.env.EXPO_OS === "ios";
+const onWeb = () => process.env.EXPO_OS === "web";
+const ua = () => (typeof navigator === "undefined" ? "" : navigator.userAgent);
+const onPhone = () => /iPhone|Android/i.test(ua());
+
+// Web: the browser hands the draft to the phone's own apps; nothing is sent from here.
+function openLink(url: string): EffectResult {
+  window.location.href = url;
+  return "opened";
+}
 
 export function parseEventWhen(when: string, now: Date = new Date()): Date | null {
   const year = /\b(20\d{2})\b/.exec(when)?.[1];
@@ -44,6 +55,19 @@ async function sendMail(to: string, subject: string, body: string): Promise<Effe
 async function addEvent(step: Extract<ActStep, { kind: "calendar" }>): Promise<EffectResult> {
   const start = parseEventWhen(step.when);
   if (!start) return "fallback";
+  if (onWeb()) {
+    downloadText(
+      "event.ics",
+      buildIcs({
+        title: safeEventTitle(step.title),
+        start,
+        end: new Date(start.getTime() + HOUR),
+        location: step.where,
+        notes: step.leaveBy ? "Leave by " + step.leaveBy + ". This is an estimate, not a route time." : undefined,
+      }),
+    );
+    return "opened";
+  }
   const Calendar = await import("expo-calendar");
   const { granted } = await Calendar.requestCalendarPermissions();
   if (!granted) return "fallback";
@@ -61,6 +85,10 @@ async function addEvent(step: Extract<ActStep, { kind: "calendar" }>): Promise<E
 
 export async function runEffect(step: ActStep, edit: EffectEdit = {}): Promise<EffectResult> {
   try {
+    if (onWeb()) {
+      if (step.kind === "draft-message") return openLink(smsUrl(PHONE.test(step.to.trim()) ? step.to.trim() : "", edit.body ?? step.body, /iPhone|iPad|iPod/i.test(ua())));
+      if (step.kind === "email-draft") return openLink(mailtoUrl(EMAIL.test(step.to.trim()) ? step.to.trim() : "", edit.subject ?? step.subject, edit.body ?? step.body));
+    }
     if (step.kind === "draft-message") return await sendText(step.to, edit.body ?? step.body);
     if (step.kind === "email-draft") return await sendMail(step.to, edit.subject ?? step.subject, edit.body ?? step.body);
     if (step.kind === "calendar") return await addEvent(step);
@@ -72,6 +100,11 @@ export async function runEffect(step: ActStep, edit: EffectEdit = {}): Promise<E
 
 export async function effectLabel(step: ActStep): Promise<string | null> {
   try {
+    if (onWeb()) {
+      if (step.kind === "draft-message") return onPhone() ? "Open in Messages" : null;
+      if (step.kind === "email-draft") return "Open in Mail";
+      return step.kind === "calendar" ? "Add to Calendar" : null;
+    }
     if (step.kind === "draft-message") return (await (await import("expo-sms")).isAvailableAsync()) ? "Open in Messages" : null;
     if (step.kind === "email-draft") return (await (await import("expo-mail-composer")).isAvailableAsync()) ? "Open in Mail" : null;
     if (step.kind === "calendar") {
@@ -86,6 +119,7 @@ export async function effectLabel(step: ActStep): Promise<string | null> {
 
 export function realEffectEnd(step: ActStep | undefined, result: EffectResult | undefined): { title: string; body: string } | null {
   if (!step || !result || result === "fallback") return null;
+  if (step.kind === "calendar" && onWeb()) return { title: "Opened in Calendar.", body: "Your calendar asks before it saves anything." };
   if (step.kind === "calendar") return { title: "Added to your calendar.", body: "Your calendar saved it." };
   const app = step.kind === "email-draft" ? "Mail" : "Messages";
   return { title: "Opened in " + app + ".", body: result === "done" ? app + " says it was sent." : "Shots can't see whether you sent it." };
@@ -94,6 +128,7 @@ export function realEffectEnd(step: ActStep | undefined, result: EffectResult | 
 export function confirmNote(step: ActStep): string | null {
   if (step.kind === "draft-message") return "Messages opens with this ready. Nothing is sent until you press Send.";
   if (step.kind === "email-draft") return "Mail opens with this ready. Nothing is sent until you press Send.";
+  if (step.kind === "calendar" && onWeb()) return "Your calendar opens with this event. Nothing is saved until you add it there.";
   if (step.kind === "calendar") return "Shots asks for calendar access, then adds this event.";
   return null;
 }

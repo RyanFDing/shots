@@ -65,13 +65,13 @@ export function HandfulRows({
             </View>
           ) : big ? (
             <View style={{ gap: 8 }}>
-              {item.actions.primary === "remind" ? <PsstButton kind="outline" label="Remind me" onPress={() => onRemind(item)} /> : null}
+              {item.actions.primary === "remind" ? <PsstButton kind="outline" label={process.env.EXPO_OS === "web" ? "Add to Calendar" : "Remind me"} onPress={() => onRemind(item)} /> : null}
               <PsstButton kind="outline" label="Not today" onPress={() => onSkip(item)} />
             </View>
           ) : (
             <View style={{ flexDirection: "row" }}>
               {item.actions.primary === "remind" ? (
-                <Pressable accessibilityRole="button" accessibilityLabel={`Remind me about ${item.title}`} onPress={() => onRemind(item)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+                <Pressable accessibilityRole="button" accessibilityLabel={`${process.env.EXPO_OS === "web" ? "Add to Calendar" : "Remind me"} about ${item.title}`} onPress={() => onRemind(item)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
                   <Bell color={p.ink2} />
                 </Pressable>
               ) : null}

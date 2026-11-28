@@ -177,3 +177,25 @@ describe("simulated steps", () => {
     expect(realEffectEnd(text, undefined)).toBeNull();
   });
 });
+
+describe("web", () => {
+  beforeEach(() => {
+    process.env.EXPO_OS = "web";
+    vi.stubGlobal("window", { location: { href: "" } });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  test("text and mail open links", async () => {
+    expect(await runEffect({ ...text, to: "+15551234567" })).toBe("opened");
+    expect((window.location as { href: string }).href).toBe("sms:+15551234567?body=Yes%2C%20I%20can%20order%20pizza%20for%20tonight.");
+    expect(await runEffect(email)).toBe("opened");
+    expect((window.location as { href: string }).href.startsWith("mailto:?subject=")).toBe(true);
+  });
+  test("labels and notes", async () => {
+    expect(await effectLabel(text)).toBeNull();
+    expect(await effectLabel(email)).toBe("Open in Mail");
+    expect(await effectLabel(event)).toBe("Add to Calendar");
+    expect(realEffectEnd(event, "opened")?.title).toBe("Opened in Calendar.");
+    expect(confirmNote(event)).toContain("Nothing is saved until you add it there.");
+  });
+});

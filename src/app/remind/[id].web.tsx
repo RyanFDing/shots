@@ -1,0 +1,82 @@
+import { router, useLocalSearchParams } from "expo-router";
+import { useState } from "react";
+import { ScrollView, Text, View } from "react-native";
+import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../convex/_generated/dataModel";
+import { fixtureShot } from "@/components/remind/fixture";
+import { isConvexId } from "@/components/remind/ids";
+import { defaultReminder, demoNow, whenLabel } from "@/components/remind/plan";
+import { PsstButton, text, usePalette } from "@/design/psst";
+import { buildIcs, googleCalendarUrl, safeEventTitle } from "@/lib/calendar-links";
+import { downloadText } from "@/lib/download";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
+import { useSafeQuery } from "@/lib/useSafeQuery";
+
+const tz = () => new Date().getTimezoneOffset();
+const close = () => (router.canGoBack() ? router.back() : router.replace("/today"));
+const LENGTH = 15 * 60000;
+
+// Web version of the reminder sheet. Nothing on the web can deliver a reminder, so this hands an event to the person's
+// own calendar and never calls the reminder mutation or touches notifications.
+export default function RemindWeb() {
+  const p = usePalette();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const real = isConvexId(id) && !SAMPLE_MODE;
+  const fetched = useSafeQuery(api.shots.detail, real ? { id: id as Id<"screenshots"> } : "skip", null);
+  const shot = real ? fetched : (fixtureShot(id) ?? null);
+  const [now] = useState(() => (real ? Date.now() : demoNow(tz())));
+  const [state, setState] = useState<"idle" | "opened" | "sample">("idle");
+  const plan = shot ? defaultReminder(shot.dates, now, tz()) : null;
+
+  // Event at the reminder time, with an alert at its start. No screenshot text and no link in it.
+  function event() {
+    if (!shot || !plan) return null;
+    const start = new Date(plan.dueAt);
+    return { title: safeEventTitle(shot.title, shot.category), start, end: new Date(plan.dueAt + LENGTH) };
+  }
+
+  function addToCalendar() {
+    const e = event();
+    if (!e) return;
+    if (!real) return setState("sample");
+    downloadText("reminder.ics", buildIcs({ ...e, alarmMinutesBefore: 0 }));
+    setState("opened");
+  }
+
+  function google() {
+    const e = event();
+    if (!e) return;
+    if (!real) return setState("sample");
+    window.open(googleCalendarUrl(e), "_blank", "noopener");
+    setState("opened");
+  }
+
+  const when = plan ? `${plan.day.slice(0, 3)} ${plan.clock}` : "";
+  const note = state === "sample" ? "Sample: no reminder was made." : state === "opened" ? "Opened in Calendar." : null;
+
+  return (
+    <View style={{ flex: 1, backgroundColor: p.paper }}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 28, gap: 16, flexGrow: 1 }}>
+        {shot === undefined ? <Text style={[text.lead, { color: p.ink2 }]}>Opening your screenshot.</Text> : null}
+        {shot === null ? <Text style={[text.lead, { color: p.ink2 }]}>I can&apos;t find that screenshot. It may have been deleted.</Text> : null}
+        {shot && !plan ? <Text style={[text.lead, { color: p.ink2 }]}>This screenshot has no upcoming date, so there is nothing to put in your calendar.</Text> : null}
+        {shot && plan ? <Text style={[text.lead, { color: p.ink2 }]}>{`${plan.date.what} ${whenLabel(plan.date.when)}.`}</Text> : null}
+      </ScrollView>
+      <View style={{ padding: 16, paddingBottom: 42, gap: 8 }}>
+        {plan ? (
+          <>
+            <PsstButton kind="filled" label={`Add to Calendar · ${when}`} onPress={addToCalendar} />
+            <PsstButton kind="outline" label="Google Calendar" onPress={google} />
+            <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>Your calendar does the reminding.</Text>
+            {note ? (
+              <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink, textAlign: "center" }]}>
+                {note}
+              </Text>
+            ) : null}
+          </>
+        ) : null}
+        <PsstButton kind="text" label="Done" onPress={close} />
+      </View>
+    </View>
+  );
+}

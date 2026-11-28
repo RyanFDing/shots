@@ -65,6 +65,7 @@ export function buttonLabel(
 ): string {
   switch (kind) {
     case "remind":
+      if (process.env.EXPO_OS === "web") return date ? `Calendar ${weekday(date.when)}` : "Add to Calendar";
       return date ? `Remind ${weekday(date.when)}` : "Remind me";
     case "done":
       return "Done";
@@ -88,7 +89,7 @@ export function cardSubtitle(card: { date: DateInfo | null; takenAt: number }): 
 export function reminderCaption(reminder: { state: "scheduled" | "sent" | "dismissed" } | null): string {
   if (reminder?.state === "scheduled") return "Reminder set";
   if (reminder?.state === "sent") return "Reminder sent";
-  return "Remind me";
+  return process.env.EXPO_OS === "web" ? "Add to Calendar" : "Remind me";
 }
 
 
