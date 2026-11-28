@@ -4,7 +4,7 @@ name: Web (GitHub Pages)
 # The app session owns `npm run build:web`; it must write the static site to dist/.
 on:
   push:
-    branches: [finish]
+    branches: [finish, claude/finish-app]
   workflow_dispatch:
 
 permissions:
