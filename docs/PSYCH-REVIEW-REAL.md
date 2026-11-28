@@ -28,6 +28,6 @@ src/components/today/States.tsx:44-45 (native branch).
 "Screenshots are sent to our server and an AI model to be read. You can turn this off in Settings." breaks the privacy-copy rule. The web line on 43 is correct.
 Replace: "Usually a few seconds. Screenshots go to our server and an AI model to be read."
 
-## Status (07:55 PST)
+## Status (07:38 PST)
 
 All four applied as worded (the caption is shared by Today, Ask, the screenshot page and the remind sheet).

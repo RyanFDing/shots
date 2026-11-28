@@ -155,3 +155,11 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
   - Fourth critic pass (7.5/10, `docs/CRITIC.md`): the screenshot fills the column, cropped from the top, with "Saved … · Tap to see it all"; three grid columns on desktop; "Not now" on Import; "See reply" on a drafted reply; Unsorted copy and a muted keeper.
   - Click-through QA (`docs/QA-2.md`, no console errors): sample Ask sources open their screenshot and every "Ask next" chip answers (tested for all 24 samples); sample pizza and flight screens no longer claim live tracking or an order; a visible zoom close; no calendar button for past dates or receipts; done works in the sample; Share copies the reading where a browser has no share sheet; the Move sheet marks the right room; headlines say "for Nov 24" for an appointment, not "due".
   - Correctness review 2 (`docs/REVIEW-2.md`) fixed in full, including the High: real rooms now get `dateWhat`.
+- 2026-11-28 07:40 PST (app session): real-mode review (`docs/REVIEW-3.md`, opus, read-through since no backend runs here) and its fixes.
+  - Calendar events now sit at the real date and time (all day when there is none), named for what the date is, with the reminder as the .ics alert.
+  - One screenshot can be deleted on the web (screenshot page and Today's row menu, confirmed in the browser's dialog).
+  - The global reading pause and the per-person caps are explained before picking and while reading; failed reads aren't counted as filed; retries over the limit say so.
+  - The iPhone Home Screen card makes the private link first; a Home Screen app with no library offers "Paste your link"; a recovery link works in a browser that once tried the sample.
+  - Rooms and the screenshot page pick the same next date as Today; deadline labels with "paid / charged / completed by" aren't records.
+  - Lows: "Just in" survives a tab switch; iPhone picks without a real date say "Brought in"; HEIC a browser can't open is named; an unfinished pick is mentioned.
+  - Psychologist review of the new copy (`docs/PSYCH-REVIEW-REAL.md`) applied. L4, L5, L9 need a device or a product call (Needs Ryan).
