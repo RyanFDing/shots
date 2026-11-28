@@ -109,3 +109,46 @@ welcome 6 → **7.5** · welcome-sample-only 6.5 → **7.5** · today 5 → **6.
 8. **Calm the Ask answer.** In `ask/AnswerBlock.tsx:137`, make "Wrong date?" `kind="text"`. Hide the source card's subtitle when it matches the answer sentence. Separately, remove `marginLeft: space.xs` from `SectionLabel` (`settings/rows.tsx:10`) so the Settings group labels line up with the cards.
 
 After that, recapture from one build with an iPhone UA, adding `today-full` and `room-unsorted` back.
+
+## Third pass
+
+2026-11-28, from the 86 PNGs in `docs/screens/` (one build, f4854e9; phone captures use an iPhone UA) against D9 and PRO-BAR.
+
+**Overall: 7/10 (was 6.5).** Nothing reads as broken any more. What's left is mostly content logic: Money still files a flight and a lamp delivery as "Due soon", room headers run on the real clock, and Today has two heroes.
+
+### Scores (was → now)
+
+welcome 7.5 → **7.5** · welcome-sample-only 7.5 → **7.5** · today 6.5 → **7** · rooms 7.5 → **7.5** · room-deadlines 6.5 → **7** · room-chats 6 → **7** · room-money 5 → **5.5** · room-unsorted (first capture since pass 1) **5.5** · shot 6.5 → **7** · shot-bill 5.5 → **6.5** · act 6 → **6** · remind 6 → **7** · ask 7 → **7** · ask-answer 6.5 → **7.5** · ask-notfound 6.5 → **6.5** · settings 7 → **7.5** · about 6.5 → **6.5** · privacy 4.5 → **4.5** · import 6 → **6.5** · recover 7 → **7** · not-found 3 → **7**
+
+### Did the eight land?
+
+1. **Yes.**
+2. **Partly.** The coffee receipt and the refund have left "Due soon". The Skyloom boarding pass ("Sun, Nov 22, 6:55 PM") and the Lamp order (delivery Wed, Nov 25) are still in it, in green. The `RECORD` blacklist (`roomGroups.ts:7`) can't catch "boarding" or "delivery", so it needs a whitelist. The header still says "6 screenshots." (new problem 1).
+3. **Yes.**
+4. **Yes.** Same amber button and caption on Today, Remind and Ask.
+5. **Mostly.** "Filed in · Move" and "Open the bill" are above the fold. The fact rows still sit below the keeper line, so the first fact is cut by the footer in all 8 shot captures. The bill's keeper line ("Energy bill is due Sat, Nov 21.") repeats the summary and the fact row; Pottery says Friday three times.
+6. **Partly.** There's a chevron with no border, and a × on Act. But every capture says "Back": each was a cold load, which is how a calendar-event link arrives, and then `router.back()` has no history inside Shots.
+7. **Yes.**
+8. **Yes.**
+
+### New problems
+
+1. **Room header lines use the wall clock.** `room/[key].tsx:116` calls `roomLine(category, rows)` without the sample `now` that line 130 passes to the grid. Every Money date is before Nov 28, so it shows only the count.
+2. **Today has two heroes.** "Ready for you" is a 330px card-in-card with "5:02 PM" twice and a second full-width primary.
+3. **Act still loops.** Today says "Review text to Mom" and the Act button says "Review text to Mom" again. B1 wants "Draft reply to {name}", which `lib/act/detect.ts:91` already uses.
+4. **Unsorted promises a choice it doesn't offer.** It says "You decide where each one goes", but the card has no Move control. Open since pass 1.
+5. Ask shows suggestions three ways: a white grouped card (empty state), bare rows (not-found) and pills ("Ask next"). The line "Showing sample screenshots." repeats the banner.
+6. Still open from pass 1: Privacy is three lines over about 600px of nothing, About ends in a six-item BUILT WITH list, "Pick 5" sits next to "You can bring in 150", and the desktop banner is still full-bleed.
+
+### Next 6 fixes, ranked
+
+1. **"Due soon" only for things that are due.** In `src/components/rooms/roomGroups.ts`, add `const DUE = /\b(due|closes?|deadline|expir\w*|ends?|renew\w*|registration|sign-?up|appointment)\b/i;`. In the due branch, send future items whose `dateWhat` fails `DUE` to a new bucket `{ key: "upcoming", label: "Coming up" }` placed after "Due soon". Test: only the Energy bill stays in Money's "Due soon".
+2. **Room headers on the sample clock.** In `src/app/room/[key].tsx`, compute `const now = demo ? previewToday("td-2", new Date().getTimezoneOffset()).now : Date.now();` once. Pass it to `PhotoGrid` and to `roomLine(category, rows, new Date(now))`. Add `dateWhat` to `rows` and apply `DUE` to `upcoming` in `rooms/format.ts:93`. Money then reads "6 screenshots. The next one is due Sat, Nov 21."
+3. **One hero on Today.** In `src/components/act/ActCards.tsx:80`, render `first` as `<ActRow>` like `rest`, so the pizza draft becomes a row with a chip. In `src/lib/act/scenarios/pizza.ts`, set `cta: "Draft reply to Mom"` (B1, which also ends the loop) and `why: "A text from Mom about dinner tonight."`.
+4. **Shot page: facts before the keeper line.** In `src/app/shot/[id].tsx`, move the `dates.map(… <Row …/>)` block to directly after the title and summary, above "Filed in". On line 179, stop restating the date for bills: `isBill ? "I'll keep this here until you mark it done."`.
+5. **Back from a cold link.** In `src/components/BackButton.tsx`, when there is no `before`, name the target from `route.name` (`room/*` → "Rooms", `shot/*` → "Rooms"). Set `onPress` to `router.canGoBack() ? router.back() : router.replace("/rooms")`.
+6. **Move on Unsorted.** In `src/components/rooms/PhotoGrid.tsx`, add an optional `onMove?: (id: string) => void`. When it's set, render a 32px `fill` pill labelled "Move" under the title. `room/[key].tsx` passes it when `!isRoom` and opens the existing `MoveSheet`.
+
+### Is more polish worth it?
+
+After these six (half a day at most), no. That would put the app at about 7.5, and each later point costs more than it buys. Problem 6 is cosmetic and can wait for spare time. What matters more is unverified: picker-to-first-card time on a real iPhone (`AUDIT.md:97` is still unmeasured), 200s and an absolute `og:image` on the deployed URLs, the B2 Home Screen card and the stale-account deletion job, and one real 10-screenshot run through the model. A judge who uploads their own screenshot will judge the reading, not the radii.

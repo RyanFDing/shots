@@ -8,6 +8,7 @@ import type { Id } from "../../../convex/_generated/dataModel";
 import { lineFor, type Room } from "@/components/tabs/helpers";
 import { ZoomViewer } from "@/components/tabs/ZoomViewer";
 import { dateLabel, defaultReminder, monthDay, reminderLabel } from "@/components/rooms/format";
+import { calendarCaption } from "@/components/today/model";
 import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
 import { shareScreenshot } from "@/lib/share";
@@ -176,7 +177,7 @@ export default function Detail() {
   const keeperText = finished
     ? doneLine(keeper, primary?.when)
     : isBill
-      ? `${shot.title || "This bill"} is due ${dateLabel(primary.when)}.${shot.amount ? ` ${shot.amount}.` : ""}`
+      ? shot.amount ? `${shot.amount} due ${dateLabel(primary.when)}.` : `${shot.title || "This bill"} is due ${dateLabel(primary.when)}.`
       : (line ?? "");
 
   const retryNode =
@@ -325,7 +326,11 @@ export default function Detail() {
               {WEB && isBill ? <PsstButton kind="text" label="Open the bill" onPress={() => setZoomOpen(true)} /> : null}
               <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
                 {WEB && primary
-                  ? `${suggestion ? `Reminder ${suggestion.short}. ` : ""}${category === "money" ? "Shots never pays or moves money." : "Your calendar does the reminding."}`
+                  ? suggestion
+                    ? calendarCaption({ time: suggestion.short, sameDay: false, closes: /clos/i.test(primary.what), money: category === "money" })
+                    : category === "money"
+                      ? "Shots never pays or moves money."
+                      : "Your calendar does the reminding."
                   : suggestion
                     ? `One reminder, ${suggestion.long}. Change it or turn it off later.`
                     : primary

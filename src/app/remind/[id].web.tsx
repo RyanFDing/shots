@@ -7,7 +7,7 @@ import type { Id } from "../../../convex/_generated/dataModel";
 import { fixtureShot } from "@/components/remind/fixture";
 import { isConvexId } from "@/components/remind/ids";
 import { defaultReminder, demoNow, whenLabel } from "@/components/remind/plan";
-import { calendarCaption, calendarLabel } from "@/components/today/model";
+import { calendarCaption } from "@/components/today/model";
 import { localDay } from "../../../convex/lib/time";
 import { PsstButton, radius, space, text, usePalette } from "@/design/psst";
 import { buildIcs, googleCalendarUrl, safeEventTitle } from "@/lib/calendar-links";
@@ -70,7 +70,7 @@ export default function RemindWeb() {
   // The file or page only offers the event; nothing is saved until the person adds it there.
   const note =
     state === "sample"
-      ? "Sample: no reminder was made."
+      ? "This is a sample, so nothing was added. With your own screenshot you'd get the event here."
       : state === "file"
         ? "Calendar file ready. Open it, then tap Add."
         : state === "google"
@@ -82,7 +82,7 @@ export default function RemindWeb() {
       <ScrollView contentContainerStyle={{ padding: space.l, paddingBottom: space.xxl, gap: space.l }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start", gap: space.m }}>
           <Text accessibilityRole="header" aria-level={1} maxFontSizeMultiplier={1.84} style={[text.headline, { flex: 1, color: p.ink }]}>
-            Add it to your calendar
+            Where should it go?
           </Text>
           <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={close} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: radius.pill, backgroundColor: pressed ? p.fill2 : p.fill, alignItems: "center", justifyContent: "center" })}>
             <Text style={[text.bodyBold, { color: p.ink, fontSize: 20, lineHeight: 22 }]}>{"\u00d7"}</Text>
@@ -106,7 +106,7 @@ export default function RemindWeb() {
         ) : null}
         {plan ? (
           <View style={{ gap: space.s }}>
-            <PsstButton kind="filled" label={calendarLabel(money)} keeper={keeper} onPress={addToCalendar} />
+            <PsstButton kind="filled" label="Calendar app" keeper={keeper} onPress={addToCalendar} />
             <PsstButton kind="outline" label="Google Calendar" onPress={google} />
             <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{caption}</Text>
             {note ? (
