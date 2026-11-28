@@ -1,3 +1,4 @@
+import { NOT_IN_SAMPLES } from "@/components/ask/sampleSearch";
 import { useAction, useQuery } from "convex/react";
 import * as Haptics from "expo-haptics";
 import type { FunctionReturnType } from "convex/server";
@@ -164,7 +165,8 @@ export default function Ask() {
             </View>
           ) : null}
         </ScrollView>
-        {!empty && FIXTURES && !lastFound ? <SuggestionChips items={chips} onPick={send} /> : null}
+        {/* The sample not-found answer lists its own three questions, so the chips would only repeat them. */}
+        {!empty && FIXTURES && !lastFound && shownPending?.result?.answer !== NOT_IN_SAMPLES ? <SuggestionChips items={chips} onPick={send} /> : null}
         {empty && input.length === 0 ? <CountLine count={progress?.read} /> : null}
         <View style={{ paddingBottom: WEB || keyboardUp ? 0 : Math.max(insets.bottom, 83) - 8 }}>
           <Composer value={input} onChange={setInput} onSend={() => send(input)} busy={pending?.status === "looking"} />

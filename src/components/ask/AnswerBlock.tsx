@@ -1,3 +1,5 @@
+import { DEMO_STARTERS } from "./starters";
+import { NOT_IN_SAMPLES } from "./sampleSearch";
 import { useOffline } from "@/lib/offline";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 import { router } from "expo-router";
@@ -26,7 +28,7 @@ export type ShotDetail = NonNullable<FunctionReturnType<typeof api.shots.detail>
 // `shots` lets a caller hand in already-loaded details; otherwise each block subscribes to its own.
 export type Shots = Record<string, ShotDetail>;
 // A follow-up question and the screenshot it is about, so the server answers about that one.
-export type OnAsk = (question: string, about: { shotId: string; title: string }) => void;
+export type OnAsk = (question: string, about?: { shotId: string; title: string }) => void;
 
 const tz = () => new Date().getTimezoneOffset();
 
@@ -162,7 +164,27 @@ function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; late
   );
 }
 
-function NoMatch({ result, shots }: { result: AskResult; shots?: Shots }) {
+// Sample mode's "not in these sample screenshots": three questions that do work, right under the sentence.
+function SampleTries({ onAsk }: { onAsk?: OnAsk }) {
+  const p = usePalette();
+  return (
+    <View>
+      {DEMO_STARTERS.slice(1, 4).map((q, i) => (
+        <Pressable
+          key={q}
+          accessibilityRole="button"
+          onPress={() => onAsk?.(q)}
+          style={({ pressed }) => ({ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8, borderTopWidth: i === 0 ? 1 : 0, borderBottomWidth: 1, borderColor: p.hair, backgroundColor: pressed ? p.fill : "transparent" })}
+        >
+          <Text style={[text.body, { color: p.ink, flex: 1 }]}>{q}</Text>
+          <Text style={[text.body, { color: p.ink3 }]}>›</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+function NoMatch({ result, shots, onAsk }: { result: AskResult; shots?: Shots; onAsk?: OnAsk }) {
   const p = usePalette();
   const go = useGo();
   const demo = useContext(DemoCtx);
@@ -174,6 +196,7 @@ function NoMatch({ result, shots }: { result: AskResult; shots?: Shots }) {
   return (
     <View style={{ gap: 14 }}>
       <Text style={[text.body, { color: p.ink }]}>{result.answer}</Text>
+      {result.answer === NOT_IN_SAMPLES ? <SampleTries onAsk={onAsk} /> : null}
       {result.sources.length > 0 ? (
         <View>
           <Text style={[text.caption, { color: p.ink2, marginBottom: 4 }]}>Closest screenshots</Text>
@@ -205,7 +228,7 @@ export function AnswerBlock({ result, latest, shots, demo = false, onAsk }: { re
   return (
     <DemoCtx.Provider value={demo}>
       {demo && offline ? <Text style={[text.caption, { color: p.ink2 }]}>Showing sample screenshots.</Text> : null}
-      {result.found ? <FoundAnswer result={result} latest={latest} shots={shots} onAsk={onAsk} /> : <NoMatch result={result} shots={shots} />}
+      {result.found ? <FoundAnswer result={result} latest={latest} shots={shots} onAsk={onAsk} /> : <NoMatch result={result} shots={shots} onAsk={onAsk} />}
     </DemoCtx.Provider>
   );
 }

@@ -176,7 +176,7 @@ export default function Detail() {
     shot.status === "failed" ? (
       <SoftCard style={{ gap: 8 }}>
         <Text style={[text.bodyBold, { color: p.ink }]}>{"Couldn't read this one."}</Text>
-        <Text style={[text.body, { color: p.ink2 }]}>Your screenshot is still on your phone.</Text>
+        <Text style={[text.body, { color: p.ink2 }]}>{process.env.EXPO_OS === "web" ? "Your original is untouched." : "Your screenshot is still on your phone."}</Text>
         <PsstButton kind="outline" label="Try reading it again" onPress={() => (isDemo ? undefined : retry({ screenshotId: shotId }).catch(() => undefined))} />
       </SoftCard>
     ) : shot.status !== "ready" ? (

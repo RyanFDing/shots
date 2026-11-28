@@ -135,7 +135,7 @@ export default function BringWeb() {
               {`That's all ${plan.keep.length} for now. ${plan.leftOut} you picked won't be read${plan.leftOutRange ? ` (from ${plan.leftOutRange})` : ""}. You can bring them in after ${whenLabel(resetsAt ?? now + DAY_MS, now)}.`}
             </Lead>
           ) : null}
-          <Lead>The keepers read them in about a minute and file each one into a room. You can look around while they work.</Lead>
+          <Lead>The keepers read them and file each one into a room. You can look around while they work.</Lead>
         </View>
       </Page>
     );

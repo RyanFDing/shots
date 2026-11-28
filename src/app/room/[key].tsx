@@ -18,11 +18,14 @@ import { runSync } from "@/lib/sync";
 
 const CATEGORIES: Category[] = ["deadlines", "chats", "money", "ideas", "unsorted"];
 
+// "New screenshots are read each time you open Shots" is true only on the iPhone (automatic reading).
+const READ_ON_OPEN = process.env.EXPO_OS === "web" ? "" : " New screenshots are read each time you open Shots.";
+
 const EMPTY: Record<RoomKey, { body: string; line: string }> = {
-  deadlines: { body: "Anything with a date lands here: sign-ups, bookings, things due back. New screenshots are read each time you open Shots.", line: "No dates found yet. All 3 of my alarms are bored." },
-  chats: { body: "Screenshots of conversations land here: plans, codes, addresses. New screenshots are read each time you open Shots.", line: "Nothing in Chats yet. I'll never quote one back." },
-  money: { body: "Receipts, bills, tickets and things to buy land here. New screenshots are read each time you open Shots.", line: "An empty pouch. Very tidy." },
-  ideas: { body: "Recipes, places, quotes and saved answers land here. New screenshots are read each time you open Shots.", line: "The jar is open. Take your time." },
+  deadlines: { body: `Anything with a date lands here: sign-ups, bookings, things due back.${READ_ON_OPEN}`, line: "No dates found yet. All 3 of my alarms are bored." },
+  chats: { body: `Screenshots of conversations land here: plans, codes, addresses.${READ_ON_OPEN}`, line: "Nothing in Chats yet. Quiet in here." },
+  money: { body: `Receipts, bills, tickets and things to buy land here.${READ_ON_OPEN}`, line: "An empty pouch. Very tidy." },
+  ideas: { body: `Recipes, places, quotes and saved answers land here.${READ_ON_OPEN}`, line: "The jar is open. Take your time." },
 };
 
 const body = { padding: 16, paddingTop: Platform.OS === "ios" ? 8 : 64, paddingBottom: 32, gap: 16, flexGrow: 1 } as const;
@@ -153,16 +156,20 @@ function SingleRoom({ category }: { category: Category }) {
       </ScrollView>
       {isEmpty && isRoom ? (
         <View style={{ padding: 16 }}>
-          <PsstButton kind="filled"
-            label={checking ? "Checking" : "Check for new screenshots"}
-            disabled={checking}
-            onPress={() => {
-              setChecking(true);
-              runSync()
-                .catch(() => undefined)
-                .finally(() => setChecking(false));
-            }}
-          />
+          {process.env.EXPO_OS === "web" ? (
+            <PsstButton kind="filled" label="Bring in screenshots" onPress={() => router.push("/bring")} />
+          ) : (
+            <PsstButton kind="filled"
+              label={checking ? "Checking" : "Check for new screenshots"}
+              disabled={checking}
+              onPress={() => {
+                setChecking(true);
+                runSync()
+                  .catch(() => undefined)
+                  .finally(() => setChecking(false));
+              }}
+            />
+          )}
         </View>
       ) : null}
     </View>
