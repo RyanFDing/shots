@@ -30,6 +30,8 @@ To use it: in Photos, select screenshots, tap **Share → Send to Shots**.
 2. Add **Find Photos** where **Is a Screenshot** is **true** and **Date Taken** is **in the last 1 day**.
 3. Add **Repeat with Each** over those photos, and inside it the same **Convert Image** and **Get Contents of URL** steps as above.
 
+This one sends **every** screenshot you took that day, without asking, including ones you would rather keep to yourself. If that matters, use Shortcut 1 instead and choose each time.
+
 ## What the server says back
 
 | Reply | Meaning |
@@ -46,7 +48,7 @@ Sending the same screenshot twice is harmless: Shots recognizes it by its conten
 
 ## Privacy
 
-The key is the only thing that identifies you to the send address, so keep it private. Only its fingerprint (a SHA-256 hash) is stored; anyone who has the key can add screenshots to your Shots or ask it questions, but cannot read your screenshots back. Turn the key off in Settings at any time.
+The key is the only thing that identifies you to the send address, so keep it private: anyone who has it can add screenshots to your Shots or ask it questions. Turn the key off in Settings at any time. Screenshots are sent to our server and an AI model to be read.
 
 ## For whoever publishes a ready-made Shortcut
 

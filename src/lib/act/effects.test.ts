@@ -195,7 +195,7 @@ describe("web", () => {
     expect(await effectLabel(text)).toBeNull();
     expect(await effectLabel(email)).toBe("Open in Mail");
     expect(await effectLabel(event)).toBe("Add to Calendar");
-    expect(realEffectEnd(event, "opened")?.title).toBe("Opened in Calendar.");
+    expect(realEffectEnd(event, "opened")?.title).toBe("Calendar file ready.");
     expect(confirmNote(event)).toContain("Nothing is saved until you add it there.");
   });
 });

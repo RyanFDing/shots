@@ -28,6 +28,9 @@ import { cancelDismissed } from "@/lib/reminders";
 import { runSync } from "@/lib/sync";
 import { useSafeMutation, useSafeQuery } from "@/lib/useSafeQuery";
 
+// The web has no Screenshots album: people choose screenshots themselves (bring.web.tsx).
+const WEB = process.env.EXPO_OS === "web";
+
 // Fixtures fill a keeper line only when the card has none and FIXTURES is on.
 const fixtureLine = FIXTURES
   ? (title: string) => [...DEMO_SHOTS, DEMO_FLYER].find((s) => s.title.toLowerCase() === title.toLowerCase())?.keeperLine ?? null
@@ -174,10 +177,10 @@ export default function Today() {
     ) : screen.kind === "empty" ? (
       <View style={{ gap: 12 }}>
         <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
-          {"We only read your Screenshots album. Your other photos stay on your phone. Delete everything anytime in Settings."}
+          {WEB ? "We read only the screenshots you choose. Delete everything anytime in Settings." : "We only read your Screenshots album. Your other photos stay on your phone. Delete everything anytime in Settings."}
         </Text>
-        <PsstButton kind="filled" label="Pick screenshots" onPress={() => router.push("/bring")} />
-        <PsstButton kind="text" label="Check for new screenshots" onPress={checkForNew} />
+        <PsstButton kind="filled" label={WEB ? "Choose screenshots" : "Pick screenshots"} onPress={() => router.push("/bring")} />
+        {WEB ? null : <PsstButton kind="text" label="Check for new screenshots" onPress={checkForNew} />}
       </View>
     ) : null;
 

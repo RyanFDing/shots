@@ -7,6 +7,7 @@ import { Platform } from "react-native";
 import { BackButton } from "@/components/BackButton";
 import { OfflineBoundary } from "@/components/OfflineBoundary";
 import { SampleBanner } from "@/components/SampleBanner";
+import { WebFrame } from "@/components/WebFrame";
 import { DevHotspot } from "@/components/dev/DevHotspot";
 import { LoadingView, MessageView } from "@/components/state-views";
 import { useStickerFonts } from "@/design";
@@ -109,25 +110,27 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SampleBanner />
-      <ConvexAuthProvider client={convex} storage={secureStorage}>
-        <DevHotspot>
-          <AnonymousSession>
-            <AppLifecycle />
-            <OfflineBoundary>
-              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: pal.paper } }}>
-                <Stack.Screen name="remind/[id]" options={sheet} />
-                <Stack.Screen name="act/[id]" options={sheet} />
-                <Stack.Screen name="act/flight-status" options={sheet} />
-                <Stack.Screen name="settings" options={settingsSheet} />
-                <Stack.Screen name="notifications" options={notificationsSheet} />
-                <Stack.Screen name="dev" options={devModal} />
-                <Stack.Screen name="shot/[id]" options={backHeader} />
-                <Stack.Screen name="room/[key]" options={backHeader} />
-              </Stack>
-            </OfflineBoundary>
-          </AnonymousSession>
-        </DevHotspot>
-      </ConvexAuthProvider>
+      <WebFrame>
+        <ConvexAuthProvider client={convex} storage={secureStorage}>
+          <DevHotspot>
+            <AnonymousSession>
+              <AppLifecycle />
+              <OfflineBoundary>
+                <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: pal.paper } }}>
+                  <Stack.Screen name="remind/[id]" options={sheet} />
+                  <Stack.Screen name="act/[id]" options={sheet} />
+                  <Stack.Screen name="act/flight-status" options={sheet} />
+                  <Stack.Screen name="settings" options={settingsSheet} />
+                  <Stack.Screen name="notifications" options={notificationsSheet} />
+                  <Stack.Screen name="dev" options={devModal} />
+                  <Stack.Screen name="shot/[id]" options={backHeader} />
+                  <Stack.Screen name="room/[key]" options={backHeader} />
+                </Stack>
+              </OfflineBoundary>
+            </AnonymousSession>
+          </DevHotspot>
+        </ConvexAuthProvider>
+      </WebFrame>
     </GestureHandlerRootView>
   );
 }

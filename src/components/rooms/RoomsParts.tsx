@@ -89,7 +89,7 @@ export function LimitedAccessCard({ onPress }: { onPress: () => void }) {
         <Pressable accessibilityRole="button" onPress={onPress} style={{ minHeight: 44, justifyContent: "center" }}>
           <Text style={[text.bodyBold, { color: p.ink, textDecorationLine: "underline" }]}>Pick more screenshots</Text>
         </Pressable>
-        <Text style={[text.caption, { color: p.ink2 }]}>We only read your Screenshots album.</Text>
+        {process.env.EXPO_OS === "web" ? null : <Text style={[text.caption, { color: p.ink2 }]}>We only read your Screenshots album.</Text>}
       </View>
     </SoftCard>
   );

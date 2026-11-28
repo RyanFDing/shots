@@ -23,6 +23,9 @@ const HOME_HINT_KEY = "shots.homeHintSeen";
 
 type Plan = { keep: PickedFile[]; leftOut: number; leftOutRange: string | null };
 
+// A person's allowance window is 24 hours from their first import in it (convex/lib/importPlan.ts).
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 // The deployment's daily reading budget resets at UTC midnight (convex/extract.ts).
 const nextUtcMidnight = (now: number) => {
   const d = new Date(now);
@@ -175,7 +178,7 @@ export default function BringWeb() {
           <Headline>{plan.keep.length === 1 ? "1 screenshot chosen." : `${plan.keep.length} screenshots chosen.`}</Headline>
           {plan.leftOut > 0 ? (
             <Lead>
-              {`${plan.leftOut === 1 ? "1 older one was" : `${plan.leftOut} older ones were`} left out${plan.leftOutRange ? `, from ${plan.leftOutRange}` : ""}.${resetsAt ? ` Choose ${plan.leftOut === 1 ? "it" : "them"} again after ${whenLabel(resetsAt, now)}.` : " Choose them again tomorrow."}`}
+              {`${plan.leftOut === 1 ? "1 older one was" : `${plan.leftOut} older ones were`} left out${plan.leftOutRange ? `, from ${plan.leftOutRange}` : ""}. Choose ${plan.leftOut === 1 ? "it" : "them"} again after ${whenLabel(resetsAt ?? now + DAY_MS, now)}.`}
             </Lead>
           ) : null}
           <Lead>The keepers read them in about a minute and file each one into a room. You can look around while they work.</Lead>

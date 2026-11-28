@@ -128,7 +128,7 @@ function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; late
           <PsstButton
             kind={isSet ? "outline" : "filled"}
             keeper={keeper ?? "tock"}
-            label={isSet ? `Reminder set for ${reminder.label}` : (process.env.EXPO_OS === "web" ? `Add to Calendar ${reminder.label}` : `Remind me ${reminder.label}`)}
+            label={isSet ? `Reminder set for ${reminder.label}` : (process.env.EXPO_OS === "web" ? `Add to Calendar · ${reminder.label}` : `Remind me ${reminder.label}`)}
             onPress={() => router.push(`/remind/${source.screenshotId}` as never)}
           />
           <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>{process.env.EXPO_OS === "web" ? "Your calendar does the reminding." : reminderNote(reminder.date.what)}</Text>

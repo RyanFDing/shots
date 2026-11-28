@@ -42,6 +42,9 @@ function demoDetail(r: DemoRow) {
 }
 type Phase = "idle" | "pending" | "done";
 
+// On the web nothing can remind the person but their own calendar (docs/SPEC.md, slice 3).
+const WEB = process.env.EXPO_OS === "web";
+
 export default function Detail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const shotId = id as Id<"screenshots">;
@@ -266,7 +269,7 @@ export default function Detail() {
             <>
               <PsstButton kind="filled"
                 keeper={keeper}
-                label={primary ? (suggestion ? `Remind me ${suggestion.short}` : "Remind me") : "Choose a reminder time"}
+                label={primary ? (suggestion ? `${WEB ? "Add to Calendar ·" : "Remind me"} ${suggestion.short}` : WEB ? "Add to Calendar" : "Remind me") : WEB ? "No date to add" : "Choose a reminder time"}
                 disabled={!primary}
                 onPress={() => {
                   // The reminder sheet explains the notification, asks for permission when it is still undecided,
@@ -275,7 +278,13 @@ export default function Detail() {
                 }}
               />
               <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
-                {suggestion ? `One reminder, ${suggestion.long}. Change it or turn it off later.` : primary ? "One reminder. Change it or turn it off later." : "No date found on this one, so there is nothing to remind you about yet."}
+                {WEB && primary
+                  ? "Your calendar does the reminding."
+                  : suggestion
+                    ? `One reminder, ${suggestion.long}. Change it or turn it off later.`
+                    : primary
+                      ? "One reminder. Change it or turn it off later."
+                      : "No date found on this one, so there is nothing to remind you about yet."}
               </Text>
             </>
           )}

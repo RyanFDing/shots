@@ -25,7 +25,7 @@ export default function RemindWeb() {
   const fetched = useSafeQuery(api.shots.detail, real ? { id: id as Id<"screenshots"> } : "skip", null);
   const shot = real ? fetched : (fixtureShot(id) ?? null);
   const [now] = useState(() => (real ? Date.now() : demoNow(tz())));
-  const [state, setState] = useState<"idle" | "opened" | "sample">("idle");
+  const [state, setState] = useState<"idle" | "file" | "google" | "sample">("idle");
   const plan = shot ? defaultReminder(shot.dates, now, tz()) : null;
 
   // Event at the reminder time, with an alert at its start. No screenshot text and no link in it.
@@ -40,7 +40,7 @@ export default function RemindWeb() {
     if (!e) return;
     if (!real) return setState("sample");
     downloadText("reminder.ics", buildIcs({ ...e, alarmMinutesBefore: 0 }));
-    setState("opened");
+    setState("file");
   }
 
   function google() {
@@ -48,11 +48,19 @@ export default function RemindWeb() {
     if (!e) return;
     if (!real) return setState("sample");
     window.open(googleCalendarUrl(e), "_blank", "noopener");
-    setState("opened");
+    setState("google");
   }
 
   const when = plan ? `${plan.day.slice(0, 3)} ${plan.clock}` : "";
-  const note = state === "sample" ? "Sample: no reminder was made." : state === "opened" ? "Opened in Calendar." : null;
+  // The file or page only offers the event; nothing is saved until the person adds it there.
+  const note =
+    state === "sample"
+      ? "Sample: no reminder was made."
+      : state === "file"
+        ? "Calendar file ready. Open it, then tap Add."
+        : state === "google"
+          ? "Google Calendar opened. Tap Save there to keep it."
+          : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>

@@ -67,9 +67,11 @@ export default function Rooms() {
         {empty ? (
           <View style={{ flex: 1, justifyContent: "flex-end", gap: 12 }}>
             <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
-              Screenshots are sent to our server and an AI model to be read. We only read your Screenshots album. Your other photos stay on your phone. Delete everything anytime in Settings.
+              {process.env.EXPO_OS === "web"
+                ? "We read only the screenshots you choose. Screenshots are sent to our server and an AI model to be read. Delete everything anytime in Settings."
+                : "Screenshots are sent to our server and an AI model to be read. We only read your Screenshots album. Your other photos stay on your phone. Delete everything anytime in Settings."}
             </Text>
-            <PsstButton kind="filled" label="Bring in my screenshots" onPress={() => router.push("/bring")} />
+            <PsstButton kind="filled" label={process.env.EXPO_OS === "web" ? "Choose screenshots" : "Bring in my screenshots"} onPress={() => router.push("/bring")} />
           </View>
         ) : null}
       </ScrollView>

@@ -182,7 +182,7 @@ export function actionsFor(item: Item, now: number, tz: number) {
   const tail = item.keeper === "penny" ? "Shots never pays or moves money." : "You can turn the reminder off anytime.";
   if (item.actions.primary === "remind" && label)
     return {
-      primary: web ? `Add to Calendar ${label}` : `Remind me ${label}`,
+      primary: web ? `Add to Calendar · ${label}` : `Remind me ${label}`,
       primaryKind: "remind" as const,
       secondary: doneLabel,
       secondaryKind: "done" as const,

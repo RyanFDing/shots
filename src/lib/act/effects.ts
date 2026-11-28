@@ -119,7 +119,7 @@ export async function effectLabel(step: ActStep): Promise<string | null> {
 
 export function realEffectEnd(step: ActStep | undefined, result: EffectResult | undefined): { title: string; body: string } | null {
   if (!step || !result || result === "fallback") return null;
-  if (step.kind === "calendar" && onWeb()) return { title: "Opened in Calendar.", body: "Your calendar asks before it saves anything." };
+  if (step.kind === "calendar" && onWeb()) return { title: "Calendar file ready.", body: "Open it, then tap Add to save the event. Nothing is saved until you do." };
   if (step.kind === "calendar") return { title: "Added to your calendar.", body: "Your calendar saved it." };
   const app = step.kind === "email-draft" ? "Mail" : "Messages";
   return { title: "Opened in " + app + ".", body: result === "done" ? app + " says it was sent." : "Shots can't see whether you sent it." };
