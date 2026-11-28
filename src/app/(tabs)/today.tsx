@@ -257,7 +257,7 @@ export default function Today() {
           </View>
           {budget.dueSoon > 0 ? <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.dueSoon} due soon. Showing the first 3.`}</Text> : null}
           <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onRemove={(i) => confirmRemove(i, "Delete from Shots?")} onPrimary={(i) => act(i, i.actions.primary)} onSkip={skip} onMenu={menu} />
-          <ActCards limit={budget.acts} />
+          <ActCards limit={budget.acts} hide={[...(screen.kind === "focus" ? [screen.focus.id] : []), ...rows.map((r) => r.id)]} />
           {budget.week.count > 0 ? (
             // One room: open it. More than one: the Rooms list, where each shows its count.
             <Pressable accessibilityRole="link" onPress={() => router.navigate((budget.week.rooms.length === 1 && WEEK_ROOM[budget.week.rooms[0]!] ? `/room/${WEEK_ROOM[budget.week.rooms[0]!]}` : "/rooms") as never)} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>

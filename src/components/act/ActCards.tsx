@@ -70,11 +70,17 @@ export function useHasActs() {
 }
 
 // limit: how many drafts Today has room for (src/components/today/budget.ts). The rest wait in the rooms.
-export function ActCards({ limit = Infinity }: { limit?: number }) {
+// hide: screenshot ids already on Today (the hero and the rows), so a draft about the same screenshot isn't shown twice.
+// Sample drafts name screenshots "15-utility-bill"; Today calls the same one "demo-15".
+const sameShot = (shotId: string | undefined, ids: readonly string[]) =>
+  !!shotId && (ids.includes(shotId) || ids.includes(shotId.replace(/^(\d{2})-[a-z0-9-]+$/, "demo-$1")));
+
+export function ActCards({ limit = Infinity, hide = [] }: { limit?: number; hide?: readonly string[] }) {
   const p = usePalette();
   const lists = useActLists();
-  const first = limit > 0 ? lists.first : undefined;
-  const rest = lists.rest.slice(0, Math.max(0, limit - 1));
+  const shown = [lists.first, ...lists.rest].filter((a): a is NonNullable<typeof a> => !!a && !sameShot(a.source.shotId, hide));
+  const first = limit > 0 ? shown[0] : undefined;
+  const rest = shown.slice(1, Math.max(1, limit));
   const { moved } = lists;
   useEffect(() => {
     if (!FIXTURES) return;

@@ -116,6 +116,8 @@ export default function Detail() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const [shareNote, setShareNote] = useState<string | null>(null);
+  // Under "Filed in", where the person is looking after a Move, not below the fold (QA-4 #2).
+  const [moveNote, setMoveNote] = useState<string | null>(null);
   const phaseRef = useRef<Phase>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const found = shot !== undefined && shot !== null;
@@ -352,6 +354,9 @@ export default function Detail() {
                 action="Move"
                 onAction={() => setMoveOpen(true)}
               />
+              <Text accessibilityLiveRegion="polite" style={[text.caption, { color: p.ink2 }]}>
+                {moveNote ?? ""}
+              </Text>
             </View>
 
             <View style={{ flexDirection: "row", alignItems: "center", gap: space.m }}>
@@ -394,7 +399,11 @@ export default function Detail() {
                     setShareNote(null);
                     shareScreenshot({ uri: isDemo ? shot.imageUrl : null, title: shot.title, message: shot.summary })
                       .then((r) => r === "copied" && setShareNote("Copied the title and summary."))
-                      .catch(() => (WEB ? setShareNote("Sharing isn't available in this browser.") : setError("That didn't work. Try again in a moment.")));
+                      .catch(() =>
+                        WEB && typeof navigator !== "undefined" && typeof navigator.share !== "function"
+                          ? setShareNote("Sharing isn't available in this browser.")
+                          : setError("That didn't work. Try again in a moment."),
+                      );
                   }}
                 />
               ) : null}
@@ -435,7 +444,7 @@ export default function Detail() {
         onClose={() => setMoveOpen(false)}
         onMove={(room) => {
           setMoveOpen(false);
-          if (isDemo) return setShareNote("This is a sample, so it stays put.");
+          if (isDemo) return setMoveNote("This is a sample, so it stays put.");
           move({ id: shotId, category: room }).catch(() => setError("That didn't save. Try again in a moment."));
         }}
       />

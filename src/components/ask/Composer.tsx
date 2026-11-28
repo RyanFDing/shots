@@ -50,6 +50,8 @@ export function Composer({ value, onChange, onSend, busy }: { value: string; onC
           enterKeyHint="send"
           onSubmitEditing={onSend}
           submitBehavior="submit"
+          // react-native-web blurs a single-line input on submit unless told not to; keep typing in place (QA-4 #3).
+          blurOnSubmit={false}
         />
       </View>
       <Pressable
