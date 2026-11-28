@@ -162,6 +162,9 @@ body.show-notes .slide.on .notes { display: block; }
 .phone.tall img { height: min(76vh, calc(var(--u) * 120)); width: auto; }
 /* slide 4: the answer and, large beside it, the screenshot it came from (the proof has to read from the back of the room) */
 .split.art-wide { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: calc(var(--u) * 10); }
+.phone.crop1 { width: min(calc(var(--u) * 100), 100%); }
+.num.hero b { font-size: calc(var(--d-fs) * 2.4); line-height: 1; letter-spacing: -0.03em; }
+.num.hero span { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; }
 .pair { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: calc(var(--u) * 6); }
 .pair .phone.tall img { height: min(72vh, calc(var(--u) * 100)); }
 .flyer { margin: 0; width: min(calc(var(--u) * 56), 26vw); display: grid; gap: calc(var(--u) * 3); }
@@ -187,6 +190,10 @@ body.show-notes .slide.on .notes { display: block; }
 .list li img { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
 .list li b { display: block; font: 600 var(--b-fs)/var(--b-lh) Figtree, sans-serif; }
 .list li span { display: block; font: 500 var(--c-fs)/var(--c-lh) Figtree, sans-serif; color: var(--ink-2); }
+/* slide 11: no keeper icons (they didn't map to the items); a rule and a title per item */
+.list.next li { display: block; padding-left: calc(var(--u) * 4); border-left: calc(var(--u) * .75) solid var(--hair-2); }
+.list.next li b { font: 600 var(--ti-fs)/var(--ti-lh) Figtree, sans-serif; letter-spacing: -0.01em; }
+.list.next li span { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; }
 .keeperlist li { align-items: center; font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; }
 .keeperlist li b { display: inline; }
 
@@ -264,23 +271,26 @@ th:first-child, td:first-child { padding-left: 0; }
 <!-- 1. name, verb, feeling (0:00-0:20) -->
 <section class="slide split" aria-label="1: Shots">
   <div class="text">
-    <p class="kicker">Shots · 60 seconds</p>
-    <h2>“I know I screenshotted that.”</h2>
-    <p class="lede"><b>You screenshot it. Shots remembers it.</b></p>
+    <div class="brandrow" aria-hidden="true"><img src="../../assets/keepers/tock-avatar.svg" alt=""><img src="../../assets/keepers/murmur-avatar.svg" alt=""><img src="../../assets/keepers/penny-avatar.svg" alt=""><img src="../../assets/keepers/mote-avatar.svg" alt=""></div>
+    <h1>shots.</h1>
+    <p class="lede">“I know I screenshotted that.” You screenshot it. Shots remembers it.</p>
     <p class="sub">Choose the screenshots you saved for later. Shots files them with four keepers, finds them when you ask, and brings back the ones that matter today.</p>
   </div>
-  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/today-phone-dark.png"><img src="../../assets/screens/today-phone-light.png" alt="The Today screen of Shots in sample mode: Tock filed a sign-up that closes Friday, Pottery night, with Add to Calendar."></picture></div>
+  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/crops/rooms-body-dark.png"><img src="../../assets/crops/rooms-body-light.png" alt="The Rooms screen of Shots in sample mode: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket and Ideas with Mote."></picture></div>
   <aside class="notes">0:00–0:20. "This is Shots. You screenshot it, Shots remembers it. Everyone has scrolled for a screenshot they know they took: the party address, the sign-up that closes Friday, the text from Mom. Choose the screenshots you saved for later, and Shots files them, finds them, and brings back the ones that matter today."</aside>
 </section>
 
 <!-- 2. the demo moment (0:20-0:45) -->
-<section class="slide split" aria-label="2: Ask, and get the screenshot back">
+<section class="slide split art-wide" aria-label="2: Ask, and get the screenshot back">
   <div class="text">
     <h2>Ask. Get the answer and the screenshot it came from.</h2>
-    <p class="lede">“When does the pottery sign-up close?” Friday, Nov 20, with the flyer right under it.</p>
+    <p class="lede">“When does the pottery sign-up close?” Friday, Nov 20, with the flyer attached.</p>
     <p class="sub">A reply to Mom or a calendar event comes already written. You send it; nothing goes out on its own.</p>
   </div>
-  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/ask-answer-phone-dark.png"><img src="../../assets/screens/ask-answer-phone-light.png" alt="The Ask screen in sample mode: the question, the answer 'Pottery class sign-up closes Fri, Nov 20' and the pottery flyer screenshot it came from."></picture></div>
+  <div class="pair">
+    <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/ask-answer-phone-dark.png"><img src="../../assets/screens/ask-answer-phone-light.png" alt="The Ask screen in sample mode: the question, the answer 'Pottery class sign-up closes Fri, Nov 20' and the pottery flyer screenshot it came from."></picture></div>
+    <figure class="flyer hide-portrait"><div class="frame"><img src="../../assets/crops/pottery-flyer.jpg" alt="The pottery flyer screenshot the answer came from: Beginner Pottery Night. Sign-up closes Fri, Nov 20, 2026."><span class="mark" aria-hidden="true"></span></div><figcaption class="small">The screenshot it came from</figcaption></figure>
+  </div>
   <aside class="notes">0:20–0:45. Run it live if a phone is mirrored. "Ask it: when does the pottery sign-up close? The answer comes back with the screenshot it came from, so you can check it. And when there's a next step, like a reply to Mom, it's already written. You send it."</aside>
 </section>
 

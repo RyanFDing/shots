@@ -162,6 +162,9 @@ body.show-notes .slide.on .notes { display: block; }
 .phone.tall img { height: min(76vh, calc(var(--u) * 120)); width: auto; }
 /* slide 4: the answer and, large beside it, the screenshot it came from (the proof has to read from the back of the room) */
 .split.art-wide { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: calc(var(--u) * 10); }
+.phone.crop1 { width: min(calc(var(--u) * 100), 100%); }
+.num.hero b { font-size: calc(var(--d-fs) * 2.4); line-height: 1; letter-spacing: -0.03em; }
+.num.hero span { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; }
 .pair { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: calc(var(--u) * 6); }
 .pair .phone.tall img { height: min(72vh, calc(var(--u) * 100)); }
 .flyer { margin: 0; width: min(calc(var(--u) * 56), 26vw); display: grid; gap: calc(var(--u) * 3); }
@@ -187,6 +190,10 @@ body.show-notes .slide.on .notes { display: block; }
 .list li img { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
 .list li b { display: block; font: 600 var(--b-fs)/var(--b-lh) Figtree, sans-serif; }
 .list li span { display: block; font: 500 var(--c-fs)/var(--c-lh) Figtree, sans-serif; color: var(--ink-2); }
+/* slide 11: no keeper icons (they didn't map to the items); a rule and a title per item */
+.list.next li { display: block; padding-left: calc(var(--u) * 4); border-left: calc(var(--u) * .75) solid var(--hair-2); }
+.list.next li b { font: 600 var(--ti-fs)/var(--ti-lh) Figtree, sans-serif; letter-spacing: -0.01em; }
+.list.next li span { font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; }
 .keeperlist li { align-items: center; font: 500 var(--b-fs)/var(--b-lh) Figtree, sans-serif; }
 .keeperlist li b { display: inline; }
 
@@ -270,8 +277,8 @@ th:first-child, td:first-child { padding-left: 0; }
     <p class="sub">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
     <p class="kicker">YC Consumer Mobile Hackathon · San Francisco</p>
   </div>
-  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/today-phone-dark.png"><img src="../assets/screens/today-phone-light.png" alt="The Today screen of Shots in sample mode: Tock filed a sign-up that closes Friday, Pottery night, with Add to Calendar."></picture></div>
-  <aside class="notes">Say the name and the verb in the first two seconds: "This is Shots. You screenshot it, Shots remembers it." The phone is the real app in sample mode. Then go straight to the feeling. Team names are on the last slide.</aside>
+  <div class="phone crop1"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-crop-dark.png"><img src="../assets/screens/ask-crop-light.png" alt="Shots in sample mode answering 'When does the pottery sign-up close?' with 'Pottery class sign-up closes Fri, Nov 20', the flyer screenshot it came from, and Add to Calendar."></picture></div>
+  <aside class="notes">Say the name and the verb in the first two seconds: "This is Shots. You screenshot it, Shots remembers it." The picture is the real Ask answer in sample mode: lead with Ask, because a list for today is what another screenshot app already promises (see slide 3's note). Then go straight to the feeling. Team names are on the last slide.</aside>
 </section>
 
 <!-- 2. the feeling -->
@@ -301,7 +308,7 @@ th:first-child, td:first-child { padding-left: 0; }
     <p class="sub">Photos search finds a screenshot. Shots reads it, answers from it, and gets the reply or calendar event ready. You send it.</p>
   </div>
   <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/crops/rooms-body-dark.png"><img src="../assets/crops/rooms-body-light.png" alt="The Rooms screen of Shots in sample mode: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket and Ideas with Mote, then Unsorted and recently filed screenshots."></picture></div>
-  <aside class="notes">One picture: the pile from the last slide, sorted into four rooms, each with a keeper. Then the Photos line, because every judge is thinking it.</aside>
+  <aside class="notes">One picture: the pile from the last slide, sorted into four rooms, each with a keeper. Then the Photos line, because every judge is thinking it. If a judge asks about Captr (QA.md 2), say it straight: "On that promise, honestly, not by much: Captr's headline is close to our Today, and Captr has 156 App Store ratings while we have no users yet. What we can show you is Ask, which answers in a sentence with the screenshot it came from attached, and a link that opens in a phone's browser with sample screenshots and no sign-up."</aside>
 </section>
 
 <!-- 4. the demo moment -->
@@ -345,13 +352,10 @@ th:first-child, td:first-child { padding-left: 0; }
 
 <!-- 7. numbers -->
 <section class="slide" aria-label="7: Numbers">
-  <h2>The core in one day. The web app since.</h2>
-  <div class="nums">
-    <div class="num"><b>108</b><span>pull requests on the day</span></div>
-    <div class="num"><b>474</b><span>tests on the day</span></div>
-    <div class="num"><b>700+</b><span>tests now</span></div>
-  </div>
-  <p class="sub">Not tested with real users yet. Three of us built the core at the YC hackathon on Nov 15, 2026, then made it a web app anyone can open. Next: real screenshots from real people, and how often Shots files them right.</p>
+  <h2>Three people. One day.</h2>
+  <div class="num hero"><b>108</b><span>pull requests merged at the YC hackathon, Nov 15, 2026</span></div>
+  <p class="lede">474 tests that day, 700+ now. The web app anyone can open came after.</p>
+  <p class="sub">Not tested with real users yet. Next: real screenshots from real people, and how often Shots files them right.</p>
   <aside class="notes">Lead with the build, and keep the two times apart: the core in a day (108 pull requests, 474 tests), the web app, sample mode and caps after. The repo history shows both, so never say it was all one day. Then the honest part: no user numbers yet, and here is the number we will measure first.</aside>
 </section>
 
@@ -368,16 +372,15 @@ th:first-child, td:first-child { padding-left: 0; }
 
 <!-- 9. money -->
 <section class="slide" aria-label="9: Money">
-  <h2>Free up to a cap. No paid tier until we’ve measured a real bill.</h2>
+  <h2>Free to start. Under 1¢ a read, by our estimate.</h2>
   <table>
     <thead><tr><th></th><th>What you get</th><th>Price</th></tr></thead>
     <tbody>
       <tr><td><b>Free</b></td><td>150 screenshots read in your first day, then 20 a day</td><td>$0</td></tr>
-      <tr><td><b>Paid</b></td><td>Not decided (payments are not built)</td><td>Not set yet</td></tr>
       <tr><td><b>Our cost</b></td><td>To read one screenshot (estimate from list prices, still to check against a real bill)</td><td>under 1¢ (est.)</td></tr>
     </tbody>
   </table>
-  <p class="sub">Caps, because every read costs us money. A cap across everyone (1,000 reads a day to start) stops a stranger running up the bill; over it, Shots says it has read all it can for today.</p>
+  <p class="sub">Caps, because every read costs us money: a cap across everyone (1,000 reads a day to start) stops a stranger running up the bill. We price a paid tier after we’ve seen a real bill; payments aren’t built yet.</p>
   <aside class="notes">Say out loud: "Under a cent a read by our estimate; we'll check it against a real bill before we price anything." Source: docs/COSTS.md (about $0.002 to $0.0065 a read depending on price and image size). The caps are the backend's defaults (HANDOFF D6, docs/SPEC.md "Costs and caps").</aside>
 </section>
 
@@ -387,25 +390,25 @@ th:first-child, td:first-child { padding-left: 0; }
   <div class="cols">
     <div><p class="kicker">Why us</p>
       <p class="lede"><b>We shipped the hard part in one day:</b> reading, filing, Ask with sources and confirm-to-send, with 474 tests.</p>
-      <p class="sub">Early on, we wrote the honesty rules: plain privacy claims and a list of banned phrases. A critic flagged 44 of about 275 screen mockups against them; every one was rewritten.</p>
+      <p class="sub">An original cast of four keepers, drawn for this, and honesty rules written before the first screen: plain privacy lines, no claim the app can’t back.</p>
     </div>
     <div><p class="kicker">Why now</p>
       <p class="lede"><b>It opens from a link.</b> Nothing to install between a group chat and the app.</p>
-      <p class="sub">That was the gap at the hackathon: judges had nothing to open. Now a friend is using it seconds after the link lands.</p>
+      <p class="sub">Scan the code on the last slide: sample screenshots, no sign-up.</p>
     </div>
   </div>
-  <aside class="notes">Why us: taste plus discipline, shown on the day. Why now: distribution by link, which is what we lacked on Nov 15.</aside>
+  <aside class="notes">Why us: taste plus discipline, shown on the day. Why now: distribution by link. Don’t claim anyone is using it yet: it has not been tested with real users.</aside>
 </section>
 
 <!-- 11. what is next -->
 <section class="slide" aria-label="11: What is next">
   <div class="text narrow">
     <h2>What’s next</h2>
-    <ul class="list">
-      <li><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>Reminders that ring</b><span>“Add to Calendar” first, so your calendar does the reminding; then web push for home-screen installs.</span></div></li>
-      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>Screenshots that arrive on their own</b><span>A native iPhone app that reads the Screenshots album, from the same code, which is kept compiling for iPhone.</span></div></li>
-      <li><img src="../assets/keepers/murmur-avatar.svg" alt=""><div><b>Email sign-in</b><span>Today it is anonymous, with a private link to move to a new phone.</span></div></li>
-      <li><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Real merchants and airlines</b><span>Behind the same confirm tap, replacing the two scripted demos.</span></div></li>
+    <ul class="list next">
+      <li><div><b>Reminders that ring</b><span>“Add to Calendar” first, so your calendar does the reminding; then web push for home-screen installs.</span></div></li>
+      <li><div><b>Screenshots that arrive on their own</b><span>A native iPhone app that reads the Screenshots album, from the same code, which is kept compiling for iPhone.</span></div></li>
+      <li><div><b>Email sign-in</b><span>Today it is anonymous, with a private link to move to a new phone.</span></div></li>
+      <li><div><b>Real merchants and airlines</b><span>Behind the same confirm tap, replacing the two scripted demos.</span></div></li>
     </ul>
   </div>
   <aside class="notes">Each item keeps the rule: it prepares, you confirm. Say the second item plainly as not shipped yet.</aside>
