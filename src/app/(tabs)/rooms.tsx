@@ -4,10 +4,10 @@ import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "../../../convex/_generated/api";
 import { useWindUp } from "@/components/tabs/WindUp";
-import { PsstButton, text, usePalette } from "@/design/psst";
+import { PsstButton, space, text, usePalette } from "@/design/psst";
 import { AllRow, LimitedAccessCard, RoomCard, ROOM_KEYS, UnsortedRow } from "@/components/rooms/RoomsParts";
 import { DEMO_ROWS, demoRoom, useDemoFallback } from "@/components/rooms/demo";
-import { chipLabel, recentlyFiled, roomChips, type FiledItem } from "@/components/rooms/filed";
+import { dueSoon, recentlyFiled, type FiledItem } from "@/components/rooms/filed";
 import { RecentlyFiled } from "@/components/rooms/RecentlyFiled";
 import type { Category } from "@/components/rooms/format";
 import { previewToday } from "@/components/today/preview";
@@ -35,34 +35,31 @@ export default function Rooms() {
   const unsorted = demo ? { count: demoUnsorted.length, newest: demoUnsorted[0] ?? null } : list?.find((r) => r.category === "unsorted");
   const total = demo ? DEMO_ROWS.length : real;
   const empty = total === 0;
-  const [now] = useState(() => Date.now());
+  const [clock] = useState(() => Date.now());
+  const preview = demo ? previewToday("td-2", tz) : null;
+  const now = preview?.now ?? clock;
   const filed: FiledItem[] = demo
     ? DEMO_ROWS.map((r) => ({ id: r.id, title: r.title, category: r.category, takenAt: r.takenAt, imageUrl: r.imageUrl }))
     : (recent ?? []).map((r) => ({ id: r._id, title: r.title, category: r.category as Category, takenAt: r.takenAt, imageUrl: r.imageUrl }));
-  const handful = ((demo ? previewToday("td-2", tz).data?.handful : today?.handful) ?? []).map((c) => (c.category ?? "unsorted") as Category);
-  const chips = roomChips(filed, handful, now, tz);
+  const due = dueSoon((demo ? preview?.data?.handful : today?.handful) ?? [], now);
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
-      <ScrollView refreshControl={windUp.control} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 16, paddingBottom: 24, gap: 16, flexGrow: 1 }}>
-        {/* On the web the tab bar already names the screen, so the one headline is the screen's h1 (docs/PRO-BAR.md gap 6). */}
-        {process.env.EXPO_OS === "web" ? null : (
-          <Text maxFontSizeMultiplier={1.67} style={[text.largeTitle, { color: p.ink }]}>
-            Rooms
-          </Text>
-        )}
+      <ScrollView refreshControl={windUp.control} contentContainerStyle={{ paddingTop: insets.top + space.m, paddingHorizontal: space.l, paddingBottom: space.xxl, gap: space.xxl, flexGrow: 1 }}>
         {windUp.banner}
         <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
-          {empty ? "Your rooms are empty for now." : process.env.EXPO_OS === "web" ? "Four rooms." : "Your screenshots live in four rooms."}
+          {empty ? "Your rooms are empty for now." : "Four rooms."}
         </Text>
         {access === "limited" ? <LimitedAccessCard onPress={() => openLimitedPicker()} /> : null}
-        {[ROOM_KEYS.slice(0, 2), ROOM_KEYS.slice(2)].map((pair) => (
-          <View key={pair[0]} style={{ flexDirection: "row", gap: 12 }}>
-            {pair.map((room) => (
-              <RoomCard key={room} room={room} count={countOf(room)} chip={chips[room] ? chipLabel(chips[room]) : undefined} onPress={() => router.push(`/room/${room}`)} />
-            ))}
-          </View>
-        ))}
+        <View style={{ gap: space.m }}>
+          {[ROOM_KEYS.slice(0, 2), ROOM_KEYS.slice(2)].map((pair) => (
+            <View key={pair[0]} style={{ flexDirection: "row", gap: space.m }}>
+              {pair.map((room) => (
+                <RoomCard key={room} room={room} count={countOf(room)} due={due[room as Category] ?? 0} onPress={() => router.push(`/room/${room}`)} />
+              ))}
+            </View>
+          ))}
+        </View>
         {unsorted && unsorted.count > 0 ? (
           <UnsortedRow count={unsorted.count} newest={unsorted.newest} onPress={() => router.push("/room/unsorted")} />
         ) : null}

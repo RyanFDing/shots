@@ -1,14 +1,14 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Image } from "expo-image";
+import { Platform, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { lineFor, type Room } from "@/components/tabs/helpers";
 import { ZoomViewer } from "@/components/tabs/ZoomViewer";
 import { dateLabel, defaultReminder, monthDay, reminderLabel } from "@/components/rooms/format";
-import { KeeperFace, KeeperLine, PsstButton, ShotSticker, Skeleton, SoftCard, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
-import { RoomWash } from "@/components/rooms/RoomWash";
+import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
 import { shareScreenshot } from "@/lib/share";
 import { demoById, isDemoId, useDemoFallback, type DemoRow } from "@/components/rooms/demo";
@@ -44,6 +44,36 @@ type Phase = "idle" | "pending" | "done";
 
 // On the web nothing can remind the person but their own calendar (docs/SPEC.md, slice 3).
 const WEB = process.env.EXPO_OS === "web";
+
+// The screenshot first, at the full column width, tap to zoom. A tall phone capture is held to 60% of the window
+// height (60vh) and centred at its own shape, never stretched; the border hugs the picture.
+function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; onOpen: () => void }) {
+  const p = usePalette();
+  const { height: windowH } = useWindowDimensions();
+  const [colW, setColW] = useState(0);
+  const [ratio, setRatio] = useState(0.5);
+  const maxH = windowH * 0.6;
+  const h = colW > 0 ? Math.min(colW / ratio, maxH) : maxH;
+  const w = Math.min(colW || h * ratio, h * ratio);
+  return (
+    <Pressable accessibilityRole="imagebutton" accessibilityLabel="Open full size" disabled={!uri} onPress={onOpen} onLayout={(e) => setColW(e.nativeEvent.layout.width)} style={{ alignItems: "center" }}>
+      <View style={{ width: w, height: h, borderRadius: radius.md, borderWidth: 1, borderColor: p.hair, backgroundColor: p.fill, overflow: "hidden" }}>
+        {uri ? (
+          <Image
+            source={{ uri }}
+            accessibilityLabel={title}
+            contentFit="cover"
+            style={{ flex: 1 }}
+            onLoad={(e) => {
+              const { width, height } = e.source;
+              if (width > 0 && height > 0) setRatio(width / height);
+            }}
+          />
+        ) : null}
+      </View>
+    </Pressable>
+  );
+}
 
 export default function Detail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -158,27 +188,18 @@ export default function Detail() {
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, paddingTop: top, paddingBottom: 24, gap: 12 }}>
-        <RoomWash keeper={keeper} muted={finished || !isRoom} style={{ paddingVertical: 20, alignItems: "center" }}>
-          <Pressable
-            accessibilityRole="imagebutton"
-            accessibilityLabel="Open full size"
-            disabled={!shot.imageUrl}
-            onPress={() => setZoomOpen(true)}
-          >
-            <ShotSticker uri={shot.imageUrl} title={shot.title || "Screenshot"} size={150} />
-          </Pressable>
-        </RoomWash>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: space.l, paddingTop: top, paddingBottom: space.xxl, gap: space.l }}>
+        <ShotImage uri={shot.imageUrl} title={shot.title || "Screenshot"} onOpen={() => setZoomOpen(true)} />
 
         {retryNode}
 
         {shot.status === "ready" ? (
           <>
-            <View style={{ gap: 6, marginTop: 4 }}>
-              <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headlineCard, { color: p.ink }]}>
+            <View style={{ gap: space.s }}>
+              <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
                 {shot.title || "Screenshot"}
               </Text>
-              {shot.summary ? <Text style={[text.lead, { color: p.ink }]}>{shot.summary}</Text> : null}
+              {shot.summary ? <Text style={[text.body, { color: p.ink }]}>{shot.summary}</Text> : null}
               {shot.amount ? <AmountText keeper={keeper} amount={shot.amount} /> : null}
             </View>
 
@@ -198,8 +219,8 @@ export default function Detail() {
               />
               )}
               <Row
-                label={`Filed in ${roomLabel}`}
-                value={shot.reason ? `Because ${shot.reason.charAt(0).toLowerCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".") : shot.userMoved ? "Moved by you." : null}
+                label="Filed in"
+                value={`${roomLabel}${shot.reason ? ` · ${`Because ${shot.reason.charAt(0).toLowerCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : shot.userMoved ? " · Moved by you." : ""}`}
                 action="Move"
                 onAction={() => setMoveOpen(true)}
               />
@@ -213,13 +234,6 @@ export default function Detail() {
               ) : null}
             </View>
             {shot.userMoved ? <Text style={[text.caption, { color: p.ink2 }]}>You moved it, so it stays where you put it.</Text> : null}
-
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 4 }}>
-              <KeeperFace id={keeper} size={36} />
-              <View style={{ flex: 1 }}>
-                <KeeperLine id={keeper}>{finished ? doneLine(keeper, primary?.when) : (line ?? "")}</KeeperLine>
-              </View>
-            </View>
 
             {shot.title || shot.summary ? (
               <PsstButton
@@ -240,7 +254,14 @@ export default function Detail() {
       </ScrollView>
 
       {shot.status === "ready" ? (
-        <View style={{ paddingHorizontal: 16, paddingBottom: Math.max(insets.bottom, 12), paddingTop: 8, gap: 8 }}>
+        <View style={{ paddingHorizontal: space.l, paddingBottom: Math.max(insets.bottom, space.m), paddingTop: space.s, gap: space.s }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: space.m, marginBottom: 4 }}>
+              <KeeperFace id={keeper} size={36} />
+              <View style={{ flex: 1 }}>
+                <KeeperLine id={keeper}>{finished ? doneLine(keeper, primary?.when) : (line ?? "")}</KeeperLine>
+              </View>
+            </View>
+
           {finished ? (
             <>
               <UndoToast
@@ -337,6 +358,7 @@ function AmountText({ keeper, amount }: { keeper: KeeperId; amount: string }) {
   return <Text style={[text.bodyBold, { color: deep, fontVariant: ["tabular-nums"] }]}>{amount}</Text>;
 }
 
+// A fact: the label small and quiet above the value. Hair dividers between rows; Move and friends are text buttons.
 function Row({ label, value, action, onAction }: { label: string; value: string | null; action?: string; onAction?: () => void }) {
   const p = usePalette();
   return (
@@ -345,19 +367,19 @@ function Row({ label, value, action, onAction }: { label: string; value: string 
       accessibilityLabel={action ? [label, value].filter(Boolean).join(", ") : undefined}
       accessibilityActions={action ? [{ name: "rowAction", label: action }] : undefined}
       onAccessibilityAction={action ? () => onAction?.() : undefined}
-      style={{ flexDirection: "row", alignItems: "center", minHeight: 60, paddingVertical: 10, borderTopWidth: 1, borderColor: p.hair, gap: 12 }}
+      style={{ flexDirection: "row", alignItems: "center", paddingVertical: space.m, borderTopWidth: 1, borderColor: p.hair, gap: space.m }}
     >
-      <View style={{ flex: 1 }}>
-        <Text style={[text.bodyBold, { color: p.ink }]}>{label}</Text>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={[text.caption, { color: p.ink2 }]}>{label}</Text>
         {value ? (
-          <Text selectable style={[text.caption, { color: p.ink2 }]}>
+          <Text selectable style={[text.bodyBold, { color: p.ink }]}>
             {value}
           </Text>
         ) : null}
       </View>
       {action ? (
         <Pressable accessibilityRole="button" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" onPress={onAction} hitSlop={8} style={{ minHeight: 44, justifyContent: "center" }}>
-          <Text style={[text.bodyBold, { color: p.ink, textDecorationLine: "underline" }]}>{action}</Text>
+          <Text style={[text.bodyBold, { color: p.ink, textDecorationLine: "underline", textDecorationColor: p.hair2 }]}>{action}</Text>
         </Pressable>
       ) : null}
     </View>

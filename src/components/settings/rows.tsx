@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { Pressable, Switch, Text, View, useWindowDimensions } from "react-native";
-import { fonts, text, usePalette } from "@/design/psst";
+import { radius, space, text, usePalette } from "@/design/psst";
 
 const ROW_PADDING = 16;
 
 export function SectionLabel({ children }: { children: string }) {
   const pal = usePalette();
   return (
-    <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={2.25} style={[text.caption, { fontFamily: fonts.uiBold, color: pal.ink2, marginLeft: 4 }]}>
+    <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={2.25} style={[text.label, { color: pal.ink2, marginLeft: space.xs }]}>
       {children}
     </Text>
   );
@@ -15,15 +15,20 @@ export function SectionLabel({ children }: { children: string }) {
 
 export function Footer({ children }: { children: string }) {
   const pal = usePalette();
-  return <Text style={[text.caption, { color: pal.ink2, marginHorizontal: 4 }]}>{children}</Text>;
+  return <Text style={[text.caption, { color: pal.ink2, marginHorizontal: space.xs }]}>{children}</Text>;
 }
 
-// A rounded group of rows on paper. Rows draw their own hairlines.
+// The one group style on this screen: white raised surface, hair border, radius 16. Rows draw their own hairlines.
 export function Group({ children }: { children: ReactNode }) {
   const pal = usePalette();
   return (
-    <View style={{ backgroundColor: pal.white, borderRadius: 16, borderWidth: 1, borderColor: pal.hair, overflow: "hidden" }}>{children}</View>
+    <View style={{ backgroundColor: pal.white, borderRadius: radius.md, borderWidth: 1, borderColor: pal.hair, overflow: "hidden" }}>{children}</View>
   );
+}
+
+// Free-form content (text, buttons) inside a Group, padded like a row.
+export function GroupBody({ children, gap = space.s }: { children: ReactNode; gap?: number }) {
+  return <View style={{ padding: ROW_PADDING, gap }}>{children}</View>;
 }
 
 type RowBase = { title: string; detail?: string; first?: boolean };

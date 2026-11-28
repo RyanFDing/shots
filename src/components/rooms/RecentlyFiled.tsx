@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from "react-native";
-import { ShotSticker, text, usePalette } from "@/design/psst";
+import { ShotSticker, space, text, usePalette } from "@/design/psst";
 import { filedWhen, type FiledItem } from "./filed";
 import { ROOM_LABEL } from "./RoomsParts";
 
@@ -7,8 +7,8 @@ export function RecentlyFiled({ items, now, tz, onOpen }: { items: FiledItem[]; 
   const p = usePalette();
   if (items.length === 0) return null;
   return (
-    <View style={{ gap: 4 }}>
-      <Text accessibilityRole="header" aria-level={2} style={[text.caption, { color: p.ink2 }]}>Recently filed</Text>
+    <View style={{ gap: space.xs }}>
+      <Text accessibilityRole="header" aria-level={2} style={[text.label, { color: p.ink2 }]}>Recently filed</Text>
       {items.map((item) => {
         const line = `Filed in ${ROOM_LABEL[item.category as keyof typeof ROOM_LABEL]} · ${filedWhen(item.takenAt, now, tz)}`;
         return (
@@ -21,7 +21,7 @@ export function RecentlyFiled({ items, now, tz, onOpen }: { items: FiledItem[]; 
           >
             <ShotSticker uri={item.imageUrl} title={item.title} size={44} />
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[text.bodyBold, { color: p.ink }]}>{item.title}</Text>
+              <Text numberOfLines={1} style={[text.bodyBold, { color: p.ink }]}>{item.title}</Text>
               <Text style={[text.caption, { color: p.ink2 }]}>{line}</Text>
             </View>
             <Text style={[text.body, { color: p.ink3 }]}>›</Text>

@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from "react-native";
-import { Keeper, KeeperFace, ShotSticker, Skeleton, SoftCard, usePalette, text, useKeeperColors, KEEPERS, keeperForRoom } from "@/design/psst";
+import { Keeper, KeeperFace, ShotSticker, Skeleton, SoftCard, usePalette, text, useKeeperColors, KEEPERS, keeperForRoom, space, radius } from "@/design/psst";
 import type { RoomKey } from "@/design/theme";
 import { RoomWash } from "./RoomWash";
 import { countLabel } from "./format";
@@ -7,35 +7,39 @@ import { countLabel } from "./format";
 export const ROOM_LABEL: Record<RoomKey, string> = { deadlines: "Deadlines", chats: "Chats", money: "Money", ideas: "Ideas" };
 export const ROOM_KEYS: RoomKey[] = ["deadlines", "chats", "money", "ideas"];
 
-// One keeper room as a wash card. A null count means the query has not answered yet: a skeleton, never 0.
-export function RoomCard({ room, count, chip, onPress }: { room: RoomKey; count: number | null; chip?: string; onPress: () => void }) {
+// One keeper room as a wash tile. A null count means the query has not answered yet: a skeleton, never 0.
+// due: items due within 3 days. The badge sits top-right and is left out when there are none (docs/PRO-BAR.md, feature 6).
+export function RoomCard({ room, count, due = 0, onPress }: { room: RoomKey; count: number | null; due?: number; onPress: () => void }) {
   const p = usePalette();
   const id = keeperForRoom(room);
-  const { deep } = useKeeperColors(id);
+  const { main, deep } = useKeeperColors(id);
   const quiet = count === null || count === 0;
   const countText = count === null ? null : count === 0 ? "Empty for now" : countLabel(count);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${ROOM_LABEL[room]}, ${KEEPERS[id].name}, ${countText ?? "loading"}${chip ? `, ${chip}` : ""}`}
+      accessibilityLabel={`${ROOM_LABEL[room]}, ${KEEPERS[id].name}, ${countText ?? "loading"}${due > 0 ? `, ${due} due soon` : ""}`}
       onPress={onPress}
       style={({ pressed }) => ({ flex: 1, opacity: pressed ? 0.85 : 1 })}
     >
-      <RoomWash keeper={id} muted={quiet} style={{ minHeight: 168, padding: 16, overflow: "hidden" }}>
-        <Text style={[text.bodyBold, { color: p.ink }]}>{ROOM_LABEL[room]}</Text>
-        <Text style={[text.caption, { color: p.ink2 }]}>{KEEPERS[id].name}</Text>
+      <RoomWash keeper={id} muted={quiet} style={{ minHeight: 156, padding: space.l, borderRadius: radius.md, overflow: "hidden" }}>
+        <Text numberOfLines={1} style={[text.title, { color: p.ink }]}>{ROOM_LABEL[room]}</Text>
+        <Text style={[text.caption, { color: quiet ? p.ink2 : deep }]}>{KEEPERS[id].name}</Text>
         {countText === null ? (
-          <Skeleton w={72} h={14} style={{ marginTop: 6 }} />
+          <Skeleton w={72} h={14} style={{ marginTop: space.s }} />
         ) : (
-          <Text style={[text.caption, { color: quiet ? p.ink2 : deep, marginTop: 2 }]}>{countText}</Text>
+          <Text style={[text.bodyBold, { color: quiet ? p.ink2 : p.ink, marginTop: space.s, maxWidth: 104 }]}>{countText}</Text>
         )}
-        {chip ? (
-          <View style={{ alignSelf: "flex-start", marginTop: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: p.paper, zIndex: 1 }}>
-            <Text numberOfLines={1} style={[text.caption, { color: deep }]}>{chip}</Text>
+        {due > 0 ? (
+          <View
+            accessibilityElementsHidden
+            style={{ position: "absolute", top: space.m, right: space.m, paddingHorizontal: space.s, paddingVertical: space.xs / 2, borderRadius: radius.pill, backgroundColor: main }}
+          >
+            <Text numberOfLines={1} style={[text.label, { color: p.ink }]}>{due} due</Text>
           </View>
         ) : null}
-        <View style={{ position: "absolute", right: 8, bottom: 8 }}>
-          <Keeper id={id} size={84} muted={quiet} />
+        <View style={{ position: "absolute", right: space.s, bottom: space.s }}>
+          <Keeper id={id} size={72} muted={quiet} />
         </View>
       </RoomWash>
     </Pressable>
@@ -66,15 +70,8 @@ export function UnsortedRow({ count, newest, onPress }: { count: number; newest:
 export function AllRow({ count, onPress }: { count: number; onPress: () => void }) {
   const p = usePalette();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`All screenshots, ${count}`}
-      onPress={onPress}
-      style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, borderBottomWidth: 1, borderColor: p.hair }}
-    >
-      <Text style={[text.bodyBold, { color: p.ink, flex: 1 }]}>All screenshots</Text>
-      <Text style={[text.body, { color: p.ink2, fontVariant: ["tabular-nums"] }]}>{count}</Text>
-      <Text style={[text.body, { color: p.ink3 }]}>›</Text>
+    <Pressable accessibilityRole="link" accessibilityLabel={`All screenshots, ${count}`} onPress={onPress} style={{ minHeight: 44, justifyContent: "center" }}>
+      <Text style={[text.bodyBold, { color: p.ink }]}>All screenshots {count} →</Text>
     </Pressable>
   );
 }

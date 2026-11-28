@@ -80,9 +80,9 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
             accessibilityRole="button"
             accessibilityLabel="Close"
             onPress={onClose}
-            style={{ minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: spacing.xl }}
+            style={{ width: 40, height: 40, borderRadius: 20, margin: spacing.xl, backgroundColor: "rgba(255,255,255,0.16)", alignItems: "center", justifyContent: "center" }}
           >
-            <Text style={[type.heading, { color: colors.white }]}>Close</Text>
+            <Text style={[type.heading, { color: colors.white, fontSize: 20, lineHeight: 22 }]}>{"\u00d7"}</Text>
           </Pressable>
         </SafeAreaView>
         <View pointerEvents="none" style={{ position: "absolute", bottom: spacing.xl, left: 0, right: 0, alignItems: "center" }}>

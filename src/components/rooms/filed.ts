@@ -1,4 +1,4 @@
-import type { Category } from "./format";
+import { daysFromToday, type Category } from "./format";
 
 export type FiledItem = { id: string; title: string; category: Category; takenAt: number; imageUrl: string | null };
 export type RoomChip = { kind: "handful"; count: number } | { kind: "new" };
@@ -28,4 +28,16 @@ export function filedWhen(takenAt: number, now: number, tz: number): string {
   if (localDay(takenAt, tz) === localDay(now, tz)) return `today, ${time}`;
   if (localDay(takenAt, tz) === localDay(now - 86400000, tz)) return `yesterday, ${time}`;
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+// Rooms with something due within 3 days (today included), and how many. Past dates and later ones are left out.
+export function dueSoon(cards: { category?: string | null; date?: { when: string } | null }[], now: number): Partial<Record<Category, number>> {
+  const out: Partial<Record<Category, number>> = {};
+  for (const c of cards) {
+    const days = c.date ? daysFromToday(c.date.when, new Date(now)) : null;
+    if (days === null || days < 0 || days > 3) continue;
+    const room = (c.category ?? "unsorted") as Category;
+    out[room] = (out[room] ?? 0) + 1;
+  }
+  return out;
 }

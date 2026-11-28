@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chipLabel, filedWhen, recentlyFiled, roomChips, type FiledItem } from "./filed";
+import { chipLabel, dueSoon, filedWhen, recentlyFiled, roomChips, type FiledItem } from "./filed";
 
 const tz = 480;
 const now = Date.parse("2026-11-15T17:40:00-08:00");
@@ -26,5 +26,20 @@ describe("rooms filed", () => {
     expect(filedWhen(items[0].takenAt, now, tz)).toBe("today, 9:12 AM");
     expect(filedWhen(items[1].takenAt, now, tz)).toBe("yesterday, 3:12 PM");
     expect(filedWhen(items[3].takenAt, now, tz)).toBe("Nov 12");
+  });
+  it("counts only items due within 3 days", () => {
+    const day = (n: number) => {
+      const d = new Date(now);
+      d.setDate(d.getDate() + n);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+    const cards = [
+      { category: "deadlines", date: { when: `${day(0)}T10:00` } },
+      { category: "deadlines", date: { when: day(3) } },
+      { category: "deadlines", date: { when: day(4) } },
+      { category: "money", date: { when: day(-1) } },
+      { category: "chats", date: null },
+    ];
+    expect(dueSoon(cards, now)).toEqual({ deadlines: 2 });
   });
 });

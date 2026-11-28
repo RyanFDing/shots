@@ -28,7 +28,7 @@ export function PrivacyLines() {
   }
 
   return (
-    <View style={{ gap: 6 }}>
+    <View style={{ gap: 4 }}>
       <Text style={[text.body, { color: p.ink2 }]}>{PRIVACY_FACTS[0]}</Text>
       <Text style={[text.body, { color: p.ink2 }]}>{PRIVACY_FACTS[1]}</Text>
       {canDelete ? (
@@ -39,7 +39,7 @@ export function PrivacyLines() {
         <Text style={[text.body, { color: p.ink2 }]}>{PRIVACY_FACTS[2]}</Text>
       )}
       {asking ? (
-        <View style={{ gap: 8, paddingTop: 4 }} accessibilityLiveRegion="polite">
+        <View style={{ gap: 8, paddingTop: 8 }} accessibilityLiveRegion="polite">
           <Text style={[text.bodyBold, { color: p.ink }]}>Delete all your screenshots and readings? This can&apos;t be undone.</Text>
           <View style={{ flexDirection: "row", gap: 8 }}>
             <PsstButton kind="outline" danger label="Delete everything" onPress={confirm} disabled={busy} style={{ flex: 1 }} />

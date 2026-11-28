@@ -7,9 +7,11 @@ import { Keeper, KeeperLine, keeperForRoom, PsstButton, Skeleton, text, usePalet
 import type { RoomKey } from "@/design/theme";
 import { SleepyKeeper } from "@/components/keepers/SleepyKeeper";
 import { RoomWash } from "@/components/rooms/RoomWash";
+import { groupingFor } from "@/components/rooms/roomGroups";
 import { PhotoGrid, ShotGridSkeleton } from "@/components/rooms/PhotoGrid";
 import { ROOM_LABEL } from "@/components/rooms/RoomsParts";
 import { DEMO_ROWS, demoRoom, useDemoFallback } from "@/components/rooms/demo";
+import { previewToday } from "@/components/today/preview";
 import { useRoomPage } from "@/components/rooms/useRoomPage";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 import { runSync } from "@/lib/sync";
@@ -102,7 +104,7 @@ function SingleRoom({ category }: { category: Category }) {
     <RoomWash keeper={keeper} muted={!isRoom} style={{ padding: 16, flexDirection: "row", alignItems: "center", gap: 8 }}>
       <View style={{ flex: 1, gap: 6 }}>
         {headline ? (
-          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headlineCard, { color: p.ink }]}>
+          <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
             {headline}
           </Text>
         ) : (
@@ -122,13 +124,10 @@ function SingleRoom({ category }: { category: Category }) {
           onOpen={open}
           onEndReached={page.loadMore}
           loadingMore={page.loadingMore}
-          header={
-            <>
-              {wash}
-              <Text style={[text.caption, { color: p.ink2 }]}>{countLabel(count ?? items.length)}</Text>
-            </>
-          }
-          items={items.map((i) => ({ id: i._id, title: i.title, imageUrl: i.imageUrl, takenAt: i.takenAt, sub: i.sub !== undefined ? i.sub : i.date ? dateLabel(i.date) : null }))}
+          grouping={groupingFor(category)}
+          now={demo ? previewToday("td-2", new Date().getTimezoneOffset()).now : undefined}
+          header={wash}
+          items={items.map((i) => ({ id: i._id, title: i.title, imageUrl: i.imageUrl, takenAt: i.takenAt, date: i.date, sub: i.sub !== undefined ? i.sub : i.date ? dateLabel(i.date) : null }))}
         />
       </View>
     );
@@ -139,7 +138,7 @@ function SingleRoom({ category }: { category: Category }) {
         {isEmpty && isRoom ? (
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12, paddingHorizontal: 8 }}>
             <SleepyKeeper id={keeper} size={128} />
-            <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink, textAlign: "center", marginTop: 12 }]}>
+            <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headline, { color: p.ink, textAlign: "center", marginTop: 12 }]}>
               Nothing in {ROOM_LABEL[category]} yet.
             </Text>
             <Text style={[text.lead, { color: p.ink2, textAlign: "center" }]}>{EMPTY[category].body}</Text>
