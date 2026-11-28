@@ -1,0 +1,115 @@
+# HANDOFF: finish Shots as a real product (app session)
+
+Status: written 2026-11-28 03:50 PST by Ryan's local session. Everything here is a decision unless marked **OPEN**.
+You are a cloud session. You have this repo and nothing else: no chat history, no local files, no secrets, no Ryan.
+A second cloud session works on this repo at the same time (see `HANDOFF-LAUNCH.md`). It owns `launch/` only.
+
+## Goal, in Ryan's words
+
+> "i have tons of unfinished hackathon projects that were never fully fleshed out (cut short by time, product not perfected, most of all not able to be an actual product, used by users without hassle and without downloading extra apps ...). i want to finish these flesh them for a number of reasons, to see whetehr the finished product would have dominated the competition in these hackathons when given enough time, understand the nuance of making these apps usable and products for consumers down the road (further than hackathon), and also just having them in my portfolio and also being able to use them for basing new projects off of."
+
+> "starting with the latest one (screenshots app), doing the full dev process with it treating it like a startup a vc invested money into, and making the full concept come to life so we can actually use it with our friends and not having to be a scuffed app, or download it through sketchy means. obviously i can't pay for all apps to go through app store nor is it realistic, and i don't have infinite money to pay for outside stuff, so try to do the most cost effective possible way i can (hosting on vercel, whatever's free, idk, apps, able to just put on github and have people do it that way through free setup, etc.)"
+
+> "try to keep stuff running while i'm asleep so it doesn't rely on my input to productive for the next 8 hours"
+
+> "don't use fable unless it will really help alot"
+
+## Hard rules
+
+1. **Clock.** Run `TZ=America/Los_Angeles date` before every milestone and at least every 30 minutes. At or after **19:00 PST on 2026-11-28**: commit, push, write "Stopped at" at the bottom of this file, push, and STOP. Do not resume until Ryan says so. Tell every subagent the same deadline.
+2. **Do not stop early.** Until 19:00, keep working. When the numbered steps are done, continue down "After the steps" below. Ryan wants this time used.
+3. **Never wait for Ryan.** He is asleep, then on a plane. When a choice is his, take the recommended default, build it so it is easy to reverse, and add a line under "For Ryan to review" in `docs/DECISIONS.md`.
+4. **Instructions as worded.** Do what this file says, the way it says. If a step cannot be done as worded, write one line saying so in `docs/DECISIONS.md` before doing anything else instead. Never quietly swap in a different approach. Concerns go in a short sidenote after the work. Pass this rule to every subagent.
+5. **Branches.** Work on branch `finish`. The launch session pushes to it too, so run `git pull --rebase origin finish` before every push. Never push to `main`. Never push to, open PRs on, or comment on `sunnidunni/cmhackathon` (the team repo). Small commits, push after each milestone.
+6. **Do not edit `.github/workflows/`.** Your token may not be allowed to, and the deploy workflow is already there (`web.yml`). If it needs a change, write the exact change under "Needs Ryan" in `docs/DECISIONS.md`.
+7. **Secrets.** Never commit a key. This repo is public. `.env` holds only the public backend URL.
+8. **Honesty in the product** (Ryan's own rule from the hackathon: "real data never claims what it didn't do"). On a person's real screenshots the app never says it sent, ordered, checked or filed something it did not do. Anything that sends or spends waits for a confirm tap. Scripted flows live only in sample mode, where the whole mode is plainly sample data.
+9. **Privacy copy** may state only these facts: screenshots go to our server (Convex) and an AI model to be read; "we don't sell your data"; "delete everything anytime". No claims about which AI provider, retention or training. Never "never leaves your phone". Lock-screen or notification text never shows amounts or chat content.
+10. **Product psychology.** Before you finalize any plan, screen, flow or user-facing text, run the `psychologist` agent (`.claude/agents/psychologist.md`) on it and act on its BLOCKER and MAJOR findings. Research before planning, an audit on the plan and each design, a review on every ticket that touches UI or copy.
+11. **Subagents: model by job.** Mechanical (search, list, reformat): `haiku`, low effort. Normal building, research, review: `sonnet`, medium. Hard (architecture, tricky debugging, security, final judgment): `opus`, high. Never `fable` for a subagent. Use parallel subagents freely on separable files; two agents never edit the same file at once.
+12. **Expo changes fast.** Follow `AGENTS.md`: read the versioned Expo docs before touching an Expo API. Use `npx expo install` for packages.
+13. Keep `npm run typecheck`, `npx expo lint --max-warnings 0` and `npm test` green. Run them before each push. New non-trivial logic gets a test.
+14. Smallest change that fully works. No new dependency for a few lines. No abstraction nobody asked for. A shortcut with a known limit gets a comment: `// shortcut: <the limit>, <when to upgrade>`.
+
+## Where things stand
+
+- Shots was built in one day at the YC Consumer Mobile Hackathon (2026-11-15) by Ryan Ding, Derek Sun and Bradley Tsou. It reads a person's screenshots, files each into one of four rooms looked after by a keeper (Tock deadlines, Murmur chats, Penny Pocket money, Mote ideas), shows "Today's handful" (at most 3), answers questions with the source screenshot attached, and prepares replies, emails and calendar events that go out only on a confirm tap.
+- Branch `finish` is the team repo's `main` at `6239faf` (2026-11-17). It has 43 commits of teammates' cleanup after the hackathon: performance, data integrity, reminder sync, albums, and "no sample data, dev panel or fake screens in builds for real users". Ryan's old `main` here is only his portfolio README on top of the hackathon-day code. Read `git log --oneline -60` and the README before changing anything.
+- Stack: Expo SDK 58, React Native 0.88, Expo Router, Convex backend, Convex Auth v1 with the Anonymous provider, OpenAI vision (`convex/lib/openai.ts`, `OPENAI_VISION_MODEL`, `OPENAI_ASK_MODEL`), Supermemory for Ask, Whop for payments. `react-native-web` is already a dependency and the app has run as a web build before.
+- Why it is not a product yet: it is an iPhone app that only installs from a Mac with Xcode (7-day free signing) or through Expo Go. There is no way for a friend to just open it. The backend ran on a teammate's free Convex deployment that got disabled for plan limits during the hackathon. Every screenshot read costs model money and Ryan pays.
+- Results on the day: Terrarium won first overall, Dreamsy placed. Shots was one of three screenshot apps. Ryan's own lessons: the demo undersold a hard build, there was no live link judges could open, and UI polish matters a lot for consumer mobile.
+
+## Product decisions (defaults Ryan can overturn)
+
+**D1. Distribution: a web app friends open from a link and add to their home screen.** Same Expo codebase, built with `expo export -p web`, hosted free. No App Store, no TestFlight, no Expo Go, no cable. The native iPhone build must keep compiling (put web differences in `.web.ts(x)` files or `Platform.OS` checks, do not delete native code), because one $99/year Apple developer account would later cover TestFlight for this and every other app Ryan makes.
+
+**D2. Hosting: GitHub Pages now, Vercel-ready.** `.github/workflows/web.yml` already builds on every push to `finish` and publishes to `https://ryanfding.github.io/shots/`. Your part of that contract:
+- Add an npm script `build:web` that writes a fully static site to `dist/` (change `web.output` in the app config from `server` to a static or single-page output; move any server routes to Convex HTTP actions).
+- Honour the env var `EXPO_BASE_URL` (the workflow sets `/shots`) as the Expo Router base path, and default to `/` so the same build works on Vercel. An `app.config.js` that reads the env var is the obvious way.
+- Add a `vercel.json` (build command, output `dist`, single-page rewrite) so Ryan can import the repo into Vercel in two clicks later.
+- Make it installable: web manifest, icons from the existing keeper art, theme colours, `apple-mobile-web-app-capable`, an "Add to Home Screen" hint on iPhone Safari shown once at a sensible moment.
+
+**D3. The link must work with no backend and no account: sample mode.** If `EXPO_PUBLIC_CONVEX_URL` is empty, or the visitor taps "Try it with sample screenshots", the app runs entirely in the browser on the 24 fictional screenshots in `demo-screenshots/` with their precomputed readings from `manifest.json`: rooms, Today's handful, Ask (answered from the manifest, no model call), and the two scripted flows (Mom's pizza text, flight NW 88 and the EU261 claim). The whole mode is plainly labelled as sample screenshots. This is also the "live link a judge can open on a phone" that the hackathon entry lacked. Sample mode must never mix with a real person's data.
+
+**D4. Real mode: bring your own screenshots without the Photos permission.** On the web there is no Screenshots album access, so:
+- A multi-select picker ("Choose screenshots") that on iPhone opens the photo picker. Tell people in one line how to jump to Albums → Screenshots. Drag-and-drop and paste on desktop.
+- Resize in the browser before upload (long side at most 1280 px, JPEG or WebP, aim under 150 KB) to cut storage and model cost. Skip exact duplicates by hash.
+- Android: a Web Share Target in the manifest so "Share → Shots" works from the gallery.
+- iPhone "send to Shots" without opening the site: a Convex HTTP endpoint that accepts an image plus a per-user key (the same pattern as the existing Siri route in `convex/siri.ts`), and written steps in `docs/SHORTCUT.md` for an Apple Shortcut that posts the latest screenshots to it, from the share sheet and as a daily automation. Building and sharing the actual Shortcut link needs an iPhone, so that last part goes under "Needs Ryan".
+
+**D5. Accounts: no sign-up wall.** Keep anonymous sign-in so a friend is using it in seconds. Add a way to keep the same account on a second device or after clearing the browser that needs no paid or external service and no key from Ryan. Default: a private recovery link or code shown in Settings ("Open Shots on another device"). Email or Google sign-in is **Next**, because it needs accounts only Ryan can create.
+
+**D6. Cost control, because Ryan pays for every read.**
+- The backend must work with one model key and nothing else. Make Supermemory optional: with no `SUPERMEMORY_API_KEY`, Ask uses Convex's own search over the stored readings. Make Whop optional the same way (no key, no upgrade screen).
+- Let the model endpoint be any OpenAI-compatible one: add an optional `OPENAI_BASE_URL` beside the existing `OPENAI_API_KEY`, `OPENAI_VISION_MODEL`, `OPENAI_ASK_MODEL`. That lets Ryan point it at OpenAI, his Azure resource or another provider's compatible endpoint without code changes.
+- Per-user caps, set by Convex env vars with defaults: 150 screenshots read on first import, then 20 a day. When someone hits a cap, say so plainly and say when it resets. A global daily cap across all users as a circuit breaker, so a stranger cannot run up a bill.
+- Rate-limit and size-limit every public HTTP endpoint.
+- Write `docs/COSTS.md`: what one screenshot costs to read and store at current list prices (check the provider pricing pages, do not guess), what 10 and 100 friends cost per month, and where the free tiers of Convex end.
+
+**D7. Reminders on the web, version 1: calendar hand-off.** "Remind me" downloads an `.ics` event or opens Google Calendar prefilled. Web push is **Next** (it needs keys and only works on iPhone for home-screen installs). Today's handful stays the reason to reopen the app.
+
+**D8. Acting on the web.** Replies and emails open through `sms:` and `mailto:` links with the draft filled in, calendar through `.ics`. Same confirm-tap rule as native.
+
+**D9. Looks.** Keep the locked design: four keepers in a glass shell, Fraunces for one headline per screen, Figtree for UI, Shantell Sans for keepers' lines only, tabs Today / Rooms / Ask. On the web it must look intentional at iPhone width first (390 px), then get a sane centred layout on desktop. Replace iOS-only pieces (SF Symbols, glass effect, haptics) with web equivalents that look deliberate, not missing. Respect Reduce Motion. Check contrast in light and dark.
+
+**D10. Not building now:** native share extension, widgets, Live Activities, real merchant or airline integrations, web push, email or Google sign-in, payments, Android native build, any App Store work.
+
+## Steps, in order
+
+Write the plan before code, like the team's winning competitors did: a decision record, not instructions.
+
+1. **Audit (1 hour at most).** Install, run typecheck, lint and tests, try `npx expo export -p web`. Write `docs/AUDIT.md`: what works today, what breaks on web and why (file and line), which native modules each screen touches, what is dead. Check: the file exists and every claim in it names a file.
+2. **Psychologist research.** Run the psychologist agent on the product as a friend would meet it: a link in a group chat, on an iPhone, no context. What do they feel at each step, where do they drop, why would they come back in a week. Save to `docs/PSYCH-RESEARCH.md`.
+3. **Spec.** Write `docs/SPEC.md` as a decision record: one-sentence thesis, principles, the central contract (the "reading" record: title, text, room, dates, importance, reason), the first-run walkthrough for sample mode and for real mode, slices, not-building list, costs and the biggest risk, privacy claims, open questions, decision log. Run the psychologist on it and fix BLOCKER and MAJOR findings. Start `docs/DECISIONS.md` with the "For Ryan to review" and "Needs Ryan" sections.
+4. **Slice 1: the link opens.** Static web build, base path, sample mode (D2, D3). Check: `npm run build:web` succeeds, the built site served from a `/shots` subpath loads Today, Rooms and Ask in sample mode in a headless browser at 390×844 with no console errors, and after your push the "Web (GitHub Pages)" workflow run is green (check with the GitHub tools you have; if you cannot see runs, note that).
+5. **Slice 2: real mode in the browser.** Picker, resize, upload, reading, rooms, Today, Ask with source, delete everything (D4, D5, D6). No live backend exists for you to deploy to, so prove it with `convex-test` tests and a mocked model. Check: tests cover caps, the no-Supermemory path, the recovery flow and the upload endpoint's key check.
+6. **Slice 3: acting and reminders on the web** (D7, D8).
+7. **Slice 4: looks** (D9). Screenshot every screen in sample mode at 390×844 and 1280×800, light and dark, into `docs/screens/`. Have a critic subagent score each against the design rules and fix what scores low. Psychologist review on all user-facing text.
+8. **Friend-ready docs.** Rewrite `README.md` for this branch: what it is, the live link, a 30-second "use it" section for friends (open link, Add to Home Screen, choose screenshots), and "Run your own copy for free" (fork, Convex free project, one model key, GitHub Pages or Vercel) with exact commands. Keep the team credit and the story.
+9. **Security and privacy pass** by an `opus` subagent: every Convex function checks the user, no endpoint leaks another user's data, upload limits, key handling, delete-everything really deletes. Fix what it finds.
+
+## After the steps (keep going until 19:00)
+
+- A second full QA pass in a headless browser: every flow, every empty and error state, offline, slow network. Fix and add tests.
+- Accessibility: keyboard, screen-reader labels, contrast, text scaling.
+- Performance: bundle size, first load on a slow phone, image lazy loading. Record numbers in `docs/AUDIT.md`.
+- The known defect: with two eligible screenshots, action detection stops after the first; after it is completed or dismissed, "Ready for you" disappears while the second stays unreachable (`src/lib/act/useDetectedActs.ts`, around line 39). Fix: filter out dismissed and completed IDs before applying `MAX_ACTS`, and recompute when those sets change. Check whether the teammates already fixed it first.
+- Web push design note, email sign-in design note, native TestFlight checklist: write-ups only, under `docs/next/`.
+- Review your own diff against `6239faf` with a fresh `opus` reviewer subagent and act on real findings.
+
+## Needs Ryan (cannot be done from the cloud; keep this list current in `docs/DECISIONS.md`)
+
+- A Convex project on his account and its deploy key as the repo secret `CONVEX_DEPLOY_KEY`, plus the repo variable `EXPO_PUBLIC_CONVEX_URL`. His local session may do this while you work; if the workflow starts deploying the backend, that is why.
+- A model key in the Convex env (`OPENAI_API_KEY`, optionally `OPENAI_BASE_URL`). Until then the live site is sample mode only, which is fine.
+- Convex Auth keys (`JWT_PRIVATE_KEY`, `JWKS`, `SITE_URL`) on the new deployment. Write the exact commands for him.
+- Building the Apple Shortcut on an iPhone and sharing its link.
+- Importing the repo into Vercel, if he wants it there as well.
+- Testing on real phones.
+
+## Keep this file current
+
+Commit and push after each milestone. Update "Progress" below each time. When blocked on everything or at 19:00, write where you stopped, push, and stop.
+
+## Progress
+
+- 2026-11-28 03:50 PST: branch `finish` created from team `main` `6239faf`; this file, `HANDOFF-LAUNCH.md`, `.claude/agents/psychologist.md` and `.github/workflows/web.yml` added. No product code changed yet.

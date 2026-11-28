@@ -1,0 +1,52 @@
+# HANDOFF-LAUNCH: the pitch, the demo and the verdict for Shots (launch session)
+
+Status: written 2026-11-28 by Ryan's local session. Everything here is a decision unless marked **OPEN**.
+You are a cloud session with this repo and nothing else. A second cloud session is finishing the app itself at the same time (`HANDOFF.md`). **Read `HANDOFF.md` first**: its Goal, Hard rules 1 to 14, "Where things stand" and product decisions D1 to D10 all apply to you. This file adds your job.
+
+## Your job, in Ryan's words
+
+> "try to give me a picture of what the end hackathon product would have been with pitch demo slides"
+
+> "to see whetehr the finished product would have dominated the competition in these hackathons when given enough time"
+
+## Ownership
+
+- You write only inside `launch/` and this file. The app session owns everything else. Never edit app code, `docs/`, `README.md` or `.github/`.
+- Same branch `finish`. Before every push: `git pull --rebase origin finish`. Push after each milestone.
+- Everything under `launch/site/` is published at `https://ryanfding.github.io/shots/launch/` by the existing workflow. Keep it static, self-contained HTML (inline CSS and JS, images beside it, no CDN, no build step). It must read well on a phone and on a projector, in light and dark.
+- This repo is public. Write nothing negative about other teams or people. Use only the facts in "What we know about the day" for comparisons.
+
+## What we know about the day (use these, invent nothing)
+
+- YC Consumer Mobile Hackathon, San Francisco, 2026-11-15. Code allowed from 10:00 AM, submissions closed 6:30 PM. Required sponsors: Capy, Revyl, Convex. First place: a YC interview and an iPhone each.
+- Shots: three people, one day, 108 merged PRs, 474 tests, about 20k lines of TypeScript, an original cast of four keepers. Submitted a 49-second wordless film with captions (https://www.youtube.com/watch?v=W6rpVYRAjoI). The "Live app" link on the submission pointed at GitHub, so judges had nothing to open. Shots got 7 community votes. It was one of three screenshot apps in the field.
+- Terrarium won first overall: a shared pixel-art island where friends appear live. It had no live link, no numbers, no business model and no AI in the app, and 3 votes. Its strength was taste, one cause-and-effect moment that worked on a real phone, and selling a feeling.
+- Dreamsy placed: "Roblox where the studio is AI". It pitched a platform with numbers (36 games live, about 490 tests), a money loop, a narrated 80-second video that said the name and the verb in the first two seconds, and a live link with guest access. 6 votes.
+- So the ranking came from the judges, not the vote.
+- Ryan's lessons from the day: the demo and the write-up matter most and got too little time; the build was hard and the demo undersold it; UI and design matter a lot for consumer mobile; the name changed an hour before the deadline; demos must read as real, and real data never claims what it did not do.
+- Lessons from studying the winners: say the name and what it does in the first 2 seconds; a headline per scene; answer judges' questions in order (does it work, what is in it, is it social, where is the money, why can't someone copy it); lead with a number; sell a feeling the judge has had; one wordless cause-and-effect moment; a second-device moment; a live link that opens on a phone with guest access; every spoken claim gets a visible line on screen; an honesty section.
+
+## Deliverables, in order
+
+1. **`launch/POSITIONING.md`**: one-sentence thesis ("who does what, and what they couldn't do before"), the "X where Y" analogy, the one feeling, the narrow first user, three candidate taglines with a pick and why. Run the psychologist agent on it before moving on.
+2. **Pitch deck: `launch/site/deck/index.html`.** The deck the team would have shown with the finished product. 10 to 12 slides, arrow keys and swipe, one idea per slide, big type. Order: name and verb · the feeling (the screenshot graveyard) · the product in one picture · the demo moment · how it works in three steps · it is live, open this link (QR code to the live site, drawn inline) · numbers · why people come back · money (free caps, paid tier, unit cost from `docs/COSTS.md` once the app session writes it; until then mark the cell "pending COSTS.md", never guess a price) · why us and why now · what is next · the ask. Use real app pictures: start with `docs/readme/*` and `demo-screenshots/png/*`, switch to `docs/screens/*` when the app session adds them (copy them into `launch/site/`). Keep the app's look: Fraunces headlines, Figtree text, the four keepers.
+3. **Demo scripts: `launch/DEMO.md`.** A 90-second video script and a 3-minute stage script, each as a two-column table: the spoken line, and exactly what is on screen at that moment. Every claim maps to something the finished web app really does in sample mode or real mode (read the app session's `docs/SPEC.md` when it exists). Include the first-10-seconds wow, the wordless cause-and-effect moment, and a second-device moment. Then a shot list and a rehearsal checklist.
+4. **Interactive walkthrough: `launch/site/walkthrough/index.html`.** A click-through storyboard of the 90-second demo at phone size, one frame per beat with its caption, so Ryan can see the finished pitch without a video. Clearly a storyboard, not the app.
+5. **The verdict: `launch/site/verdict/index.html` and `launch/VERDICT.md`.** Would the finished Shots have won? A scorecard on the criteria that seem to have decided the day (feeling, demo moment, live link, polish, numbers, money, originality in a field with three screenshot apps), Shots as submitted vs Shots finished vs what is known of the two winners. Be blunt and specific, verdict first. Ryan wants brutal honesty, not comfort. Say what still would not have been enough and what one change would have mattered most. Mark every judgment as judgment and every fact with its source line from this file.
+6. **Judge Q&A: `launch/QA.md`.** The 15 hardest questions with two-sentence answers. Include: how is this different from Apple Photos search, the other two screenshot apps, and a notes app; privacy; cost per user; why people return; what is real vs scripted.
+7. **Write-up: `launch/WRITEUP.md`.** The submission text rewritten for the finished product: pitch plus analogy, numbers, an honest "where we are" line, a "what is scripted" disclosure, sponsor sections.
+8. **Friend landing page: `launch/site/index.html`.** One screen: what Shots is, a button to the app, "try it with sample screenshots", the three privacy facts allowed by `HANDOFF.md` rule 9, links to the deck, walkthrough and verdict.
+9. **Launch posts: `launch/POSTS.md`.** Three short posts for X and LinkedIn and one group-chat message a friend would actually forward. No hype words.
+
+Run the psychologist agent on the deck, the landing page and every script before calling them done. Have a critic subagent (`opus`) attack the deck as a tired judge on their 40th demo, then fix what lands.
+
+## After the deliverables (keep going until 19:00)
+
+- A second deck variant: a 3-slide, 60-second version.
+- Render every slide and page in a headless browser at 390×844 and 1920×1080, look at the pictures, fix overflow and contrast.
+- Fact-check pass by a fresh subagent: every number and claim in `launch/` traced to this file, `HANDOFF.md`, or the app session's docs. Remove what cannot be traced.
+- A reusable template: `launch/TEMPLATE.md` describing how to produce this same launch kit for Ryan's next project in an hour.
+
+## Progress
+
+- 2026-11-28: file written; nothing built yet.

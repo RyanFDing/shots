@@ -1,0 +1,53 @@
+name: Web (GitHub Pages)
+
+# Builds the web app from the `finish` branch and publishes it to GitHub Pages (free hosting).
+# The app session owns `npm run build:web`; it must write the static site to dist/.
+on:
+  push:
+    branches: [finish]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      # Pages serves this repo under /shots, so the build needs that base path.
+      EXPO_BASE_URL: /shots
+      # Set as a repo variable once the backend exists. Empty means the site runs in sample mode only.
+      EXPO_PUBLIC_CONVEX_URL: ${{ vars.EXPO_PUBLIC_CONVEX_URL }}
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Deploy backend (only when the deploy key secret is set)
+        if: ${{ env.CONVEX_DEPLOY_KEY != '' }}
+        run: npx convex deploy -y
+      - name: Build web
+        run: npm run build:web
+      - name: Single-page fallback and launch kit
+        run: |
+          [ -f dist/404.html ] || cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+          if [ -d launch/site ]; then mkdir -p dist/launch && cp -R launch/site/. dist/launch/; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
