@@ -39,4 +39,5 @@ Kept by the app session (see `HANDOFF.md`). Product decisions D1 to D10 live in 
   - **L4:** a device signed out by "Sign out other devices" quietly becomes a new empty library. Should it say "This device was signed out" and offer Paste link / Start fresh?
   - **L5:** a calendar event's "Open in Shots" link opened in a browser without the session lands on Welcome.
   - **L9:** on iPhone Safari the .ics download may save to Files instead of opening Add to Calendar. Check it. If it does, serve the .ics from a Convex HTTP action with `Content-Type: text/calendar`.
+- **The site's origin is shared with your other projects** (`www.rding.dev/<name>`; `docs/reviews/1100-review.md` #5, `docs/SECURITY.md` M6). The Shots sign-in token sits in localStorage on that origin, so any other project there (or an XSS in one) can read it. Either serve Shots from its own subdomain (`shots.rding.dev`), or add a Content-Security-Policy via the host's headers. GitHub Pages can't set headers; Vercel can (`vercel.json`).
 - **Check on a real iPhone (iOS 26):** import in Safari, Add to Home Screen, open the icon: is the library there? The design assumes it is not (F1).
