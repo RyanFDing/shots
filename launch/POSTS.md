@@ -56,7 +56,7 @@ Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effo
 >
 > So we finished it and scored it against what we know of the winner and a placing entry. Our answer is no. The finished Shots fixes the mistakes we know we made: no live link and a wordless film. The winning entry won on different strengths: taste, a feeling, and one moment that worked on a real phone, in an idea that was social. Shots is still a single-player organizer in a field that had three screenshot apps.
 >
-> The one change that would have mattered most was the demo, not more code. The full scorecard, with every fact sourced: https://www.rding.dev/shots/launch/verdict/
+> The cheapest fix was the demo, not more code; the one change that might have mattered most was a social idea. The full scorecard, with every fact sourced: https://www.rding.dev/shots/launch/verdict/
 
 ## The group-chat message
 

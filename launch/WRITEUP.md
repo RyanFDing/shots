@@ -10,7 +10,7 @@ The text we would have submitted with the finished product, in the order a judge
 
 Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.
 
-**Try it on your phone:** [rding.dev/shots](https://www.rding.dev/shots/) → *Try it with sample screenshots*. No account, no install.
+**Try it on your phone:** [rding.dev/shots](https://www.rding.dev/shots/) → *See it work* (the sample). No account, no install.
 
 ### The pitch
 
@@ -20,7 +20,7 @@ Shots is **your camera roll, where you ask a question and the answer comes with 
 
 ### What you can do in the next 60 seconds
 
-1. Open [rding.dev/shots](https://www.rding.dev/shots/) on your phone and tap **Try it with sample screenshots**.
+1. Open [rding.dev/shots](https://www.rding.dev/shots/) on your phone and tap **See it work** to open the sample screenshots.
 2. Ask: "When does the pottery sign-up close?" The answer comes back with the flyer under it.
 3. On Today, tap **See reply** on Mom's card. The reply is already written and waits for you.
 
@@ -40,7 +40,7 @@ Sample mode runs on 24 made-up screenshots and says so on every screen ("Sample 
 - **Mom's pizza text:** the drafted reply, Mom's "answer" and the pizza order ready to place are all scripted.
 - **Flight NW 88:** a late Lisbon → San Francisco flight becomes a drafted EU261 compensation claim.
 
-Nothing in them is ordered, paid or sent, even where the sample says so. On your own screenshots nothing is scripted, and Shots never says it sent, ordered or filed something it didn't. Anything that would send waits for your tap.
+Nothing in them is ordered, paid or sent, and the sample says so at the end of each. On your own screenshots nothing is scripted, and Shots never says it sent, ordered or filed something it didn't. Anything that would send waits for your tap.
 
 ### Privacy, in three lines
 

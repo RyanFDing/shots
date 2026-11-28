@@ -57,7 +57,7 @@ Then the review round (runs while you render):
 2. **The tagline will overclaim.** "You screenshot it. Shots remembers it." implied auto-import, which the web version doesn't do. The fix was a subhead that always travels with it. Look for the gap between the slogan and the first tap.
 3. **Sample flows that are scripted must be announced before they play**, with a caption over the whole beat. Saying it afterwards reads as being caught.
 4. **Never quote a price or a cost before it's measured.** Write "pending COSTS.md" (or the project's cost doc) in the cell and say "being measured" out loud.
-5. **The verdict is for the builder, not the audience.** Be blunt, put the verdict first, and separate facts (with their bullet numbers) from judgment on every line. For Shots, the most useful finding was in the data: Shots got the most votes but the judges ranked it lower.
+5. **The verdict is for the builder, not the audience.** Be blunt, put the verdict first, and separate facts (with their bullet numbers) from judgment on every line. For Shots, the most useful finding was in the data: Shots got the most votes of the three but did not win.
 6. **Use agents by job:** `opus` for the psychologist and the judge critic, `sonnet` for fact-checking, `haiku` for mechanical reformatting. Never `fable`.
 7. **Keep everything static and self-contained:** inline CSS and JS, assets beside the page, no CDN. It then deploys by copying `launch/site/` into the app's static site (see `.github/workflows/web.yml`).
 

@@ -36,7 +36,7 @@ node launch/tools/render-extras.js       # og.png link preview and the deck PDF 
 python3 launch/tools/qr.py <url>         # prints an inline SVG QR code (needs: python3 -m pip install qrcode)
 ```
 
-Edit `site/deck/index.src.html`, not `index.html`. The 60-second deck takes its styles from the 12-slide deck; edit only its `<main>`. App pictures live in `site/assets/screens/` (copied from `docs/screens/`, plus captures of the scripted sample flows; see the README there).
+Edit `site/deck/index.src.html`, not `index.html`. The 60-second deck takes its styles from the 12-slide deck; edit only its `<main>`. App pictures live in `site/assets/screens/`: 2x captures from a local build of the app (see the README there).
 
 ## Rules this kit follows
 

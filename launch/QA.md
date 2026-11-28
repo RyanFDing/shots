@@ -8,7 +8,7 @@ Search in a photo app finds a screenshot when you already know what to type *(ju
 
 
 **2. There's already an app for this: Captr, 4.8 stars from 156 ratings, "Your screenshots, now today's list". How is Shots different?**
-On that promise, honestly, not by much: Captr's headline is close to our Today, and Captr has 156 App Store ratings while we have no users yet. What we can show you is Ask, which answers in a sentence with the screenshot it came from attached, and a link that opens in a phone's browser with sample screenshots and no sign-up; we haven't checked whether Captr does those.
+On that promise, honestly, not by much: Captr's headline is close to our Today, and Captr has 156 App Store ratings while we have no users yet. What we can show you is Ask, which answers in a sentence with the screenshot it came from attached, and a link that opens in a phone's browser with sample screenshots and no sign-up.
 *Source: Captr facts only from `docs/PRO-BAR.md` line 11; Shots facts from `HANDOFF.md` D1 to D3 and `docs/SPEC.md`. We say nothing else about Captr, and never that it lacks something.*
 
 **3. There are two other screenshot apps here today. Why yours?**
@@ -62,7 +62,7 @@ On the web, yes: no browser can see your photo library, so you choose them, newe
 
 
 **13. Why can't a bigger company copy this in a week?**
-They can copy the features; Apple could ship screenshot search tomorrow. What's harder to copy is the stance, a choice an engagement-driven product is unlikely to make: a short list a day, every answer with its source, nothing sent without your tap, and four characters of our own.
+They can copy the features; Apple could ship screenshot search tomorrow. What's harder to copy is the stance, a choice an engagement-driven product is unlikely to make: a short list, every answer with its source, nothing sent without your tap, and four characters of our own.
 *Source: README at `c8c3612` ("What we learned"); `HANDOFF.md` rule 8. Judgment, and said as one.*
 
 

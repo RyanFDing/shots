@@ -12,7 +12,7 @@ ROWS = [
     (None, f"Not described ({D} 4).")]),
   ("The demo moment", None, [
     (1, f"No narration, and no moment a judge could try for themselves ({D}s 2, 6)."),
-    (2, "Strong on paper (the Ask answer with its source, a second phone opening the link; launch/DEMO.md), but not filmed. The capture of the live site failed on Ask\u2019s own suggestion (docs/PRO-BAR.md gap 1); a local build at 37b08a7 answers it, the live site is unchecked."),
+    (2, "Strong on paper (the Ask answer with its source, a second phone opening the link; launch/DEMO.md), but not filmed. The capture of the live site failed on Ask\u2019s own suggestion (docs/PRO-BAR.md gap 1); a local build (latest checked: ea6fd4f) answers it, the live site is unchecked."),
     (3, f"One cause-and-effect moment that worked on a real phone ({D} 3)."),
     (2, f"A narrated 80-second video that said the name and the verb in the first two seconds ({D} 4).")]),
   ("A live link", None, [
@@ -37,7 +37,7 @@ ROWS = [
     (3, f"A money loop ({D} 4).")]),
   ("Originality", f"Three screenshot apps in the field ({D} 2)", [
     (1, f"A screenshot organizer, one of three screenshot apps in the field. The four keepers were the original part ({D} 2)."),
-    (1, "Same category, and a shipped app, Captr (4.8 from 156 App Store ratings), already headlines \u201cYour screenshots, now today\u2019s list\u201d (docs/PRO-BAR.md). What Shots can show (answers with their source, drafts behind a confirm tap, an honesty rule) has to be told to a judge, and we haven't checked Captr for any of it."),
+    (1, "Same category, and Captr (4.8 from 156 App Store ratings), already headlines \u201cYour screenshots, now today\u2019s list\u201d (docs/PRO-BAR.md). What Shots can show (answers with their source, drafts behind a confirm tap, an honesty rule) has to be told to a judge."),
     (None, f"Only three entries are described at all ({D}s 2 to 4). Judgment: the most unusual of those three."),
     (2, f"“Roblox where the studio is AI”: a known shape with a new engine ({D} 4).")]),
   ("Social", "Added by us; inference that it mattered", [

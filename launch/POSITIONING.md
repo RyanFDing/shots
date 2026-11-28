@@ -74,7 +74,7 @@ What we know, and all we say about it (`docs/PRO-BAR.md`, line 11): **Captr is a
 
 How Shots is different, honestly:
 - **On the core promise, the difference is thin.** "Your screenshots, now today's list" is close to Shots' Today's handful. A judge who knows Captr will hear Shots' Today as the same idea. *(judgment)*
-- **What Shots can show:** Ask answers in a sentence with the source screenshot attached; it opens from a link in a phone's browser with no install and no sign-up for the sample (`HANDOFF.md` D1 to D3); it prepares the reply or calendar event and you send it (rule 8); and the four keepers. We don't know whether Captr does any of these, so we never say it doesn't.
+- **What Shots can show:** Ask answers in a sentence with the source screenshot attached; it opens from a link in a phone's browser with no install and no sign-up for the sample (`HANDOFF.md` D1 to D3); it prepares the reply or calendar event and you send it (rule 8); and the four keepers.
 - **What Captr has that Shots doesn't:** 156 App Store ratings. Shots has not been tested with real users yet.
 
 So in any pitch: lead with Ask and the source, not with "a list for today". If asked about Captr, say what it is in its own words, admit the overlap first, then show what Shots does; never say what Captr lacks.
@@ -87,7 +87,7 @@ Exactly these three facts (`HANDOFF.md` rule 9), and the sample comes first:
 - We don't sell your data.
 - Delete everything anytime.
 
-"Try it with sample screenshots" is the first button anywhere a friend lands, so they see what Shots does before they hand it anything.
+The sample comes first anywhere a friend lands ("Try it with sample screenshots" on the launch page, "See it work" on the app's Welcome), so they see what Shots does before they hand it anything.
 
 ## What we never say
 
