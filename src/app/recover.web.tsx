@@ -34,12 +34,21 @@ export default function RecoverWeb() {
 
   async function open(deleteOwnFirst = false) {
     if (!code) return;
+    if (
+      deleteOwnFirst &&
+      !window.confirm("Delete this browser's library, then open the link? This removes its screenshots, reminders and answers from Shots and our server. It can't be undone.")
+    )
+      return;
     setBusy(true);
     setError(null);
+    let deleted = false;
     try {
       // The library this browser leaves behind can't be reached again without its own link, so offer to delete it
       // first (docs/SECURITY.md M7).
-      if (deleteOwnFirst) await removeAll({});
+      if (deleteOwnFirst) {
+        await removeAll({});
+        deleted = true;
+      }
       await signIn("recovery", { code });
       await markImportStarted();
       router.replace("/today");
@@ -49,11 +58,14 @@ export default function RecoverWeb() {
       const message = typeof data === "string" ? data : e instanceof Error ? e.message : "";
       // Only the server's own sentences blame the link; anything else is a connection problem.
       setError(
-        message.includes("Too many tries")
-          ? "Too many tries. Wait a minute and try again."
-          : message.includes("already been used or replaced")
-            ? "This link has already been used or replaced. On the device that has your screenshots, open Settings and make a new link."
-            : "Couldn't reach Shots. Check your connection and try again. The link still works.",
+        (deleted ? "This browser's library was deleted. " : "") +
+          (message.includes("Too many tries")
+            ? "Shots is busy with other links. Wait a minute and try again."
+            : message.includes("already been used or replaced")
+              ? "This link has already been used or replaced. On a device that has your screenshots, open Settings and make a new link. If no device is signed in, this library can't be reopened."
+              : deleted
+                ? "Couldn't open the link. Check your connection and try again."
+                : "Couldn't reach Shots. Check your connection and try again. If it keeps failing, make a new link."),
       );
     } finally {
       setBusy(false);
@@ -65,7 +77,7 @@ export default function RecoverWeb() {
       footer={
         <View style={{ gap: 8, paddingTop: 8 }}>
           <PsstButton kind="filled" label={busy ? "Opening…" : "Open my screenshots"} onPress={() => void open()} disabled={!code || busy} />
-          {hasOwn ? <PsstButton kind="outline" label="Delete this browser's library, then open" onPress={() => void open(true)} disabled={!code || busy} /> : null}
+          {hasOwn ? <PsstButton kind="outline" danger label="Delete this browser's library, then open" onPress={() => void open(true)} disabled={!code || busy} /> : null}
           <PsstButton kind="text" label="Not now" onPress={() => router.replace("/")} />
         </View>
       }
@@ -73,10 +85,10 @@ export default function RecoverWeb() {
       <View style={{ flexGrow: 1, paddingTop: 24, gap: 16 }}>
         <KeeperRow muted size={56} />
         <Headline>Open your Shots here.</Headline>
-        <Lead>Your screenshots, rooms and answers open on this browser. Each link works once.</Lead>
+        <Lead>Only open a link you made yourself. It opens that library on this browser, and whoever made the link can see what you add.</Lead>
         {hasOwn ? (
           <Text style={[text.body, { color: p.ink }]}>
-            This browser already has a Shots library. Opening the link switches to the one in the link. To come back to this one later, first make a link for it in Settings, or delete it before you switch.
+            This browser already has a Shots library. Opening the link switches to the library in the link. This one stays on our server and you can&apos;t reach it again, unless you made a link for it first. To remove it, use Delete this browser&apos;s library.
           </Text>
         ) : null}
         {fromAddress ? null : (

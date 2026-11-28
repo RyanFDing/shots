@@ -160,7 +160,7 @@ export default function BringIn() {
               ? unsorted === 1 ? "1 couldn't be read. It's in Unsorted, and you decide where it goes." : `${unsorted} couldn't be read. They're in Unsorted, and you decide where they go.`
               : "You can meet the keepers again in Rooms."
             : WEB
-              ? "You can go to Today while they read. Keep Shots open until they're all uploaded."
+              ? "You can go to Today while they read. Keep this page open until they're all uploaded. Reading carries on after."
               : "You can go to Today while they read. No notification is sent when it finishes."}
         </Text>
         <PsstButton kind="filled"

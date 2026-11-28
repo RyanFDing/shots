@@ -9,6 +9,7 @@ import { SAMPLE_MODE } from "@/lib/sample-mode";
 
 // Once, after someone's first screenshots are in: on the web their library lives in this browser's storage,
 // which Safari can clear, so offer the one-time link that gets back to it (docs/SPEC.md, real mode step 7).
+// It goes away once a link exists, or when hidden.
 const SEEN = "shots.wayBackSeen";
 
 export function WayBack() {
@@ -42,19 +43,16 @@ function WayBackCard() {
         Keep a way back to your screenshots.
       </Text>
       <Text style={[text.body, { color: p.ink2 }]}>
-        Your library lives in this browser. If its data is cleared, or you switch phones, a private link is the only way back to it.
+        Your screenshots are tied to this browser. If it clears its data, or you switch phones, a private link is the only way back in. You can make one anytime in Settings.
       </Text>
       <View style={{ flexDirection: "row", gap: 8 }}>
         <PsstButton
           kind="filled"
           label="Make a link"
           style={{ flex: 1 }}
-          onPress={() => {
-            dismiss();
-            router.push("/settings");
-          }}
+          onPress={() => router.push("/settings")}
         />
-        <PsstButton kind="outline" label="Not now" style={{ flex: 1 }} onPress={dismiss} />
+        <PsstButton kind="outline" label="Hide this" style={{ flex: 1 }} onPress={dismiss} />
       </View>
     </SoftCard>
   );

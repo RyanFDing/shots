@@ -92,11 +92,11 @@ function RealSettings() {
 
   const others = recovery?.otherDevices ?? 0;
   const confirmSignOut = () => {
-    if (!window.confirm("Sign out your other devices? They stop showing this library, and your link stops working. This device stays signed in.")) return;
+    if (!window.confirm("Sign out your other devices? Your link stops working. A device that has Shots open may keep showing it for up to an hour. This device stays signed in.")) return;
     void run("signout", async () => {
       await signOutOthers({});
       setLink(null);
-      setMessage("Your other devices are signed out. It can take up to an hour to reach a device that has Shots open.");
+      setMessage("Your other devices are signed out. One that has Shots open may keep showing your screenshots for up to an hour.");
     });
   };
 
@@ -134,7 +134,7 @@ function RealSettings() {
           {others > 0 ? (
             <ActionRow
               title="Sign out other devices"
-              detail={others === 1 ? "1 other device has this library open." : `${others} other devices have this library open.`}
+              detail={others === 1 ? "1 other device is signed in to this library." : `${others} other devices are signed in to this library.`}
               tone="danger"
               onPress={confirmSignOut}
               disabled={busy === "signout"}
@@ -142,8 +142,8 @@ function RealSettings() {
             />
           ) : null}
         </Group>
-        <Footer>Only your newest link works. Making a new one turns the old one off. Each link works once. Keep it somewhere private, like a note to yourself.</Footer>
-        {link ? <Secret label="Your link" value={link} note="Anyone who opens this link first gets your screenshots on their device, until you sign other devices out. It is shown only now." /> : null}
+        <Footer>Only your newest link works. Making a new one turns the old one off. Each link works once. Treat it like a password.</Footer>
+        {link ? <Secret label="Your link" value={link} note="Whoever opens this link first gets your screenshots on their device and stays signed in until you sign other devices out. Don't send it to anyone you don't trust. It is shown only now." /> : null}
       </View>
 
       <View style={{ gap: 8 }}>

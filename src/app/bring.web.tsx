@@ -178,7 +178,7 @@ export default function BringWeb() {
           <Headline>{plan.keep.length === 1 ? "1 screenshot chosen." : `${plan.keep.length} screenshots chosen.`}</Headline>
           {plan.leftOut > 0 ? (
             <Lead>
-              {`${plan.leftOut === 1 ? "1 older one was" : `${plan.leftOut} older ones were`} left out${plan.leftOutRange ? `, from ${plan.leftOutRange}` : ""}. Choose ${plan.leftOut === 1 ? "it" : "them"} again after ${whenLabel(resetsAt ?? now + DAY_MS, now)}.`}
+              {`${plan.leftOut === 1 ? "1 older one was" : `${plan.leftOut} older ones were`} left out because of today's limit${plan.leftOutRange ? `, from ${plan.leftOutRange}` : ""}. Choose ${plan.leftOut === 1 ? "it" : "them"} again after ${whenLabel(resetsAt ?? now + DAY_MS, now)}.`}
             </Lead>
           ) : null}
           <Lead>The keepers read them in about a minute and file each one into a room. You can look around while they work.</Lead>
@@ -201,7 +201,7 @@ export default function BringWeb() {
         <Lead>We read only the screenshots you choose.</Lead>
         <Text style={[text.body, { color: p.ink }]}>{capLine}</Text>
         {info?.globalPaused ? (
-          <Text style={[text.body, { color: p.ink }]}>{`Shots has read all it can for today. New ones will be read after ${whenLabel(nextUtcMidnight(now), now)}.`}</Text>
+          <Text style={[text.body, { color: p.ink }]}>{`Shots has read all it can for today. Screenshots you choose now will wait and be read after ${whenLabel(nextUtcMidnight(now), now)}.`}</Text>
         ) : null}
         {isIPhoneLike() ? <Text style={[text.caption, { color: p.ink2 }]}>In the picker, tap Collections or Albums, then Screenshots.</Text> : null}
         {isDesktop() ? <Text style={[text.caption, { color: p.ink2 }]}>You can also drop screenshots on this page, or paste one.</Text> : null}
