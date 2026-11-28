@@ -44,7 +44,10 @@ header { display: grid; gap: 8px; margin-bottom: 18px; }
 .frame { position: relative; height: min(700px, calc(100svh - 190px)); min-height: 460px; max-width: calc(100vw - 32px); aspect-ratio: 9 / 17.5; border: 2px dashed var(--sketch); border-radius: 40px; padding: 14px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
 .frame .tc { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font: 700 12px Figtree; letter-spacing: .05em; color: var(--ink3); background: var(--card); padding: 2px 10px; border-radius: 999px; border: 1px solid var(--hair); z-index: 3; }
 .frame .label { position: absolute; top: 40px; left: 18px; font: 700 11px Figtree; letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); z-index: 3; }
-.screen { position: absolute; inset: 14px; border-radius: 28px; overflow: hidden; background: var(--paper); display: grid; align-content: center; justify-items: center; gap: 12px; padding: 56px 16px 96px; text-align: center; }
+.screen { position: absolute; inset: 14px; border-radius: 28px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 60px 16px 92px; text-align: center; }
+.screen > * { flex: 0 0 auto; max-width: 100%; }
+.screen > .appimg { flex: 0 1 auto; min-height: 0; width: auto; max-height: 100%; object-fit: contain; }
+.screen > .wall { flex: 0 1 auto; min-height: 0; overflow: hidden; }
 .caption { position: absolute; left: 22px; right: 22px; bottom: 26px; z-index: 3; background: rgba(33,29,43,.86); color: #fff; border-radius: 14px; padding: 9px 12px; font: 700 15px/1.3 Figtree; text-align: center; }
 .sketchnote { font: 500 14px/1.35 "Shantell Sans", Figtree, sans-serif; color: var(--sketch); }
 .sketchbox { border: 1.5px dashed var(--sketch); border-radius: 14px; padding: 12px; width: 100%; text-align: left; background: var(--paper); }
@@ -144,9 +147,9 @@ const FRAMES = [
   { t: [3, 10], title: 'The first-10-seconds wow', label: 'iPhone · sample mode',
     spoken: 'Mom texted at five. You screenshotted it and forgot. Shots read it and drafted the reply.',
     caption: 'Drafted from her text. You send it.',
-    onscreen: 'Today in sample mode. Murmur’s card “Mom asked about pizza.” Tap. The draft: “Which pizza do you want? Pepperoni again?” and “I wrote a reply. Nothing is sent.” A small “Sample screenshots” label stays top-left for the whole video.',
-    real: 'The draft and its wording come from the app’s pizza flow (src/lib/act/scenarios/pizza.ts). On the web the confirm tap opens Messages with the draft filled in (HANDOFF D8).',
-    html: `<img class="appimg" src="../assets/app/act-pizza.jpg" alt="The Shots screen titled Text to Mom, with the drafted reply: Which pizza do you want? Pepperoni again?">` },
+    onscreen: 'Today in sample mode, under the banner “Sample screenshots · it’s Sun, Nov 15 in here”. In Ready for you, “Mom asked about pizza.” Tap Review text to Mom. The draft: “Which pizza do you want? Pepperoni again?” and “You can change the words. Nothing is sent until you confirm on the next screen.”',
+    real: 'A real screen of the web app in sample mode (captured 2026-11-28). The draft and its wording come from the app’s pizza flow (src/lib/act/scenarios/pizza.ts). Opening it in Messages on the web is SPEC slice 3.',
+    html: `<img class="appimg" src="../assets/screens/pizza-draft.jpg" alt="The Shots screen titled Text to Mom, with the drafted reply: Which pizza do you want? Pepperoni again?">` },
   { t: [10, 16], title: 'The feeling', label: 'iPhone · Photos app',
     spoken: 'We all do this. Screenshots saved for later, and later never comes.',
     caption: '“I know I screenshotted that.”',
@@ -156,21 +159,21 @@ const FRAMES = [
   { t: [16, 27], title: 'Four rooms, four keepers', label: 'iPhone · Rooms tab',
     spoken: 'Shots gives each one a home. Tock keeps deadlines, Murmur keeps chats, Penny Pocket keeps money, Mote keeps ideas.',
     caption: 'Four rooms. Four keepers.',
-    onscreen: 'The Rooms tab with the four keepers. Tap Chats: Murmur’s room with Lena’s party text and Rae’s Wi-Fi text. Back.',
-    real: 'Every reading has one of four rooms (HANDOFF “Where things stand”). The picture is the real Rooms screen from the hackathon build.',
-    html: `<img class="appimg" src="../assets/app/rooms.jpg" alt="The Rooms screen: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket, Ideas with Mote.">` },
+    onscreen: 'The Rooms tab with the four keepers and “1 in today’s handful” on Deadlines and Money. Tap Chats: Murmur’s room with Lena’s party text and Rae’s Wi-Fi text. Back.',
+    real: 'Every reading has one of four rooms (HANDOFF “Where things stand”). The picture is the real Rooms screen of the web app in sample mode.',
+    html: `<img class="appimg" src="../assets/screens/rooms.jpg" alt="The Rooms screen: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket, Ideas with Mote.">` },
   { t: [27, 37], title: 'Ask, with the source', label: 'iPhone · Ask tab',
-    spoken: 'Ask it anything. What’s the Wi-Fi password at Rae’s? The answer comes with the screenshot it came from.',
+    spoken: 'Ask it something. When does the pottery sign-up close? The answer comes with the screenshot it came from.',
     caption: 'Every answer shows its source.',
-    onscreen: 'Typing the question. The answer “maple-sun-84” with Rae’s chat screenshot under it.',
-    real: 'In sample mode Ask answers from the precomputed readings, with no model call (HANDOFF D3). The password is in sample screenshot 08. The bubble layout here is a sketch; the live app’s layout is the real one.',
-    html: `<div class="bubble q">What’s the Wi-Fi password at Rae’s?</div><div class="bubble a"><b>maple-sun-84</b><img src="../assets/crops/wifi-chat.jpg" alt="Rae’s chat screenshot with the Wi-Fi password"><small>From your screenshot: Wi-Fi password</small></div>` },
-  { t: [37, 46], title: 'The wordless moment', label: 'iPhone · Today',
+    onscreen: 'Typing the question (or tapping the “Try:” button). The answer “Pottery class sign-up closes Fri, Nov 20.” with the pottery flyer under it and Remind me Thu 9:00 AM.',
+    real: 'A real screen of the web app in sample mode, where Ask answers its built-in questions from the readings with no model call (HANDOFF D3).',
+    html: `<img class="appimg" src="../assets/screens/ask-pottery.jpg" alt="The Ask screen: When does the pottery sign-up close? Pottery class sign-up closes Fri, Nov 20, with the flyer and a Remind me button.">` },
+  { t: [37, 46], title: 'The wordless moment', label: 'iPhone \u00b7 Ask tab',
     spoken: '', silent: true,
     caption: 'Tap Remind me → it’s in your calendar.',
-    onscreen: 'Tock’s deadline card, Remind me. Tap. Exactly the sheets iPhone Safari shows (counted in rehearsal), ending on the calendar event with its title filled in, held 2 seconds. Tap Add. Music only.',
-    real: '“Remind me” hands off to your calendar with an .ics event or Google Calendar (HANDOFF D7). Shots does not ring yet and cannot tell whether you saved the event, so the video never shows the card changing.',
-    html: `<div class="card tap"><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>A deadline from your screenshots</b><div style="font-size:12px;opacity:.7">Tock filed it</div></div><span class="act">Remind me</span></div><div class="sketchbox"><div class="sketchnote">sketch: the iPhone calendar sheet, title filled in</div><b>[event title from the screenshot]</b><br>[date] · [time]<br><span class="sketchnote">[ Add ]</span></div>` },
+    onscreen: 'Still on the answer: tap Remind me Thu 9:00 AM. Exactly what iPhone Safari then shows (counted in rehearsal), ending on the calendar event with its title filled in, held 2 seconds. Tap Add. Music only.',
+    real: '“Remind me” hands off to your calendar with an .ics event or Google Calendar (HANDOFF D7, SPEC slice 3; check it is live before filming). Shots does not ring yet and cannot tell whether you saved the event, so the video never shows the card changing.',
+    html: `<img class="appimg" src="../assets/crops/ask-remind.jpg" alt="The Remind me Thu 9:00 AM button under the pottery answer"><div class="sketchbox"><div class="sketchnote">sketch: the iPhone calendar sheet, title filled in</div><b>Pottery class sign-up closes</b><br>[date] · [time]<br><span class="sketchnote">[ Add ]</span></div>` },
   { t: [46, 55], title: 'The second device', label: 'A friend’s phone, filmed',
     spoken: 'Try it yourself: rding.dev slash shots.',
     caption: 'rding.dev/shots. No account, no install.',
@@ -180,15 +183,15 @@ const FRAMES = [
   { t: [55, 66], title: 'Your own screenshots', label: 'iPhone · real mode',
     spoken: 'With your own, you pick the screenshots. They go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.',
     caption: 'Our server and an AI model read them. We don’t sell your data. Delete everything anytime.',
-    onscreen: 'Opened from the Home Screen icon. Use my own screenshots, the Choose screenshots page with its privacy lines, the iPhone picker, Collections, Screenshots, five selected, Add. The reading screen counts up and the keepers file them. If the backend is not live yet: the Choose screenshots page only.',
+    onscreen: 'Opened from the Home Screen icon: the Choose screenshots page with its privacy lines, the iPhone picker, Collections, Screenshots, five selected, Add. The reading screen counts up and the keepers file them. If the backend is not live yet: the Choose screenshots page only.',
     real: 'The Choose screenshots page and its \u201cCollections or Albums, then Screenshots\u201d hint are HANDOFF D4 and docs/SPEC.md. The privacy lines are the only ones allowed (HANDOFF rule 9).',
     html: `<div class="sketchbox"><div class="sketchnote">sketch: iPhone photo picker</div><b>Collections › Screenshots</b><div class="wall" style="margin-top:8px">${['13-order-confirmation','02-course-syllabus','16-headphones-product','06-hackathon-post'].map(f => `<img src="${S(f)}" alt="" style="opacity:1">`).join('')}</div><div class="sketchnote" style="margin-top:6px">5 selected · [ Add ]</div></div><div class="keepers"><img src="${K('penny','holding')}" alt="" style="width:80px"><img src="${K('mote','holding')}" alt="" style="width:80px"></div>` },
   { t: [66, 78], title: 'The honesty beat, then the scripted flow', label: 'iPhone · sample mode',
     spoken: 'Next is a scripted sample, to show where this goes: Mom answers, and a pizza order is ready to place. Nothing is really ordered.',
-    caption: 'Scripted sample. No real order, no real payment.',
+    caption: 'Scripted sample. Nothing is sent, ordered or paid.',
     onscreen: 'Said before it plays. Then the sample pizza flow: “Sent to Mom.”, Mom’s scripted reply “Pepperoni, large”, the order card from Tony’s Pizza Napoletana, $24.75, Place order, “Order placed”, the tracker. The caption stays up for the whole beat.',
-    real: 'Every step after the draft is a fixture (src/lib/act/scenarios/pizzaOrder.ts, src/components/act/PizzaOrderFlow.tsx). Nothing is ordered or paid. Scripted flows live only in sample mode (HANDOFF rule 8, D3).',
-    html: `<div class="sketchbox"><div class="sketchnote">sketch: sample pizza flow</div><div class="bubble" style="background:var(--murmur-t)">Mom: Pepperoni, large</div><b>Tony’s Pizza Napoletana</b><br>1 large pepperoni · delivery · tip<br><b>Place order · $24.75</b></div><div class="sketchbox" style="border-style:solid;background:var(--ink);color:var(--paper)"><b>Scripted sample. No real order, no real payment.</b></div>` },
+    real: 'A real screen of the sample flow. Every step after the draft is a fixture (src/lib/act/scenarios/pizzaOrder.ts, src/components/act/PizzaOrderFlow.tsx). Nothing is ordered or paid. Scripted flows live only in sample mode (HANDOFF rule 8, D3).',
+    html: `<img class="appimg" src="../assets/screens/pizza-order-sample.jpg" alt="The scripted sample: Mom wants a large pepperoni, an order card from Tony's Pizza Napoletana for $24.75 and a Place order button, under the Sample screenshots banner.">` },
   { t: [78, 85], title: 'The numbers', label: 'Numbers card',
     spoken: 'Three of us built it in one day: 108 pull requests, 474 tests.',
     caption: 'Built at the YC hackathon, Nov 15, 2026. Finished so friends can use it.',

@@ -164,6 +164,8 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
 .found { position: absolute; left: 50%; top: 50%; width: 58%; transform: translate(-50%, -50%) rotate(2deg); border-radius: 2vmin; border: .7vmin solid var(--murmur); box-shadow: var(--shadow); z-index: 2; }
 .wallwrap { mask-image: none; -webkit-mask-image: none; }
 .phone.big { max-width: 50vmin; }
+.phone.tall { width: auto; max-width: none; justify-self: center; }
+.phone.tall img { height: min(76vh, 1100px); width: auto; }
 .keeperlist li { align-items: center; font-size: 1.1em; }
 .keeperlist li span { display: inline; }
 .text .bubble { max-width: 90%; }
@@ -184,6 +186,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
 @media (max-aspect-ratio: 4/5) {
   .found { width: 70%; } .wallwrap { height: 46vh; }
   .phone.big { max-width: 56vw; }
+  .phone.tall { width: auto; } .phone.tall img { height: 46vh; width: auto; }
   .slide { grid-auto-rows: max-content; grid-template-rows: none; } .split { align-items: start; } .phone { width: 62vw; }
   .proof { width: 82vw; }
   .fan { display: none; } .step img:not(.fan img) { display: none; }
@@ -237,7 +240,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     </ul>
     <p class="sub">Photos search finds a screenshot. Shots reads it, answers from it, and gets the reply or calendar event ready. You send it.</p>
   </div>
-  <div class="phone big"><img src="../assets/app/rooms.jpg" alt="The Rooms screen of the Shots app: Deadlines, Chats, Money and Ideas, each with its keeper and a count of screenshots."></div>
+  <div class="phone tall"><img src="../assets/screens/rooms.jpg" alt="The Rooms screen of the Shots web app in sample mode: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket and Ideas with Mote, each with a count of screenshots."></div>
   <aside class="notes">One picture: the pile from the last slide, sorted into four rooms, each with a keeper. Then the Photos line, because every judge is thinking it.</aside>
 </section>
 
@@ -245,14 +248,12 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
 <section class="slide split" aria-label="4: Ask, and get the screenshot back">
   <div class="text">
     <h2>Ask. Get the answer and the screenshot it came from.</h2>
-    <div class="bubble q">What’s the address for Lena’s party?</div>
-    <div class="bubble a">227 Juniper Street. Blue door, top floor.<small>From your screenshot: Party address →</small></div>
+    <div class="bubble q">When does the pottery sign-up close?</div>
+    <div class="bubble a">Pottery class sign-up closes Fri, Nov 20.<small>From the screenshot right under it →</small></div>
+    <p class="sub">The real Ask screen, in sample mode. One tap more and it’s a reminder.</p>
   </div>
-  <div class="proof">
-    <img src="../assets/crops/party-address.jpg" alt="Lena's text with the party address, 227 Juniper Street, blue door, top floor, outlined.">
-    <span class="mark" aria-hidden="true"></span>
-  </div>
-  <aside class="notes">The demo moment. Run it live on the phone: Ask tab, sample mode, type the question; the answer comes back with Lena's text under it. It is the screenshot from slide 2, found.</aside>
+  <div class="phone tall"><img src="../assets/screens/ask-pottery.jpg" alt="The Ask screen in sample mode: the question 'When does the pottery sign-up close?', the answer 'Pottery class sign-up closes Fri, Nov 20' and the pottery flyer screenshot it came from, with a Remind me button."></div>
+  <aside class="notes">The demo moment. Run it live on the phone: Ask tab, sample mode, tap or type "When does the pottery sign-up close?"; the answer comes back with the flyer under it and a Remind me button. This is a real screen, not a mock-up.</aside>
 </section>
 
 <!-- 5. how it works -->
@@ -260,8 +261,8 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
   <h2>How it works</h2>
   <div class="steps">
     <div class="step"><b>Choose your screenshots.</b><span class="small">You pick them in the iPhone photo picker. No App Store, no install.</span><div class="fan" aria-hidden="true"><img src="../assets/shots/01-pottery-flyer.jpg" alt=""><img src="../assets/shots/10-party-address.jpg" alt=""><img src="../assets/shots/15-utility-bill.jpg" alt=""></div></div>
-    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one gets a room, a title and the dates in it.</span><img src="../assets/crops/rooms-top.jpg" alt=""></div>
-    <div class="step"><b>You send the next step.</b><span class="small">A reply or a calendar event, already written. Nothing goes out on its own.</span><img src="../assets/crops/act-pizza-top.jpg" alt=""></div>
+    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one gets a room, a title and the dates in it.</span><img src="../assets/crops/rooms-web-top.jpg" alt=""></div>
+    <div class="step"><b>You send the next step.</b><span class="small">A reply or a calendar event, already written. Nothing goes out on its own.</span><img src="../assets/crops/pizza-draft-top.jpg" alt=""></div>
   </div>
   <p class="sub">Your screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.</p>
   <aside class="notes">Three steps, one sentence each. Say step 1 honestly: on the web you choose the screenshots. Stress step 3: it prepares, you send. Read the privacy line out loud.</aside>
@@ -298,11 +299,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     <p class="lede"><b>Today’s handful:</b> at most three, each with one action.</p>
     <p class="sub">Add new screenshots and the handful updates. No list to write, no inbox to clear. A morning nudge comes later, with web push.</p>
   </div>
-  <div class="today">
-    <div class="card"><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>Pottery sign-up closes Friday</b><div class="small">Tock filed it</div></div><span class="act">Remind me</span></div>
-    <div class="card"><img src="../assets/keepers/murmur-avatar.svg" alt=""><div><b>Mom asked about dinner</b><div class="small">Murmur filed it</div></div><span class="act">Reply</span></div>
-    <div class="card"><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Energy bill is due</b><div class="small">Penny Pocket filed it</div></div><span class="act">Remind me</span></div>
-  </div>
+  <div class="phone tall"><img src="../assets/screens/today.jpg" alt="The Today screen in sample mode: Tock filed a sign-up that closes Friday, Pottery night, with Remind me Thu 9:00 AM; also in today's handful, Dental cleaning and Energy bill."></div>
   <aside class="notes">Three, not thirty. The cap is the product: it decides what is worth showing and when to stay quiet. Be straight about return: today the reason to reopen is the handful; the nudge comes with web push.</aside>
 </section>
 

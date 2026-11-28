@@ -2,7 +2,7 @@
 
 Three posts, each in an X version (under 280 characters) and a LinkedIn version, then one message for a group chat. Plain words, no hype. Every claim comes from `launch/WRITEUP.md` or `launch/VERDICT.md`. Links: the friend page `https://www.rding.dev/shots/launch/`, the app `https://www.rding.dev/shots/`.
 
-Post them only after the live site opens on a phone in sample mode (check the "Web (GitHub Pages)" workflow and open the link on an iPhone first).
+Post them only after the live site opens on a phone in sample mode (check the "Web (GitHub Pages)" workflow and open the link on an iPhone first), and after the app session's Slice 3 is live: on an iPhone, a draft opens in Messages and "Add to Calendar" opens Calendar.
 
 Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effortless, insane, finally, excited to announce, 🚀.
 
@@ -18,7 +18,7 @@ Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effo
 **LinkedIn**
 > Most of us keep a camera roll full of screenshots taken "for later": a sign-up deadline, an address, a text we still owe a reply. Later rarely comes.
 >
-> Shots is a small app for that second half. You choose the screenshots you saved for later. It files each one into one of four rooms (deadlines, chats, money, ideas), shows at most three things that matter today, and answers questions in one line with the screenshot it came from. When there's a next step, like a reply or a calendar event, it writes it, and you send it.
+> Shots is a small app for that second half. You choose the screenshots you saved for later. It files each one into one of four rooms (deadlines, chats, money, ideas), shows at most three things that matter today, and answers questions in one line with the screenshot it came from. When there's a next step, like a reply or a calendar event, it writes it for you to send.
 >
 > It runs in your phone's browser. You can try it on 24 sample screenshots without an account: https://www.rding.dev/shots/launch/
 >
@@ -36,7 +36,7 @@ Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effo
 **LinkedIn**
 > On Nov 15, Derek Sun, Bradley Tsou and I built Shots at the YC Consumer Mobile Hackathon: 108 merged pull requests and 474 tests in one day. It didn't place. Our "Live app" link pointed at GitHub, so judges had nothing to open, and our 49-second film undersold the build.
 >
-> Since then we've finished it as a product friends can actually use. It's a web app that opens from a link with no install and no account. A sample mode works for anyone. Real mode reads screenshots you choose, with daily caps, because every read costs us money.
+> Since then we've finished it as a product friends can actually use. It's a web app that opens from a link with no install and no sign-up. A sample mode works for anyone. Real mode reads screenshots you choose, with daily caps, because every read costs us money.
 >
 > What it does not do yet: reminders that ring, email sign-in, or anything automatic with your camera roll. We haven't tested it with real users yet, and that's the next step.
 >
@@ -54,15 +54,15 @@ Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effo
 **LinkedIn**
 > After the YC Consumer Mobile Hackathon I wanted to know: if we'd had enough time to finish our app, would it have won?
 >
-> So we finished it and scored it against what we know of the two winners. Our answer is no. The finished Shots fixes every visible mistake we made: no live link, a wordless film, no money slide. But the winning entry had no live link, no numbers and no business model either. Its strengths were taste, a feeling, and one moment that worked on a real phone, in an idea that was social. Shots is still a single-player organizer in a field that had three screenshot apps.
+> So we finished it and scored it against what we know of the two winners. Our answer is no. The finished Shots fixes every visible mistake we made: no live link, a wordless film, no money slide. The winning entry won on different strengths: taste, a feeling, and one moment that worked on a real phone, in an idea that was social. Shots is still a single-player organizer in a field that had three screenshot apps.
 >
 > The one change that would have mattered most was the demo, not more code. The full scorecard, with every fact sourced: https://www.rding.dev/shots/launch/verdict/
 
 ## The group-chat message
 
-> made a thing at a hackathon and finally finished it. you pick screenshots you saved for later and it sorts them + answers stuff like "what was the address for saturday" with the screenshot attached
+> made a thing at a hackathon and finally finished it. you pick screenshots you saved for later and it sorts them + answers stuff like "when does that sign-up close" with the screenshot attached
 >
-> try the sample first, it's fake screenshots so nothing of yours: rding.dev/shots/launch
+> try the sample first, it's fake screenshots so nothing of yours (ask it when the pottery sign-up closes): rding.dev/shots/launch
 >
 > tell me what's confusing or what it gets wrong 🙏
 

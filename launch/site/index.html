@@ -44,8 +44,8 @@ h1 { font: 600 clamp(36px, 10vw, 64px)/1.03 Fraunces, Georgia, serif; letter-spa
 .privacy { background: var(--penny-t); border-radius: 18px; padding: 14px 16px; max-width: 420px; }
 .privacy h2 { font: 700 13px Figtree, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--penny-d); margin: 0 0 6px; }
 .privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15.5px; }
-.privacy li { display: grid; grid-template-columns: 18px 1fr; }
-.privacy li::before { content: "✓"; color: var(--penny-d); font-weight: 700; }
+.privacy li { display: grid; grid-template-columns: 16px 1fr; }
+.privacy li::before { content: "•"; color: var(--penny-d); font-weight: 700; }
 .more { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; margin: 0; padding: 0; list-style: none; }
 .more a { color: var(--ink2); text-underline-offset: 3px; }
 .team { font-size: 13px; color: var(--ink3); margin: 0; }
@@ -72,14 +72,15 @@ h1 { font: 600 clamp(36px, 10vw, 64px)/1.03 Fraunces, Georgia, serif; letter-spa
     </div>
     <p class="sub">Ever scrolled forever for a screenshot you know you took? Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
     <div class="ctas">
-      <a class="btn primary" href="../today?sample=1">Try it with sample screenshots</a>
-      <a class="btn secondary" href="../">Use my own screenshots</a>
-      <p class="note">Opens in your phone’s browser. No account, no install. The sample is 24 made-up screenshots, so nothing of yours is read.</p>
+      <a class="btn primary" id="sample" href="../today?sample=1">Try it with sample screenshots</a>
+      <a class="btn secondary" href="../bring">Use my own screenshots</a>
+      <p class="note">The sample opens right here: no sign-up, no install. It’s 24 made-up screenshots, so nothing of yours is read.</p>
     </div>
     <section class="privacy" aria-labelledby="pv">
       <h2 id="pv">With your own screenshots</h2>
       <ul>
-        <li>Your screenshots go to our server and an AI model to be read.</li>
+        <li>We read only the screenshots you choose.</li>
+        <li>They go to our server and an AI model to be read.</li>
         <li>We don’t sell your data.</li>
         <li>Delete everything anytime.</li>
       </ul>
@@ -87,7 +88,7 @@ h1 { font: 600 clamp(36px, 10vw, 64px)/1.03 Fraunces, Georgia, serif; letter-spa
     <nav aria-label="More about Shots">
       <ul class="more">
         <li><a href="deck/">The pitch deck</a></li>
-        <li><a href="walkthrough/">The 90-second demo</a></li>
+        <li><a href="walkthrough/">The demo, frame by frame</a></li>
         <li><a href="verdict/">Would it have won?</a></li>
         <li><a href="https://github.com/RyanFDing/shots">Code</a></li>
       </ul>
@@ -96,5 +97,10 @@ h1 { font: 600 clamp(36px, 10vw, 64px)/1.03 Fraunces, Georgia, serif; letter-spa
   </div>
   <div class="art"><img src="assets/app/rooms.jpg" alt="The Rooms screen in Shots: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket and Ideas with Mote."></div>
 </main>
+<script>
+// Remember the sample choice the same way the app's own "Try it with sample screenshots" does (src/lib/sample-mode.web.ts,
+// key "shots.sample"), so a reload keeps sample mode. The ?sample=1 in the link still covers browsers that block storage.
+document.getElementById('sample').addEventListener('click', () => { try { localStorage.setItem('shots.sample', '1'); } catch (e) {} });
+</script>
 </body>
 </html>

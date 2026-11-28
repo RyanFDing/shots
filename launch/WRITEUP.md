@@ -16,13 +16,13 @@ Choose the screenshots you saved for later. Shots files them, finds them, and br
 
 Everyone has a camera roll full of screenshots taken "for later": the party address, the sign-up that closes Friday, the text from Mom you still owe a reply. The screenshot did its job. Then it sank.
 
-Shots is **a to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list.** It reads each one and files it into one of four rooms, each looked after by a keeper: **Tock** (deadlines), **Murmur** (chats), **Penny Pocket** (money) and **Mote** (ideas). The home screen, **Today's handful**, shows at most three things that matter today, each with one action. **Ask** answers in one line with the source screenshot attached, so you can check it. When there's a next step, like a reply to Mom or a calendar event, Shots writes it and opens it in your own Messages, Mail or Calendar. You send it.
+Shots is **a to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list.** It reads each one and files it into one of four rooms, each looked after by a keeper: **Tock** (deadlines), **Murmur** (chats), **Penny Pocket** (money) and **Mote** (ideas). The home screen, **Today's handful**, shows at most three things that matter today, each with one action. **Ask** answers in one line with the source screenshot attached, so you can check it. When there's a next step, like a reply to Mom or a calendar event, Shots writes it for you to send.
 
 ### What you can do in the next 60 seconds
 
 1. Open [rding.dev/shots](https://www.rding.dev/shots/) on your phone and tap **Try it with sample screenshots**.
-2. Ask: "What's the address for Lena's party?" The answer comes back with Lena's text under it.
-3. On Today, tap Murmur's card about Mom's text. The reply is already written and waits for you.
+2. Ask: "When does the pottery sign-up close?" The answer comes back with the flyer under it.
+3. On Today, tap **Review text to Mom**. The reply is already written and waits for you.
 
 ### Numbers
 
@@ -40,7 +40,7 @@ Sample mode runs on 24 made-up screenshots and says so on every screen ("Sample 
 - **Mom's pizza text:** after the real drafted reply, Mom "answers" and an order is ready to place.
 - **Flight NW 88:** a late Lisbon → San Francisco flight becomes a drafted EU261 compensation claim.
 
-Nothing in them is ordered, paid or sent. On your own screenshots nothing is scripted. Shots never says it sent, ordered or filed something it didn't, and anything that would send waits for your tap.
+Nothing in them is ordered, paid or sent, even where the sample says so. On your own screenshots nothing is scripted, and Shots never says it sent, ordered or filed something it didn't. Anything that would send waits for your tap.
 
 ### Privacy, in three lines
 
@@ -48,11 +48,11 @@ Your screenshots go to our server and an AI model to be read. We don't sell your
 
 ### Money
 
-Free to start, with the caps above. A paid tier would lift the daily cap. Its price is *pending `docs/COSTS.md`*, along with our cost to read and store one screenshot. We won't quote a price we haven't measured.
+Free to start, with the caps above. A paid tier would lift the daily cap. Its price waits until we've measured what one read costs us. We won't quote a price we haven't measured.
 
 ### What's next
 
-- Reminders that ring: web push for home-screen installs. Today "Remind me" hands off to your calendar.
+- Reminders: "Add to Calendar" first, so your calendar does the reminding, then web push for home-screen installs.
 - Screenshots that arrive on their own: the native iPhone app reads the Screenshots album.
 - Email sign-in. Today it's anonymous, with a private link to move to a new phone.
 - Real merchants and airlines behind the same confirm tap, replacing the two scripted flows.
@@ -71,7 +71,7 @@ Three people built Shots in a day by writing the product rules ourselves, then r
 
 ### Revyl
 
-Revyl built the iOS app on a cloud iPhone for our pull requests and ran a proof-of-changes check on each one, so no one had to plug in a phone to see whether a change worked. That's how 108 PRs could land in one day with cloud-iPhone build checks behind them.
+Revyl built the iOS app on a cloud iPhone for our pull requests and ran a proof-of-changes check on them, so we could see a change working without plugging in a phone.
 
 ---
 

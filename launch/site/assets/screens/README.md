@@ -1,0 +1,1 @@
+Real screens of the Shots web app in sample mode, captured by the launch session on 2026-11-28 from a local `npm run build:web` (EXPO_BASE_URL=/shots, no backend) at 390×844, light mode. Files ending in `-sample` show scripted sample flows (HANDOFF rule 8, D3). Replace them with `docs/screens/*` once the app session's slice 4 lands.

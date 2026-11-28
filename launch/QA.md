@@ -19,7 +19,7 @@ Your screenshots go to our server and an AI model to be read. We don't sell your
 *Source: `HANDOFF.md` rule 9 (these are the only privacy facts we state).*
 
 **5. Can you, the team, see my screenshots?**
-Pending Ryan's decision. Until it is made, say: "They're stored on our server so they can be read and shown back to you. Exactly who on our side can open stored files is a decision we're writing down now, and we won't promise more than that until it's written."
+Pending Ryan's decision, and say so plainly: "I can't give you a clean answer yet. It's the one privacy question still open on our list, and it's Ryan's call."
 *Source: `docs/DECISIONS.md` "Needs Ryan" and `docs/SPEC.md` "Open questions": whoever runs the Convex deployment can open stored files, and the copy says nothing about it until Ryan decides.*
 
 **6. What does a user cost you?**
@@ -27,16 +27,16 @@ Pending `docs/COSTS.md`: we will quote the measured cost to read and store one s
 *Source: `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps". Never guess a price.*
 
 **7. Why would anyone come back tomorrow?**
-Today's handful: at most three things that matter today, each with one action, built from whatever you've added. To be honest, nothing nudges you yet; web push is next, and today "Remind me" hands off to your calendar.
+Today's handful: at most three things that matter today, each with one action, built from whatever you've added. To be honest, nothing nudges you yet; a calendar hand-off comes next, then web push.
 *Source: `HANDOFF.md` "Where things stand", D7, D10.*
 
 **8. What is real and what is scripted?**
-Everything on your own screenshots is real: reading, filing, Today, Ask with sources, and drafts that open in your Messages, Mail or Calendar after a tap. In sample mode, two flows are scripted to show where this goes (Mom's pizza order and the flight-delay claim); sample mode is labelled on every screen and nothing in it is ordered, paid or sent.
+Everything on your own screenshots is real: reading, filing, Today, Ask with sources, and drafts written for you to send. In sample mode, two flows are scripted to show where this goes (Mom's pizza order and the flight-delay claim); sample mode is labelled on every screen and nothing in it is ordered, paid or sent.
 *Source: `HANDOFF.md` rule 8, D3; `docs/SPEC.md` "First run: sample mode"; `launch/DEMO.md` claim C9.*
 
 **9. How accurate is it? What happens when it reads a screenshot wrong?**
-We don't have an accuracy number yet, because it hasn't been tested on real people's screenshots; that is the first thing we'll measure. When it can't read one, it goes to Unsorted and you decide, and a date it isn't sure of is shown as "looks like".
-*Source: README at `c8c3612` ("We haven't tested it on real users yet"); `docs/SPEC.md` "The central contract" (`unsorted`, `confident: false`).*
+We don't have an accuracy number yet, because it hasn't been tested on real people's screenshots; that is the first thing we'll measure. When it can't read one, it goes to Unsorted and you decide, and a date it isn't sure of is left out rather than guessed.
+*Source: README at `c8c3612` ("We haven't tested it on real users yet"); `docs/SPEC.md` "The central contract" (`unsorted`); `src/app/shot/[id].tsx` filters out unsure dates.*
 
 **10. This is a mobile hackathon. Why is it a website?**
 Because the hackathon entry had no link a judge could open: it only installed from a Mac with Xcode. The same code still builds the iPhone app; the web version is how a friend is using it seconds after the link lands, with no App Store in the way.
@@ -55,7 +55,7 @@ Everyone starts free under a cap; a paid tier lifts the daily cap for people who
 *Source: `HANDOFF.md` D6, D10; deck slide 9.*
 
 **14. Isn't the cartoon cast a bit young for an app that reads your money and messages?**
-The keepers show up when something is filed or done, never inside an answer and never about your private chats; answers stay one plain line plus the source. Privacy, money and time always use plain words.
+The keepers show up when something is filed or done, never inside an answer; answers stay one plain line plus the source. Privacy, money and time always use plain words.
 *Source: README at `c8c3612` ("One voice, four characters"); `docs/SPEC.md` "Keeper voice".*
 
 **15. What did you actually build in one day, and what did you add after?**
