@@ -41,7 +41,7 @@ export function MoveSheet({ visible, current, onClose, onMove }: { visible: bool
               }}
               {...(web ? ({ tabIndex: room === selected ? 0 : -1, onKeyDown: onRadioKey } as object) : null)}
               accessibilityRole="radio"
-              accessibilityState={{ selected: on }}
+              accessibilityState={{ selected: on, checked: on }}
               onPress={() => setPicked(room)}
               style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 60, borderTopWidth: 1, borderColor: p.hair }}
             >

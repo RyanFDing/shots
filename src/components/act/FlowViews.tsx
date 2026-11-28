@@ -239,7 +239,7 @@ function Timeline({ timeline }: { timeline: NonNullable<ActScenario["timeline"]>
           i < shown ? (
             <Fade key={row.label}>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 12 }}>
-                <Text style={[i === total - 1 ? text.bodyBold : text.body, { color: p.ink, flex: 1 }]}>{row.label}</Text>
+                <Text style={[i === total - 1 ? text.bodyBold : text.body, { color: p.ink, flex: 1 }]}>{SAMPLE_MODE ? `Would be: ${row.label.charAt(0).toLowerCase()}${row.label.slice(1)}` : row.label}</Text>
                 <Text style={[text.body, { color: p.ink2, flexShrink: 0 }]}>{row.when}</Text>
               </View>
             </Fade>

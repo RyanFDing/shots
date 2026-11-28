@@ -179,8 +179,8 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
             {phase === "typing" ? (
               <TypingDots />
             ) : (
-              <Text accessibilityLiveRegion="polite" accessibilityLabel={`${O.replyFrom}: ${O.reply}`} style={[text.lead, { color: p.ink }]}>
-                {O.reply}
+              <Text accessibilityLiveRegion="polite" accessibilityLabel={`${SAMPLE_MODE ? "Sample reply from " : ""}${O.replyFrom}: ${O.reply}`} style={[text.lead, { color: p.ink }]}>
+                {SAMPLE_MODE ? `Sample reply: ${O.reply}` : O.reply}
               </Text>
             )}
           </Bubble>

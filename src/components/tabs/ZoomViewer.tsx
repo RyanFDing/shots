@@ -81,7 +81,7 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
             accessibilityRole="button"
             accessibilityLabel="Close"
             onPress={onClose}
-            style={{ width: 40, height: 40, borderRadius: 20, margin: spacing.xl, backgroundColor: "rgba(20,18,26,0.72)", borderWidth: 1, borderColor: "rgba(255,255,255,0.35)", alignItems: "center", justifyContent: "center" }}
+            style={{ width: 40, height: 40, borderRadius: 20, margin: spacing.xl, alignSelf: "flex-end", backgroundColor: "rgba(20,18,26,0.72)", borderWidth: 1, borderColor: "rgba(255,255,255,0.35)", alignItems: "center", justifyContent: "center" }}
           >
             {/* A dark chip with a light rim, so it shows on a light screenshot as well as a dark one. */}
             <Text style={{ fontFamily: fonts.uiBold, color: colors.white, fontSize: 22, lineHeight: 24 }}>{"\u00d7"}</Text>

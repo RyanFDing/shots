@@ -394,7 +394,7 @@ export default function Detail() {
                     setShareNote(null);
                     shareScreenshot({ uri: isDemo ? shot.imageUrl : null, title: shot.title, message: shot.summary })
                       .then((r) => r === "copied" && setShareNote("Copied the title and summary."))
-                      .catch(() => setError("That didn't work. Try again in a moment."));
+                      .catch(() => (WEB ? setShareNote("Sharing isn't available in this browser.") : setError("That didn't work. Try again in a moment.")));
                   }}
                 />
               ) : null}
@@ -435,7 +435,7 @@ export default function Detail() {
         onClose={() => setMoveOpen(false)}
         onMove={(room) => {
           setMoveOpen(false);
-          if (isDemo) return;
+          if (isDemo) return setShareNote("This is a sample, so it stays put.");
           move({ id: shotId, category: room }).catch(() => setError("That didn't save. Try again in a moment."));
         }}
       />
