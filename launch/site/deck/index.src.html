@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shots pitch deck</title>
+<meta name="description" content="The pitch deck for Shots, the finished version of our YC Consumer Mobile Hackathon entry.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/keepers/mote-avatar.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/Fraunces_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_700Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Shantell Sans"; src: url(../assets/fonts/ShantellSans_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  --paper: #FBFAF7; --card: #FFFFFF; --ink: #211D2B; --ink2: rgba(33,29,43,.70); --ink3: rgba(33,29,43,.50); --hair: rgba(33,29,43,.13);
+  --tock: #F6B23C; --tock-t: #FDF0D8; --tock-d: #704905;
+  --murmur: #F58CA5; --murmur-t: #FDE8ED; --murmur-d: #8E1F3D;
+  --penny: #63C598; --penny-t: #E0F3EA; --penny-d: #215940;
+  --mote: #9FA8F7; --mote-t: #ECEEFD; --mote-d: #2C3794;
+  --shadow: 0 1px 2px rgba(33,29,43,.08), 0 8px 28px rgba(33,29,43,.10);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.72); --ink3: rgba(242,239,233,.52); --hair: rgba(242,239,233,.14);
+  --tock-t: #443423; --tock-d: #F8BF5D; --murmur-t: #432D38; --murmur-d: #F8B0C1; --penny-t: #263836; --penny-d: #8CD4B3; --mote-t: #323249; --mote-d: #BBC1F9;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35);
+} }
+:root[data-theme="dark"] {
+  --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.72); --ink3: rgba(242,239,233,.52); --hair: rgba(242,239,233,.14);
+  --tock-t: #443423; --tock-d: #F8BF5D; --murmur-t: #432D38; --murmur-d: #F8B0C1; --penny-t: #263836; --penny-d: #8CD4B3; --mote-t: #323249; --mote-d: #BBC1F9;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); }
+body { font: 500 clamp(16px, 2.8vmin, 38px)/1.4 Figtree, system-ui, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; touch-action: pan-y; }
+h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -0.015em; line-height: 1.04; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(56px, 15vmin, 220px); letter-spacing: -0.03em; }
+h2 { font-size: clamp(34px, 7.4vmin, 112px); }
+p { margin: 0; text-wrap: pretty; }
+.lede { font-size: clamp(19px, 3.8vmin, 54px); line-height: 1.25; color: var(--ink2); }
+.small { font-size: clamp(14px, 2.25vmin, 30px); color: var(--ink2); }
+.sub { font-size: clamp(16px, 2.9vmin, 40px); color: var(--ink2); max-width: 34em; }
+.voice { font-family: "Shantell Sans", Figtree, sans-serif; }
+b, strong { font-weight: 700; color: var(--ink); }
+a { color: inherit; }
+
+.deck { position: fixed; inset: 0; }
+.slide { position: absolute; inset: 0; display: grid; align-content: center; gap: 4vmin; padding: max(5vmin, 20px) max(7vmin, 20px) max(9vmin, 56px); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.split { grid-template-columns: 1.1fr .9fr; align-items: center; column-gap: 6vmin; }
+.split > .text { display: grid; gap: 3.2vmin; align-content: center; }
+.center { justify-items: center; text-align: center; }
+.kicker { font-weight: 700; font-size: clamp(12px, 1.8vmin, 24px); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+
+/* chrome */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: var(--hair); z-index: 3; }
+.bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .3s ease; }
+.nav { position: fixed; right: max(2vmin, 10px); bottom: max(2vmin, 12px); display: flex; gap: 8px; align-items: center; z-index: 3; font-size: 14px; color: var(--ink3); }
+.nav button { font: 700 15px Figtree, sans-serif; width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--hair); background: var(--card); color: var(--ink); cursor: pointer; }
+.nav button:focus-visible, a:focus-visible { outline: 3px solid var(--mote); outline-offset: 2px; }
+.notes { display: none; position: fixed; left: 0; right: 0; bottom: 4px; z-index: 2; padding: 12px 20px 60px; background: var(--card); border-top: 1px solid var(--hair); font-size: 16px; color: var(--ink2); }
+body.show-notes .slide.on .notes { display: block; }
+
+/* pieces */
+.keepers { display: flex; justify-content: center; gap: 1vmin; }
+.keepers img { width: clamp(70px, 19vmin, 260px); height: auto; }
+.phone { width: 100%; max-width: 46vmin; justify-self: center; border-radius: 4.2vmin; border: 1.2vmin solid #211D2B; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+.phone img { display: block; width: 100%; height: auto; }
+.shot { display: block; border-radius: 1.6vmin; box-shadow: var(--shadow); border: 1px solid var(--hair); background: #fff; }
+.chip { display: inline-flex; align-items: center; gap: .5em; padding: .3em .8em; border-radius: 999px; font-weight: 700; font-size: .8em; }
+.honest { border-left: .6vmin solid var(--mote); padding: .4em 0 .4em 1em; color: var(--ink2); }
+
+/* 2: graveyard */
+.wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2vmin; transform: rotate(-4deg); filter: saturate(.55); opacity: .55; }
+.wall img { width: 100%; aspect-ratio: 9/19.5; object-fit: cover; object-position: top; border-radius: 1vmin; border: 1px solid var(--hair); }
+.wall img:nth-child(10) { opacity: 1; filter: saturate(1.3); outline: .5vmin solid var(--murmur); transform: scale(1.12); position: relative; z-index: 1; }
+.wallwrap { position: relative; overflow: hidden; height: 72vh; display: grid; align-content: center; mask-image: linear-gradient(#000 70%, transparent); -webkit-mask-image: linear-gradient(#000 70%, transparent); }
+
+/* 3: rooms */
+.rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 2vmin; }
+.room { border-radius: 2.4vmin; padding: 2.2vmin 2.4vmin 0; display: grid; grid-template-columns: 1fr auto; align-items: end; min-height: 19vmin; overflow: hidden; }
+.room b { display: block; font-size: 1.15em; }
+.room span { display: block; font-size: .85em; }
+.room img { width: 13vmin; height: auto; margin-bottom: -1vmin; }
+.r-tock { background: var(--tock-t); } .r-tock span { color: var(--tock-d); }
+.r-murmur { background: var(--murmur-t); } .r-murmur span { color: var(--murmur-d); }
+.r-penny { background: var(--penny-t); } .r-penny span { color: var(--penny-d); }
+.r-mote { background: var(--mote-t); } .r-mote span { color: var(--mote-d); }
+
+/* 4: ask */
+.ask { display: grid; gap: 2vmin; align-content: center; }
+.bubble { padding: 2vmin 2.8vmin; border-radius: 2.6vmin; font-size: clamp(18px, 4.2vmin, 60px); line-height: 1.2; max-width: 100%; }
+.q { justify-self: end; background: var(--ink); color: var(--paper); border-bottom-right-radius: .6vmin; }
+.a { justify-self: start; background: var(--card); box-shadow: var(--shadow); border-bottom-left-radius: .6vmin; display: grid; grid-template-columns: auto 1fr; gap: 2vmin; align-items: center; }
+.a img { width: 20vmin; border-radius: 1vmin; border: 1px solid var(--hair); }
+.a small { display: block; font-size: .5em; color: var(--ink3); margin-top: .5em; }
+
+/* 5: steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vmin; counter-reset: s; }
+.step { display: grid; gap: 1.4vmin; align-content: start; }
+.step::before { counter-increment: s; content: counter(s); font: 600 clamp(28px, 6vmin, 90px)/1 Fraunces, serif; color: var(--ink3); }
+.step b { font-size: 1.2em; }
+.step img { width: 100%; height: 30vmin; object-fit: cover; object-position: top; border-radius: 1.8vmin; border: 1px solid var(--hair); background: #fff; }
+
+/* 6: live */
+.qr { width: min(46vmin, 80vw); height: auto; border-radius: 2vmin; box-shadow: var(--shadow); padding: 2vmin; background: #fff; justify-self: center; }
+.url { font: 600 clamp(26px, 6vmin, 92px)/1.05 Fraunces, serif; letter-spacing: -0.02em; text-decoration: none; }
+
+/* 7: numbers */
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3vmin; }
+.num b { display: block; font: 600 clamp(40px, 11vmin, 170px)/1 Fraunces, serif; letter-spacing: -0.03em; }
+.num span { color: var(--ink2); }
+
+/* 8: today */
+.today { display: grid; gap: 1.6vmin; }
+.card { display: grid; grid-template-columns: auto 1fr auto; gap: 2vmin; align-items: center; background: var(--card); border-radius: 2.2vmin; padding: 1.6vmin 2vmin; box-shadow: var(--shadow); }
+.card img { width: 8vmin; height: 8vmin; }
+.card .act { font-weight: 700; font-size: .85em; border: 1px solid var(--hair); border-radius: 999px; padding: .35em .9em; white-space: nowrap; }
+
+/* 9: money */
+table { border-collapse: collapse; width: 100%; font-size: clamp(15px, 2.4vmin, 34px); }
+th, td { text-align: left; padding: 1.3vmin 1.6vmin; border-bottom: 1px solid var(--hair); vertical-align: top; }
+th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); }
+.pending { display: inline-block; font-size: .78em; font-weight: 700; color: var(--murmur-d); background: var(--murmur-t); border-radius: 999px; padding: .15em .7em; }
+
+/* lists */
+.list { display: grid; gap: 2vmin; margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 6vmin 1fr; gap: 1.6vmin; align-items: start; }
+.list li img { width: 6vmin; height: 6vmin; }
+.list li span { color: var(--ink2); display: block; font-size: .85em; }
+
+/* portrait phones */
+@media (max-aspect-ratio: 4/5) {
+  body { font-size: clamp(15px, 4.2vw, 22px); }
+  h1 { font-size: clamp(56px, 22vw, 120px); }
+  h2 { font-size: clamp(30px, 9.6vw, 52px); }
+  .lede { font-size: clamp(18px, 5.4vw, 28px); }
+  .slide { align-content: safe center; padding: max(env(safe-area-inset-top), 28px) 20px 76px; gap: 20px; overflow-y: auto; }
+  .split { grid-template-columns: 1fr; row-gap: 22px; }
+  .split > .text { gap: 14px; }
+  .phone { max-width: 62vw; border-width: 7px; border-radius: 26px; }
+  .keepers img { width: 21vw; }
+  .rooms { gap: 10px; } .room { min-height: 26vw; padding: 12px 12px 0; } .room img { width: 18vw; }
+  .steps { grid-template-columns: 1fr; gap: 16px; } .step { grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .step::before { grid-row: span 2; } .step img { display: none; }
+  .nums { grid-template-columns: 1fr 1fr; gap: 18px; } .num b { font-size: 16vw; }
+  .wallwrap { height: 42vh; } .wall { grid-template-columns: repeat(4, 1fr); } .wall img:nth-child(n+17) { display: none; }
+  .qr { width: 62vw; }
+  .a img { width: 22vw; } .bubble { font-size: 20px; padding: 12px 16px; border-radius: 18px; }
+  .card img { width: 40px; height: 40px; } .card { padding: 10px 12px; gap: 10px; border-radius: 16px; } .card .act { font-size: 13px; }
+  .list li { grid-template-columns: 36px 1fr; } .list li img { width: 36px; height: 36px; }
+  th, td { padding: 8px 6px; font-size: 15px; }
+  .hide-portrait { display: none; }
+  .small { font-size: 15px; } .sub { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .slide, .slide.on, .bar i { transition: none; } }
+@media print {
+  body { overflow: visible; } .deck { position: static; } .bar, .nav { display: none; }
+  .slide { position: relative; opacity: 1; visibility: visible; height: 100vh; page-break-after: always; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-roledescription="slide deck" aria-label="Shots pitch deck">
+
+<!-- 1. name and verb -->
+<section class="slide center" aria-label="1: Shots">
+  <p class="kicker">YC Consumer Mobile Hackathon · the finished version</p>
+  <h1>shots.</h1>
+  <p class="lede"><b>You screenshot it. Shots remembers it.</b></p>
+  <p class="sub">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
+  <div class="keepers" aria-hidden="true">
+    <img src="../assets/keepers/tock-rest.svg" alt=""><img src="../assets/keepers/murmur-rest.svg" alt=""><img src="../assets/keepers/penny-rest.svg" alt=""><img src="../assets/keepers/mote-rest.svg" alt="">
+  </div>
+  <p class="small">Ryan Ding · Derek Sun · Bradley Tsou</p>
+  <aside class="notes">Say the name and the verb in the first two seconds: "This is Shots. You screenshot it, Shots remembers it." Then go straight to the feeling.</aside>
+</section>
+
+<!-- 2. the feeling -->
+<section class="slide split" aria-label="2: The screenshot graveyard">
+  <div class="text">
+    <h2>“I know I screenshotted that.”</h2>
+    <p class="lede">The party address. The sign-up that closes Friday. The text from Mom you still owe a reply.</p>
+    <p class="lede">The screenshot did its job. Then it sank.</p>
+  </div>
+  <div class="wallwrap" aria-hidden="true">
+    <div class="wall">{{WALL}}</div>
+  </div>
+  <aside class="notes">Pause on the highlighted one: the party address, somewhere in the pile. Everyone in the room has scrolled for one of these this week.</aside>
+</section>
+
+<!-- 3. product in one picture -->
+<section class="slide split" aria-label="3: Four rooms, four keepers">
+  <div class="text">
+    <h2>Every screenshot gets a home.</h2>
+    <div class="rooms">
+      <div class="room r-tock"><div><b>Deadlines</b><span>Tock</span></div><img src="../assets/keepers/tock-holding.svg" alt=""></div>
+      <div class="room r-murmur"><div><b>Chats</b><span>Murmur</span></div><img src="../assets/keepers/murmur-holding.svg" alt=""></div>
+      <div class="room r-penny"><div><b>Money</b><span>Penny Pocket</span></div><img src="../assets/keepers/penny-holding.svg" alt=""></div>
+      <div class="room r-mote"><div><b>Ideas</b><span>Mote</span></div><img src="../assets/keepers/mote-holding.svg" alt=""></div>
+    </div>
+    <p class="small">Shots reads each screenshot you give it and files it into one of four rooms. Each room has a keeper who looks after it: Tock, Murmur, Penny Pocket and Mote.</p>
+  </div>
+  <div class="phone hide-portrait"><img src="../assets/app/rooms.jpg" alt="The Rooms screen of the Shots app: Deadlines, Chats, Money and Ideas, each with its keeper and a count of screenshots."></div>
+  <aside class="notes">One picture: the pile from the last slide, sorted. Four rooms, four characters. That's the whole mental model.</aside>
+</section>
+
+<!-- 4. the demo moment -->
+<section class="slide split" aria-label="4: Ask, and get the screenshot back">
+  <div class="text">
+    <h2>Ask. Get the answer and the screenshot it came from.</h2>
+    <p class="lede">Every answer carries its source, so you can check it yourself.</p>
+  </div>
+  <div class="ask">
+    <div class="bubble q">When does pottery sign-up close?</div>
+    <div class="bubble a"><img src="../assets/shots/01-pottery-flyer.jpg" alt="The pottery flyer screenshot"><div>Friday, Nov 20.<small>From your screenshot: Pottery night</small></div></div>
+  </div>
+  <aside class="notes">This is the demo moment. Live: type the question in the Ask tab on sample mode, the answer comes back with the flyer under it. The slide shows the shape of it; the live app is on the next-but-one slide.</aside>
+</section>
+
+<!-- 5. how it works -->
+<section class="slide" aria-label="5: How it works">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><b>Choose your screenshots.</b><span class="small">From the iPhone photo picker, or Share → Shots on Android. No App Store.</span><img src="../assets/shots/07-dinner-chat.jpg" alt=""></div>
+    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one lands in a room with a title, the dates in it and why it matters.</span><img src="../assets/app/rooms.jpg" alt=""></div>
+    <div class="step"><b>You confirm the next step.</b><span class="small">A reply or a calendar event, already written. You send it; nothing goes out on its own.</span><img src="../assets/app/act-pizza.jpg" alt=""></div>
+  </div>
+  <p class="small">Your screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.</p>
+  <aside class="notes">Three steps, one sentence each. Say step 1 honestly: on the web you choose the screenshots. Stress step 3: it prepares, you send. The privacy line stays on screen.</aside>
+</section>
+
+<!-- 6. live -->
+<section class="slide split" aria-label="6: It is live">
+  <div class="text">
+    <h2>It’s live. Open it now.</h2>
+    <a class="url" href="https://www.rding.dev/shots/">rding.dev/shots</a>
+    <p class="lede">Tap <b>Try it with sample screenshots</b>. No account, no install.</p>
+    <p class="honest small">Sample mode runs on 24 made-up screenshots. Two flows there are scripted: the pizza order and the flight claim. Nothing is ordered, paid or filed.</p>
+  </div>
+  {{QR}}
+  <aside class="notes">Hold this slide for ten seconds. Watch phones come out. The honesty line is on screen so nobody has to ask.</aside>
+</section>
+
+<!-- 7. numbers -->
+<section class="slide" aria-label="7: Numbers">
+  <h2>One day. Three people.</h2>
+  <div class="nums">
+    <div class="num"><b>108</b><span>merged pull requests</span></div>
+    <div class="num"><b>474</b><span>tests passing</span></div>
+    <div class="num"><b>~20k</b><span>lines of TypeScript</span></div>
+    <div class="num"><b>4</b><span>original characters</span></div>
+  </div>
+  <p class="small">Counted on hackathon day, Nov 15, 2026. We have not tested it with real users yet. That is next.</p>
+  <aside class="notes">Lead with the build, then say the honest part out loud: no user numbers yet.</aside>
+</section>
+
+<!-- 8. why people come back -->
+<section class="slide split" aria-label="8: Why people come back">
+  <div class="text">
+    <h2>A reason to open it each morning.</h2>
+    <p class="lede"><b>Today’s handful:</b> at most three things that matter today, each with one action.</p>
+    <p class="small">Every screenshot you take tomorrow feeds it. Nothing to type, no inbox to clear.</p>
+  </div>
+  <div class="today">
+    <div class="card"><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>Pottery sign-up closes Friday</b><div class="small">Tock filed it</div></div><span class="act">Remind me</span></div>
+    <div class="card"><img src="../assets/keepers/murmur-avatar.svg" alt=""><div><b>Mom asked about dinner</b><div class="small">Murmur filed it</div></div><span class="act">Reply</span></div>
+    <div class="card"><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Energy bill is due</b><div class="small">Penny Pocket filed it</div></div><span class="act">Remind me</span></div>
+  </div>
+  <aside class="notes">Three, not thirty. The cap is the product: it decides what is worth showing and when to stay quiet.</aside>
+</section>
+
+<!-- 9. money -->
+<section class="slide" aria-label="9: Money">
+  <h2>Free to start. Capped, because every read costs money.</h2>
+  <table>
+    <thead><tr><th></th><th>What you get</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td><b>Free</b></td><td>150 screenshots read on first import, then 20 a day</td><td>$0</td></tr>
+      <tr><td><b>Paid</b></td><td>More reads a day (not built yet)</td><td><span class="pending">pending COSTS.md</span></td></tr>
+      <tr><td><b>Our cost</b></td><td>To read and store one screenshot</td><td><span class="pending">pending COSTS.md</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">The caps are defaults the server enforces, plus a daily cap across everyone so a stranger cannot run up the bill.</p>
+  <aside class="notes">Never quote a price before COSTS.md exists. The caps are real defaults in the finished backend.</aside>
+</section>
+
+<!-- 10. why us, why now -->
+<section class="slide split" aria-label="10: Why us, why now">
+  <div class="text">
+    <h2>Why us. Why now.</h2>
+    <ul class="list">
+      <li><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>We wrote the honesty rules first.</b><span>Five plain privacy claims and a list of banned phrases. A critic checked 275 screens against them and 44 were rewritten.</span></div></li>
+      <li><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>We shipped the hard part in a day.</b><span>Reading, filing, Ask with sources and confirm-to-send, with 474 tests.</span></div></li>
+      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>A link is enough now.</b><span>It runs in the phone’s browser and sits on the home screen. No App Store between a friend and the app.</span></div></li>
+    </ul>
+  </div>
+  <div class="keepers hide-portrait" aria-hidden="true"><img src="../assets/keepers/murmur-rest-smile.svg" alt=""></div>
+  <aside class="notes">Why us: taste plus discipline, proven on the day. Why now: the web app installs to the home screen, so the distribution problem we had at the hackathon is gone.</aside>
+</section>
+
+<!-- 11. what is next -->
+<section class="slide split" aria-label="11: What is next">
+  <div class="text">
+    <h2>What’s next</h2>
+    <ul class="list">
+      <li><img src="../assets/keepers/tock-avatar.svg" alt=""><div><b>Reminders that ring</b><span>Web push for home-screen installs. Today it hands off to your calendar.</span></div></li>
+      <li><img src="../assets/keepers/murmur-avatar.svg" alt=""><div><b>Email sign-in</b><span>Today it is anonymous, with a private link to move to a new phone.</span></div></li>
+      <li><img src="../assets/keepers/penny-avatar.svg" alt=""><div><b>Real integrations, behind the same tap</b><span>Merchants and airlines, replacing the scripted demos.</span></div></li>
+      <li><img src="../assets/keepers/mote-avatar.svg" alt=""><div><b>Screenshots that arrive on their own</b><span>The native iPhone app on TestFlight reads the Screenshots album. Same code, already builds.</span></div></li>
+    </ul>
+  </div>
+  <div class="keepers hide-portrait" aria-hidden="true"><img src="../assets/keepers/mote-holding-smile.svg" alt=""></div>
+  <aside class="notes">Each item is one sentence, and each keeps the rule: it prepares, you confirm.</aside>
+</section>
+
+<!-- 12. the ask -->
+<section class="slide center" aria-label="12: The ask">
+  <h2>Use it for a week.<br>Tell us what it missed.</h2>
+  <p class="lede">Open <a href="https://www.rding.dev/shots/"><b>rding.dev/shots</b></a> with your own screenshots tonight.</p>
+  <div class="keepers" aria-hidden="true">
+    <img src="../assets/keepers/tock-rest-smile.svg" alt=""><img src="../assets/keepers/murmur-rest-smile.svg" alt=""><img src="../assets/keepers/penny-rest-smile.svg" alt=""><img src="../assets/keepers/mote-rest-smile.svg" alt="">
+  </div>
+  <p class="small">Ryan Ding · Derek Sun · Bradley Tsou</p>
+  <aside class="notes">End on the link and the faces. Don't add a thank-you slide.</aside>
+</section>
+
+</main>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<nav class="nav" aria-label="Slide controls">
+  <span id="count" aria-live="polite">1 / 12</span>
+  <button id="prev" aria-label="Previous slide">←</button>
+  <button id="next" aria-label="Next slide">→</button>
+</nav>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const bar = document.getElementById('bar'), count = document.getElementById('count');
+  let i = 0;
+  const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= slides.length ? n - 1 : 0; };
+  function go(n, push = true) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); s.inert = k !== i; });
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    if (push) history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.getElementById('prev').onclick = () => go(i - 1);
+  document.getElementById('next').onclick = () => go(i + 1);
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('show-notes');
+    else if (e.key === 'd' || e.key === 'D') { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; }
+  });
+  let x0 = null, y0 = null;
+  addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  addEventListener('hashchange', () => go(fromHash(), false));
+  const t = new URLSearchParams(location.search).get('theme');
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  go(fromHash(), false);
+})();
+</script>
+</body>
+</html>

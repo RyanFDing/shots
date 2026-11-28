@@ -50,3 +50,7 @@ Run the psychologist agent on the deck, the landing page and every script before
 ## Progress
 
 - 2026-11-28: file written; nothing built yet.
+- 2026-11-28 03:45 PST (launch session start): push to `finish` works, so no fallback branch. Rule-4 notes (I cannot write `docs/DECISIONS.md`, so they live here): (1) `.claude/agents/psychologist.md` asks for model `fable`, which rule 11 forbids, and the cloud session does not register it as an agent type; I run it as a general-purpose subagent on `opus` with that file as its instructions, reply inline, no vault copy. (2) `docs/readme/*` is not on `finish`; I copied the four images from Ryan's old `main` (`c8c3612`) into `launch/site/assets/app/`.
+- Shared assets in `launch/site/assets/`: subset WOFF2 fonts (Fraunces, Figtree, Shantell Sans), keeper SVGs generated from the app's art by `launch/tools/keepers-svg.mjs`, the 24 sample screenshots as 600 px JPEGs.
+- Deliverable 1 done: `launch/POSITIONING.md`, draft 2 after a psychologist audit (1 blocker, 3 major, all fixed; log at the bottom of the file).
+- Deliverable 2 draft: `launch/site/deck/index.html` (built from `index.src.html` by `launch/tools/build-deck.py`, which inlines the QR code). 12 slides, arrows, swipe, `N` for speaker notes, `D` for dark. Money cells say "pending COSTS.md".
