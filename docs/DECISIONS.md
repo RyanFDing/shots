@@ -11,6 +11,8 @@ Kept by the app session (see `HANDOFF.md`). Product decisions D1 to D10 live in 
 
 (Defaults taken while Ryan was away. Each is easy to reverse.)
 
+- **Abandoned anonymous accounts are deleted after 30 days** (`convex/retention.ts`, daily cron; env `SHOTS_ANON_RETENTION_DAYS`). Anonymous, unpaid accounts with no open, upload, question or sign-in for that long lose everything, the user row included (PRO-BAR B2). Not asked of Ryan. Reverse: remove the cron in `convex/crons.ts`.
+- **Pre-rendered = the app shell per route with its own title, not server-rendered content, because Expo's static output fails for this app. That `foo.html` is served at `/foo` (200) on GitHub Pages is from memory (docs were blocked here); check `curl -o /dev/null -w '%{http_code}'` on `/shots/today` after the first deploy. `web-postbuild.mjs` also writes `foo/index.html` as a fallback.
 - **Sample mode is decided per page load** (`src/lib/sample-mode.web.ts`): on with no backend, or after "Try it with sample screenshots" (stored in `localStorage`, key `shots.sample`). Entering or leaving reloads the page, so sample data and a real library never share a page. Reverse: delete the key, or remove `SAMPLE_MODE` from `src/lib/fixtures.ts`.
 - **Web tab bar is a bottom bar** (`src/app/(tabs)/_layout.web.tsx`, Expo Router JS tabs) instead of NativeTabs' top pill row on the web. The iPhone keeps NativeTabs.
 - **Caps kept as D6 words them** (150 in the first day, then 20 a day). The psychologist suggested a first batch of about 20 with the daily allowance accruing to 150 (`docs/PSYCH-RESEARCH.md` F2); not adopted because D6 is worded. It is a one-function change in `convex/lib/importPlan.ts` if Ryan prefers it.

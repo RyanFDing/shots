@@ -1,10 +1,12 @@
 // Runs after `expo export -p web` (npm run build:web). Makes dist/ an installable static site under any base path:
 // writes the web manifest with the right scope, adds the home-screen tags to index.html, and copies it to 404.html
-// so GitHub Pages serves the app for deep links. EXPO_BASE_URL is the same variable app.config.js reads.
+// so GitHub Pages serves the app for unknown paths, and writes a copy of index.html per known route (with its own title) so
+// those deep links return 200 (an app shell per route, not server-rendered content; Expo's static output fails for this app).
+// Usage: node scripts/web-postbuild.mjs [dir]   (default "dist"). EXPO_BASE_URL is the same variable app.config.js reads.
 import fs from "node:fs";
 import path from "node:path";
 
-const dist = path.resolve("dist");
+const dist = path.resolve(process.argv[2] ?? "dist");
 const raw = (process.env.EXPO_BASE_URL ?? "").trim().replace(/\/+$/, "");
 const base = raw === "" || raw === "/" ? "" : raw.startsWith("/") ? raw : `/${raw}`;
 const at = (p) => `${base}/${p}`;
@@ -32,33 +34,98 @@ const manifest = {
   icons: [
     { src: at("icons/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
     { src: at("icons/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
-    { src: at("icons/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
+    { src: at("icons/icon-maskable-192.png"), sizes: "192x192", type: "image/png", purpose: "maskable" },
+    { src: at("icons/icon-maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
   ],
 };
 
-const head = [
-  `<link rel="manifest" href="${at("manifest.webmanifest")}">`,
-  `<link rel="apple-touch-icon" href="${at("icons/apple-touch-icon.png")}">`,
-  `<meta name="apple-mobile-web-app-capable" content="yes">`,
-  `<meta name="mobile-web-app-capable" content="yes">`,
-  `<meta name="apple-mobile-web-app-title" content="Shots">`,
-  `<meta name="apple-mobile-web-app-status-bar-style" content="default">`,
-  `<meta name="theme-color" content="${PAPER}" media="(prefers-color-scheme: light)">`,
-  `<meta name="theme-color" content="${PAPER_DARK}" media="(prefers-color-scheme: dark)">`,
-  `<meta name="description" content="${manifest.description}">`,
-  `<meta property="og:title" content="Shots">`,
-  `<meta property="og:description" content="${manifest.description}">`,
-  `<meta property="og:image" content="${at("icons/icon-512.png")}">`,
-  `<style>html,body{background:${PAPER}}@media (prefers-color-scheme: dark){html,body{background:${PAPER_DARK}}}</style>`,
-].join("\n    ");
+// Absolute origin for link previews (chat apps ignore relative og:image).
+const origin = (
+  process.env.SHOTS_SITE_ORIGIN?.trim() ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://www.rding.dev")
+).replace(/\/+$/, "");
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+const head = (title, route) =>
+  [
+    `<link rel="manifest" href="${at("manifest.webmanifest")}">`,
+    `<link rel="apple-touch-icon" href="${at("icons/apple-touch-icon.png")}">`,
+    `<meta name="apple-mobile-web-app-capable" content="yes">`,
+    `<meta name="mobile-web-app-capable" content="yes">`,
+    `<meta name="apple-mobile-web-app-title" content="Shots">`,
+    `<meta name="apple-mobile-web-app-status-bar-style" content="default">`,
+    `<meta name="theme-color" content="${PAPER}" media="(prefers-color-scheme: light)">`,
+    `<meta name="theme-color" content="${PAPER_DARK}" media="(prefers-color-scheme: dark)">`,
+    `<meta name="description" content="${manifest.description}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Shots">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${manifest.description}">`,
+    `<meta property="og:url" content="${origin}${at(route)}">`,
+    `<meta property="og:image" content="${origin}${at("og.png")}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${manifest.description}">`,
+    `<meta name="twitter:image" content="${origin}${at("og.png")}">`,
+    `<style>html,body{background:${PAPER}}@media (prefers-color-scheme: dark){html,body{background:${PAPER_DARK}}}</style>`,
+  ].join("\n    ");
+
+// ---- routes: the fixed ones come from src/app, the sample-mode dynamic ones are listed here ----
+const TITLES = { "": "Shots", today: "Today", rooms: "Rooms", ask: "Ask", notes: "Notes", you: "You", keepers: "Keepers", "keepers-card": "Keepers card", siri: "Siri", import: "Import", recover: "Recover", priming: "Notifications" };
+const titleCase = (r) => TITLES[r] ?? r.replace(/(^|-)(\w)/g, (_, d, c) => (d ? " " : "") + c.toUpperCase());
+const SKIP = new Set(["design", "dev", "kit", "index"]); // internal screens: no pre-rendered copy
+const fixed = [];
+const walk = (dir, prefix) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) {
+      if (/^\[.*\]$/.test(e.name)) continue; // dynamic segment
+      walk(path.join(dir, e.name), /^\(.*\)$/.test(e.name) ? prefix : `${prefix}${e.name}/`);
+    } else if (/\.tsx?$/.test(e.name) && !/^(_|\+)/.test(e.name)) {
+      const name = e.name.replace(/\.(web|ios|android|native)(?=\.tsx?$)/, "").replace(/\.tsx?$/, "");
+      const r = `${prefix}${name}`;
+      if (!SKIP.has(r) && !fixed.includes(r)) fixed.push(r);
+    }
+  }
+};
+walk(path.resolve("src/app"), "");
+
+const demos = JSON.parse(fs.readFileSync(path.resolve("demo-screenshots/manifest.json"), "utf8"));
+const num = (i) => `demo-${String(i + 1).padStart(2, "0")}`;
+const ROOMS = { deadlines: "Deadlines", chats: "Chats", money: "Money", ideas: "Ideas", unsorted: "Unsorted", all: "All rooms" };
+const pages = [{ route: "", title: "Shots" }];
+for (const r of fixed) pages.push({ route: r, title: titleCase(r.split("/").pop()) });
+for (const [k, t] of Object.entries(ROOMS)) pages.push({ route: `room/${k}`, title: t });
+demos.forEach((d, i) => {
+  pages.push({ route: `shot/${num(i)}`, title: d.title });
+  pages.push({ route: `remind/${num(i)}`, title: `Remind me: ${d.title}` });
+});
+for (const id of ["mom-pizza", "flight-status", "flight-eu261", "bill-willow-grid", "concert-calendar"]) pages.push({ route: `act/${id}`, title: titleCase(id) });
 
 const indexPath = path.join(dist, "index.html");
 let html = fs.readFileSync(indexPath, "utf8");
-if (!html.includes('rel="manifest"')) html = html.replace("</head>", `    ${head}\n  </head>`);
 // viewport-fit=cover lets the app use the full screen on an iPhone home-screen install; safe areas still apply.
 html = html.replace(/<meta name="viewport" content="[^"]*"\s*\/?>/, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />');
-fs.writeFileSync(indexPath, html);
-fs.writeFileSync(path.join(dist, "404.html"), html);
+// Start from the page without our tags so re-running the script on the same dir is safe.
+const render = (title, route) => {
+  const full = title === "Shots" ? "Shots" : `${title} · Shots`;
+  let out = html.replace(/<title>[\s\S]*?<\/title>/, "");
+  return out.replace("</head>", `    <title>${esc(full)}</title>\n    ${head(full, route)}\n  </head>`);
+};
+if (html.includes('rel="manifest"')) throw new Error("web-postbuild: dist/index.html already processed; run expo export first");
+fs.writeFileSync(path.join(dist, "404.html"), render("Shots", ""));
+for (const { route, title } of pages) {
+  const out = render(title, route);
+  if (route === "") {
+    fs.writeFileSync(indexPath, out);
+    continue;
+  }
+  // GitHub Pages serves /shots/today from today.html; today/index.html is the fallback form.
+  fs.mkdirSync(path.join(dist, route), { recursive: true });
+  fs.writeFileSync(path.join(dist, `${route}.html`), out);
+  fs.writeFileSync(path.join(dist, route, "index.html"), out);
+}
 fs.writeFileSync(path.join(dist, "manifest.webmanifest"), JSON.stringify(manifest, null, 2));
 fs.writeFileSync(path.join(dist, ".nojekyll"), "");
-console.log(`web-postbuild: base "${base || "/"}", manifest and 404.html written`);
+console.log(`web-postbuild: base "${base || "/"}", origin ${origin}, manifest, 404.html and ${pages.length} route pages written`);

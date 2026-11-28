@@ -61,4 +61,4 @@ export function sampleAnswerText(row: SampleRow): string {
   return `${row.summary} It says: “${said}”`;
 }
 
-export const NOT_IN_SAMPLES = "That's not in these sample screenshots. Try one of these:";
+export const NOT_IN_SAMPLES = "That isn't in these sample screenshots. Try one of these:";

@@ -229,8 +229,8 @@ export function FailedBlock({ onRetry }: { onRetry: () => void }) {
       <View style={{ backgroundColor: colors.tint, borderRadius: 16, padding: 14, flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Decor><KeeperFace id="murmur" size={48} /></Decor>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[text.bodyBold, { color: p.ink }]}>Couldn&apos;t get an answer.</Text>
-          <Text style={[text.caption, { color: p.ink2 }]}>The server didn&apos;t reply. Your question is kept above. Try again when you&apos;re connected.</Text>
+          <Text style={[text.bodyBold, { color: p.ink }]}>Couldn&apos;t reach Shots. Check your connection.</Text>
+          <Text style={[text.caption, { color: p.ink2 }]}>Your question is kept above.</Text>
         </View>
       </View>
       <PsstButton kind="filled" label="Try again" onPress={onRetry} />
