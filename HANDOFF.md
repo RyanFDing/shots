@@ -201,3 +201,4 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
   - `npm run smoke:web` no longer fails on an honest server's 404 for the not-found page.
   - Typecheck, lint, 727 tests, smoke and the iOS export all pass; Pages runs #154–157 succeeded.
   - Open, small (left as the app session listed them): A11Y-2 m5 (type doesn't follow the browser font-size setting), QA-4 #3 (focus inside an act step's edit-to-confirm change).
+- 2026-11-28 15:40 PST (app session, back after Ryan's 15:35 note; the relay may still be pushing): 0700 review M1 fixed (the web sample never opens Messages or Mail). PRO-BAR Part 1 rows are all done. "After the steps": the action-detection defect was already fixed (dismissed and completed drafts are skipped before the cap). Now running a QA pass on offline, slow-network and error states (`docs/QA-5.md`), which no earlier pass covered.
