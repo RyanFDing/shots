@@ -17,7 +17,8 @@ export function Headline({ item, now, tz }: { item: Item; now: number; tz: numbe
           <KeeperFace id={item.keeper} size={32} reaction="filed" reactionKey={item.section === "justIn" && !item.handled ? item.id : undefined} />
         </View>
       )}
-      <Text accessibilityRole="header" aria-level={1} style={[text.headline, { flex: 1, color: p.ink }]}>
+      {/* The visible text keeps words together with invisible joiners; screen readers get it plain (docs/A11Y-2.md). */}
+      <Text accessibilityRole="header" aria-level={1} accessibilityLabel={`${h.name} ${h.rest}`.replace(/\u2060/g, "").replace(/\u00a0/g, " ")} style={[text.headline, { flex: 1, color: p.ink }]}>
         {`${h.name} ${h.rest}`}
       </Text>
     </View>
