@@ -134,7 +134,8 @@ function FoundAnswer({ result, latest, shots, onAsk, asked }: { result: AskResul
       {result.sources.map((s) => (
         <SourceRow key={s.screenshotId} source={s} card shots={shots} answer={result.answer} />
       ))}
-      {latest && source && reminder ? (
+      {/* One calendar action and one set of follow-ups belong to one screenshot; an answer drawn from several has neither. */}
+      {latest && source && reminder && result.sources.length === 1 ? (
         <View style={{ gap: 8 }}>
           <PsstButton
             kind={isSet ? "outline" : "filled"}
@@ -151,7 +152,7 @@ function FoundAnswer({ result, latest, shots, onAsk, asked }: { result: AskResul
           ) : null}
         </View>
       ) : null}
-      {source && shot && next.length > 0 ? (
+      {source && shot && next.length > 0 && result.sources.length === 1 ? (
         <View style={{ gap: 8 }}>
           <Text style={[text.caption, { color: p.ink2 }]} accessibilityRole="header" aria-level={2}>Ask next</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>

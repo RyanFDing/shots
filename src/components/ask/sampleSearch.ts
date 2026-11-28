@@ -1,3 +1,5 @@
+import { dateLabel, isDeadline } from "../rooms/format";
+
 // Sample mode's Ask: answers any question from the sample screenshots' own readings, in the browser, with no
 // model and no network. Pure, so every suggested question is tested against it (sampleSearch.test.ts).
 
@@ -62,3 +64,20 @@ export function sampleAnswerText(row: SampleRow): string {
 }
 
 export const NOT_IN_SAMPLES = "That isn't in these sample screenshots. Try one of these:";
+
+// "What's due this week?" asks about many screenshots at once, so it isn't a search: it lists the sample's deadlines
+// within 7 days of the sample day, soonest first (docs/QA-3.md #12). Null when the question isn't that.
+const DUE_QUESTION = /\b(due|deadlines?|coming up)\b.*\b(week|soon|next|days?)\b|\b(this|next) week\b.*\b(due|deadlines?|have)\b/i;
+export function dueThisWeek(question: string, rows: readonly { id: string; title: string; dates: { when: string; what: string; confident: boolean }[] }[], sampleDay = "2026-11-15") {
+  if (!DUE_QUESTION.test(question)) return null;
+  const start = Date.parse(`${sampleDay}T00:00:00Z`);
+  const items = rows
+    .flatMap((r) => r.dates.filter((d) => d.confident && isDeadline(d.what)).map((d) => ({ id: r.id, title: r.title, when: d.when, what: d.what })))
+    .filter((d) => {
+      const day = Date.parse(`${d.when.slice(0, 10)}T00:00:00Z`);
+      return day >= start && day < start + 7 * 86400000;
+    })
+    .sort((a, b) => a.when.localeCompare(b.when));
+  if (items.length === 0) return null;
+  return { items, answer: `Due this week:\n${items.map((d) => `• ${d.what}, ${dateLabel(d.when)}`).join("\n")}` };
+}

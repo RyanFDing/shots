@@ -3,7 +3,7 @@ import { DEMO_SHOTS, type DemoShot } from "@/lib/fixtures";
 import type { AskResult, Shots } from "./AnswerBlock";
 import { isSamBookQuestion } from "./focus";
 import { sampleNextAnswer } from "./sampleNext";
-import { NOT_IN_SAMPLES, sampleAnswerText, searchSamples } from "./sampleSearch";
+import { dueThisWeek, NOT_IN_SAMPLES, sampleAnswerText, searchSamples } from "./sampleSearch";
 import { answerFrom, suggestionsFrom, type SuggestionRow } from "./suggestions";
 
 // Sample-data side of the Ask chips: suggestions and answers drawn from the demo screenshots, never from Convex.
@@ -38,6 +38,15 @@ export function fixtureAnswer(question: string): { result: AskResult; shots: Sho
     return {
       result: { answer: book.summary.replace(/^Sam recommends/, "Sam recommended"), found: true, sources: [{ screenshotId: book.id as never, title: book.title, imageUrl: assetUri(book.image) }] },
       shots: { [book.id]: detail(book) } as unknown as Shots,
+    };
+  }
+  // "What's due this week?": every sample deadline in the next 7 days, each with its screenshot.
+  const due = dueThisWeek(question, DEMO_SHOTS);
+  if (due) {
+    const shots = due.items.map((d) => DEMO_SHOTS.find((s) => s.id === d.id)!).filter((s, i, a) => a.indexOf(s) === i);
+    return {
+      result: { answer: due.answer, found: true, sources: shots.map((s) => ({ screenshotId: s.id as never, title: s.title, imageUrl: assetUri(s.image) })) },
+      shots: Object.fromEntries(shots.map((s) => [s.id, detail(s)])) as unknown as Shots,
     };
   }
   const hit = answerFrom(question, rows);
