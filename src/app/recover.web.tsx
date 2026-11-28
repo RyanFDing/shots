@@ -1,8 +1,9 @@
 import { useAuthActions } from "@convex-dev/auth/react";
-import { useConvexAuth } from "convex/react";
+import { useConvexAuth, useMutation } from "convex/react";
 import { router } from "expo-router";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
+import { api } from "../../convex/_generated/api";
 import { Footnote, Headline, KeeperRow, Lead, Page } from "@/components/onboarding/page";
 import { fonts, PsstButton, text, usePalette } from "@/design/psst";
 import { markImportStarted, useImportStarted } from "@/lib/import-started";
@@ -15,6 +16,7 @@ export default function RecoverWeb() {
   const p = usePalette();
   const { signIn } = useAuthActions();
   const { isAuthenticated } = useConvexAuth();
+  const removeAll = useMutation(api.shots.removeAll);
   const { started } = useImportStarted();
   const [fromAddress] = useState(() => {
     if (typeof location === "undefined") return "";
@@ -30,11 +32,14 @@ export default function RecoverWeb() {
   // This browser already has its own library: say what switching means before doing it.
   const hasOwn = isAuthenticated && started === true;
 
-  async function open() {
+  async function open(deleteOwnFirst = false) {
     if (!code) return;
     setBusy(true);
     setError(null);
     try {
+      // The library this browser leaves behind can't be reached again without its own link, so offer to delete it
+      // first (docs/SECURITY.md M7).
+      if (deleteOwnFirst) await removeAll({});
       await signIn("recovery", { code });
       await markImportStarted();
       router.replace("/today");
@@ -59,7 +64,8 @@ export default function RecoverWeb() {
     <Page
       footer={
         <View style={{ gap: 8, paddingTop: 8 }}>
-          <PsstButton kind="filled" label={busy ? "Opening…" : "Open my screenshots"} onPress={open} disabled={!code || busy} />
+          <PsstButton kind="filled" label={busy ? "Opening…" : "Open my screenshots"} onPress={() => void open()} disabled={!code || busy} />
+          {hasOwn ? <PsstButton kind="outline" label="Delete this browser's library, then open" onPress={() => void open(true)} disabled={!code || busy} /> : null}
           <PsstButton kind="text" label="Not now" onPress={() => router.replace("/")} />
         </View>
       }
@@ -70,7 +76,7 @@ export default function RecoverWeb() {
         <Lead>Your screenshots, rooms and answers open on this browser. Each link works once.</Lead>
         {hasOwn ? (
           <Text style={[text.body, { color: p.ink }]}>
-            This browser already has a Shots library. Opening the link switches to the one in the link. To come back to this one later, first make a link for it in Settings.
+            This browser already has a Shots library. Opening the link switches to the one in the link. To come back to this one later, first make a link for it in Settings, or delete it before you switch.
           </Text>
         ) : null}
         {fromAddress ? null : (
