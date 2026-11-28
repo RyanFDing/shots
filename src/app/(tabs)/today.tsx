@@ -8,7 +8,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
-import { ActCards, useHasActs } from "@/components/act/ActCards";
+import { ActCards, useActCount, useHasActs } from "@/components/act/ActCards";
 import { ReminderRows, RememberCard } from "@/components/today/Extras";
 import { FocusCard, Headline } from "@/components/today/FocusCard";
 import { HandfulRows } from "@/components/today/HandfulRows";
@@ -27,6 +27,7 @@ import { useOffline } from "@/lib/offline";
 import { cancelDismissed } from "@/lib/reminders";
 import { runSync } from "@/lib/sync";
 import { WayBack } from "@/components/today/WayBack";
+import { todayBudget } from "@/components/today/budget";
 import { useSafeMutation, useSafeQuery } from "@/lib/useSafeQuery";
 
 // The web has no Screenshots album: people choose screenshots themselves (bring.web.tsx).
@@ -112,6 +113,7 @@ export default function Today() {
   const windUp = useWindUp(runSync, () => setFailed(true));
   const [removed, setRemoved] = useState(false);
   const hasActs = useHasActs();
+  const actCount = useActCount();
   const todos = useSafeQuery(api.todos.list, {}, undefined);
   const hasCards = hasActs || (todos?.length ?? 0) > 0;
   const [focusMemory, saveFocus] = useFocusMemory();
@@ -165,12 +167,14 @@ export default function Today() {
     ]);
   const menu = (item: Item) =>
     Alert.alert(item.title, undefined, [
-      item.actions.primary === "remind" ? { text: "Remind me", onPress: () => remind(item) } : { text: "Not today", onPress: () => skip(item) },
+      item.actions.primary === "remind" ? { text: WEB ? "Add to Calendar" : "Remind me", onPress: () => remind(item) } : { text: "Not today", onPress: () => skip(item) },
       { text: "Delete from Shots", style: "destructive" as const, onPress: () => confirmRemove(item, "Delete from Shots?") },
       { text: "Cancel", style: "cancel" as const },
     ]);
 
-  const rows = rendered.filter((i) => screen.kind !== "focus" || i !== screen.focus);
+  const handful = rendered.filter((i) => screen.kind !== "focus" || i !== screen.focus);
+  const budget = todayBudget({ hero: screen.kind === "focus", acts: actCount, rows: handful.length });
+  const rows = handful.slice(0, budget.rows);
   const rowTitle = screen.kind === "focus" || screen.kind === "reading" ? "Also in today's handful" : undefined;
   const footer =
     screen.kind === "done" ? (
@@ -220,7 +224,12 @@ export default function Today() {
           ) : null}
           {screen.kind === "done" ? <DoneView /> : null}
           <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onRemind={remind} onSkip={skip} onMenu={menu} />
-          <ActCards />
+          <ActCards limit={budget.acts} />
+          {budget.more > 0 ? (
+            <Pressable accessibilityRole="link" onPress={() => router.navigate("/rooms")} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
+              <Text style={[text.bodyBold, { color: p.ink, textDecorationLine: "underline" }]}>{budget.more === 1 ? "1 more waiting in your rooms" : `${budget.more} more waiting in your rooms`}</Text>
+            </Pressable>
+          ) : null}
           <ReminderRows rows={reminderRows} now={now} tz={tz} onOpen={(id) => router.push(`/shot/${id}`)} />
           {resurfaced ? (
             <RememberCard item={resurfaced} onOpen={() => open(resurfaced)} onKeep={() => act(resurfaced, "keep")} onDelete={() => confirmRemove(resurfaced, "Delete from Shots?")} />

@@ -10,15 +10,16 @@ import { fixtureNextAnswer } from "@/components/ask/askNext";
 import { Composer } from "@/components/ask/Composer";
 import { demoResult, demoShots } from "@/components/ask/demo";
 import { DEMO_STARTERS, EmptyAsk } from "@/components/ask/EmptyAsk";
-import { FIXTURE_SUGGESTIONS, fixtureAnswer } from "@/components/ask/fixtureAsk";
+import { FIXTURE_SUGGESTIONS, fixtureAnswer, notInSamples } from "@/components/ask/fixtureAsk";
 import { fixtureAnswerFits, isSamBookQuestion, shownQuestion, withFocus } from "@/components/ask/focus";
 import { SuggestionChips } from "@/components/ask/SuggestionChips";
 import { visibleChips } from "@/components/ask/suggestions";
 import { useFocusMemory } from "@/components/today/focusMemory";
 import { buildScreen } from "@/components/today/model";
 import { text, usePalette } from "@/design/psst";
-import { DEMO_COUNTS, DEMO_FLYER, FIXTURES } from "@/lib/fixtures";
+import { DEMO_FLYER, DEMO_PROGRESS, FIXTURES } from "@/lib/fixtures";
 import { isOffline } from "@/lib/offline";
+import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 
 type Exchange = FunctionReturnType<typeof api.ask.history>[number];
@@ -29,7 +30,7 @@ export default function Ask() {
   const p = usePalette();
   const history = useSafeQuery(api.ask.history, {}, []);
   // How many screenshots have been read. The import progress has that number, and it is a far smaller answer than the library.
-  const progress = useSafeQuery(api.sync.progress, {}, { total: DEMO_COUNTS.read, read: DEMO_COUNTS.read, failed: 0, pending: 0, uploaded: DEMO_COUNTS.read });
+  const progress = useSafeQuery(api.sync.progress, {}, DEMO_PROGRESS);
   const today = useSafeQuery(api.today.get, { tzOffsetMinutes: new Date().getTimezoneOffset() }, undefined);
   const [focusMemory] = useFocusMemory();
   const { screen } = buildScreen(focusMemory === undefined ? undefined : today, new Set(), undefined, focusMemory ?? null);
@@ -92,8 +93,10 @@ export default function Ask() {
     }
     if (isOffline()) {
       const fixture = fixtureFor(q, about);
-      const result = fixture ? { ...fixture.result, questionId: "demo" } : { answer: "I can't reach your screenshots right now.", found: false, sources: [], questionId: "offline" };
-      setPending({ question: q, sent, status: "done", sentAt, result, demo: fixture !== null, shots: fixture?.shots, about });
+      // Sample mode never reaches for the network: a question the samples can't answer says so, with questions that work.
+      if (fixture) setPending({ question: q, sent, status: "done", sentAt, result: { ...fixture.result, questionId: "demo" }, demo: true, shots: fixture.shots, about });
+      else if (SAMPLE_MODE) setPending({ question: q, sent, status: "done", sentAt, result: { ...notInSamples, questionId: "sample" }, demo: true, about });
+      else setPending({ question: q, sent, status: "failed", sentAt, about });
       return;
     }
     setTimeout(() => setSlowFor(sentAt), 400);

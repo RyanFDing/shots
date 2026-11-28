@@ -3,6 +3,7 @@ import type { RoomKey } from "@/design/theme";
 import { psstLine } from "@/design/psst/lines";
 import { DEV_TOOLS } from "./dev-flags";
 import { SAMPLE_MODE } from "./sample-mode";
+import { countRooms, progressOf } from "./library-counts";
 
 // Sample screenshots and the scripted flows: demo builds (DEV_TOOLS), and web sample mode, which is decided
 // once per page load and never shares a page load with a real library (src/lib/sample-mode.web.ts).
@@ -125,14 +126,6 @@ export const DEMO_ANSWER = {
   reminderNote: "The day before it closes. One reminder. Change it or turn it off later.",
 };
 
-const inRoom = (room: DemoShot["room"]) => DEMO_SHOTS.filter((s) => s.room === room).length;
-
-export const DEMO_COUNTS = {
-  tock: inRoom("deadlines"),
-  murmur: inRoom("chats"),
-  penny: inRoom("money"),
-  mote: inRoom("ideas"),
-  unsorted: inRoom("unsorted"),
-  read: DEMO_SHOTS.length - inRoom("unsorted"),
-  total: DEMO_SHOTS.length,
-};
+// Counted the one shared way (library-counts.ts), so every screen shows the same numbers.
+export const DEMO_COUNTS = countRooms(DEMO_SHOTS.map((s) => s.room));
+export const DEMO_PROGRESS = progressOf(DEMO_COUNTS);

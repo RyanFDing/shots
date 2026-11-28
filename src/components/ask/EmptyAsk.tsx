@@ -3,7 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { Keeper, KeeperLine, PsstButton, text, usePalette } from "@/design/psst";
 
 // Starter questions for the sample screenshots. Demo builds only: a real library gets questions built from its own screenshots.
-export const DEMO_STARTERS = ["When does the pottery sign-up close?", "What's the Wi-Fi password from Mom?", "What are my flight details?", "What was that recipe?"];
+export { DEMO_STARTERS } from "./starters";
 
 // `starters` are questions this library can answer. The first is the main button; with none, no suggestions show.
 export function EmptyAsk({ count, starters, onPick, showSuggestions }: { count: number | undefined; starters: string[]; onPick: (q: string) => void; showSuggestions: boolean }) {

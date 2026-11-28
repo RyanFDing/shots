@@ -52,14 +52,24 @@ function useActLists() {
   return { first, rest, moved, undone };
 }
 
+// How many drafts Today could show (the first card plus the rows under it).
+export function useActCount() {
+  const { first, rest } = useActLists();
+  return first ? 1 + rest.length : 0;
+}
+
 export function useHasActs() {
   const { first, moved } = useActLists();
   return !!first || moved.length > 0;
 }
 
-export function ActCards() {
+// limit: how many drafts Today has room for (src/components/today/budget.ts). The rest wait in the rooms.
+export function ActCards({ limit = Infinity }: { limit?: number }) {
   const p = usePalette();
-  const { first, rest, moved } = useActLists();
+  const lists = useActLists();
+  const first = limit > 0 ? lists.first : undefined;
+  const rest = lists.rest.slice(0, Math.max(0, limit - 1));
+  const { moved } = lists;
   useEffect(() => {
     if (!FIXTURES) return;
     const sub = AppState.addEventListener("change", (st) => st === "active" && resetActs());

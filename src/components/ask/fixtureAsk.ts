@@ -2,6 +2,7 @@ import { assetUri } from "@/components/remind/fixture";
 import { DEMO_SHOTS, type DemoShot } from "@/lib/fixtures";
 import type { AskResult, Shots } from "./AnswerBlock";
 import { isSamBookQuestion } from "./focus";
+import { NOT_IN_SAMPLES, sampleAnswerText, searchSamples } from "./sampleSearch";
 import { answerFrom, suggestionsFrom, type SuggestionRow } from "./suggestions";
 
 // Sample-data side of the Ask chips: suggestions and answers drawn from the demo screenshots, never from Convex.
@@ -39,10 +40,16 @@ export function fixtureAnswer(question: string): { result: AskResult; shots: Sho
     };
   }
   const hit = answerFrom(question, rows);
-  const shot = hit && DEMO_SHOTS.find((s) => s.id === hit.screenshotId);
-  if (!hit || !shot) return null;
+  const chip = hit && DEMO_SHOTS.find((s) => s.id === hit.screenshotId);
+  // Any other question: search the sample readings themselves, in the browser.
+  const found = chip ? null : searchSamples(question, DEMO_SHOTS);
+  const shot = chip ?? (found ? DEMO_SHOTS.find((s) => s.id === found.id) : undefined);
+  if (!shot) return null;
   return {
-    result: { answer: hit.answer, found: true, sources: [{ screenshotId: shot.id as never, title: shot.title, imageUrl: assetUri(shot.image) }] },
+    result: { answer: hit && chip ? hit.answer : sampleAnswerText(shot), found: true, sources: [{ screenshotId: shot.id as never, title: shot.title, imageUrl: assetUri(shot.image) }] },
     shots: { [shot.id]: detail(shot) } as unknown as Shots,
   };
 }
+
+// Sample mode, nothing matched: say so plainly; the Ask screen shows three questions that do work under it.
+export const notInSamples: AskResult = { answer: NOT_IN_SAMPLES, found: false, sources: [] };
