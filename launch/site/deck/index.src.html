@@ -66,6 +66,7 @@ body.show-notes .slide.on .notes { display: block; }
 .keepers img { width: clamp(70px, 19vmin, 260px); height: auto; }
 .phone { width: 100%; max-width: 46vmin; justify-self: center; border-radius: 4.2vmin; border: 1.2vmin solid #211D2B; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
 .phone img { display: block; width: 100%; height: auto; }
+.phone picture { display: block; }
 .shot { display: block; border-radius: 1.6vmin; box-shadow: var(--shadow); border: 1px solid var(--hair); background: #fff; }
 .chip { display: inline-flex; align-items: center; gap: .5em; padding: .3em .8em; border-radius: 999px; font-weight: 700; font-size: .8em; }
 .honest { border-left: .6vmin solid var(--mote); padding: .4em 0 .4em 1em; color: var(--ink2); }
@@ -240,7 +241,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     </ul>
     <p class="sub">Photos search finds a screenshot. Shots reads it, answers from it, and gets the reply or calendar event ready. You send it.</p>
   </div>
-  <div class="phone tall"><img src="../assets/screens/rooms.jpg" alt="The Rooms screen of the Shots web app in sample mode: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket and Ideas with Mote, each with a count of screenshots."></div>
+  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/rooms-phone-dark.png"><img src="../assets/screens/rooms-phone-light.png" alt="The Rooms screen of the Shots web app in sample mode: Deadlines with Tock, Chats with Murmur, Money with Penny Pocket and Ideas with Mote, each with a count of screenshots."></picture></div>
   <aside class="notes">One picture: the pile from the last slide, sorted into four rooms, each with a keeper. Then the Photos line, because every judge is thinking it.</aside>
 </section>
 
@@ -250,10 +251,10 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     <h2>Ask. Get the answer and the screenshot it came from.</h2>
     <div class="bubble q">When does the pottery sign-up close?</div>
     <div class="bubble a">Pottery class sign-up closes Fri, Nov 20.<small>From the screenshot right under it →</small></div>
-    <p class="sub">The real Ask screen, in sample mode. One tap more and it’s a reminder.</p>
+    <p class="sub">The real Ask screen, in sample mode. From here, Add to Calendar hands the date to your calendar.</p>
   </div>
-  <div class="phone tall"><img src="../assets/screens/ask-pottery.jpg" alt="The Ask screen in sample mode: the question 'When does the pottery sign-up close?', the answer 'Pottery class sign-up closes Fri, Nov 20' and the pottery flyer screenshot it came from, with a Remind me button."></div>
-  <aside class="notes">The demo moment. Run it live on the phone: Ask tab, sample mode, tap or type "When does the pottery sign-up close?"; the answer comes back with the flyer under it and a Remind me button. This is a real screen, not a mock-up.</aside>
+  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-answer-phone-dark.png"><img src="../assets/screens/ask-answer-phone-light.png" alt="The Ask screen in sample mode: the question When does the pottery sign-up close?, the answer Pottery class sign-up closes Fri, Nov 20, the pottery flyer it came from, and an Add to Calendar button."></picture></div>
+  <aside class="notes">The demo moment. Run it live on the phone: Ask tab, sample mode, tap or type "When does the pottery sign-up close?"; the answer comes back with the flyer under it and an Add to Calendar button. This is a real screen, not a mock-up.</aside>
 </section>
 
 <!-- 5. how it works -->
@@ -261,8 +262,8 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
   <h2>How it works</h2>
   <div class="steps">
     <div class="step"><b>Choose your screenshots.</b><span class="small">You pick them in the iPhone photo picker. No App Store, no install.</span><div class="fan" aria-hidden="true"><img src="../assets/shots/01-pottery-flyer.jpg" alt=""><img src="../assets/shots/10-party-address.jpg" alt=""><img src="../assets/shots/15-utility-bill.jpg" alt=""></div></div>
-    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one gets a room, a title and the dates in it.</span><img src="../assets/crops/rooms-web-top.jpg" alt=""></div>
-    <div class="step"><b>You send the next step.</b><span class="small">A reply or a calendar event, already written. Nothing goes out on its own.</span><img src="../assets/crops/pizza-draft-top.jpg" alt=""></div>
+    <div class="step"><b>The keepers read and file them.</b><span class="small">Each one gets a room, a title and the dates in it.</span><img src="../assets/crops/rooms-web-top.png" alt=""></div>
+    <div class="step"><b>You send the next step.</b><span class="small">A reply or a calendar event, already written. Nothing goes out on its own.</span><img src="../assets/crops/pizza-draft-top.png" alt=""></div>
   </div>
   <p class="sub">Your screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.</p>
   <aside class="notes">Three steps, one sentence each. Say step 1 honestly: on the web you choose the screenshots. Stress step 3: it prepares, you send. Read the privacy line out loud.</aside>
@@ -295,27 +296,27 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
 <!-- 8. why people come back -->
 <section class="slide split" aria-label="8: Why people come back">
   <div class="text">
-    <h2>Three things that matter today.</h2>
+    <h2>Up to three things that matter today.</h2>
     <p class="lede"><b>Today’s handful:</b> at most three, each with one action.</p>
-    <p class="sub">Add new screenshots and the handful updates. No list to write, no inbox to clear. A morning nudge comes later, with web push.</p>
+    <p class="sub">Add new screenshots and the handful updates. No list to write, no inbox to clear. A nudge comes later, with web push.</p>
   </div>
-  <div class="phone tall"><img src="../assets/screens/today.jpg" alt="The Today screen in sample mode: Tock filed a sign-up that closes Friday, Pottery night, with Remind me Thu 9:00 AM; also in today's handful, Dental cleaning and Energy bill."></div>
+  <div class="phone tall"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/today-phone-dark.png"><img src="../assets/screens/today-phone-light.png" alt="The Today screen in sample mode: Tock filed a sign-up that closes Friday, Pottery night, with Add to Calendar · Thu 9:00 AM; also in today’s handful, Dental cleaning and Energy bill."></picture></div>
   <aside class="notes">Three, not thirty. The cap is the product: it decides what is worth showing and when to stay quiet. Be straight about return: today the reason to reopen is the handful; the nudge comes with web push.</aside>
 </section>
 
 <!-- 9. money -->
 <section class="slide" aria-label="9: Money">
-  <h2>Free up to a cap. We price the paid tier once we’ve measured a read.</h2>
+  <h2>Free up to a cap. We price the paid tier once we’ve measured a real bill.</h2>
   <table>
     <thead><tr><th></th><th>What you get</th><th>Price</th></tr></thead>
     <tbody>
       <tr><td><b>Free</b></td><td>150 screenshots read in your first day, then 20 a day</td><td>$0</td></tr>
-      <tr><td><b>Paid</b></td><td>A higher daily cap</td><td><span class="pending">pending COSTS.md</span></td></tr>
-      <tr><td><b>Our cost</b></td><td>To read and store one screenshot</td><td><span class="pending">pending COSTS.md</span></td></tr>
+      <tr><td><b>Paid</b></td><td>A higher daily cap</td><td>Not set yet</td></tr>
+      <tr><td><b>Our cost</b></td><td>To read one screenshot (estimate from list prices, still to check against a real bill)</td><td>≈ $0.004</td></tr>
     </tbody>
   </table>
-  <p class="sub">Caps, because every read costs us money. A cap across everyone (1,000 reads a day to start) stops a stranger running up the bill; over it, Shots says it is resting until tomorrow.</p>
-  <aside class="notes">Say out loud: "Costs are being measured; we won't quote a price we haven't measured." The caps are the backend's defaults (HANDOFF D6, docs/SPEC.md "Costs and caps").</aside>
+  <p class="sub">Caps, because every read costs us money. A cap across everyone (1,000 reads a day to start) stops a stranger running up the bill; over it, Shots says it has read all it can for today.</p>
+  <aside class="notes">Say out loud: "About four tenths of a cent a read by our estimate; we'll check it against a real bill before we price anything." Source: docs/COSTS.md. The caps are the backend's defaults (HANDOFF D6, docs/SPEC.md "Costs and caps").</aside>
 </section>
 
 <!-- 10. why us, why now -->
@@ -324,7 +325,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
   <div class="cols">
     <div><p class="kicker">Why us</p>
       <p class="lede"><b>We shipped the hard part in one day:</b> reading, filing, Ask with sources and confirm-to-send, with 474 tests.</p>
-      <p class="sub">We wrote the honesty rules before the features: plain privacy claims and a list of banned phrases. A critic flagged 44 of about 275 screen mockups against them; every one was rewritten.</p>
+      <p class="sub">Early on, we wrote the honesty rules: plain privacy claims and a list of banned phrases. A critic flagged 44 of about 275 screen mockups against them; every one was rewritten.</p>
     </div>
     <div><p class="kicker">Why now</p>
       <p class="lede"><b>It opens from a link.</b> Nothing to install between a group chat and the app.</p>
@@ -346,7 +347,7 @@ th { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: v
     </ul>
   </div>
   <div class="keepers hide-portrait" aria-hidden="true"><img src="../assets/keepers/mote-holding-smile.svg" alt=""></div>
-  <aside class="notes">Each item keeps the rule: it prepares, you confirm. The second item is the one judges asked for; say it plainly as not shipped yet.</aside>
+  <aside class="notes">Each item keeps the rule: it prepares, you confirm. Say the second item plainly as not shipped yet.</aside>
 </section>
 
 <!-- 12. the ask -->

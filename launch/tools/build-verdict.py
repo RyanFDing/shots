@@ -31,11 +31,11 @@ ROWS = [
     (3, f"36 games live, about 490 tests ({D} 4). “36 live” is an output number; Shots has nothing like it.")]),
   ("Money", None, [
     (1, "Whop was in the stack (HANDOFF “Where things stand”). Nothing we know says it was pitched."),
-    (1, "Free with caps; the paid tier has no price until docs/COSTS.md exists; payments are not built (D10). It is honest, and it is thin."),
+    (1, "Free with caps. docs/COSTS.md estimates about $0.004 to read one screenshot; the paid tier has no price; payments are not built (D10). It is honest, and it is thin."),
     (0, f"No business model ({D} 3)."),
     (3, f"A money loop ({D} 4).")]),
   ("Originality", f"Three screenshot apps in the field ({D} 2)", [
-    (1, f"“Organize your screenshots” was the most crowded idea in the room. The four keepers were the original part ({D} 2)."),
+    (1, f"“Organize your screenshots” was one of three screenshot apps in the field. The four keepers were the original part ({D} 2)."),
     (1, "Same category. It adds answers with their source, drafts behind a confirm tap and an honesty rule. Those are real differences, but a judge has to be told them; a judge does not see them in two seconds."),
     (3, f"Nothing else in the field was described like it ({D}s 2 to 4)."),
     (2, f"“Roblox where the studio is AI”: a known shape with a new engine ({D} 4).")]),

@@ -27,14 +27,14 @@ Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effo
 ## Post 2: built in a day, finished after
 
 **X**
-> We built Shots in one day at the YC Consumer Mobile Hackathon: 108 PRs, 474 tests. It didn't place, and judges had no link to open.
+> We built Shots in one day at the YC Consumer Mobile Hackathon: 108 PRs, 474 tests. It didn't win, and judges had no link to open.
 >
 > So we finished it. It's now a web app you can open from a link.
 >
 > rding.dev/shots/launch
 
 **LinkedIn**
-> On Nov 15, Derek Sun, Bradley Tsou and I built Shots at the YC Consumer Mobile Hackathon: 108 merged pull requests and 474 tests in one day. It didn't place. Our "Live app" link pointed at GitHub, so judges had nothing to open, and our 49-second film undersold the build.
+> On Nov 15, Derek Sun, Bradley Tsou and I built Shots at the YC Consumer Mobile Hackathon: 108 merged pull requests and 474 tests in one day. It didn't win. Our "Live app" link pointed at GitHub, so judges had nothing to open, and our 49-second film undersold the build.
 >
 > Since then we've finished it as a product friends can actually use. It's a web app that opens from a link with no install and no sign-up. A sample mode works for anyone. Real mode reads screenshots you choose, with daily caps, because every read costs us money.
 >
@@ -54,13 +54,13 @@ Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effo
 **LinkedIn**
 > After the YC Consumer Mobile Hackathon I wanted to know: if we'd had enough time to finish our app, would it have won?
 >
-> So we finished it and scored it against what we know of the two winners. Our answer is no. The finished Shots fixes every visible mistake we made: no live link, a wordless film, no money slide. The winning entry won on different strengths: taste, a feeling, and one moment that worked on a real phone, in an idea that was social. Shots is still a single-player organizer in a field that had three screenshot apps.
+> So we finished it and scored it against what we know of the winner and a placing entry. Our answer is no. The finished Shots fixes the mistakes we know we made: no live link and a wordless film. The winning entry won on different strengths: taste, a feeling, and one moment that worked on a real phone, in an idea that was social. Shots is still a single-player organizer in a field that had three screenshot apps.
 >
 > The one change that would have mattered most was the demo, not more code. The full scorecard, with every fact sourced: https://www.rding.dev/shots/launch/verdict/
 
 ## The group-chat message
 
-> made a thing at a hackathon and finally finished it. you pick screenshots you saved for later and it sorts them + answers stuff like "when does that sign-up close" with the screenshot attached
+> made a thing at a hackathon and finished it. you pick screenshots you saved for later and it sorts them + answers stuff like "when does that sign-up close" with the screenshot attached
 >
 > try the sample first, it's fake screenshots so nothing of yours (ask it when the pottery sign-up closes): rding.dev/shots/launch
 >

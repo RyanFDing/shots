@@ -28,16 +28,16 @@ Shots is **a to-do list you never write: pick the screenshots you saved for late
 
 - **1 day, 3 people**: Ryan Ding, Derek Sun, Bradley Tsou.
 - **108** merged pull requests, **474** tests, about **20k** lines of TypeScript, and an original cast of **4** characters, all built on Nov 15, 2026.
-- **0** real users so far. We haven't tested it on anyone's real screenshots yet. The first number we'll measure is how often it files a screenshot correctly.
+- Not tested with real users yet. The first number we'll measure is how often it files a screenshot correctly.
 
 ### Where we are, honestly
 
-On the day, Shots was an iPhone app that only installed from a Mac with Xcode, and our "Live app" link pointed at GitHub. The finished version is a web app anyone can open from a link and add to their home screen. It's built from the same Expo code, and the iPhone build still compiles. Sample mode works for anyone. Real mode reads your own screenshots, within caps, because every read costs us money: 150 in your first day, then 20 a day, plus a daily cap across all users. Not built yet: web push reminders, email sign-in, payments, and the native app on TestFlight.
+On the day, Shots was an iPhone app that only installed from a Mac with Xcode or through Expo Go, and our "Live app" link pointed at GitHub. The finished version is a web app anyone can open from a link and add to their home screen. It's built from the same Expo code, and the iPhone build still compiles. Sample mode works for anyone. Real mode reads your own screenshots, within caps, because every read costs us money: 150 in your first day, then 20 a day, plus a daily cap across all users. Not built yet: web push reminders, email sign-in, payments, and the native app on TestFlight.
 
 ### What is scripted
 
 Sample mode runs on 24 made-up screenshots and says so on every screen ("Sample screenshots · it's Sun, Nov 15 in here"). Two flows in it are **scripted** to show where Shots goes next:
-- **Mom's pizza text:** after the real drafted reply, Mom "answers" and an order is ready to place.
+- **Mom's pizza text:** the drafted reply, Mom's "answer" and the pizza order ready to place are all scripted.
 - **Flight NW 88:** a late Lisbon → San Francisco flight becomes a drafted EU261 compensation claim.
 
 Nothing in them is ordered, paid or sent, even where the sample says so. On your own screenshots nothing is scripted, and Shots never says it sent, ordered or filed something it didn't. Anything that would send waits for your tap.
@@ -48,11 +48,11 @@ Your screenshots go to our server and an AI model to be read. We don't sell your
 
 ### Money
 
-Free to start, with the caps above. A paid tier would lift the daily cap. Its price waits until we've measured what one read costs us. We won't quote a price we haven't measured.
+Free to start, with the caps above. A paid tier would lift the daily cap. Its price waits until we've measured what a read really costs us; our estimate from list prices is about $0.004 per screenshot read (`docs/COSTS.md`). We won't quote a price we haven't measured.
 
 ### What's next
 
-- Reminders: "Add to Calendar" first, so your calendar does the reminding, then web push for home-screen installs.
+- Reminders that ring: web push for home-screen installs. Today "Add to Calendar" hands a date to your calendar, which does the reminding.
 - Screenshots that arrive on their own: the native iPhone app reads the Screenshots album.
 - Email sign-in. Today it's anonymous, with a private link to move to a new phone.
 - Real merchants and airlines behind the same confirm tap, replacing the two scripted flows.
@@ -71,7 +71,7 @@ Three people built Shots in a day by writing the product rules ourselves, then r
 
 ### Revyl
 
-Revyl built the iOS app on a cloud iPhone for our pull requests and ran a proof-of-changes check on them, so we could see a change working without plugging in a phone.
+Revyl built the iOS app on a cloud iPhone for our pull requests and ran a proof-of-changes check on them.
 
 ---
 

@@ -3,7 +3,7 @@
 Two sentences each, then the source the answer rests on. Answers stay inside `HANDOFF.md` rules 8 and 9: no claim that Shots did something it did not do, and on privacy only the allowed facts. Where an honest answer depends on a decision Ryan has not made yet, the answer says so.
 
 **1. How is this different from Apple Photos search?**
-Photos search finds a screenshot if you already know what to type. Shots reads each one, files it with what matters in it (the date, the amount, the place), puts the few that matter today on one screen, and answers questions in a sentence with the screenshot attached.
+Search in a photo app finds a screenshot when you already know what to type *(judgment)*. Shots reads each one, files it with what matters in it (the date, the amount, the place), puts the few that matter today on one screen, and answers questions in a sentence with the screenshot attached.
 *Source: `HANDOFF.md` "Where things stand"; `docs/SPEC.md` "The central contract".*
 
 **2. There are two other screenshot apps here today. Why yours?**
@@ -11,7 +11,7 @@ We can't speak for theirs; what's different about ours is that every answer show
 *Source: `HANDOFF-LAUNCH.md` "What we know about the day" (we know nothing about the other two, so we say nothing about them); `HANDOFF.md` rule 8, D1 to D3.*
 
 **3. Why not just use a notes app?**
-A notes app only works if you stop and type the note, and the people we built this for don't: they screenshot instead. Shots starts from the screenshot they already took.
+A notes app only works if you stop and type the note, and the people we built this for screenshot instead *(judgment)*. Shots starts from the screenshot they already took.
 *Source: `launch/POSITIONING.md` "The narrow first user".*
 
 **4. What happens to my screenshots? Where do they go?**
@@ -23,11 +23,11 @@ Pending Ryan's decision, and say so plainly: "I can't give you a clean answer ye
 *Source: `docs/DECISIONS.md` "Needs Ryan" and `docs/SPEC.md` "Open questions": whoever runs the Convex deployment can open stored files, and the copy says nothing about it until Ryan decides.*
 
 **6. What does a user cost you?**
-Pending `docs/COSTS.md`: we will quote the measured cost to read and store one screenshot, and the monthly cost for 10 and 100 friends, once the app session has checked current list prices. Until then the answer is "we cap it": 150 screenshots read in your first day, then 20 a day, plus a cap across all users.
-*Source: `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps". Never guess a price.*
+By our estimate from list prices, about $0.004 to read one screenshot and about $0.005 per question, so ten light users cost about $7.50 in model fees in their first month. That's an estimate we still have to check against a real bill, so we cap it: 150 screenshots read in your first day, then 20 a day, plus a cap across all users.
+*Source: `docs/COSTS.md` (prices from search summaries, marked "re-check"); `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps".*
 
 **7. Why would anyone come back tomorrow?**
-Today's handful: at most three things that matter today, each with one action, built from whatever you've added. To be honest, nothing nudges you yet; a calendar hand-off comes next, then web push.
+Today's handful: at most three things that matter today, each with one action, built from whatever you've added. To be honest, nothing nudges you yet: "Add to Calendar" hands a date to your calendar, and web push comes next.
 *Source: `HANDOFF.md` "Where things stand", D7, D10.*
 
 **8. What is real and what is scripted?**
@@ -39,11 +39,11 @@ We don't have an accuracy number yet, because it hasn't been tested on real peop
 *Source: README at `c8c3612` ("We haven't tested it on real users yet"); `docs/SPEC.md` "The central contract" (`unsorted`); `src/app/shot/[id].tsx` filters out unsure dates.*
 
 **10. This is a mobile hackathon. Why is it a website?**
-Because the hackathon entry had no link a judge could open: it only installed from a Mac with Xcode. The same code still builds the iPhone app; the web version is how a friend is using it seconds after the link lands, with no App Store in the way.
+Because the hackathon entry had no link a judge could open: it only installed from a Mac with Xcode or through Expo Go. The same code still builds the iPhone app; the web version is how a friend is using it seconds after the link lands, with no App Store in the way.
 *Source: `HANDOFF-LAUNCH.md` "What we know about the day" bullet 2; `HANDOFF.md` "Where things stand", D1.*
 
 **11. So I have to pick my screenshots by hand?**
-On the web, yes: no browser can see your photo library, so you choose them, newest first, up to 150 on the first day. The iPhone app reads the Screenshots album by itself, and that's the version we'd put on TestFlight next.
+On the web, yes: no browser can see your photo library, so you choose them, newest first, up to 150 on the first day. The iPhone app reads the Screenshots album by itself; a TestFlight build of it is a later option that needs a paid Apple account, and it isn't built now.
 *Source: `HANDOFF.md` D1, D4, D10; `docs/SPEC.md` "First run: real mode"; README at `c8c3612` (the hackathon iPhone build read the album).*
 
 **12. Why can't a bigger company copy this in a week?**

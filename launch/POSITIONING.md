@@ -5,7 +5,7 @@ Sources: `HANDOFF.md` ("Where things stand", D1 to D10), `HANDOFF-LAUNCH.md` ("W
 
 ## Thesis, in one sentence
 
-**For people who screenshot things "for later": Shots reads them, sorts them into deadlines, chats, money and ideas, and brings back the three that matter today, instead of leaving them buried.**
+**For people who screenshot things "for later": Shots reads them, sorts them into deadlines, chats, money and ideas, and brings back up to three that matter today, instead of leaving them buried.**
 
 The longer version, for the write-up: it answers questions with the source screenshot attached, and gets the reply or calendar event ready; you send it. Before Shots, a screenshot did its job of capturing and then sank under all the others.
 
@@ -15,7 +15,7 @@ The keepers (Tock, Murmur, Penny Pocket, Mote) are introduced on the product sli
 
 **A to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list.**
 
-Use it in the deck and the write-up only. Friends get the feeling line instead (below), because the people we want first do not keep to-do lists, and half of what they screenshot (an address, a Wi-Fi password, a recipe) is not a to-do.
+Use it in the deck and the write-up only. Friends get the feeling line instead (below), because the people we want first do not keep to-do lists, and much of what they screenshot (an address, a Wi-Fi password, a recipe) is not a to-do.
 
 Why this one (*judgment*): it names a thing every judge has (a to-do list they stopped keeping) and the one difference that matters (the input is a habit they already have). It also answers "how is this different from a notes app" before it is asked.
 
@@ -39,7 +39,7 @@ Why this feeling (*judgment*): it needs no explanation and most people with a ph
 **A student or someone in their first job, roughly 19 to 26, who runs their life out of group chats and screenshots.** In one week they screenshot a club sign-up flyer, the group-chat message with the party address, a rent split, a flight change, a recipe and a meme. They already have the habit; what they lack is the second half.
 
 What they need from Shots this week:
-- The sign-up that closes Friday: tap "Remind me" and it goes into their calendar.
+- The sign-up that closes Friday: tap "Add to Calendar" and their calendar does the reminding.
 - The party address, found by asking "what's the address for Saturday?" and getting the screenshot back.
 - The reply to Mom they forgot, drafted and waiting; they send it from Messages.
 
