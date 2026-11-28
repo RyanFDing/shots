@@ -14,15 +14,18 @@ export function rememberCard() {
     watching = null;
     clearTimeout(timer);
   };
+  const path = location.pathname;
   const timer = setTimeout(done, 3000);
   watching = new MutationObserver(() => {
     if (gone.isConnected) return;
     done();
+    // Another screen opened meanwhile: route-focus has already moved focus there, so leave it.
+    if (location.pathname !== path) return;
     requestAnimationFrame(() => {
       const titles = document.querySelectorAll<HTMLElement>("[data-card-title]");
       const next = index >= 0 ? titles[index] : undefined;
       const target = next ?? document.querySelector<HTMLElement>("h1,[aria-level='1']");
-      if (!target) return;
+      if (!target || location.pathname !== path || target.offsetParent === null || target.getClientRects().length === 0) return;
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus();
     });

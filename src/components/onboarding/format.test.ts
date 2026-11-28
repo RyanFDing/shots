@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bringInCount, bringInHeadline, bringInState, broughtInLine, failedLabel, howManyLine } from "./format";
+import { bringInCount, bringInHeadline, bringInState, broughtInLine, failedLabel, howManyLine, noneAddedBy } from "./format";
 
 describe("bring in count", () => {
   it("caps the phone's count at the plan limit", () => {
@@ -39,5 +39,19 @@ describe("bring in", () => {
     expect(failedLabel(0)).toBe("Couldn't bring in your screenshots");
     expect(failedLabel(1)).toBe("Couldn't bring in 1 screenshot");
     expect(failedLabel(3)).toBe("Couldn't bring in 3 screenshots");
+  });
+});
+
+describe("noneAddedBy", () => {
+  it("a run on an empty queue added nothing but is not 'none added'", () => {
+    expect(noneAddedBy({ uploaded: 0, failed: 0, skipped: 0 })).toBe(false);
+  });
+  it("picks that were all already in, capped or unopenable are 'none added'", () => {
+    expect(noneAddedBy({ uploaded: 0, failed: 0, skipped: 2 })).toBe(true);
+    expect(noneAddedBy({ uploaded: 0, failed: 0, skipped: 0, capped: 1 })).toBe(true);
+    expect(noneAddedBy({ uploaded: 0, failed: 0, skipped: 0, unopenable: 1 })).toBe(true);
+  });
+  it("anything uploaded is not 'none added'", () => {
+    expect(noneAddedBy({ uploaded: 1, failed: 0, skipped: 3 })).toBe(false);
   });
 });

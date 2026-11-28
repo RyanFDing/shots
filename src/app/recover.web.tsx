@@ -9,7 +9,7 @@ import { fonts, PsstButton, text, usePalette } from "@/design/psst";
 import { markImportStarted, useImportStarted } from "@/lib/import-started";
 import { useEscapeClose } from "@/lib/useEscapeClose";
 import { codeFromLink } from "@/lib/recovery-link";
-import { leaveSampleModeForRecovery, SAMPLE_MODE } from "@/lib/sample-mode";
+import { leaveSampleModeForRecovery, NO_BACKEND, SAMPLE_MODE } from "@/lib/sample-mode";
 
 // Opens Shots on this browser with the library of the person who made the link (Settings → Open Shots on another
 // device). The code rides in the address after #, which browsers never send to a server. One use per link.
@@ -25,7 +25,8 @@ export default function RecoverWeb() {
     if (typeof location === "undefined") return "";
     const code = codeFromLink(location.href);
     // A browser in sample mode can't sign in. Leave it and reload to this same link; the address keeps the code.
-    if (code && SAMPLE_MODE) {
+    // A build with no backend stays in sample mode after a reload, so it would reload for ever: it only says so.
+    if (code && SAMPLE_MODE && !NO_BACKEND) {
       leaveSampleModeForRecovery(code);
       return code;
     }
@@ -82,7 +83,17 @@ export default function RecoverWeb() {
   }
 
   // Reloading out of sample mode: show nothing meanwhile.
-  if (SAMPLE_MODE && fromAddress) return null;
+  if (SAMPLE_MODE && !NO_BACKEND && fromAddress) return null;
+  if (NO_BACKEND) {
+    return (
+      <Page footer={<PsstButton kind="text" label="Not now" onPress={() => router.replace("/")} />}>
+        <View style={{ gap: 16 }}>
+          <KeeperRow size={48} />
+          <Headline>This copy of Shots can&apos;t open links.</Headline>
+        </View>
+      </Page>
+    );
+  }
 
   return (
     <Page

@@ -39,7 +39,7 @@ function ActRow({ scenario, undone }: { scenario: ActScenario; undone: boolean }
         ])
       }
       menu={[
-        { label: "Not now", onPress: () => dismissAct(scenario.id) },
+        { label: "Not now", onPress: () => dismissAct(scenario.id), removes: true },
         { label: "Open", onPress: open },
       ]}
     />

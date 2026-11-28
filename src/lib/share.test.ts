@@ -84,3 +84,12 @@ describe("shareScreenshot", () => {
     });
   });
 });
+
+describe("shareScreenshot cancel", () => {
+  test("closing the share sheet (AbortError) resolves false, other errors still reject", async () => {
+    share.mockRejectedValueOnce(Object.assign(new Error("cancelled"), { name: "AbortError" }));
+    await expect(shareScreenshot({ title: "A", message: "B" })).resolves.toBe(false);
+    share.mockRejectedValueOnce(new Error("boom"));
+    await expect(shareScreenshot({ title: "A", message: "B" })).rejects.toThrow("boom");
+  });
+});

@@ -99,3 +99,7 @@ This undoes `useRouteFocus`, which had moved focus to the new screen's h1. The k
 **Failure:** the timer moves focus to the heading 350 ms after a pathname change. Click into the Ask composer right after switching tabs, and focus jumps to the h1 mid-typing.
 
 **Fix:** skip the move when `document.activeElement` is an input, a textarea or contenteditable, or when focus is already inside the new screen.
+
+## Status (09:22 PST)
+
+All fixed: H1 (8138d1f), M1, M2, L1–L5 (next commit). Checked in a browser; smoke test passes; iOS bundle exports.

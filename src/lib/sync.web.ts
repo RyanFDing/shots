@@ -79,8 +79,6 @@ async function uploadQueued(): Promise<WebSyncResult> {
               result.capped = (result.capped ?? 0) + 1;
               result.resetsAt = outcome.resetsAt;
             } else result.skipped++;
-            // The first upload is in, so the pick no longer depends on this tab staying open.
-            void setPickPending(false);
           } catch (e) {
             if (e instanceof DecodeError) {
               result.unopenable = (result.unopenable ?? 0) + 1;
@@ -95,6 +93,7 @@ async function uploadQueued(): Promise<WebSyncResult> {
     }
   } finally {
     if (failedPicks.length > 0) queuePicked(failedPicks);
+    // The pick depends on this tab staying open until the whole queue is up, so the flag clears only here.
     else void setPickPending(false);
   }
   return result;

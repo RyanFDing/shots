@@ -3,7 +3,7 @@ import { useAction, useQuery } from "convex/react";
 import * as Haptics from "expo-haptics";
 import type { FunctionReturnType } from "convex/server";
 import { useEffect, useRef, useState } from "react";
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
+import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "../../../convex/_generated/api";
 import { AnswerBlock, FailedBlock, LookingBlock, QuestionBubble, type AskResult, type OnAsk, type Shots } from "@/components/ask/AnswerBlock";
@@ -128,6 +128,11 @@ export default function Ask() {
     pending.status !== "failed" &&
     exchanges.some((ex) => ex._id === pending.result?.questionId || (ex.question === pending.sent && ex.createdAt >= pending.sentAt - 5000));
   const shownPending = synced ? null : pending;
+  // The newest answer, spoken: the web through the live region below, iOS through announceForAccessibility.
+  const announcement = shownPending?.status === "done" && shownPending.result ? `Answer: ${shownPending.result.answer}` : shownPending?.status === "failed" ? "That didn't work. Try again." : "";
+  useEffect(() => {
+    if (process.env.EXPO_OS === "ios" && announcement) AccessibilityInfo.announceForAccessibility(announcement);
+  }, [announcement]);
   const empty = history !== undefined && exchanges.length === 0 && !shownPending;
   const chips = visibleChips(FIXTURE_SUGGESTIONS, [...exchanges.map((ex) => shownQuestion(ex.question)), ...asked], input, pending?.status === "looking");
   const lastFound = (shownPending?.result ?? exchanges[exchanges.length - 1])?.found === true;
@@ -168,9 +173,11 @@ export default function Ask() {
           ) : null}
         </ScrollView>
         {/* One always-mounted live region with the newest answer, so a screen reader hears it (docs/A11Y-2.md M2). */}
-        <Text accessibilityLiveRegion="polite" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>
-          {shownPending?.status === "done" && shownPending.result ? `Answer: ${shownPending.result.answer}` : shownPending?.status === "failed" ? "That didn't work. Try again." : ""}
-        </Text>
+        {WEB ? (
+          <Text accessibilityLiveRegion="polite" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>
+            {announcement}
+          </Text>
+        ) : null}
         {/* The sample not-found answer lists its own three questions, so the chips would only repeat them. */}
         {!empty && FIXTURES && !lastFound && shownPending?.result?.answer !== NOT_IN_SAMPLES ? <SuggestionChips items={chips} onPick={send} /> : null}
         {empty && input.length === 0 ? <CountLine count={progress?.read} /> : null}

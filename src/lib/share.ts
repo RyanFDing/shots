@@ -1,5 +1,7 @@
 import { Platform, Share } from "react-native";
 
+export const isAbort = (e: unknown) => (e as { name?: string } | null)?.name === "AbortError";
+
 export type ShareScreenshotInput = {
   uri?: string | null;
   title?: string | null;
@@ -21,6 +23,12 @@ export async function shareScreenshot({ uri, title, message }: ShareScreenshotIn
     Platform.OS === "ios" && uri
       ? { url: uri, ...(text ? { message: text } : {}), ...(title ? { title } : {}) }
       : { message: text || uri!, ...(title ? { title } : {}) };
-  const result = await Share.share(content, title ? { subject: title, dialogTitle: title } : undefined);
-  return result.action === Share.sharedAction;
+  try {
+    const result = await Share.share(content, title ? { subject: title, dialogTitle: title } : undefined);
+    return result.action === Share.sharedAction;
+  } catch (e) {
+    // Closing the browser's share sheet rejects with AbortError. That is the person's choice, not a failure.
+    if (isAbort(e)) return false;
+    throw e;
+  }
 }

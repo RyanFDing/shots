@@ -21,7 +21,8 @@ const subscribe = (l: () => void) => {
 };
 const getOpenRow = () => openRow;
 
-export type RowMenuItem = { label: string; onPress: () => void };
+// removes: the action takes this card off Today, so focus is handed on (refocus.ts). Actions that navigate leave it off.
+export type RowMenuItem = { label: string; onPress: () => void; removes?: boolean };
 
 // One Today row: thumbnail · title · subtitle · one visible verb chip · "⋯" (docs/PRO-BAR.md fix M1: buttons only, no swipes).
 // The "⋯" opens "Not now" and the other actions: a native sheet where `nativeMenu` is given, otherwise a short list under the row.
@@ -38,7 +39,7 @@ export function Row({
   thumb: ReactNode;
   title: string;
   subtitle: string;
-  chip?: { label: string; a11yLabel: string; onPress: () => void };
+  chip?: { label: string; a11yLabel: string; onPress: () => void; removes?: boolean };
   trailing?: ReactNode;
   onOpen: () => void;
   menu: RowMenuItem[];
@@ -82,7 +83,7 @@ export function Row({
           <Text numberOfLines={big ? undefined : 2} style={[text.caption, { color: p.ink2 }]}>{subtitle}</Text>
         </Pressable>
         {trailing}
-        {chip && !big ? <Chip label={chip.label} a11yLabel={chip.a11yLabel} onPress={() => (rememberCard(), chip.onPress())} /> : null}
+        {chip && !big ? <Chip label={chip.label} a11yLabel={chip.a11yLabel} onPress={() => (chip.removes && rememberCard(), chip.onPress())} /> : null}
         <Pressable
           ref={toggle as never}
           accessibilityRole="button"
@@ -97,7 +98,7 @@ export function Row({
       </View>
       {chip && big ? (
         <View style={{ alignSelf: "flex-start", paddingBottom: 8 }}>
-          <Chip label={chip.label} a11yLabel={chip.a11yLabel} onPress={() => (rememberCard(), chip.onPress())} />
+          <Chip label={chip.label} a11yLabel={chip.a11yLabel} onPress={() => (chip.removes && rememberCard(), chip.onPress())} />
         </View>
       ) : null}
       {open && !native ? (
@@ -108,7 +109,7 @@ export function Row({
               label={m.label}
               align="flex-start"
               onPress={() => {
-                rememberCard();
+                if (m.removes) rememberCard();
                 setOpen(false);
                 m.onPress();
               }}

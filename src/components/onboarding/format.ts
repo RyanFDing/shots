@@ -15,6 +15,12 @@ export function howManyLine(count: number, limit: number | null): string {
 
 export type BringInResult = { uploaded: number; failed: number; skipped: number; capped?: number; resetsAt?: number };
 
+// Nothing was added by this run, and the run had picks: each was already in Shots, over the day's allowance, or
+// unopenable. A run on an empty queue (just watching progress) reports all zeros and is not "none added".
+export function noneAddedBy(r: BringInResult & { unopenable?: number }): boolean {
+  return r.uploaded === 0 && r.skipped + (r.capped ?? 0) + (r.unopenable ?? 0) > 0;
+}
+
 export type BringInState =
   | { kind: "working" }
   | { kind: "done" }

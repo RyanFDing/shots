@@ -46,14 +46,14 @@ export function HandfulRows({
           thumb={<Thumb uri={item.imageUrl} title={item.title} width={48} height={48} round={6} />}
           title={item.title}
           subtitle={rowSubtitle(item, now, tz)}
-          chip={item.handled ? undefined : { label: chipVerb(item), a11yLabel: `${verb(item)}: ${item.title}`, onPress: () => onPrimary(item) }}
+          chip={item.handled ? undefined : { label: chipVerb(item), a11yLabel: `${verb(item)}: ${item.title}`, onPress: () => onPrimary(item), removes: item.actions.primary === "done" }}
           trailing={item.handled ? <KeeperFace id={item.keeper} size={28} muted /> : undefined}
           onOpen={() => onOpen(item)}
           nativeMenu={() => onMenu(item)}
           menu={[
-            { label: "Not now", onPress: () => onSkip(item) },
+            { label: "Not now", onPress: () => onSkip(item), removes: true },
             { label: "Open", onPress: () => onOpen(item) },
-            ...(onRemove ? [{ label: "Delete from Shots", onPress: () => onRemove(item) }] : []),
+            ...(onRemove ? [{ label: "Delete from Shots", onPress: () => onRemove(item), removes: true }] : []),
           ]}
         />
       ))}

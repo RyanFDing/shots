@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { api } from "../../convex/_generated/api";
-import { bringInState, failedLabel, type BringInResult } from "@/components/onboarding/format";
+import { bringInState, failedLabel, noneAddedBy, type BringInResult } from "@/components/onboarding/format";
 import { KeeperRow, SkeletonKeeperRow, type RowShot } from "@/components/reveal/KeeperRow";
 import { FoundCard } from "@/components/reveal/FoundCard";
 import { PsstButton, KEEPERS, text, usePalette, type KeeperId } from "@/design/psst";
@@ -82,7 +82,7 @@ function BringIn() {
   const failedReads = progress?.failed ?? 0;
   // Nothing was added by this pick (web): every one was already in Shots or over the day's allowance. Decided from
   // what the server said, not from the library size.
-  const noneAdded = WEB && state.kind === "done" && result !== null && result.uploaded === 0;
+  const noneAdded = WEB && state.kind === "done" && result !== null && noneAddedBy(result);
   const settled = state.kind === "done" && progress !== undefined && progress.pending === 0;
   // Done means at least one was read. If every one failed to be read there is nothing to meet.
   const done = settled && read > 0 && !noneAdded;
