@@ -71,7 +71,8 @@ const head = (title, route) =>
     `<meta name="twitter:description" content="${manifest.description}">`,
     `<meta name="twitter:image" content="${origin}${at("og.png")}">`,
     // A visible keyboard focus ring everywhere (docs/A11Y-2.md: the default was 1px and clipped in lists).
-    `<style>html,body{background:${PAPER}}@media (prefers-color-scheme: dark){html,body{background:${PAPER_DARK}}}:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}</style>`,
+    // Not on a screen heading that route focus moved to (a ring around the Welcome headline on first open looked broken).
+    `<style>html,body{background:${PAPER}}@media (prefers-color-scheme: dark){html,body{background:${PAPER_DARK}}}:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}h1[tabindex=\"-1\"]:focus,[role=heading][tabindex=\"-1\"]:focus{outline:none}</style>`,
   ].join("\n    ");
 
 // ---- routes: the fixed ones come from src/app, the sample-mode dynamic ones are listed here ----
