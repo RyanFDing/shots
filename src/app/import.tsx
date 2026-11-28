@@ -230,8 +230,9 @@ export default function BringIn() {
               : "You can go to Today while they read. No notification is sent when it finishes."}
         </Text>
         <PsstButton kind="filled"
-          label={done ? "See your keepers card" : "Skip to Today"}
-          onPress={() => router.replace(done ? (demoRead === null ? "/keepers-card" : "/keepers-card?demo=1") : "/today")}
+          // Straight to the result: "Meet your keepers" already showed the counts the keepers card repeats (PSYCH-AUDIT-FINAL m6).
+          label={done ? "See what's due" : "Skip to Today"}
+          onPress={() => router.replace(done && demoRead !== null ? "/keepers-card?demo=1" : "/today")}
         />
       </View>
     </SafeAreaView>

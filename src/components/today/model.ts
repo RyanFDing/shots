@@ -5,6 +5,7 @@ import { psstLine } from "../../design/psst/lines";
 import type { KeeperId } from "@/design/psst";
 import { chooseFocus, skippedToday, type FocusMemory } from "./focus";
 import { isDeadline } from "../rooms/format";
+import { SAMPLE_MODE } from "../../lib/sample-mode";
 
 export type TodayData = FunctionReturnType<typeof api.today.get>;
 type Card = TodayData["handful"][number];
@@ -246,7 +247,8 @@ export type ReminderRow = TodayData["reminders"][number];
 export const extraReminders = (today: TodayData, rendered: Item[]): ReminderRow[] => today.reminders.filter((r) => !rendered.some((i) => i.id === r.screenshotId));
 
 export const sourceLine = (item: Item): string => {
-  if (item.section === "justIn") return "Read when you opened Shots.";
+  // The sample was read ahead of time, not when this page opened (PSYCH-AUDIT-FINAL m8).
+  if (item.section === "justIn") return SAMPLE_MODE ? "A sample, read ahead of time." : "Read when you opened Shots.";
   const d = new Date(item.takenAt);
   return `Saved ${MONTHS[d.getMonth()]} ${d.getDate()}`;
 };

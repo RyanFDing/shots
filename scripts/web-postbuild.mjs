@@ -59,14 +59,15 @@ const head = (title, route) =>
     `<meta name="description" content="${manifest.description}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="Shots">`,
-    `<meta property="og:title" content="${esc(title)}">`,
+    // The root's tab title is just "Shots"; a chat preview needs to say what it is (PSYCH-AUDIT-FINAL m9).
+    `<meta property="og:title" content="${esc(route === "" ? "Shots: what's due in your screenshots" : title)}">`,
     `<meta property="og:description" content="${manifest.description}">`,
     `<meta property="og:url" content="${origin}${at(route)}">`,
     `<meta property="og:image" content="${origin}${at("og.png")}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:title" content="${esc(route === "" ? "Shots: what's due in your screenshots" : title)}">`,
     `<meta name="twitter:description" content="${manifest.description}">`,
     `<meta name="twitter:image" content="${origin}${at("og.png")}">`,
     // A visible keyboard focus ring everywhere (docs/A11Y-2.md: the default was 1px and clipped in lists).

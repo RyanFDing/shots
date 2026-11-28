@@ -176,4 +176,4 @@ All three keep the hard rules: no Pay, Send or Book buttons, no claimed send, or
 
 ## Status (08:19 PST)
 
-The three changes applied as worded (empty first Today, the picker hint for dated screenshots, sample flight and pizza wording). Next: the link preview image.
+All nine applied as worded by 08:21 PST: M1–M3 (c3c3bef), the preview image and title (m9), M4 (not-found wording with Paste my link), M5 (the link card after the first result), m6 (straight to Today after reading), m7 (Albums or Collections), m8 (the sample's 'read ahead of time').

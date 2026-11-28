@@ -170,7 +170,9 @@ export default function Detail() {
       <View style={{ flex: 1, backgroundColor: p.paper }}>
         <View style={{ flex: 1, padding: 16, justifyContent: "center", gap: 12 }}>
           <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={1} style={[text.headlineCard, { color: p.ink }]}>{"I can't find that screenshot."}</Text>
-          <Text style={[text.lead, { color: p.ink2 }]}>It may have been deleted.</Text>
+          {/* Most often the library is in another browser or on another device, not deleted (PSYCH-AUDIT-FINAL M4). */}
+          <Text style={[text.lead, { color: p.ink2 }]}>It may be in Shots on another device or browser, or it was deleted.</Text>
+          {WEB ? <PsstButton kind="outline" label="Paste my link" onPress={() => router.push("/recover")} /> : null}
           <PsstButton kind="filled" label="Back to Today" onPress={() => router.replace("/today")} />
         </View>
       </View>

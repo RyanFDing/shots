@@ -183,7 +183,7 @@ export default function BringWeb() {
         {globalStatus?.paused ?? info?.globalPaused ? (
           <Text style={[text.body, { color: p.ink }]}>{`Shots has read all it can for today. Screenshots you choose now will be saved and read after ${whenLabel(globalStatus?.resetsAt ?? nextUtcMidnight(now), now)}.`}</Text>
         ) : null}
-        {isIPhoneLike() ? <Text style={[text.body, { color: p.ink2 }]}>In the picker: Albums → Screenshots.</Text> : null}
+        {isIPhoneLike() ? <Text style={[text.body, { color: p.ink2 }]}>In the picker, Screenshots is under Albums or Collections.</Text> : null}
         {isDesktop() ? <Text style={[text.body, { color: p.ink2 }]}>You can also drop screenshots on this page, or paste one.</Text> : null}
         {lostPick && !note ? <Text style={[text.bodyBold, { color: p.ink }]}>{"Your last pick didn't finish uploading. Choose them again."}</Text> : null}
         {note ? (
