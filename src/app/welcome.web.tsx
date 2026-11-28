@@ -51,8 +51,7 @@ export default function WelcomeWeb() {
   return (
     <Page
       footer={
-        <View style={{ gap: 10, paddingTop: 12, width: "100%", maxWidth: 400, alignSelf: "center" }}>
-          <PsstButton kind="filled" label="Try it with sample screenshots" onPress={enterSampleMode} />
+        <View style={{ gap: 12, width: "100%" }}>
           {NO_BACKEND ? (
             <Footnote>Sample screenshots only for now. Nothing of yours is read.</Footnote>
           ) : (
@@ -64,7 +63,7 @@ export default function WelcomeWeb() {
         </View>
       }
     >
-      <View style={{ flexGrow: 1, justifyContent: "center", gap: 24, paddingVertical: 16, width: "100%", maxWidth: 480, alignSelf: "center" }}>
+      <View style={{ gap: 24, width: "100%" }}>
         <KeeperRow size={64} />
         <View style={{ gap: 12 }}>
           <Text accessibilityRole="header" aria-level={1} style={{ fontFamily: fonts.display, fontSize: 40, lineHeight: 44, letterSpacing: -0.8, color: p.ink }}>

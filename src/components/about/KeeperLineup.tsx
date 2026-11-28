@@ -37,7 +37,7 @@ export function KeeperLineup() {
             </KeeperLine>
           </Animated.View>
         ) : (
-          <Text maxFontSizeMultiplier={2} style={[text.caption, { color: pal.ink3, textAlign: "center" }]}>
+          <Text maxFontSizeMultiplier={2} style={[text.caption, { color: pal.ink2, textAlign: "center" }]}>
             Tap a keeper to say hello.
           </Text>
         )}

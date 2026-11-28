@@ -1,7 +1,10 @@
-import { ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
-import { Keeper, KEEPER_IDS, text, usePalette } from "@/design/psst";
+import { router } from "expo-router";
+import { Keeper, KEEPER_IDS, radius, text, usePalette } from "@/design/psst";
+
+const WEB = process.env.EXPO_OS === "web";
 
 const welcomeTitle = { ...text.headline, fontSize: 38, lineHeight: 41, letterSpacing: -0.76 };
 
@@ -11,10 +14,18 @@ export function Page({ children, header, footer }: { children: React.ReactNode; 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: p.paper, paddingHorizontal: 16, paddingBottom: 8 }}>
       {header}
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false} bounces={false}>
-        {children}
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={WEB ? { flexGrow: 1, alignItems: "center" } : { flexGrow: 1 }} showsVerticalScrollIndicator={false} bounces={false}>
+        {WEB ? (
+          // On the web the actions follow the content inside one centred 400px column, so no screen has a hole between them.
+          <View style={{ width: "100%", maxWidth: 400, paddingTop: 24, paddingBottom: 24, gap: 24 }}>
+            {children}
+            {footer}
+          </View>
+        ) : (
+          children
+        )}
       </ScrollView>
-      {footer}
+      {WEB ? null : footer}
     </SafeAreaView>
   );
 }
@@ -59,5 +70,20 @@ export function KeeperRow({ muted, size }: { muted?: boolean; size: number }) {
       </View>
       <View style={{ height: 2, backgroundColor: p.ink, marginTop: -size * 0.075 }} />
     </View>
+  );
+}
+
+// The 40px circle × that dismisses a sheet-like page (same look as Settings' close).
+export function CloseButton() {
+  const p = usePalette();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Close"
+      onPress={() => (router.canGoBack() ? router.back() : router.replace("/today"))}
+      style={({ pressed }) => ({ width: 40, height: 40, borderRadius: radius.pill, backgroundColor: pressed ? p.fill2 : p.fill, alignItems: "center", justifyContent: "center" })}
+    >
+      <Text style={[text.bodyBold, { color: p.ink, fontSize: 20, lineHeight: 22 }]}>{"\u00d7"}</Text>
+    </Pressable>
   );
 }

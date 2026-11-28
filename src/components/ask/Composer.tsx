@@ -34,7 +34,7 @@ export function Composer({ value, onChange, onSend, busy }: { value: string; onC
     >
       <View style={{ flex: 1, height: 48, justifyContent: "center" }}>
         {value.length === 0 ? (
-          <Text pointerEvents="none" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[text.voice, { position: "absolute", left: 0, right: 0, color: p.ink2 }]}>
+          <Text pointerEvents="none" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[text.body, { position: "absolute", left: 0, right: 0, color: p.ink2 }]}>
             {PLACEHOLDER}
           </Text>
         ) : null}

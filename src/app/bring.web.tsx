@@ -127,14 +127,14 @@ export default function BringWeb() {
     return (
       <Page
         footer={
-          <View style={{ gap: 8, paddingTop: 8 }}>
+          <View style={{ gap: 8 }}>
             <PsstButton kind="filled" label={plan.keep.length === 1 ? "Read 1 screenshot" : `Read ${plan.keep.length} screenshots`} onPress={bringIn} disabled={plan.keep.length === 0} />
             <PsstButton kind="text" label="Choose again" onPress={() => setPlan(null)} />
           </View>
         }
       >
-        <View style={{ flexGrow: 1, paddingTop: 24, gap: 16 }}>
-          <KeeperRow muted size={56} />
+        <View style={{ gap: 16 }}>
+          <KeeperRow size={48} />
           <Headline>{plan.keep.length === 1 ? "1 screenshot chosen." : `${plan.keep.length} screenshots chosen.`}</Headline>
           {plan.leftOut > 0 ? (
             <Lead>
@@ -149,15 +149,15 @@ export default function BringWeb() {
   return (
     <Page
       footer={
-        <View style={{ gap: 12, paddingTop: 8 }}>
+        <View style={{ gap: 12 }}>
           <PrivacyLines />
           {opening ? <Footnote>Your phone may pause for a few seconds after you choose many.</Footnote> : null}
           <PsstButton kind="filled" label={opening ? "Opening your photos…" : "Choose screenshots"} onPress={openPicker} disabled={full} />
         </View>
       }
     >
-      <View style={{ flexGrow: 1, paddingTop: 24, gap: 16 }}>
-        <KeeperRow muted size={56} />
+      <View style={{ gap: 16 }}>
+        <KeeperRow size={48} />
         <Headline>{isStandalone() && !started ? "You're set. Pick 5 screenshots you saved for a reason" : "Pick 5 screenshots you saved for a reason"}</Headline>
         <Lead>A ticket, a bill, a chat. Shots reads them and files each one into a room.</Lead>
         {allowance ? <Text style={[text.body, { color: p.ink }]}>{allowance}</Text> : null}

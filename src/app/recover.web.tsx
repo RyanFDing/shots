@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { api } from "../../convex/_generated/api";
-import { Footnote, Headline, KeeperRow, Lead, Page } from "@/components/onboarding/page";
+import { Headline, KeeperRow, Lead, Page } from "@/components/onboarding/page";
 import { fonts, PsstButton, text, usePalette } from "@/design/psst";
 import { markImportStarted, useImportStarted } from "@/lib/import-started";
 import { codeFromLink } from "@/lib/recovery-link";
@@ -76,15 +76,15 @@ export default function RecoverWeb() {
   return (
     <Page
       footer={
-        <View style={{ gap: 8, paddingTop: 8 }}>
+        <View style={{ gap: 8 }}>
           <PsstButton kind="filled" label={busy ? "Opening…" : "Open my screenshots"} onPress={() => void open()} disabled={!code || busy} />
           {hasOwn ? <PsstButton kind="outline" danger label="Delete this browser's library, then open" onPress={() => void open(true)} disabled={!code || busy} /> : null}
           <PsstButton kind="text" label="Not now" onPress={() => router.replace("/")} />
         </View>
       }
     >
-      <View style={{ flexGrow: 1, paddingTop: 24, gap: 16 }}>
-        <KeeperRow muted size={56} />
+      <View style={{ gap: 16 }}>
+        <KeeperRow size={48} />
         <Headline>Open your Shots here.</Headline>
         <Lead>Only open a link you made yourself. It opens that library on this browser, and whoever made the link can see what you add.</Lead>
         {hasOwn ? (
@@ -108,7 +108,7 @@ export default function RecoverWeb() {
           </View>
         )}
         {error ? <Text style={[text.body, { color: p.danger }]}>{error}</Text> : null}
-        <Footnote>Only the newest link from your other device works.</Footnote>
+        <Text style={[text.caption, { color: p.ink2 }]}>Only the newest link from your other device works.</Text>
       </View>
     </Page>
   );

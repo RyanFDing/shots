@@ -10,12 +10,12 @@ export function SampleBanner() {
   return (
     <View
       accessibilityRole="summary"
-      style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 7, backgroundColor: p.ink }}
+      style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 8, backgroundColor: p.fill }}
     >
-      <Text style={{ fontFamily: fonts.uiBold, fontSize: 13, color: p.paper }}>Sample screenshots · it&apos;s Sun, Nov 15 in here</Text>
+      <Text style={{ fontFamily: fonts.ui, fontSize: 13, lineHeight: 18, color: p.ink }}>Sample screenshots · it&apos;s Sun, Nov 15 in here</Text>
       {NO_BACKEND ? null : (
         <Pressable accessibilityRole="button" onPress={leaveSampleMode} hitSlop={10}>
-          <Text style={{ fontFamily: fonts.uiBold, fontSize: 13, color: p.paper, textDecorationLine: "underline" }}>Use your own</Text>
+          <Text style={{ fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 18, color: p.ink, textDecorationLine: "underline" }}>Use your own</Text>
         </Pressable>
       )}
     </View>

@@ -1,6 +1,6 @@
 import { Pressable, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
-import { KeeperFace, KeeperLine, radius, shadow, text, usePalette } from "@/design/psst";
+import { KeeperFace, radius, shadow, text, usePalette } from "@/design/psst";
 
 // Starter questions for the sample screenshots. Demo builds only: a real library gets questions built from its own screenshots.
 export { DEMO_STARTERS } from "./starters";
@@ -20,7 +20,7 @@ export function EmptyAsk({ starters, onPick, showSuggestions }: { starters: stri
   const p = usePalette();
   const rows = starters.slice(0, 3);
   return (
-    <View style={{ gap: 24 }}>
+    <View style={{ gap: 24, flexGrow: 1 }}>
       <View style={{ gap: 8 }}>
         <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
           Ask about your screenshots
@@ -48,15 +48,16 @@ export function EmptyAsk({ starters, onPick, showSuggestions }: { starters: stri
 
 // The keeper line and the count, sitting right above the composer.
 export function CountLine({ count }: { count: number | undefined }) {
+  const p = usePalette();
   if (count === undefined) return null;
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingBottom: 12 }}>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <KeeperFace id="murmur" size={WEB ? 36 : 40} />
       </View>
-      <KeeperLine id="murmur" style={{ flex: 1 }}>
+      <Text maxFontSizeMultiplier={2} style={[text.body, { color: p.ink2, flex: 1 }]}>
         {count === 0 ? "Nothing to ask about yet." : `${count} ${count === 1 ? "screenshot" : "screenshots"} brought in. Answers come ${count === 1 ? "only from it" : "only from these"}.`}
-      </KeeperLine>
+      </Text>
     </View>
   );
 }

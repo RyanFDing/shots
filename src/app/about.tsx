@@ -4,7 +4,10 @@ import { SymbolView } from "expo-symbols";
 import { ScrollView, Text, View } from "react-native";
 import { CreditsRoll } from "@/components/about/CreditsRoll";
 import { KeeperLineup } from "@/components/about/KeeperLineup";
+import { CloseButton } from "@/components/onboarding/page";
 import { fonts, SoftCard, text, usePalette } from "@/design/psst";
+
+const WEB = process.env.EXPO_OS === "web";
 
 export default function About() {
   const pal = usePalette();
@@ -14,7 +17,7 @@ export default function About() {
     <>
       <Stack.Screen
         options={{
-          headerShown: true,
+          headerShown: !WEB,
           title: "About",
           headerLargeTitle: true,
           headerShadowVisible: false,
@@ -28,17 +31,48 @@ export default function About() {
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         style={{ backgroundColor: pal.paper }}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 64, gap: 28 }}
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: 8,
+          paddingBottom: 64,
+          gap: 28,
+          ...(WEB
+            ? { width: "100%", maxWidth: 640, alignSelf: "center" as const }
+            : null),
+        }}
       >
+        {WEB ? (
+          <View style={{ alignItems: "flex-end" }}>
+            <CloseButton />
+          </View>
+        ) : null}
         <View style={{ alignItems: "center", gap: 4, paddingTop: 8 }}>
-          <Text maxFontSizeMultiplier={1.4} accessibilityRole="header" aria-level={1} style={{ fontFamily: fonts.display, fontSize: 56, lineHeight: 62, letterSpacing: -1.4, color: pal.ink }}>
+          <Text
+            maxFontSizeMultiplier={1.4}
+            accessibilityRole="header"
+            aria-level={1}
+            style={{
+              fontFamily: fonts.display,
+              fontSize: 56,
+              lineHeight: 62,
+              letterSpacing: -1.4,
+              color: pal.ink,
+            }}
+          >
             shots.
           </Text>
-          <Text maxFontSizeMultiplier={2} style={[text.lead, { color: pal.ink2, textAlign: "center" }]}>
+          <Text
+            maxFontSizeMultiplier={2}
+            style={[text.lead, { color: pal.ink2, textAlign: "center" }]}
+          >
             Your screenshots, kept by four small friends.
           </Text>
           {version ? (
-            <Text maxFontSizeMultiplier={2} selectable style={[text.caption, { color: pal.ink3, marginTop: 4 }]}>
+            <Text
+              maxFontSizeMultiplier={2}
+              selectable
+              style={[text.caption, { color: pal.ink2, marginTop: 4 }]}
+            >
               Version {version}
             </Text>
           ) : null}
@@ -46,21 +80,41 @@ export default function About() {
 
         <KeeperLineup />
 
-        <SoftCard style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <SymbolView
-            name="sparkles"
-            size={22}
-            tintColor={pal.ink2}
-            fallback={<Text style={{ fontSize: 18, color: pal.ink2 }}>✦</Text>}
-          />
-          <Text maxFontSizeMultiplier={2} style={[text.body, { color: pal.ink, flex: 1 }]}>
-            Made at the YC Consumer Mobile Hackathon by Ryan Ding, Derek Sun and Bradley Tsou
+        {WEB ? (
+          <Text
+            maxFontSizeMultiplier={2}
+            style={[text.body, { color: pal.ink2, textAlign: "center" }]}
+          >
+            Made at the YC Consumer Mobile Hackathon.
           </Text>
-        </SoftCard>
+        ) : (
+          <SoftCard
+            style={{ flexDirection: "row", alignItems: "center", gap: 12 }}
+          >
+            <SymbolView
+              name="sparkles"
+              size={22}
+              tintColor={pal.ink2}
+              fallback={
+                <Text style={{ fontSize: 18, color: pal.ink2 }}>✦</Text>
+              }
+            />
+            <Text
+              maxFontSizeMultiplier={2}
+              style={[text.body, { color: pal.ink, flex: 1 }]}
+            >
+              Made at the YC Consumer Mobile Hackathon by Ryan Ding, Derek Sun
+              and Bradley Tsou
+            </Text>
+          </SoftCard>
+        )}
 
         <CreditsRoll />
 
-        <Text maxFontSizeMultiplier={2} style={[text.caption, { color: pal.ink3, textAlign: "center" }]}>
+        <Text
+          maxFontSizeMultiplier={2}
+          style={[text.caption, { color: pal.ink2, textAlign: "center" }]}
+        >
           Thanks for keeping things with us.
         </Text>
       </ScrollView>
