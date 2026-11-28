@@ -114,7 +114,7 @@ header { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
 
 /* the storyboard frame: a phone outline drawn in pencil */
 .frame { position: relative; height: min(700px, calc(100svh - 170px)); min-height: 460px; max-width: calc(100vw - 32px); aspect-ratio: 9 / 17.5; border: 2px dashed var(--sketch); border-radius: var(--r-lg); padding: var(--s-3); background: var(--surface); box-shadow: var(--sh-low); overflow: hidden; }
-@media (max-width: 760px) { .frame { height: calc(100svh - 250px); min-height: 400px; } .controls .count { display: none; } .controls { flex-wrap: nowrap; justify-content: space-between;  position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--paper); box-shadow: 0 -1px 0 var(--hair); padding: var(--s-2) var(--gutter) max(var(--s-2), env(safe-area-inset-bottom)); } body { padding-bottom: 72px; } }
+@media (max-width: 760px) { .frame { height: calc(100svh - 290px); min-height: 400px; } .controls .count { display: none; } .controls { flex-wrap: nowrap; justify-content: space-between;  position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--paper); box-shadow: 0 -1px 0 var(--hair); padding: var(--s-2) var(--gutter) max(var(--s-2), env(safe-area-inset-bottom)); } body { padding-bottom: 72px; } }
 .frame .tc { position: absolute; top: var(--s-3); left: 50%; transform: translateX(-50%); z-index: 3; padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--sh-hair); }
 .frame .label { position: absolute; top: 44px; left: var(--s-5); z-index: 3; }
 .screen { position: absolute; inset: var(--s-3); border-radius: var(--r-md); overflow: hidden; background: var(--paper); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s-3); padding: 64px var(--s-4) 96px; text-align: center; }
@@ -161,7 +161,7 @@ footer { margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid 
   <header>
     <span class="banner t-label">✎ Storyboard · not the app</span>
     <h1 class="t-headline">The 90-second Shots demo, frame by frame</h1>
-    <p class="intro t-body">One frame per beat of the 90-second video in <a href="https://github.com/RyanFDing/shots/blob/finish/launch/DEMO.md">launch/DEMO.md</a>. Real app pictures where we have them; dashed boxes are sketches. The app itself is at <a href="https://www.rding.dev/shots/">rding.dev/shots</a>.</p>
+    <p class="intro t-body">One frame per beat of the 90-second video in <a href="https://github.com/RyanFDing/shots/blob/finish/launch/DEMO.md">launch/DEMO.md</a>. Real app pictures where we have them; dashed boxes inside a frame are sketches. The app itself is at <a href="https://www.rding.dev/shots/">rding.dev/shots</a>.</p>
   </header>
 
   <div class="stage">
@@ -204,9 +204,9 @@ const FRAMES = [
   { t: [0, 3], title: 'Name and verb', label: 'Title card',
     spoken: 'This is Shots. You screenshot it, Shots remembers it.',
     caption: 'You screenshot it. Shots remembers it.',
-    onscreen: 'Title card: shots. in Fraunces, the tagline, the subhead “Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.”, and the real Ask answer under it, so the product is on screen from the first second.',
+    onscreen: 'Title card: the shots. wordmark, the tagline, the subhead “Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.”, and the real Ask answer under it, so the product is on screen from the first second.',
     real: 'A title card, rendered from deck slide 1. The subhead is there so nobody expects screenshots to arrive on their own (on the web you choose them, HANDOFF D4).',
-    html: `<div class="word">shots.</div><p class="t-body-strong">You screenshot it. Shots remembers it.</p><p class="t-caption">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-crop-dark.png"><img class="appimg" src="../assets/screens/ask-crop-light.png" alt="The real Ask answer: Pottery class sign-up closes Fri, Nov 20, with the flyer it came from."></picture>` },
+    html: `<div class="word">shots.</div><p class="t-caption">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-crop-dark.png"><img class="appimg" src="../assets/screens/ask-crop-light.png" alt="The real Ask answer: Pottery class sign-up closes Fri, Nov 20, with the flyer it came from."></picture>` },
   { t: [3, 10], title: 'The first-10-seconds wow', label: 'iPhone · sample mode · Ask',
     spoken: 'When does the pottery sign-up close? Ask, and Shots answers with the screenshot it came from.',
     caption: 'Every answer shows its source.',
@@ -244,8 +244,8 @@ const FRAMES = [
     real: 'The site is static and sample mode needs no account (HANDOFF D1 to D3, D5). On stage, the driver scans this QR with a second, mirrored phone instead.',
     html: `<div class="sketchnote">sketch: a second phone in a friend’s hand</div>${QR}<b class="t-title">rding.dev/shots</b>` },
   { t: [54, 65], title: 'Your own screenshots', label: 'iPhone · real mode',
-    spoken: 'With your own, you pick the screenshots. They go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.',
-    caption: 'Our server and an AI model read them. We don’t sell your data. Delete everything anytime.',
+    spoken: 'With your own, you choose them in the photo picker. Screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.',
+    caption: 'Screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.',
     onscreen: 'Opened from the Home Screen icon: the Choose screenshots page with its privacy lines, the iPhone picker, Collections, Screenshots, five selected, Add. The reading screen counts up. If the backend is not live yet: the Choose screenshots page only.',
     real: 'The Choose screenshots page and its “In the picker, Screenshots is under Albums or Collections.” hint are HANDOFF D4 and docs/SPEC.md. The privacy lines are the only ones allowed (HANDOFF rule 9).',
     html: `<div class="sketchbox"><div class="sketchnote">sketch: iPhone photo picker</div><b>Collections › Screenshots</b><div class="wall">${['13-order-confirmation','02-course-syllabus','16-headphones-product','06-hackathon-post'].map(f => `<img src="${S(f)}" alt="" style="opacity:1">`).join('')}</div><div class="sketchnote">5 selected · [ Add ]</div></div><div class="keepers"><img src="${K('penny','holding')}" alt="" style="width:80px"><img src="${K('mote','holding')}" alt="" style="width:80px"></div>` },
