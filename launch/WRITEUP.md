@@ -16,7 +16,7 @@ Choose the screenshots you saved for later. Shots files them, finds them, and br
 
 Everyone has a camera roll full of screenshots taken "for later": the party address, the sign-up that closes Friday, the text from Mom you still owe a reply. The screenshot did its job. Then it sank.
 
-Shots is **a to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list.** It reads each one and files it into one of four rooms, each looked after by a keeper: **Tock** (deadlines), **Murmur** (chats), **Penny Pocket** (money) and **Mote** (ideas). The home screen, **Today's handful**, shows at most three things that matter today, each with its next step. **Ask** answers in one line with the source screenshot attached, so you can check it. When there's a next step, like a reply to Mom or a calendar event, Shots writes it for you to send.
+Shots is **search for your screenshots, where every answer comes with the screenshot as proof.** It reads each one and files it into one of four rooms, each looked after by a keeper: **Tock** (deadlines), **Murmur** (chats), **Penny Pocket** (money) and **Mote** (ideas). **Ask** answers in one line with the source screenshot attached, so you can check it. The home screen, **Today's handful**, puts the few things that matter today first, each with its next step. When there's a next step, like a reply to Mom or a calendar event, Shots writes it for you to send.
 
 ### What you can do in the next 60 seconds
 

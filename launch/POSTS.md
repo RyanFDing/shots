@@ -18,7 +18,7 @@ Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effo
 **LinkedIn**
 > Most of us keep a camera roll full of screenshots taken "for later": a sign-up deadline, an address, a text we still owe a reply. Later rarely comes.
 >
-> Shots is a small app for that second half. You choose the screenshots you saved for later. It files each one into one of four rooms (deadlines, chats, money, ideas), shows at most three things that matter today, and answers questions in one line with the screenshot it came from. When there's a next step, like a reply or a calendar event, it writes it for you to send.
+> Shots is a small app for that second half. You choose the screenshots you saved for later. It files each one into one of four rooms (deadlines, chats, money, ideas), answers questions in one line with the screenshot it came from, and puts the few things that matter today first. When there's a next step, like a reply or a calendar event, it writes it for you to send.
 >
 > It runs in your phone's browser. You can try it on 24 sample screenshots without an account: https://www.rding.dev/shots/launch/
 >

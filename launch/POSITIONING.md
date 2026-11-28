@@ -1,11 +1,11 @@
 # Shots: positioning
 
-Status: draft 2, 2026-11-28, launch session. Psychologist audit run on draft 1 (verdict: 7 changes: 1 blocker, 3 major, 3 minor), all acted on; see "Audit log" at the bottom.
+Status: draft 3, 2026-11-28, launch session (draft 3: the analogy and a competitor section, after Ryan's note about Captr). Psychologist audit run on draft 1 (verdict: 7 changes: 1 blocker, 3 major, 3 minor), all acted on; see "Audit log" at the bottom.
 Sources: `HANDOFF.md` ("Where things stand", D1 to D10), `HANDOFF-LAUNCH.md` ("What we know about the day"), the hackathon README on Ryan's old `main` (`c8c3612`). Lines marked *judgment* are this session's opinion, not facts.
 
 ## Thesis, in one sentence
 
-**For people who screenshot things "for later": Shots reads them, sorts them into deadlines, chats, money and ideas, and brings back up to three that matter today, instead of leaving them buried.**
+**For people who screenshot things "for later": Shots reads them, sorts them into deadlines, chats, money and ideas, and brings back the few that matter today, instead of leaving them buried.**
 
 The longer version, for the write-up: it answers questions with the source screenshot attached, and gets the reply or calendar event ready; you send it. Before Shots, a screenshot did its job of capturing and then sank under all the others.
 
@@ -13,13 +13,16 @@ The keepers (Tock, Murmur, Penny Pocket, Mote) are introduced on the product sli
 
 ## The analogy ("X where Y")
 
-**A to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list.**
+**Search for your screenshots, where every answer comes with the screenshot as proof.**
+
+Changed 2026-11-28 (draft 3): the earlier analogy, "a to-do list you never write", sits almost on top of Captr's store headline, "Your screenshots, now today's list" (see "The direct competitor" below). Ask-with-the-source is the part of Shots that is not that sentence, so the analogy leads with it.
 
 Use it in the deck and the write-up only. Friends get the feeling line instead (below), because the people we want first do not keep to-do lists, and much of what they screenshot (an address, a Wi-Fi password, a recipe) is not a to-do.
 
-Why this one (*judgment*): it names a thing every judge has (a to-do list they stopped keeping) and the one difference that matters (the input is a habit they already have). It also answers "how is this different from a notes app" before it is asked.
+Why this one (*judgment*): it names something everyone has done (searched for a screenshot) and the one difference we can show in two seconds (the answer arrives with its proof). It is true in sample mode and in real mode.
 
 Rejected:
+- "A to-do list you never write: pick the screenshots you saved for later, and Shots turns them into the list." Too close to Captr's "Your screenshots, now today's list"; in a room that knows Captr it sounds like a copy.
 - "A to-do list where you never type anything." Not true on the web: you choose the screenshots, and you type questions into Ask.
 - "Apple Photos where screenshots remember why you took them." It invites the Photos-search comparison instead of escaping it.
 - "An assistant whose brief is a screenshot." "Assistant" promises agency the app does not have on real data (`HANDOFF.md` rule 8: on real screenshots it only prepares; you send).
@@ -65,6 +68,17 @@ Why (*judgment*):
 
 One slogan everywhere: tagline 1. No variants ("You take the screenshot…") in any file.
 
+## The direct competitor: Captr
+
+What we know, and all we say about it (`docs/PRO-BAR.md`, line 11): **Captr is a screenshot organiser, rated 4.8 from 156 App Store ratings, whose store headline is "Your screenshots, now today's list."** Nothing else about Captr is claimed anywhere in this kit, and nothing negative is said about it.
+
+How Shots is different, honestly:
+- **On the core promise, the difference is thin.** "Your screenshots, now today's list" is close to Shots' Today's handful. A judge who knows Captr will hear Shots' Today as the same idea. *(judgment)*
+- **What Shots can show that is its own:** Ask answers in a sentence with the source screenshot attached; it opens from a link in a phone's browser with no install and no sign-up for the sample (`HANDOFF.md` D1 to D3); it prepares the reply or calendar event and you send it (rule 8); and the four keepers. We don't know whether Captr does any of these, so we never say it doesn't.
+- **What Captr has that Shots doesn't:** 156 ratings from real users. Shots has not been tested with real users yet.
+
+So in any pitch: lead with Ask and the source, not with "a list for today". If asked about Captr, say what it is in its own words and what Shots does differently, and admit the overlap first.
+
 ## What we always say, next to any upload
 
 Exactly these three facts (`HANDOFF.md` rule 9), and the sample comes first:
@@ -82,7 +96,8 @@ Exactly these three facts (`HANDOFF.md` rule 9), and the sample comes first:
 - A tap count ("one tap to send") unless it has been counted on an iPhone. The `sms:`, `mailto:` and `.ics` hand-offs open another app (D8).
 - "Never leaves your phone", "private by design", which AI provider, how long anything is kept (rule 9).
 - User numbers we do not have. As of the hackathon, Shots had not been tested with real users (hackathon README at `c8c3612`, "What we learned").
-- Anything about other teams beyond the facts in `HANDOFF-LAUNCH.md`.
+- Anything about other teams beyond the facts in `HANDOFF-LAUNCH.md`, or about Captr beyond the three facts above.
+- "We read only the screenshots you choose." `docs/PRO-BAR.md` (fix M3) rules it outside the allowed privacy claims.
 - That sample mode "sorts a pile of screenshots in front of you" SPEC does not say it does.
 
 ## Audit log
