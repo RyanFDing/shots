@@ -26,11 +26,13 @@ CI runs the first five on every pull request (`.github/workflows/ci.yml`).
   - `shot/[id]`, `room/[key]`, `album/[id]`, `remind/[id]`, `act/[id]`: detail screens and sheets.
   - `settings`, `privacy`, `about`, `siri`, `upgrade`.
   - Demo-only and developer-only routes are wrapped in `onlyWhen(...)` and redirect home in other builds.
+  - **Web versions** sit beside their iPhone versions as `*.web.tsx` (Metro picks them for the web build): `index`, `welcome`, `bring` (Choose screenshots), `recover`, `settings`, `remind/[id]`, `(tabs)/_layout`. Same for `src/lib/*.web.ts` (`kv`, `sync`, `sample-mode`, `shared-files`, `download`). Anything else is shared; keep web differences in these files or behind `process.env.EXPO_OS === "web"`.
 - `src/components/`: UI, grouped by screen.
 - `src/design/psst/`: the design system in use (tokens, keepers, buttons). `src/design/` at the top level is the older one, still used by `upgrade.tsx` and the `/design` sheet.
 - `src/lib/`: app logic. Files named `*-plan.ts` are pure and unit tested; their neighbours wrap native modules.
 - `convex/`: the backend. `schema.ts` has every table. `lib/` holds helpers and pure logic.
-- `demo-screenshots/`: the sample screenshots used by demo builds and by tests.
+- `demo-screenshots/`: the sample screenshots used by demo builds, web sample mode and tests.
+- `public/`: copied into the web build as is (icons, `sw.js` for Android's Share → Shots). `scripts/web-postbuild.mjs` writes the web manifest and the home-screen tags after `expo export`.
 
 ## Build flags
 
@@ -45,9 +47,11 @@ Set at bundle time. `EXPO_PUBLIC_*` values are inlined into the JS, so a change 
 
 A build with none of these shows real data only. If the server can't be reached it shows a retry screen, never sample data.
 
+The web build adds two: `EXPO_BASE_URL` (the path the site is served under, `/shots` on GitHub Pages; read by `app.config.js`) and an empty `EXPO_PUBLIC_CONVEX_URL`, which makes a sample-only site. On the web, **sample mode** (`src/lib/sample-mode.web.ts`) runs the whole app on the sample screenshots with no server at all; it is chosen per page load and never mixes with a real library.
+
 ## Accounts
 
-Convex Auth **v1** (`@convex-dev/auth@0.0.98`) with the `Anonymous` provider. v2 has no anonymous sign-in, so don't upgrade. The first launch creates an anonymous user; the session lives in the keychain and lasts ten years (`convex/auth.ts`). There is no way to sign back in, so losing the session means losing the library. Reinstalling the app creates a new user.
+Convex Auth **v1** (`@convex-dev/auth@0.0.98`) with the `Anonymous` provider. v2 has no anonymous sign-in, so don't upgrade. The first launch creates an anonymous user; the session lives in the keychain and lasts ten years (`convex/auth.ts`). On the iPhone there is no way to sign back in, so losing the session means losing the library, and reinstalling creates a new user. On the web the session lives in `localStorage`, the account is made only when someone chooses their own screenshots, and a one-time **recovery link** (Settings → Open Shots on another device; `convex/recovery.ts` and the `recovery` provider in `convex/auth.ts`) signs another browser in as the same user.
 
 Every function gets the current user through `requireUserId(ctx)` (`convex/lib/auth.ts`) and checks that a row belongs to that user before reading or changing it.
 
@@ -109,7 +113,32 @@ Both are safe to run more than once.
 
 ## Running on a device or simulator
 
-Real iPhone: see the README.
+### Real iPhone from your Mac (free Apple ID, no paid account)
+
+You need Xcode from the App Store, opened once, with your Apple ID added in Xcode → Settings → Accounts. You also need Node 20 or newer.
+
+1. On the iPhone, turn on Settings → Privacy & Security → Developer Mode and restart it. Connect it to the Mac by cable and tap **Trust**.
+2. Get the code and install dependencies:
+   ```sh
+   git clone https://github.com/RyanFDing/shots && cd shots
+   npm ci
+   ```
+3. Build and install a standalone Release build, which bundles the JS so no dev server is needed:
+   ```sh
+   npx expo run:ios --device --configuration Release
+   ```
+   Pick your iPhone. When asked for a development team, pick your **Personal Team**.
+4. On the iPhone, open Settings → General → VPN & Device Management, then trust your Apple ID's developer app. Open **Shots**.
+
+If signing fails in step 3, open `ios/Shots.xcworkspace` in Xcode. Under the Shots target → Signing & Capabilities, set Team to your Personal Team. If Xcode says the bundle identifier is taken, change `ios.bundleIdentifier` in `app.json` to something unique and rerun step 3.
+
+Notes:
+- A free-team install expires after 7 days; rerun step 3 to refresh it.
+- The app uses local notifications only, so it has no push entitlement and needs no paid account.
+- A plain Release build has no sample data and no developer panel. To get both, build with `EXPO_PUBLIC_DEV_TOOLS=1` (see the developer guide).
+- The backend URL comes from `.env`, which is committed and points at the production deployment.
+
+### Revyl cloud iPhone
 
 Revyl cloud iPhone (simulator build, no signing). This is the recipe from the hackathon; it has not been re-run since the app was renamed:
 

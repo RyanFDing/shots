@@ -49,6 +49,8 @@ export default function TabsLayoutWeb() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        // Always under the icon: the bar sits in a phone-width column even on a wide window (WebFrame).
+        tabBarLabelPosition: "below-icon",
         tabBarActiveTintColor: pal.ink,
         tabBarInactiveTintColor: pal.ink2,
         tabBarStyle: { backgroundColor: pal.paper, borderTopColor: pal.hair },
