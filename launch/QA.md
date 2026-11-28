@@ -32,8 +32,8 @@ Pending Ryan's decision, and say so plainly: "I can't give you a clean answer ye
 
 
 **7. What does a user cost you?**
-By our estimate from list prices, about $0.004 to read one screenshot and about $0.005 per question, so ten light users cost about $7.50 in model fees in their first month. That's an estimate we still have to check against a real bill, so we cap it: 150 screenshots read in your first day, then 20 a day, plus a cap across all users.
-*Source: `docs/COSTS.md` (prices from search summaries, marked "re-check"); `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps".*
+By our estimate from list prices, about $0.004 to read one screenshot and about $0.005 per question, so ten light users cost about $7.50 in model fees in their first month. That's an estimate we still have to check against a real bill, so we cap it: 150 screenshots read in your first day, then 20 a day, plus daily caps across all users on reads, questions and album sorts, which hold even a worst-case month, every cap hit every day, to about $630 to $990.
+*Source: `docs/COSTS.md` (prices from search summaries, marked "re-check"; worst case on its "every global cap hit" row); `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps"; global caps in `convex/lib/importPlan.ts` (1,000 reads), `convex/askData.ts` (2,000 questions), `convex/albums.ts` (100 sorts).*
 
 
 **8. Why would anyone come back tomorrow?**
