@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Would Shots have won?</title>
+<meta name="description" content="A blunt scorecard: Shots as submitted, Shots finished, and what is known of the two winners of the YC Consumer Mobile Hackathon.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/keepers/penny-avatar.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/Fraunces_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_700Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --paper: #FBFAF7; --card: #FFFFFF; --ink: #211D2B; --ink2: rgba(33,29,43,.74); --ink3: rgba(33,29,43,.56); --hair: rgba(33,29,43,.14);
+  --tock: #F6B23C; --murmur: #F58CA5; --penny: #63C598; --mote: #9FA8F7; --mote-t: #ECEEFD; --tock-t: #FDF0D8; --dot: #211D2B;
+  --shadow: 0 1px 2px rgba(33,29,43,.06), 0 8px 24px rgba(33,29,43,.08);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.76); --ink3: rgba(242,239,233,.58); --hair: rgba(242,239,233,.15); --mote-t: #323249; --tock-t: #443423; --dot: #F2EFE9; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+} }
+:root[data-theme="dark"] { --paper: #17151D; --card: #211E29; --ink: #F2EFE9; --ink2: rgba(242,239,233,.76); --ink3: rgba(242,239,233,.58); --hair: rgba(242,239,233,.15); --mote-t: #323249; --tock-t: #443423; --dot: #F2EFE9; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); }
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.55 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(34px, 7vw, 64px); }
+h2 { font-size: clamp(24px, 4vw, 34px); margin-bottom: 14px; }
+p { margin: 0 0 12px; text-wrap: pretty; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--mote); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: max(env(safe-area-inset-top), 28px) 16px 56px; }
+.kicker { font-weight: 700; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--hair); }
+.hero img { width: clamp(90px, 16vw, 170px); height: auto; }
+.lede { font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; color: var(--ink2); max-width: 44em; margin-top: 16px; }
+.lede b { color: var(--ink); }
+.how { font-size: 14px; color: var(--ink3); max-width: 70em; margin-top: 14px; }
+section { padding: 36px 0 8px; }
+.points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; max-width: 52em; }
+.points li { background: var(--card); border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow); }
+.j { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--ink3); text-transform: uppercase; white-space: nowrap; }
+.j::before { content: "· "; }
+.src { color: var(--ink3); font-size: .9em; }
+/* scorecard */
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 900px; font-size: 14.5px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 14px 14px; border-bottom: 1px solid var(--hair); }
+thead th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); position: sticky; top: 0; background: var(--paper); }
+thead th.c1 { color: var(--ink); }
+tbody th { width: 14%; } thead th.c0, td.c0 { width: 23%; } thead th.c1, td.c1 { width: 25%; } thead th.c2, td.c2, thead th.c3, td.c3 { width: 19%; } tbody th b { display: block; font-size: 16px; } tbody th span { display: block; font-weight: 500; font-size: 12.5px; color: var(--ink3); margin-top: 2px; }
+td p { margin: 6px 0 0; color: var(--ink2); }
+td.c1 { background: var(--mote-t); }
+.dots { display: inline-flex; gap: 4px; vertical-align: middle; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--dot); opacity: .55; }
+.dots i.on { background: var(--dot); opacity: 1; }
+.dots.q { font-weight: 700; color: var(--ink3); font-size: 14px; }
+.v { font: 600 30px/1 Fraunces, serif; }
+.legend { font-size: 13px; color: var(--ink3); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.callout { margin-top: 18px; background: var(--tock-t); border-radius: 16px; padding: 16px 18px; max-width: 52em; }
+.one { background: var(--card); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); max-width: 52em; border-left: 6px solid var(--tock); }
+.one + .one { margin-top: 14px; border-left-color: var(--murmur); }
+.one h3 { font: 600 22px/1.2 Fraunces, serif; margin: 0 0 8px; }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--ink3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+/* phones: each criterion becomes a card */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; } .hero img { display: none; }
+  table, thead, tbody, tr, th, td { display: block; min-width: 0; }
+  thead { display: none; }
+  tbody tr { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; }
+  tbody th { width: auto; padding: 14px 16px 8px; border: 0; }
+  td { padding: 10px 16px; border-bottom: 0; border-top: 1px solid var(--hair); }
+  td::before { content: attr(data-col); display: block; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  td.c1 { background: var(--mote-t); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">YC Consumer Mobile Hackathon · Nov 15, 2026 · a post-mortem</p>
+      <h1>Would the finished Shots have won?</h1>
+      <p class="lede"><b>No. It would probably have placed, but it would not have won.</b> <span class="j">judgment</span><br>
+      The finished version fixes every visible mistake of the submission: no live link, a wordless film, no money slide. Those were the strengths of Dreamsy, which placed. Terrarium, the winner, had none of them, and won on taste, a feeling and one moment that worked on a real phone, in a social idea. Shots is still a single-player organizer in a field with three screenshot apps.</p>
+      <p class="how">Facts carry their source: “Day, bullet N” is <a href="https://github.com/RyanFDing/shots/blob/finish/HANDOFF-LAUNCH.md">HANDOFF-LAUNCH.md</a> → “What we know about the day”, bullet N. Everything else is marked judgment. We know nothing about the judges’ rubric or the other teams beyond those bullets. Long version: <a href="https://github.com/RyanFDing/shots/blob/finish/launch/VERDICT.md">launch/VERDICT.md</a>.</p>
+    </div>
+    <img src="../assets/keepers/penny-holding.svg" alt="">
+  </header>
+
+  <section aria-labelledby="sc">
+    <h2 id="sc">The scorecard</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Criterion</th>{{HEAD}}</tr></thead>
+        <tbody>
+{{BODY}}        </tbody>
+      </table>
+    </div>
+    <p class="legend"><span><span class="dots r3"><i class="on"></i><i class="on"></i><i class="on"></i></span> strong</span><span><span class="dots r2"><i class="on"></i><i class="on"></i><i></i></span> mixed</span><span><span class="dots r1"><i class="on"></i><i></i><i></i></span> weak</span><span><span class="dots r0"><i></i><i></i><i></i></span> absent</span><span>? not known</span><span>Every rating is judgment; the note says what it rests on.</span></p>
+    <div class="callout"><b>The vote row matters.</b> More people in the room liked Shots than either winner, and the judges still ranked it lower (Day, bullets 2 to 5). People did want Shots. The judges were looking for something it did not show them. <span class="j">judgment</span></div>
+  </section>
+
+  <section aria-labelledby="ne">
+    <h2 id="ne">What still would not have been enough</h2>
+    <ul class="points">
+      <li><b>Finishing it.</b> Every row the finished version improves (link, numbers, money, demo) is a row the winner scored zero on, and it still won (Day, bullet 3). Finishing makes the entry respectable; it does not change what kind of entry it is. <span class="j">judgment</span></li>
+      <li><b>The category.</b> With three screenshot apps in the field (Day, bullet 2), judges had heard “it reads your screenshots” twice already. Answers with sources and the confirm tap make the same promise better; they are not a different promise. <span class="j">judgment</span></li>
+      <li><b>The magic moved.</b> The hackathon iPhone build read the Screenshots album on its own (README at c8c3612). On the web you choose your screenshots (HANDOFF D4). That is easier to try and less magical to watch: “so I have to pick them?” <span class="j">judgment</span></li>
+      <li><b>No users.</b> “Not tested with real users yet” is honest, and it is the first thing a YC judge discounts. One week of ten friends’ real numbers would beat every build number. <span class="j">judgment</span></li>
+      <li><b>Return without a nudge.</b> Today’s handful is a reason to open the app, but nothing calls you back; web push is “Next” (HANDOFF D7, D10). <span class="j">judgment</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="oc">
+    <h2 id="oc">The one change that would have mattered most</h2>
+    <div class="one">
+      <h3>The demo. <span class="j">judgment</span></h3>
+      <p>Spend two of the day’s last hours on a narrated 90-second video and a live link, not more PRs. Say “This is Shots. You screenshot it, Shots remembers it.” in the first two seconds, then show one wordless moment: Mom’s text, screenshotted and forgotten, comes back as a drafted reply. Let a judge open it on their own phone.</p>
+      <p class="src">Why: Ryan’s first lesson is that the demo and write-up mattered most and got too little time (Day, bullet 6). The winner’s strengths were a feeling and one moment on a real phone (Day, bullet 3). The 108 PRs did not show up in a 49-second wordless film (Day, bullet 2). This was where Shots lost the most ground, and it was the cheapest thing to fix.</p>
+      <p><a href="../walkthrough/">See that demo as a storyboard →</a></p>
+    </div>
+    <div class="one">
+      <h3>If the question is the product: make it social. <span class="j">judgment, speculative</span></h3>
+      <p>A shared room for one group chat (the trip, the house, the party), where everyone’s screenshots of the same plan land together and Tock reminds the whole group. It makes a different promise from the other screenshot apps, and it answers “why come back”: because your friends’ screenshots arrive. It is not built and not in the plan. It is the idea most likely to have changed the ranking, and the least proven.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="nx">
+    <h2 id="nx">For the next hackathon</h2>
+    <ul class="points">
+      <li>Budget the last quarter of the day for the demo, the write-up and a live link (Day, bullet 6).</li>
+      <li>Choose the idea for the feeling it gives and whether it is social before choosing it for how much can be built. <span class="j">judgment</span></li>
+      <li>Check the field. If two other teams are in your category, say what is different in the first ten seconds, or change the idea. <span class="j">judgment</span></li>
+      <li>Keep the honesty rules. They cost nothing on stage. <span class="j">judgment</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="../">Shots launch kit</a><a href="../deck/">Pitch deck</a><a href="../walkthrough/">Demo storyboard</a><a href="https://www.rding.dev/shots/">Open Shots</a>
+  </footer>
+</div>
+</body>
+</html>
