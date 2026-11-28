@@ -27,7 +27,7 @@ describe("act pages", () => {
   it("uses the scenario confirm for the last send and a derived one before it", () => {
     const pizza = act("mom-pizza");
     expect(confirmFor(pizza, pizza.steps[0], false).button).toBe("Draft reply to Mom");
-    expect(confirmFor(pizza, pizza.steps[1], true).button).toBe("Place order · $41.75");
+    expect(confirmFor(pizza, pizza.steps[1], true).button).toBe("Preview the order · $41.75");
   });
   it("order line items add up to the total", () => {
     for (const s of DEMO_ACTS.flatMap((a) => a.steps)) if (s.kind === "order") expect(itemsSum(s.items)).toBe(totalCents(s.total));

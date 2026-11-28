@@ -7,7 +7,6 @@ const WEB = process.env.EXPO_OS === "web";
 const SECTIONS: { title: string; lines: string[] }[] = [
   { title: "Made by", lines: ["Ryan Ding", "Derek Sun", "Bradley Tsou"] },
   { title: "Keepers", lines: KEEPER_IDS.map((id) => `${KEEPERS[id].name} · ${KEEPERS[id].motto}`) },
-  { title: "Built with", lines: ["Expo", "Expo Router", "React Native", "Convex", "Reanimated", "React Native SVG"] },
   { title: "Type", lines: ["Fraunces", "Figtree", "Shantell Sans"] },
 ];
 

@@ -1,4 +1,5 @@
-import { View } from "react-native";
+import { Linking, View } from "react-native";
+import { PsstButton } from "@/design/psst";
 import { CloseButton, Headline, Page } from "@/components/onboarding/page";
 import { PrivacyLines } from "@/components/PrivacyLines";
 
@@ -15,6 +16,10 @@ export default function PrivacyWeb() {
           <CloseButton />
         </View>
         <PrivacyLines />
+        {/* A question about privacy needs somewhere to go. Issues are public, so the label says nothing about sending data. */}
+        <View style={{ alignSelf: "flex-start" }}>
+          <PsstButton kind="text" label="Ask a question" onPress={() => void Linking.openURL("https://github.com/RyanFDing/shots/issues")} />
+        </View>
       </View>
     </Page>
   );

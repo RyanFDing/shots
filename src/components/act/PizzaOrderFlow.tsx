@@ -69,7 +69,7 @@ function OrderCard({ keeper, onPlace }: { keeper: ActScenario["keeper"]; onPlace
       <PsstButton
         kind="filled"
         keeper={keeper}
-        label={`Place order · ${O.total}`}
+        label={`Preview the order · ${O.total}`}
         disabled={tapped}
         onPress={() => {
           if (tapped) return;

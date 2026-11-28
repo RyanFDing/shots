@@ -119,7 +119,10 @@ export default function BringWeb() {
     remaining === undefined || remaining === null
       ? null
       : remaining > 0
-        ? `You can bring in ${remaining} screenshots.`
+        ? // A large allowance next to "Pick 5" is a mixed message; it only shows once it is close to running out.
+          remaining < 20
+          ? `You can bring in ${remaining} more for now.`
+          : null
         : `That's all for now. Your screenshots stay here and keep working.${resetsAt ? ` You can bring in more after ${whenLabel(resetsAt, now)}.` : ""}`;
   const full = remaining === 0;
 

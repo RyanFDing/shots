@@ -22,7 +22,7 @@ describe("rooms format", () => {
   });
 
   it("builds room lines from real rows", () => {
-    expect(roomLine("deadlines", [{ date: "2026-11-17", takenAt: 1 }, { date: null, takenAt: 2 }], now)).toBe("1 thing with a date. The next deadline is Tuesday.");
+    expect(roomLine("deadlines", [{ date: "2026-11-17", takenAt: 1 }, { date: null, takenAt: 2 }], now)).toBe("1 thing with a date. The next deadline is Tue, Nov 17.");
     expect(roomLine("chats", [{ date: null, takenAt: 1 }], now)).toBe("1 conversation kept. Not a word repeated.");
     expect(countLabel(1)).toBe("1 screenshot");
   });

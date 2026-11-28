@@ -29,7 +29,7 @@ export const scenario: ActScenario = {
     title: "Place this order?",
     lines: ["Ready: pizza for tonight. Nothing is ordered yet.", "Shots never orders on its own. It happens only when you tap."],
     price: "$41.75",
-    button: "Place order · $41.75",
+    button: "Preview the order · $41.75",
   },
   done: "Demo: nothing was ordered or charged.",
 };

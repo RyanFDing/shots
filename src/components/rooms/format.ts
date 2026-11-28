@@ -103,7 +103,7 @@ export function roomLine(category: Category, items: (Pick<RoomItem, "date" | "ta
   if (category === "deadlines") {
     const dated = items.filter((i) => i.date !== null).length;
     const lead = `${dated} ${dated === 1 ? "thing" : "things"} with a date.`;
-    return upcoming[0] ? `${lead} The next deadline is ${weekdayName(upcoming[0])}.` : lead;
+    return upcoming[0] ? `${lead} The next deadline is ${dateLabel(upcoming[0]).replace(/, \d+:\d+ [AP]M$/, "")}.` : lead;
   }
   if (category === "chats") return `${n} ${n === 1 ? "conversation" : "conversations"} kept. Not a word repeated.`;
   if (category === "money") {

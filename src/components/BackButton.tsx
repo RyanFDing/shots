@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import { SymbolView } from "expo-symbols";
 import { Pressable, Text } from "react-native";
 import Svg, { Path } from "react-native-svg";
+import { ROOM_LABEL } from "@/components/rooms/RoomsParts";
 import { fonts, usePalette } from "@/design/psst";
 
-// The name of the screen Back goes to, read from the stack: a room or the Rooms tab is "Rooms", the Today tab is "Today".
+// The name of the screen Back goes to, read from the stack: a room by its name, the Rooms tab "Rooms", the Today tab "Today".
 // Opened cold (a link from a calendar event, a refresh) there is nothing behind the screen, so Back goes to the
 // natural parent instead: a room goes to Rooms, a screenshot to Today. Anything else is plain "Back".
 type Target = { name: string; href: "/rooms" | "/today" | "/" };
@@ -23,7 +24,11 @@ function usePreviousName(): string {
     const before = state && at > 0 ? state.routes[at - 1] : null;
     if (!before) return;
     /* eslint-disable react-hooks/set-state-in-effect -- shortcut: the stack state is only readable after mount */
-    if (before.name.startsWith("room/")) return setName("Rooms");
+    // Back from a screenshot opened in a room goes to that room, so it says the room's name.
+    if (before.name.startsWith("room/")) {
+      const key = (before.params as { key?: string } | undefined)?.key;
+      return setName(key && key in ROOM_LABEL ? ROOM_LABEL[key as keyof typeof ROOM_LABEL] : key === "unsorted" ? "Unsorted" : "Back");
+    }
     if (before.name.startsWith("(tabs)")) {
       const tabs = before.state;
       const tab = tabs?.routes[tabs.index ?? 0]?.name;

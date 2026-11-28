@@ -223,7 +223,7 @@ export default function Detail() {
             <View>
               <Row
                 label="Filed in"
-                value={`${roomLabel}${shot.reason ? ` · ${`Because ${shot.reason.charAt(0).toLowerCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : shot.userMoved ? " · Moved by you." : ""}`}
+                value={`${roomLabel}${shot.reason ? ` · ${`${shot.reason.charAt(0).toUpperCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".")}` : shot.userMoved ? " · Moved by you." : ""}`}
                 action="Move"
                 onAction={() => setMoveOpen(true)}
               />
