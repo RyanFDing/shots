@@ -199,7 +199,7 @@ describe("travel delay", () => {
       { kind: "draft-message", to: "Maya", via: "Messages", body: "Heads up, my trip is delayed. The new time is Nov 22, 7:40 PM." },
     ]);
     expect(act?.why).toBe("From a screenshot saved Nov 14. It shows a delay. The new time is Nov 22, 7:40 PM.");
-    expect(act?.confirm.button).toBe("Send to Maya");
+    expect(act?.confirm.button).toBe("Draft message to Maya");
   });
 
   test("returns null when nobody is named, because there is nothing to send", () => {

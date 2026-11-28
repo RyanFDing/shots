@@ -5,7 +5,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { api } from "../../convex/_generated/api";
 import { ActionRow, Footer, Group, SectionLabel } from "@/components/settings/rows";
 import { fonts, PsstButton, SoftCard, text, usePalette } from "@/design/psst";
-import { useDeleteEverything } from "@/lib/delete-everything";
+import { PrivacyLines } from "@/components/PrivacyLines";
 import { recoveryLink } from "@/lib/recovery-link";
 import { leaveSampleMode, NO_BACKEND, SAMPLE_MODE } from "@/lib/sample-mode";
 import { siriAddress } from "@/lib/siri";
@@ -14,12 +14,6 @@ import { siriAddress } from "@/lib/siri";
 // reading, none of which the web has. Here: choose more, keep a way back to your library, send from an iPhone
 // Shortcut, delete everything.
 
-const PRIVACY_LINES = [
-  "We read only the screenshots you choose.",
-  "Screenshots are sent to our server and an AI model to be read.",
-  "We don't sell your data.",
-  "Delete everything anytime.",
-];
 
 const BASE = (process.env.EXPO_BASE_URL ?? "").replace(/\/+$/, "");
 const UPLOAD_ADDRESS = siriAddress(process.env.EXPO_PUBLIC_CONVEX_URL, process.env.EXPO_PUBLIC_CONVEX_SITE_URL)?.replace(/\/siri\/ask$/, "/upload") ?? null;
@@ -66,7 +60,6 @@ function RealSettings() {
   const makeKey = useAction(api.siri.enable);
   const turnOffKey = useMutation(api.siri.disable);
   const info = useQuery(api.sync.importInfo, {});
-  const deleteEverything = useDeleteEverything();
   const [link, setLink] = useState<string | null>(null);
   const [key, setKey] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -100,13 +93,6 @@ function RealSettings() {
     });
   };
 
-  const confirmDelete = () => {
-    if (!window.confirm("Delete everything? This removes every screenshot, reminder and answer from Shots and our server. Your photos stay where they are.")) return;
-    void run("delete", async () => {
-      const { deleted } = await deleteEverything();
-      setMessage(deleted ? "Everything was deleted." : "Nothing was deleted. Check your connection and try again.");
-    });
-  };
 
   const left =
     info === undefined ? undefined : info.globalPaused ? "Shots has read all it can for today. More can be read after the day resets." : info.remaining === null ? "No limit." : `You can add ${info.remaining} more now.`;
@@ -163,9 +149,6 @@ function RealSettings() {
         {key && UPLOAD_ADDRESS ? <Secret label="Send address" value={UPLOAD_ADDRESS} note="The Shortcut posts each screenshot here, with the key." /> : null}
       </View>
 
-      <Group>
-        <ActionRow first title="Delete everything" tone="danger" onPress={confirmDelete} disabled={busy === "delete"} />
-      </Group>
       {message ? <Text style={[text.body, { color: pal.ink }]}>{message}</Text> : null}
     </>
   );
@@ -198,11 +181,7 @@ export default function SettingsWeb() {
       <View style={{ gap: 8 }}>
         <SectionLabel>Privacy</SectionLabel>
         <SoftCard style={{ gap: 8 }}>
-          {PRIVACY_LINES.map((line) => (
-            <Text key={line} style={[text.body, { color: pal.ink2 }]}>
-              {line}
-            </Text>
-          ))}
+          <PrivacyLines />
         </SoftCard>
       </View>
 

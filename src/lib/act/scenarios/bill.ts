@@ -24,9 +24,9 @@ export const scenario: ActScenario = {
     },
   ],
   confirm: {
-    title: "Send this email to Willow Grid?",
+    title: "Open this email to Willow Grid in Mail?",
     lines: ["Penny Pocket never pays a bill. This email only asks."],
-    button: "Send email",
+    button: "Open email in Mail",
   },
   done: "Demo: nothing was sent.",
   doneFixture: "Email sent to Willow Grid.",

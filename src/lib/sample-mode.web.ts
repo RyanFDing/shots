@@ -36,11 +36,12 @@ export function enterSampleMode() {
   window.location.assign(`${appRoot()}today${chosen() ? "" : "?sample=1"}`);
 }
 
+// Leaving sample mode goes straight to the import step (docs/PRO-BAR.md gap 14), on a fresh page load.
 export function leaveSampleMode() {
   try {
     localStorage.removeItem(KEY);
   } catch {
     // Nothing stored, nothing to clear.
   }
-  window.location.assign(appRoot());
+  window.location.assign(`${appRoot()}bring`);
 }

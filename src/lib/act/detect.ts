@@ -86,9 +86,9 @@ function chatRequest(shot: DetectInput, saved: string): ActScenario | null {
     cta: "Review the reply",
     steps,
     confirm: {
-      title: "Send this to " + who + "?",
+      title: "Draft a reply to " + who + "?",
       lines: ["To: " + who + ", Messages", "\"" + body + "\""],
-      button: "Send to " + who,
+      button: "Draft reply to " + who,
     },
     done: "Nothing was sent.",
   };
@@ -144,9 +144,9 @@ function travelDelay(shot: DetectInput, saved: string, now: Date): ActScenario |
     cta: "Review the message",
     steps: [{ kind: "draft-message", to: contact, via: "Messages", body }],
     confirm: {
-      title: "Send this to " + contact + "?",
+      title: "Draft a message to " + contact + "?",
       lines: ["To: " + contact + ", Messages", "\"" + body + "\""],
-      button: "Send to " + contact,
+      button: "Draft message to " + contact,
     },
     done: "Nothing was sent.",
   };
@@ -186,9 +186,9 @@ function bill(shot: DetectInput, saved: string, now: Date): ActScenario | null {
     cta: "Review the note",
     steps,
     confirm: {
-      title: "Send this to " + biller + "?",
+      title: "Draft a note to " + biller + "?",
       lines: ["To: " + to + ", email", "Subject: " + subject, "\"" + body + "\""],
-      button: "Send note to " + biller,
+      button: "Draft note to " + biller,
     },
     done: "Nothing was sent.",
   };

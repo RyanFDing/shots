@@ -213,10 +213,12 @@ async function deleteSomeOthers(ctx: MutationCtx, userId: Id<"users">, before: n
 // Runs one pass, forgets what it deleted, and queues the next pass when there is more.
 // Forgetting by id (with retries) is what makes the delete reliable: a screenshot may be read and stored in
 // memory while it waits for its pass, and a retry scoped to these ids cannot touch anything brought in later.
-async function deleteAndContinue(ctx: MutationCtx, userId: Id<"users">, before: number) {
+// eraseAccount is for the retention sweep (retention.ts): when the last pass is done, the auth records and the user row go too.
+async function deleteAndContinue(ctx: MutationCtx, userId: Id<"users">, before: number, eraseAccount?: boolean) {
   const { done, docIds } = await deleteSome(ctx, userId, before);
   if (docIds.length > 0) await ctx.scheduler.runAfter(0, internal.memory.forgetDocs, { userId, docIds });
-  if (!done) await ctx.scheduler.runAfter(0, internal.shots.removeAllRest, { userId, before });
+  if (!done) await ctx.scheduler.runAfter(0, internal.shots.removeAllRest, { userId, before, ...(eraseAccount ? { eraseAccount } : {}) });
+  else if (eraseAccount) await ctx.scheduler.runAfter(0, internal.retention.eraseAccount, { userId, before });
 }
 
 // "Delete everything": every screenshot, reminder, answer, to-do and album, the user's memory, their Siri key
@@ -226,21 +228,25 @@ async function deleteAndContinue(ctx: MutationCtx, userId: Id<"users">, before: 
 export const removeAll = mutation({
   args: {},
   handler: async (ctx) => {
-    const userId = await requireUserId(ctx);
-    await ctx.scheduler.runAfter(0, internal.memory.forgetAll, { userId });
-    // The Siri / upload key and the other-device link would otherwise still reach the emptied account.
-    for (const table of ["siriKeys", "recoveryCodes"] as const) {
-      const rows = await ctx.db.query(table).withIndex("by_user", (q) => q.eq("userId", userId)).collect();
-      for (const row of rows) await ctx.db.delete(row._id);
-    }
-    // A row's creation time carries fractions of a millisecond and Date.now() does not, so a row created
-    // just before this call can read as slightly later than "now". The extra millisecond covers that.
-    await deleteAndContinue(ctx, userId, Date.now() + 1);
+    await startDeleteEverything(ctx, await requireUserId(ctx));
     return null;
   },
 });
 
+// The body of "Delete everything", also used by the retention sweep with eraseAccount: true.
+export async function startDeleteEverything(ctx: MutationCtx, userId: Id<"users">, eraseAccount?: boolean) {
+  await ctx.scheduler.runAfter(0, internal.memory.forgetAll, { userId });
+  // The Siri / upload key and the other-device link would otherwise still reach the emptied account.
+  for (const table of ["siriKeys", "recoveryCodes"] as const) {
+    const rows = await ctx.db.query(table).withIndex("by_user", (q) => q.eq("userId", userId)).collect();
+    for (const row of rows) await ctx.db.delete(row._id);
+  }
+  // A row's creation time carries fractions of a millisecond and Date.now() does not, so a row created
+  // just before this call can read as slightly later than "now". The extra millisecond covers that.
+  await deleteAndContinue(ctx, userId, Date.now() + 1, eraseAccount);
+}
+
 export const removeAllRest = internalMutation({
-  args: { userId: v.id("users"), before: v.number() },
-  handler: async (ctx, { userId, before }) => deleteAndContinue(ctx, userId, before),
+  args: { userId: v.id("users"), before: v.number(), eraseAccount: v.optional(v.boolean()) },
+  handler: async (ctx, { userId, before, eraseAccount }) => deleteAndContinue(ctx, userId, before, eraseAccount),
 });

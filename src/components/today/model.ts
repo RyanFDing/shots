@@ -167,9 +167,13 @@ export function buildScreen(
   return { screen: { kind: "done", rows: items.slice(0, 3) }, items, memory };
 }
 
-export function captionFor(screen: Extract<Screen, { kind: "focus" }>): string {
-  const { focus, position, total } = screen;
-  return focus.section === "justIn" ? `Just in · ${position} of ${total} today` : `Today's handful · ${position} of ${total}`;
+// shown: how many things Today shows in all (the main card, drafts and rows; budget.ts), when known.
+export function captionFor(screen: Extract<Screen, { kind: "focus" }>, shown?: number): string {
+  const { focus, position } = screen;
+  const total = shown ?? screen.total;
+  // "1 of 3" read as "item 1 of 3" (docs/PRO-BAR.md): say how many are for today, then how many are left.
+  const count = position <= 1 ? `${total} for today` : `${position - 1} done · ${total - position + 1} left`;
+  return focus.section === "justIn" ? `Just in · ${count}` : count;
 }
 
 export function actionsFor(item: Item, now: number, tz: number) {
@@ -181,13 +185,23 @@ export function actionsFor(item: Item, now: number, tz: number) {
   const web = process.env.EXPO_OS === "web";
   const tail = item.keeper === "penny" ? "Shots never pays or moves money." : "You can turn the reminder off anytime.";
   if (item.actions.primary === "remind" && label)
-    return {
-      primary: web ? `Add to Calendar · ${label}` : `Remind me ${label}`,
-      primaryKind: "remind" as const,
-      secondary: doneLabel,
-      secondaryKind: "done" as const,
-      note: web ? (item.keeper === "penny" ? "Your calendar does the reminding. Shots never pays or moves money." : "Your calendar does the reminding.") : `We'll remind you once, ${when}${closes}. ${tail}`,
-    };
+    // On the web, one verb per kind of item on every screen (docs/PRO-BAR.md fix B1): the button says what Shots
+    // does (puts it in your calendar), the line under it says when. A bill is never "Pay".
+    return web
+      ? {
+          primary: item.keeper === "penny" ? "Add due date to Calendar" : "Add to Calendar",
+          primaryKind: "remind" as const,
+          secondary: item.keeper === "penny" ? "Open the bill" : doneLabel,
+          secondaryKind: item.keeper === "penny" ? ("see" as const) : ("done" as const),
+          note: `Reminder ${label}, ${when}${closes}. ${item.keeper === "penny" ? "Shots never pays or moves money." : "Your calendar does the reminding."}`,
+        }
+      : {
+          primary: `Remind me ${label}`,
+          primaryKind: "remind" as const,
+          secondary: doneLabel,
+          secondaryKind: "done" as const,
+          note: `We'll remind you once, ${when}${closes}. ${tail}`,
+        };
   if (item.actions.primary === "see")
     return { primary: "See it", primaryKind: "see" as const, secondary: doneLabel, secondaryKind: "done" as const, note: "Opens the screenshot. Nothing changes until you decide." };
   if (item.actions.primary === "done")

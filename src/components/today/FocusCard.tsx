@@ -63,7 +63,7 @@ export function FocusCard({
           <Text style={[text.caption, { color: p.ink2 }]}>{sourceLine(item)}</Text>
           {item.section === "justIn" ? (
             <Pressable accessibilityRole="button" onPress={onRemoveReading} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
-              <Text style={[text.caption, { color: p.ink2, fontFamily: fonts.uiBold, textDecorationLine: "underline" }]}>Remove this reading</Text>
+              <Text style={[text.caption, { color: p.ink2, fontFamily: fonts.uiBold, textDecorationLine: "underline" }]}>{process.env.EXPO_OS === "web" ? "Wrong? Fix it" : "Remove this reading"}</Text>
             </Pressable>
           ) : null}
         </View>

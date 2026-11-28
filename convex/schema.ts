@@ -90,6 +90,8 @@ export default defineSchema({
     .index("by_user_deviceAssetId", ["userId", "deviceAssetId"])
     .index("by_user_importance", ["userId", "importance"])
     .index("by_user_takenAt", ["userId", "takenAt"])
+    // Newest-first by creation time, for the retention sweep (retention.ts).
+    .index("by_user", ["userId"])
     .index("by_storageId", ["storageId"])
     // Ask's own search, used when Supermemory is not set up.
     .searchIndex("search_summary", { searchField: "summary", filterFields: ["userId"] }),

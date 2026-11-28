@@ -20,9 +20,9 @@ export const scenario: ActScenario = {
     },
   ],
   confirm: {
-    title: "Send this claim to Northwind?",
+    title: "Open this claim to Northwind in Mail?",
     lines: ["Any payment comes from the airline, not from Shots."],
-    button: "Send claim",
+    button: "Open claim in Mail",
   },
   done: "Demo: nothing was sent.",
   doneFixture: "Claim sent to the airline.",

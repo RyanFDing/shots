@@ -6,10 +6,12 @@ import { api } from "../../../convex/_generated/api";
 import { PsstButton, SoftCard, text, usePalette } from "@/design/psst";
 import * as kv from "@/lib/kv";
 import { SAMPLE_MODE } from "@/lib/sample-mode";
+import { isIPhoneLike, isStandalone } from "@/lib/web-env";
 
-// Once, after someone's first screenshots are in: on the web their library lives in this browser's storage,
-// which Safari can clear, so offer the one-time link that gets back to it (docs/SPEC.md, real mode step 7).
-// It goes away once a link exists, or when hidden.
+// One card, once, after someone's first screenshots are read (docs/PRO-BAR.md fix B2). On the web their library is
+// tied to this browser's storage, which Safari may clear after about a week without a visit unless the site is on
+// the Home Screen. In iPhone Safari the card asks for Add to Home Screen; everywhere it points to the private link
+// that gets back in (Settings → Open Shots on another device). Dismissing it once is final.
 const SEEN = "shots.wayBackSeen";
 
 export function WayBack() {
@@ -19,9 +21,11 @@ export function WayBack() {
 
 function WayBackCard() {
   const p = usePalette();
-  const status = useQuery(api.recovery.status, {});
   const progress = useQuery(api.sync.progress, {});
+  const recovery = useQuery(api.recovery.status, {});
   const [seen, setSeen] = useState<boolean | null>(null);
+  const [steps, setSteps] = useState(false);
+  const iPhoneTab = isIPhoneLike() && !isStandalone();
 
   useEffect(() => {
     kv.getItemAsync(SEEN).then(
@@ -30,7 +34,9 @@ function WayBackCard() {
     );
   }, []);
 
-  if (seen !== false || !status || status.exists || !progress || progress.read === 0) return null;
+  if (seen !== false || !progress || progress.read === 0 || !recovery) return null;
+  // Away from iPhone Safari the only point of the card is the link; once one exists, it has nothing to say.
+  if (!iPhoneTab && recovery.exists) return null;
 
   const dismiss = () => {
     setSeen(true);
@@ -39,20 +45,37 @@ function WayBackCard() {
 
   return (
     <SoftCard style={{ gap: 10 }}>
-      <Text accessibilityRole="header" style={[text.bodyBold, { color: p.ink }]}>
-        Keep a way back to your screenshots.
-      </Text>
-      <Text style={[text.body, { color: p.ink2 }]}>
-        Your screenshots are tied to this browser. If it clears its data, or you switch phones, a private link is the only way back in. You can make one anytime in Settings.
-      </Text>
+      {iPhoneTab ? (
+        <>
+          <Text accessibilityRole="header" style={[text.bodyBold, { color: p.ink }]}>
+            Add Shots to your Home Screen so Safari keeps your screenshots here.
+          </Text>
+          <Text style={[text.body, { color: p.ink2 }]}>Share → Add to Home Screen.</Text>
+          {steps ? (
+            <View style={{ gap: 6 }}>
+              <Text style={[text.body, { color: p.ink }]}>1. Tap Share in Safari&apos;s toolbar. It may be under •••.</Text>
+              <Text style={[text.body, { color: p.ink }]}>2. Tap Add to Home Screen, then Add.</Text>
+              <Text style={[text.body, { color: p.ink }]}>3. Open Shots from your Home Screen from now on.</Text>
+            </View>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <Text accessibilityRole="header" style={[text.bodyBold, { color: p.ink }]}>
+            Keep a way back to your screenshots.
+          </Text>
+          <Text style={[text.body, { color: p.ink2 }]}>
+            Your screenshots are tied to this browser. If it clears its data, or you switch devices, a private link is the only way back in.
+          </Text>
+        </>
+      )}
       <View style={{ flexDirection: "row", gap: 8 }}>
-        <PsstButton
-          kind="filled"
-          label="Make a link"
-          style={{ flex: 1 }}
-          onPress={() => router.push("/settings")}
-        />
-        <PsstButton kind="outline" label="Hide this" style={{ flex: 1 }} onPress={dismiss} />
+        {iPhoneTab && !steps ? (
+          <PsstButton kind="filled" label="Show me how" style={{ flex: 1 }} onPress={() => setSteps(true)} />
+        ) : !recovery.exists ? (
+          <PsstButton kind="filled" label="Make a link" style={{ flex: 1 }} onPress={() => router.push("/settings")} />
+        ) : null}
+        <PsstButton kind="outline" label="Not now" style={{ flex: 1 }} onPress={dismiss} />
       </View>
     </SoftCard>
   );

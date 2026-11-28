@@ -43,6 +43,7 @@ import type * as plan from "../plan.js";
 import type * as rateLimit from "../rateLimit.js";
 import type * as recovery from "../recovery.js";
 import type * as reminders from "../reminders.js";
+import type * as retention from "../retention.js";
 import type * as rooms from "../rooms.js";
 import type * as screenshots from "../screenshots.js";
 import type * as shots from "../shots.js";
@@ -99,6 +100,7 @@ declare const fullApi: ApiFromModules<{
   rateLimit: typeof rateLimit;
   recovery: typeof recovery;
   reminders: typeof reminders;
+  retention: typeof retention;
   rooms: typeof rooms;
   screenshots: typeof screenshots;
   shots: typeof shots;

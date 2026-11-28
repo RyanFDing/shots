@@ -10,15 +10,15 @@ Built in one day at the YC Consumer Mobile Hackathon (San Francisco, 2026-11-15)
 
 1. Open **https://www.rding.dev/shots/** on your phone.
 2. Tap **Try it with sample screenshots** to look around, or **Use my own screenshots**.
-3. iPhone: when Shots asks, tap **Share → Add to Home Screen**, then open Shots from the Home Screen. Your library lives there.
-4. Tap **Choose screenshots**. In the picker, tap **Collections** (or **Albums**) → **Screenshots**, and pick the ones you care about. Up to 150 to start, then 20 a day.
-5. Wait about a minute while the keepers read them. Then check **Today**, browse **Rooms**, or **Ask**.
+3. Tap **Choose screenshots**. In the picker: **Albums → Screenshots**. Pick a few you saved for a reason: a ticket, a bill, a chat. Up to 150 to start, then 20 a day.
+4. Wait about a minute while the keepers read them. Then check **Today**, browse **Rooms**, or **Ask**.
+5. iPhone: add Shots to your Home Screen (**Share → Add to Home Screen**) so Safari keeps your screenshots there.
 
-To keep your library when you switch phones or clear your browser: **Settings → Open Shots on another device → Make a link**, and keep that link somewhere private.
+To keep your library when you switch phones or clear your browser: **Settings → Open Shots on another device → Make a link**, and treat that link like a password.
 
 Android: after adding Shots to your Home Screen, **Share → Shots** from your gallery works too. iPhone users can also send screenshots with an Apple Shortcut: [docs/SHORTCUT.md](docs/SHORTCUT.md).
 
-What happens to your screenshots: we read only the screenshots you choose. Screenshots are sent to our server and an AI model to be read. We don't sell your data. Delete everything anytime (Settings).
+What happens to your screenshots: screenshots go to our server and an AI model to be read. We don't sell your data. Delete everything anytime (Settings).
 
 ## The four keepers
 

@@ -53,7 +53,7 @@ export function buildPages(steps: ActStep[]): ActPage[] {
 
 export function confirmFor(scenario: ActScenario, step: ActStep, final: boolean) {
   if (final) return scenario.confirm;
-  if (step.kind === "draft-message") return { title: `Send this to ${step.to}?`, lines: [], button: `Send to ${step.to}` };
+  if (step.kind === "draft-message") return { title: `Draft a reply to ${step.to}?`, lines: [], button: `Draft reply to ${step.to}` };
   return scenario.confirm;
 }
 

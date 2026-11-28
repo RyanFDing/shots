@@ -4,22 +4,21 @@ import { useCallback, useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { api } from "../../convex/_generated/api";
 import { Footnote, Headline, KeeperRow, Lead, Page } from "@/components/onboarding/page";
-import { PsstButton, SoftCard, text, usePalette } from "@/design/psst";
+import { PrivacyLines } from "@/components/PrivacyLines";
+import { PsstButton, text, usePalette } from "@/design/psst";
 import { useImportStarted } from "@/lib/import-started";
 import { queuePicked, readPicked, type PickedFile } from "@/lib/web-import";
 import { planPicked, whenLabel } from "@/lib/web-import-plan";
 import { isDesktop, isIPhoneLike, isStandalone } from "@/lib/web-env";
 import { takeSharedFiles } from "@/lib/shared-files";
-import * as kv from "@/lib/kv";
 
-// Choose screenshots, the web's way in (docs/SPEC.md, "First run: real mode"). There is no Screenshots album on the
-// web, so the person picks them. On iPhone Safari it first suggests Add to Home Screen, because a home-screen app
-// may not share Safari's storage, and Safari may clear a site's storage after a week away (docs/PSYCH-RESEARCH.md F1).
+// The hand-over screen (docs/PRO-BAR.md, "What the plan was missing"): the privacy lines, how many they can bring in,
+// the picker hint, then the picker. There is no Screenshots album on the web, so the person picks a few they saved
+// for a reason. Add to Home Screen is suggested after the first read instead (Today, WayBack.web.tsx; fix B2).
 
 // shortcut: the first-import allowance before an account exists is the server's default (SHOTS_FIRST_IMPORT_CAP);
 // the server still enforces its own number. Read it from the server if the default ever changes per deployment.
 const FIRST_IMPORT = 150;
-const HOME_HINT_KEY = "shots.homeHintSeen";
 
 type Plan = { keep: PickedFile[]; leftOut: number; leftOutRange: string | null };
 
@@ -41,18 +40,9 @@ export default function BringWeb() {
     | { limit: number | null; remaining?: number | null; resetsAt?: number | null; globalPaused?: boolean }
     | undefined;
   const { started, markStarted } = useImportStarted();
-  const askHome = isIPhoneLike() && !isStandalone();
-  const [step, setStep] = useState<"home" | "choose" | null>(askHome ? null : "choose");
   const [opening, setOpening] = useState(false);
   const [plan, setPlan] = useState<Plan | null>(null);
   const [now] = useState(() => Date.now());
-
-  useEffect(() => {
-    if (!askHome) return;
-    kv.getItemAsync(HOME_HINT_KEY)
-      .then((seen) => setStep(seen === "1" ? "choose" : "home"))
-      .catch(() => setStep("choose"));
-  }, [askHome]);
 
   // remaining: null means no cap. Before an account exists it is the first-import allowance.
   const remaining = !isAuthenticated ? FIRST_IMPORT : info === undefined ? undefined : (info.remaining ?? info.limit ?? null);
@@ -80,7 +70,6 @@ export default function BringWeb() {
 
   // Desktop: drop files anywhere on the page, or paste a copied screenshot.
   useEffect(() => {
-    if (step !== "choose") return;
     const over = (e: DragEvent) => e.preventDefault();
     const drop = (e: DragEvent) => {
       e.preventDefault();
@@ -98,7 +87,7 @@ export default function BringWeb() {
       window.removeEventListener("drop", drop);
       window.removeEventListener("paste", paste);
     };
-  }, [step, take]);
+  }, [take]);
 
   function openPicker() {
     const input = document.createElement("input");
@@ -120,47 +109,12 @@ export default function BringWeb() {
     router.replace("/import");
   }
 
-  function skipHome() {
-    void kv.setItemAsync(HOME_HINT_KEY, "1").catch(() => undefined);
-    setStep("choose");
-  }
-
-  if (step === null) return <Page>{null}</Page>;
-
-  if (step === "home")
-    return (
-      <Page
-        footer={
-          <View style={{ gap: 8, paddingTop: 8 }}>
-            <PsstButton kind="outline" label="Continue in Safari" onPress={skipHome} />
-          </View>
-        }
-      >
-        <View style={{ flexGrow: 1, paddingTop: 24, gap: 20 }}>
-          <KeeperRow muted size={56} />
-          <Headline>Add Shots to your Home Screen first.</Headline>
-          <Lead>So your screenshots stay with you. Safari can clear a site&apos;s data after a week away; a Home Screen app keeps its own.</Lead>
-          <SoftCard>
-            <View style={{ gap: 10 }}>
-              <Text style={[text.bodyBold, { color: p.ink }]}>1. Tap Share in Safari&apos;s toolbar (you may find it under •••).</Text>
-              <Text style={[text.bodyBold, { color: p.ink }]}>2. Tap Add to Home Screen, then Add.</Text>
-              <Text style={[text.bodyBold, { color: p.ink }]}>3. Open Shots from your Home Screen.</Text>
-            </View>
-          </SoftCard>
-        </View>
-      </Page>
-    );
-
-  const capLine =
-    remaining === undefined
-      ? " "
-      : remaining === null
-        ? "No limit on how many. We skip ones already added."
-        : !isAuthenticated || !started
-          ? `Up to ${remaining} now, newest first, then 20 a day.`
-          : remaining > 0
-            ? `You can add ${remaining} more now, newest first. We skip ones already added.`
-            : `You've added all you can for now.${resetsAt ? ` You can add more after ${whenLabel(resetsAt, now)}.` : ""}`;
+  const allowance =
+    remaining === undefined || remaining === null
+      ? null
+      : remaining > 0
+        ? `You can bring in ${remaining} screenshots.`
+        : `That's all for now. Your screenshots stay here and keep working.${resetsAt ? ` You can bring in more after ${whenLabel(resetsAt, now)}.` : ""}`;
   const full = remaining === 0;
 
   if (plan)
@@ -178,7 +132,7 @@ export default function BringWeb() {
           <Headline>{plan.keep.length === 1 ? "1 screenshot chosen." : `${plan.keep.length} screenshots chosen.`}</Headline>
           {plan.leftOut > 0 ? (
             <Lead>
-              {`${plan.leftOut === 1 ? "1 older one was" : `${plan.leftOut} older ones were`} left out because of today's limit${plan.leftOutRange ? `, from ${plan.leftOutRange}` : ""}. Choose ${plan.leftOut === 1 ? "it" : "them"} again after ${whenLabel(resetsAt ?? now + DAY_MS, now)}.`}
+              {`That's all ${plan.keep.length} for now. ${plan.leftOut} you picked won't be read${plan.leftOutRange ? ` (from ${plan.leftOutRange})` : ""}. You can bring them in after ${whenLabel(resetsAt ?? now + DAY_MS, now)}.`}
             </Lead>
           ) : null}
           <Lead>The keepers read them in about a minute and file each one into a room. You can look around while they work.</Lead>
@@ -189,7 +143,8 @@ export default function BringWeb() {
   return (
     <Page
       footer={
-        <View style={{ gap: 8, paddingTop: 8 }}>
+        <View style={{ gap: 12, paddingTop: 8 }}>
+          <PrivacyLines />
           {opening ? <Footnote>Your phone may pause for a few seconds after you choose many.</Footnote> : null}
           <PsstButton kind="filled" label={opening ? "Opening your photos…" : "Choose screenshots"} onPress={openPicker} disabled={full} />
         </View>
@@ -197,19 +152,14 @@ export default function BringWeb() {
     >
       <View style={{ flexGrow: 1, paddingTop: 24, gap: 16 }}>
         <KeeperRow muted size={56} />
-        <Headline>{isStandalone() && !started ? "You're set. Now choose your screenshots." : "Choose your screenshots."}</Headline>
-        <Lead>We read only the screenshots you choose.</Lead>
-        <Text style={[text.body, { color: p.ink }]}>{capLine}</Text>
+        <Headline>{isStandalone() && !started ? "You're set. Pick 5 screenshots you saved for a reason" : "Pick 5 screenshots you saved for a reason"}</Headline>
+        <Lead>A ticket, a bill, a chat. Shots reads them and files each one into a room.</Lead>
+        {allowance ? <Text style={[text.body, { color: p.ink }]}>{allowance}</Text> : null}
         {info?.globalPaused ? (
           <Text style={[text.body, { color: p.ink }]}>{`Shots has read all it can for today. Screenshots you choose now will wait and be read after ${whenLabel(nextUtcMidnight(now), now)}.`}</Text>
         ) : null}
-        {isIPhoneLike() ? <Text style={[text.caption, { color: p.ink2 }]}>In the picker, tap Collections or Albums, then Screenshots.</Text> : null}
-        {isDesktop() ? <Text style={[text.caption, { color: p.ink2 }]}>You can also drop screenshots on this page, or paste one.</Text> : null}
-        <View style={{ borderTopWidth: 1, borderColor: p.hair, paddingTop: 12, gap: 4 }}>
-          <Text style={[text.caption, { color: p.ink2 }]}>Screenshots are sent to our server and an AI model to be read.</Text>
-          <Text style={[text.caption, { color: p.ink2 }]}>We don&apos;t sell your data.</Text>
-          <Text style={[text.caption, { color: p.ink2 }]}>Delete everything anytime.</Text>
-        </View>
+        {isIPhoneLike() ? <Text style={[text.body, { color: p.ink2 }]}>In the picker: Albums → Screenshots.</Text> : null}
+        {isDesktop() ? <Text style={[text.body, { color: p.ink2 }]}>You can also drop screenshots on this page, or paste one.</Text> : null}
       </View>
     </Page>
   );

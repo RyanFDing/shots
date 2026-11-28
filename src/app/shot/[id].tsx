@@ -186,6 +186,7 @@ export default function Detail() {
               {dates.map((d) => (
                 <Row key={d.when + d.what} label={d.what} value={dateLabel(d.when)} />
               ))}
+              {WEB ? null : (
               <Row
                 label="Reminder"
                 value={reminderRow}
@@ -195,6 +196,7 @@ export default function Detail() {
                   if (id && !isDemo) reminders.cancel(id).catch(() => setError("That didn't save. Try again in a moment."));
                 }}
               />
+              )}
               <Row
                 label={`Filed in ${roomLabel}`}
                 value={shot.reason ? `Because ${shot.reason.charAt(0).toLowerCase()}${shot.reason.slice(1)}`.replace(/\.?$/, ".") : shot.userMoved ? "Moved by you." : null}
@@ -269,7 +271,19 @@ export default function Detail() {
             <>
               <PsstButton kind="filled"
                 keeper={keeper}
-                label={primary ? (suggestion ? `${WEB ? "Add to Calendar ·" : "Remind me"} ${suggestion.short}` : WEB ? "Add to Calendar" : "Remind me") : WEB ? "No date to add" : "Choose a reminder time"}
+                label={
+                  WEB
+                    ? primary
+                      ? category === "money"
+                        ? "Add due date to Calendar"
+                        : "Add to Calendar"
+                      : "No date to add"
+                    : primary
+                      ? suggestion
+                        ? `Remind me ${suggestion.short}`
+                        : "Remind me"
+                      : "Choose a reminder time"
+                }
                 disabled={!primary}
                 onPress={() => {
                   // The reminder sheet explains the notification, asks for permission when it is still undecided,
@@ -279,7 +293,7 @@ export default function Detail() {
               />
               <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
                 {WEB && primary
-                  ? "Your calendar does the reminding."
+                  ? `${suggestion ? `Reminder ${suggestion.short}. ` : ""}${category === "money" ? "Shots never pays or moves money." : "Your calendar does the reminding."}`
                   : suggestion
                     ? `One reminder, ${suggestion.long}. Change it or turn it off later.`
                     : primary

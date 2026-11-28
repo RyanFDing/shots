@@ -173,18 +173,24 @@ export default function Today() {
     ]);
 
   const handful = rendered.filter((i) => screen.kind !== "focus" || i !== screen.focus);
-  const budget = todayBudget({ hero: screen.kind === "focus", acts: actCount, rows: handful.length });
-  const rows = handful.slice(0, budget.rows);
+  // When each one is due, for the three-item cap (budget.ts). A date without a time counts to the end of that day.
+  const dueOf = (i: Item) => (i.date ? new Date(i.date.when.length === 10 ? `${i.date.when}T23:59` : i.date.when).getTime() : null);
+  const slot = (i: Item) => ({ item: i, due: dueOf(i), room: i.roomName });
+  const budget = todayBudget({ hero: screen.kind === "focus" ? slot(screen.focus) : null, acts: actCount, rows: handful.map(slot), now });
+  const rows = budget.rows.map((r) => r.item);
   const rowTitle = screen.kind === "focus" || screen.kind === "reading" ? "Also in today's handful" : undefined;
   const footer =
     screen.kind === "done" ? (
-      <PsstButton kind="filled" label="Browse your rooms" onPress={() => router.navigate("/rooms")} />
+      <View style={{ gap: 8 }}>
+        {WEB ? <PsstButton kind="filled" label="Bring in screenshots" onPress={() => router.push("/bring")} /> : null}
+        <PsstButton kind={WEB ? "outline" : "filled"} label="Browse your rooms" onPress={() => router.navigate("/rooms")} />
+      </View>
     ) : screen.kind === "empty" ? (
       <View style={{ gap: 12 }}>
         <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
-          {WEB ? "We read only the screenshots you choose. Delete everything anytime in Settings." : "We only read your Screenshots album. Your other photos stay on your phone. Delete everything anytime in Settings."}
+          {WEB ? "Screenshots go to our server and an AI model to be read. Delete everything anytime in Settings." : "We only read your Screenshots album. Your other photos stay on your phone. Delete everything anytime in Settings."}
         </Text>
-        <PsstButton kind="filled" label={WEB ? "Choose screenshots" : "Pick screenshots"} onPress={() => router.push("/bring")} />
+        <PsstButton kind="filled" label={WEB ? "Bring in screenshots" : "Pick screenshots"} onPress={() => router.push("/bring")} />
         {WEB ? null : <PsstButton kind="text" label="Check for new screenshots" onPress={checkForNew} />}
       </View>
     ) : null;
@@ -209,7 +215,7 @@ export default function Today() {
             <Rise key={screen.focus.id}>
               <View style={{ gap: 8, marginBottom: 16 }}>
                 <Headline item={screen.focus} now={now} tz={tz} />
-                <Text style={[text.body, { color: p.ink2 }]}>{captionFor(screen)}</Text>
+                <Text style={[text.body, { color: p.ink2 }]}>{captionFor(screen, 1 + budget.acts + budget.rows.length)}</Text>
               </View>
               <FocusCard
                 item={screen.focus}
@@ -218,16 +224,22 @@ export default function Today() {
                 onOpen={() => open(screen.focus)}
                 onPrimary={() => act(screen.focus, actionsFor(screen.focus, now, tz).primaryKind)}
                 onSecondary={() => act(screen.focus, actionsFor(screen.focus, now, tz).secondaryKind)}
-                onRemoveReading={() => confirmRemove(screen.focus, "Remove this reading?")}
+                // On the web "Wrong? Fix it" opens the screenshot, where it can be moved to another room or removed.
+                onRemoveReading={() => (WEB ? open(screen.focus) : confirmRemove(screen.focus, "Remove this reading?"))}
               />
             </Rise>
           ) : null}
           {screen.kind === "done" ? <DoneView /> : null}
+          {budget.dueSoon > 0 ? <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.dueSoon} due soon. Showing the first 3.`}</Text> : null}
           <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onRemind={remind} onSkip={skip} onMenu={menu} />
           <ActCards limit={budget.acts} />
-          {budget.more > 0 ? (
+          {budget.week.count > 0 ? (
             <Pressable accessibilityRole="link" onPress={() => router.navigate("/rooms")} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
-              <Text style={[text.bodyBold, { color: p.ink, textDecorationLine: "underline" }]}>{budget.more === 1 ? "1 more waiting in your rooms" : `${budget.more} more waiting in your rooms`}</Text>
+              <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.week.count} more due this week · ${budget.week.rooms.join(", ")} →`}</Text>
+            </Pressable>
+          ) : budget.otherHidden > 0 ? (
+            <Pressable accessibilityRole="link" onPress={() => router.navigate("/rooms")} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
+              <Text style={[text.bodyBold, { color: p.ink2 }]}>{`${budget.otherHidden} more waiting in your rooms →`}</Text>
             </Pressable>
           ) : null}
           <ReminderRows rows={reminderRows} now={now} tz={tz} onOpen={(id) => router.push(`/shot/${id}`)} />
