@@ -28,11 +28,14 @@ export default function RemindWeb() {
   const [state, setState] = useState<"idle" | "file" | "google" | "sample">("idle");
   const plan = shot ? defaultReminder(shot.dates, now, tz()) : null;
 
-  // Event at the reminder time, with an alert at its start. No screenshot text and no link in it.
+  // Event at the reminder time, with an alert at its start. No screenshot text in it.
   function event() {
     if (!shot || !plan) return null;
     const start = new Date(plan.dueAt);
-    return { title: safeEventTitle(shot.title, shot.category), start, end: new Date(plan.dueAt + LENGTH) };
+    // The event is the way back to Shots without push (docs/PRO-BAR.md, "Coming back without push"): its notes hold
+    // a link to the screenshot. The link carries no screenshot text, only the page address.
+    const back = `Open in Shots: ${location.origin}${(process.env.EXPO_BASE_URL ?? "").replace(/\/+$/, "")}/shot/${id}`;
+    return { title: safeEventTitle(shot.title, shot.category), start, end: new Date(plan.dueAt + LENGTH), notes: back, details: back };
   }
 
   function addToCalendar() {
