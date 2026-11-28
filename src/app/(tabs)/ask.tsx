@@ -40,7 +40,9 @@ export default function Ask() {
   const focusTitle = screen.kind === "focus" ? screen.focus.title : null;
   const askAction = useAction(api.ask.ask);
   const own = useQuery(api.ask.suggestions, FIXTURES ? "skip" : {});
-  const starters = FIXTURES ? DEMO_STARTERS : (own ?? []).map((s) => s.question);
+  // A real library is asked the core question first too; the model gets today's date and every screenshot's dates.
+  const ownQuestions = (own ?? []).map((s) => s.question);
+  const starters = FIXTURES ? DEMO_STARTERS : (progress?.read ?? 0) >= 2 ? ["What's due this week?", ...ownQuestions.filter((q) => q !== "What's due this week?")] : ownQuestions;
   const [input, setInput] = useState("");
   const [pending, setPending] = useState<Pending | null>(null);
   const [asked, setAsked] = useState<string[]>([]);
