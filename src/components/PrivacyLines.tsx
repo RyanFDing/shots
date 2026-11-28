@@ -24,7 +24,8 @@ export function PrivacyLines() {
     const { deleted } = await deleteEverything();
     setBusy(false);
     setAsking(false);
-    setResult(deleted ? "Everything was deleted." : "Nothing was deleted. Check your connection and try again.");
+    // The delete runs in passes on the server, so the line says it has started, not that it is finished (1100-review #6).
+    setResult(deleted ? "Deleting everything. It's gone from this screen now and from our server within a few minutes." : "Nothing was deleted. Check your connection and try again.");
   }
 
   return (

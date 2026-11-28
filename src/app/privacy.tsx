@@ -40,7 +40,7 @@ export default function Privacy() {
     const { deleted, autoReadOffSaved } = await deleteEverything();
     void Haptics.notificationAsync(deleted ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error);
     if (deleted && !autoReadOffSaved) return Alert.alert("Couldn't save this", AUTO_READ_NOT_SAVED);
-    setToast(deleted ? "Everything was deleted." : "Couldn't delete. Check your connection and try again.");
+    setToast(deleted ? "Deleting everything. It's gone from this screen now and from our server within a few minutes." : "Couldn't delete. Check your connection and try again.");
   }
 
   return (
