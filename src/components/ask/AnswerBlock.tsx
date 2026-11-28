@@ -2,17 +2,17 @@ import { useOffline } from "@/lib/offline";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import type { FunctionReturnType } from "convex/server";
 import { isConvexId } from "@/components/remind/ids";
 import { defaultReminder, dueParts, nextConfidentDate, savedLabel, whenLabel } from "@/components/remind/plan";
-import { KEEPERS, KeeperFace, PsstButton, ShotSticker, text, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
+import { KEEPERS, KeeperFace, KeeperLine, PsstButton, ShotSticker, radius, shadow, text, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
 import { askNext, reminderNote } from "./askNext";
-import { MurmurThinking } from "./MurmurThinking";
 
 const Decor = ({ children }: { children: ReactNode }) => (
   <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -55,7 +55,7 @@ const TRY_LINE: Record<KeeperId, string> = {
 export function QuestionBubble({ question }: { question: string }) {
   const p = usePalette();
   return (
-    <View style={{ alignSelf: "flex-end", maxWidth: "85%", backgroundColor: p.fill2, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10 }}>
+    <View style={{ alignSelf: "flex-end", maxWidth: "85%", backgroundColor: p.fill, borderRadius: radius.md, paddingHorizontal: 16, paddingVertical: 12 }}>
       <Text style={[text.body, { color: p.ink }]}>{question}</Text>
     </View>
   );
@@ -76,22 +76,25 @@ function SourceRow({ source, card, shots }: { source: AskSource; card: boolean; 
   const room = shot?.category ?? null;
   const dot = room && ROOM_KEEPER[room] ? KEEPERS[ROOM_KEEPER[room]].main : p.hair2;
   const subtitle = date ? `${date.what} ${whenLabel(date.when)}` : shot?.summary || null;
+  const saved = shot ? `saved ${savedLabel(shot.takenAt, now, tz())}` : null;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`Open ${source.title ?? "screenshot"}`}
       onPress={() => go(`/shot/${source.screenshotId}`)}
-      style={{ minHeight: 64, flexDirection: "row", alignItems: "center", gap: 12, padding: card ? 8 : 0, paddingVertical: card ? 8 : 10, borderRadius: 16, borderWidth: card ? 1 : 0, borderColor: p.hair, backgroundColor: card ? p.white : "transparent" }}
+      style={{ minHeight: 64, flexDirection: "row", alignItems: "center", gap: 12, padding: card ? 12 : 0, paddingVertical: card ? 12 : 10, borderRadius: radius.md, boxShadow: card ? shadow.low : undefined, backgroundColor: card ? p.white : "transparent" }}
     >
-      <ShotSticker uri={source.imageUrl} title={source.title ?? "Screenshot"} size={card ? 48 : 40} />
+      <ShotSticker uri={source.imageUrl} title={source.title ?? "Screenshot"} size={card ? 56 : 40} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[text.bodyBold, { color: p.ink }]} numberOfLines={2}>{source.title ?? "Untitled screenshot"}</Text>
         {subtitle ? <Text style={[text.caption, { color: p.ink2 }]} numberOfLines={2}>{subtitle}</Text> : null}
         {card && room ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
             <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: dot, borderWidth: 1, borderColor: p.hair2 }} />
-            <Text style={[text.caption, { color: p.ink2 }]}>In {ROOM_NAME[room] ?? "Unsorted"}</Text>
+            <Text style={[text.caption, { color: p.ink2 }]}>In {ROOM_NAME[room] ?? "Unsorted"}{saved ? ` · ${saved}` : ""}</Text>
           </View>
+        ) : saved && card ? (
+          <Text style={[text.caption, { color: p.ink2 }]}>{saved[0]!.toUpperCase() + saved.slice(1)}</Text>
         ) : null}
       </View>
       <SymbolView name="chevron.right" size={13} weight="semibold" tintColor={p.ink3} fallback={<Text style={{ color: p.ink3 }}>›</Text>} />
@@ -116,10 +119,7 @@ function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; late
   const next = latest && shot && onAsk ? askNext(shot, fresh?.date.when ?? null, FIXTURES || demo) : [];
   return (
     <View style={{ gap: 14 }}>
-      <Text selectable style={[text.lead, { color: p.ink }]}>
-        {result.answer}
-        {shot ? <Text style={{ color: p.ink2 }}>{` · from a screenshot saved ${savedLabel(shot.takenAt, now, tz())}`}</Text> : null}
-      </Text>
+      <Text selectable style={[text.body, { color: p.ink }]}>{result.answer}</Text>
       {result.sources.map((s) => (
         <SourceRow key={s.screenshotId} source={s} card shots={shots} />
       ))}
@@ -150,7 +150,7 @@ function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; late
                 accessibilityRole="button"
                 accessibilityLabel={`Ask: ${n.question}`}
                 onPress={() => onAsk?.(n.question, { shotId: source.screenshotId, title: shot.title || source.title || "this screenshot" })}
-                style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: 22, borderWidth: 1, borderColor: p.hair, backgroundColor: pressed ? p.fill : p.paper })}
+                style={({ pressed }) => ({ minHeight: 40, justifyContent: "center", paddingHorizontal: 14, borderRadius: radius.pill, boxShadow: shadow.hair, backgroundColor: pressed ? p.fill : p.white })}
               >
                 <Text maxFontSizeMultiplier={1.6} style={[text.body, { color: p.ink }]}>{n.question}</Text>
               </Pressable>
@@ -165,6 +165,7 @@ function FoundAnswer({ result, latest, shots, onAsk }: { result: AskResult; late
 function NoMatch({ result, shots }: { result: AskResult; shots?: Shots }) {
   const p = usePalette();
   const go = useGo();
+  const demo = useContext(DemoCtx);
   const first = result.sources[0];
   const shot = useShot(first?.screenshotId, shots);
   const room = shot?.category && shot.category !== "unsorted" ? shot.category : null;
@@ -172,7 +173,7 @@ function NoMatch({ result, shots }: { result: AskResult; shots?: Shots }) {
   const colors = useKeeperColors(keeper ?? "tock");
   return (
     <View style={{ gap: 14 }}>
-      <Text style={[text.lead, { color: p.ink }]}>{result.answer}</Text>
+      <Text style={[text.body, { color: p.ink }]}>{result.answer}</Text>
       {result.sources.length > 0 ? (
         <View>
           <Text style={[text.caption, { color: p.ink2, marginBottom: 4 }]}>Closest screenshots</Text>
@@ -191,7 +192,7 @@ function NoMatch({ result, shots }: { result: AskResult; shots?: Shots }) {
           </View>
           <PsstButton kind="filled" keeper={keeper} label={`Open ${ROOM_NAME[room]}`} onPress={() => go(`/room/${room}`)} />
         </View>
-      ) : (
+      ) : demo ? null : (
         <PsstButton kind="outline" label="Open Rooms" onPress={() => router.push("/rooms")} />
       )}
     </View>
@@ -209,34 +210,34 @@ export function AnswerBlock({ result, latest, shots, demo = false, onAsk }: { re
   );
 }
 
+// A keeper line and a three-line skeleton. The skeleton holds still under Reduce Motion.
 export function LookingBlock({ count }: { count: number | undefined }) {
   const p = usePalette();
+  const still = useReducedMotion();
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    if (still) return;
+    const t = setInterval(() => setOn((v) => !v), 750);
+    return () => clearInterval(t);
+  }, [still]);
   return (
-    <View accessibilityState={{ busy: true }} accessibilityLabel="Looking through your screenshots" style={{ gap: 14 }}>
-      <Text maxFontSizeMultiplier={2.95} style={[text.headline, { color: p.ink }]}>
-        {count === undefined ? "Looking through your screenshots." : `Looking through your ${count} screenshot${count === 1 ? "" : "s"}.`}
-      </Text>
-      <MurmurThinking />
+    <View accessibilityState={{ busy: true }} accessibilityLabel="Looking through your screenshots" style={{ gap: 12 }}>
+      <KeeperLine id="murmur">{count === undefined ? "Looking through your screenshots…" : `Looking through your ${count} screenshot${count === 1 ? "" : "s"}…`}</KeeperLine>
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 8, opacity: on ? 1 : 0.55 }}>
+        {(["100%", "92%", "60%"] as const).map((w) => (
+          <View key={w} style={{ width: w, height: 14, borderRadius: radius.xs, backgroundColor: p.fill2 }} />
+        ))}
+      </View>
     </View>
   );
 }
 
 export function FailedBlock({ onRetry }: { onRetry: () => void }) {
   const p = usePalette();
-  const colors = useKeeperColors("murmur");
   return (
-    <View style={{ gap: 14 }}>
-      <View style={{ backgroundColor: colors.tint, borderRadius: 16, padding: 14, flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Decor><KeeperFace id="murmur" size={48} /></Decor>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[text.bodyBold, { color: p.ink }]}>Couldn&apos;t reach Shots. Check your connection.</Text>
-          <Text style={[text.caption, { color: p.ink2 }]}>Your question is kept above.</Text>
-        </View>
-      </View>
+    <View style={{ gap: 12, alignItems: "flex-start" }}>
+      <Text accessibilityLiveRegion="polite" style={[text.body, { color: p.ink }]}>Couldn&apos;t reach Shots. Check your connection.</Text>
       <PsstButton kind="filled" label="Try again" onPress={onRetry} />
-      <Pressable accessibilityRole="link" onPress={() => router.push("/rooms")} style={{ minHeight: 44, justifyContent: "center", alignItems: "center" }}>
-        <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>Open Rooms.</Text>
-      </Pressable>
     </View>
   );
 }

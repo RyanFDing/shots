@@ -1,42 +1,68 @@
 import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect";
-import { SymbolView } from "expo-symbols";
-import { Pressable, Text, TextInput } from "react-native";
-import { text, usePalette } from "@/design/psst";
+import { useState } from "react";
+import { Pressable, Text, TextInput, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
+import { radius, shadow, text, usePalette } from "@/design/psst";
 
+const WEB = process.env.EXPO_OS === "web";
+const PLACEHOLDER = "Ask Murmur anything…";
+
+// The arrow is drawn, not an SF Symbol, so the web shows it too.
+function ArrowUp({ color }: { color: string }) {
+  return (
+    <Svg width={16} height={16} viewBox="0 0 16 16" fill="none" accessibilityElementsHidden importantForAccessibility="no">
+      <Path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
+// A 48px field (radius 24) with the 32px send button inside it on the right. The placeholder is drawn as a Text so it can
+// be in the keeper's voice while what the person types stays in body type.
 export function Composer({ value, onChange, onSend, busy }: { value: string; onChange: (v: string) => void; onSend: () => void; busy: boolean }) {
   const p = usePalette();
+  const [focused, setFocused] = useState(false);
   const ready = value.trim().length > 0 && !busy;
-  const glass = isLiquidGlassAvailable() && isGlassEffectAPIAvailable();
+  const glass = !WEB && isLiquidGlassAvailable() && isGlassEffectAPIAvailable();
+  const Shell = glass ? GlassView : View;
   return (
-    <GlassView
-      glassEffectStyle="regular"
-      isInteractive
-      style={{ marginHorizontal: 16, marginBottom: 8, minHeight: 52, borderRadius: 26, flexDirection: "row", alignItems: "center", paddingLeft: 18, paddingRight: 6, gap: 8, backgroundColor: glass ? undefined : p.white, borderWidth: glass ? 0 : 1, borderColor: p.hair }}
+    <Shell
+      {...(glass ? { glassEffectStyle: "regular" as const, isInteractive: true } : {})}
+      style={[
+        { marginHorizontal: 16, marginBottom: 8, height: 48, borderRadius: radius.lg, flexDirection: "row", alignItems: "center", paddingLeft: 16, paddingRight: 8, gap: 8 },
+        glass ? null : { backgroundColor: p.white, borderWidth: 1, borderColor: focused ? p.ink2 : p.hair2, boxShadow: focused ? "0 0 0 3px " + p.fill2 : shadow.low },
+      ]}
     >
-      <TextInput
-        style={[text.lead, { flex: 1, color: p.ink, paddingVertical: 12 }]}
-        value={value}
-        onChangeText={onChange}
-        placeholder="Ask about a screenshot"
-        placeholderTextColor={p.ink2}
-        accessibilityLabel="Ask about a screenshot"
-        maxLength={500}
-        returnKeyType="send"
-        onSubmitEditing={onSend}
-        submitBehavior="submit"
-      />
-      {value.length > 0 ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Send"
-          disabled={!ready}
-          onPress={onSend}
-          hitSlop={2}
-          style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, backgroundColor: p.ink, alignItems: "center", justifyContent: "center", opacity: ready ? (pressed ? 0.8 : 1) : 0.4 })}
-        >
-          <SymbolView name="arrow.up" size={18} tintColor={p.paper} fallback={<Text style={{ color: p.paper, fontWeight: "700" }}>↑</Text>} />
-        </Pressable>
-      ) : null}
-    </GlassView>
+      <View style={{ flex: 1, height: 48, justifyContent: "center" }}>
+        {value.length === 0 ? (
+          <Text pointerEvents="none" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[text.voice, { position: "absolute", left: 0, right: 0, color: p.ink2 }]}>
+            {PLACEHOLDER}
+          </Text>
+        ) : null}
+        <TextInput
+          style={[text.body, { color: p.ink, height: 48, paddingVertical: 0 }, WEB ? ({ outlineStyle: "none" } as object) : null]}
+          value={value}
+          onChangeText={onChange}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          accessibilityLabel="Ask about a screenshot"
+          maxLength={500}
+          returnKeyType="send"
+          enterKeyHint="send"
+          onSubmitEditing={onSend}
+          submitBehavior="submit"
+        />
+      </View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Send"
+        accessibilityState={{ disabled: !ready }}
+        disabled={!ready}
+        onPress={onSend}
+        hitSlop={6}
+        style={({ pressed }) => ({ width: 32, height: 32, borderRadius: 16, backgroundColor: p.ink, alignItems: "center", justifyContent: "center", opacity: ready ? (pressed ? 0.8 : 1) : 0.25 })}
+      >
+        <ArrowUp color={p.paper} />
+      </Pressable>
+    </Shell>
   );
 }

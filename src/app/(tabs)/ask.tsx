@@ -9,7 +9,7 @@ import { AnswerBlock, FailedBlock, LookingBlock, QuestionBubble, type AskResult,
 import { fixtureNextAnswer } from "@/components/ask/askNext";
 import { Composer } from "@/components/ask/Composer";
 import { demoResult, demoShots } from "@/components/ask/demo";
-import { DEMO_STARTERS, EmptyAsk } from "@/components/ask/EmptyAsk";
+import { CountLine, DEMO_STARTERS, EmptyAsk } from "@/components/ask/EmptyAsk";
 import { FIXTURE_SUGGESTIONS, fixtureAnswer, notInSamples } from "@/components/ask/fixtureAsk";
 import { fixtureAnswerFits, isSamBookQuestion, shownQuestion, withFocus } from "@/components/ask/focus";
 import { SuggestionChips } from "@/components/ask/SuggestionChips";
@@ -25,6 +25,8 @@ import { useSafeQuery } from "@/lib/useSafeQuery";
 type Exchange = FunctionReturnType<typeof api.ask.history>[number];
 type About = Parameters<OnAsk>[1];
 type Pending = { question: string; sent: string; status: "looking" | "failed" | "done"; sentAt: number; result?: AskResult & { questionId: string }; demo?: boolean; shots?: Shots; about?: About };
+
+const WEB = process.env.EXPO_OS === "web";
 
 export default function Ask() {
   const p = usePalette();
@@ -130,18 +132,23 @@ export default function Ask() {
 
   return (
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: p.paper }}>
-      <Text maxFontSizeMultiplier={1.67} style={[text.largeTitle, { color: p.ink, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 }]} accessibilityRole="header" aria-level={1}>
-        Ask
-      </Text>
+      {WEB ? (
+        // The web's one h1 is the headline in the empty state; once there are answers it stays for screen readers only.
+        empty ? null : <Text accessibilityRole="header" aria-level={1} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>Ask about your screenshots</Text>
+      ) : (
+        <Text maxFontSizeMultiplier={1.67} style={[text.largeTitle, { color: p.ink, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 }]} accessibilityRole="header" aria-level={1}>
+          Ask
+        </Text>
+      )}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView
           ref={scroll}
           style={{ flex: 1 }}
-          contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingBottom: 16, gap: 20 }}
+          contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingTop: WEB ? 24 : 0, paddingBottom: 16, gap: 20, justifyContent: empty ? "flex-end" : "flex-start" }}
           onContentSizeChange={() => !empty && scroll.current?.scrollToEnd({ animated: true })}
           keyboardShouldPersistTaps="handled"
         >
-          {empty ? <EmptyAsk count={progress?.read} starters={starters} onPick={send} showSuggestions={input.length === 0} /> : null}
+          {empty ? <EmptyAsk starters={starters} onPick={send} showSuggestions={input.length === 0} /> : null}
           {exchanges.map((ex) => (
             <View key={ex._id} style={{ gap: 14 }}>
               <QuestionBubble question={shownQuestion(ex.question)} />
@@ -158,7 +165,8 @@ export default function Ask() {
           ) : null}
         </ScrollView>
         {!empty && FIXTURES && !lastFound ? <SuggestionChips items={chips} onPick={send} /> : null}
-        <View style={{ paddingBottom: keyboardUp ? 0 : Math.max(insets.bottom, 83) - 8 }}>
+        {empty && input.length === 0 ? <CountLine count={progress?.read} /> : null}
+        <View style={{ paddingBottom: WEB || keyboardUp ? 0 : Math.max(insets.bottom, 83) - 8 }}>
           <Composer value={input} onChange={setInput} onSend={() => send(input)} busy={pending?.status === "looking"} />
         </View>
       </KeyboardAvoidingView>

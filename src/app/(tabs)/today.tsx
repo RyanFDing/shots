@@ -12,7 +12,7 @@ import { ActCards, useActCount, useHasActs } from "@/components/act/ActCards";
 import { ReminderRows, RememberCard } from "@/components/today/Extras";
 import { FocusCard, Headline } from "@/components/today/FocusCard";
 import { HandfulRows } from "@/components/today/HandfulRows";
-import { PsstButton, text, usePalette } from "@/design/psst";
+import { PsstButton, space, text, usePalette } from "@/design/psst";
 import { DEMO_FLYER, DEMO_SHOTS, FIXTURES } from "@/lib/fixtures";
 import { FiledToast, useFiledToast } from "@/components/today/FiledToast";
 import { actionsFor, buildItems, buildScreen, captionFor, extraReminders, toItem, type Item } from "@/components/today/model";
@@ -51,7 +51,7 @@ function Header() {
   const icon = (
     <SymbolView
       name="gearshape"
-      size={22}
+      size={20}
       tintColor={p.ink}
       fallback={
         <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={p.ink} strokeWidth={1.8} strokeLinecap="round">
@@ -67,22 +67,22 @@ function Header() {
       accessibilityRole="button"
       accessibilityLabel="Settings"
       onPress={() => router.push("/settings")}
-      style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+      style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}
     >
       {icon}
     </Pressable>
   );
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44 }}>
-      <Text allowFontScaling={false} style={[text.headline, { fontSize: 24, color: p.ink }]}>
+      <Text allowFontScaling={false} style={[text.headline, { fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: p.ink }]}>
         shots.
       </Text>
       {glass ? (
-        <GlassView isInteractive style={{ width: 44, height: 44, borderRadius: 22 }}>
+        <GlassView isInteractive style={{ width: 40, height: 40, borderRadius: 20 }}>
           {button}
         </GlassView>
       ) : (
-        <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: p.white, borderWidth: 1, borderColor: p.hair }}>{button}</View>
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: p.fill }}>{button}</View>
       )}
     </View>
   );
@@ -178,7 +178,7 @@ export default function Today() {
   const slot = (i: Item) => ({ item: i, due: dueOf(i), room: i.roomName });
   const budget = todayBudget({ hero: screen.kind === "focus" ? slot(screen.focus) : null, acts: actCount, rows: handful.map(slot), now });
   const rows = budget.rows.map((r) => r.item);
-  const rowTitle = screen.kind === "focus" || screen.kind === "reading" ? "Also in today's handful" : undefined;
+  const rowTitle = screen.kind === "focus" || screen.kind === "reading" ? "Also today" : undefined;
   const footer =
     screen.kind === "done" ? (
       <View style={{ gap: 8 }}>
@@ -199,8 +199,9 @@ export default function Today() {
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: p.paper }}>
       <ScrollView
         refreshControl={windUp.control}
-        contentContainerStyle={{ flexGrow: 1, padding: 16, gap: 16, justifyContent: footer ? "space-between" : "flex-start" }}>
-        <View style={{ gap: 16 }}>
+        contentContainerStyle={{ flexGrow: 1, padding: space.l, gap: space.section, justifyContent: footer ? "space-between" : "flex-start" }}>
+        <View style={{ gap: space.section }}>
+          <View style={{ gap: space.l }}>
           <Header />
           {windUp.banner}
           <WayBack />
@@ -213,9 +214,9 @@ export default function Today() {
           {screen.kind === "empty" && !hasCards ? <EmptyView /> : null}
           {screen.kind === "focus" ? (
             <Rise key={screen.focus.id}>
-              <View style={{ gap: 8, marginBottom: 16 }}>
+              <View style={{ gap: space.s, marginBottom: space.l }}>
                 <Headline item={screen.focus} now={now} tz={tz} />
-                <Text style={[text.body, { color: p.ink2 }]}>{captionFor(screen, 1 + budget.acts + budget.rows.length)}</Text>
+                <Text style={[text.caption, { color: p.ink2 }]}>{captionFor(screen, 1 + budget.acts + budget.rows.length)}</Text>
               </View>
               <FocusCard
                 item={screen.focus}
@@ -230,8 +231,9 @@ export default function Today() {
             </Rise>
           ) : null}
           {screen.kind === "done" ? <DoneView /> : null}
+          </View>
           {budget.dueSoon > 0 ? <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.dueSoon} due soon. Showing the first 3.`}</Text> : null}
-          <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onRemind={remind} onSkip={skip} onMenu={menu} />
+          <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onPrimary={(i) => act(i, i.actions.primary)} onSkip={skip} onMenu={menu} />
           <ActCards limit={budget.acts} />
           {budget.week.count > 0 ? (
             <Pressable accessibilityRole="link" onPress={() => router.navigate("/rooms")} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
