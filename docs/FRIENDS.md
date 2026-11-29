@@ -62,7 +62,7 @@ If you pick more than you have left, Shots reads up to the limit and tells you h
 | What you see | What it means | What to do |
 |---|---|---|
 | "Shots has read all it can for today." | Everyone's reading for the day has run out. | Screenshots you choose now are saved and read after the day resets. |
-| "That's all for now." | You've used your own limit for today. | Your screenshots stay and keep working. The page says when you can bring in more. |
+| "That's all for now." or "That's all for today." | Today's limit is used up. | Your screenshots stay and keep working. The page says when you can bring in more. |
 | The Home Screen app is empty | It may not share Safari's library. | Tap **Already started in Safari? Paste your link**. |
 | "Can't reach Shots." | No connection, or the server is down. | Check your connection and try again. The sample still works. |
 | "Shots is busy right now." | A lot of people are signing in at once. | Try again in a few minutes. |

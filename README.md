@@ -95,6 +95,7 @@ echo "EXPO_PUBLIC_CONVEX_URL=https://<name>.convex.cloud" > .env
 | `SHOTS_GLOBAL_DAILY_QUESTIONS` | 2000 | Ask questions per day for everyone together |
 | `SHOTS_GLOBAL_DAILY_ALBUM_SORTS` | 100 | album sorts per day for everyone together |
 | `SHOTS_HOURLY_SIGNUPS` | 200 | new accounts per hour for everyone together |
+| `SHOTS_NEWCOMER_PERCENT` | 50 | share of each everyone-together cap that accounts in their first 24 hours can use between them |
 | `SHOTS_ANON_RETENTION_DAYS` | 30 | days before an unopened anonymous library is cleared |
 
 The rest, and what each one does, is in [docs/DEVELOPING.md](docs/DEVELOPING.md). What it costs (about $0.004 to read one screenshot at list prices, and what 10 or 100 friends cost a month): [docs/COSTS.md](docs/COSTS.md).
