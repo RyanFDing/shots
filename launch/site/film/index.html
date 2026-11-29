@@ -152,7 +152,8 @@ button { font: inherit; color: inherit; }
 .side { display: grid; gap: var(--s-5); align-content: center; min-width: 0; }
 .beatno { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--fs-label)/var(--lh-label) Figtree, sans-serif; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .beatno i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--ink-3)); }
-.caption { font: 600 var(--fs-display)/var(--lh-display) Fraunces, Georgia, serif; letter-spacing: var(--tr-display); text-wrap: balance; min-height: calc(var(--lh-display) * 2); }
+.caption { font: 600 var(--fs-display)/var(--lh-display) Fraunces, Georgia, serif; letter-spacing: var(--tr-display); text-wrap: balance; min-height: calc(var(--lh-display) * 3); }
+.caption.long { font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--tr-headline); }
 .voice { color: var(--ink-2); max-width: 560px; min-height: calc(var(--lh-body) * 3); }
 .voice::before { content: "Narration · "; font-weight: 600; color: var(--ink-3); }
 .note { font: 500 var(--fs-caption)/var(--lh-caption) Figtree, sans-serif; color: var(--ink-2); max-width: 560px; }
@@ -168,9 +169,9 @@ button { font: inherit; color: inherit; }
 .bar { position: relative; height: 44px; display: flex; align-items: center; }
 .bar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .track { position: relative; width: 100%; height: 6px; border-radius: 3px; background: var(--fill-2); overflow: hidden; pointer-events: none; }
-.track b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); border-radius: 3px; }
+.track b { position: absolute; inset: 0; background: var(--ink); border-radius: 3px; transform: scaleX(0); transform-origin: 0 50%; }
 .track i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--paper); }
-.bar:has(input:focus-visible) .track { outline: 2px solid var(--focus); outline-offset: 4px; }
+.bar input:focus-visible + .track { outline: 2px solid var(--focus); outline-offset: 4px; }
 
 .chapters { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--s-4); max-width: 560px; }
 .chapters button { width: 100%; display: flex; gap: var(--s-3); align-items: baseline; min-height: 36px; padding: 6px var(--s-2); border: 0; border-radius: var(--r-xs); background: none; text-align: left; cursor: pointer; font: 500 var(--fs-label)/var(--lh-label) Figtree, sans-serif; color: var(--ink-2); }
@@ -188,7 +189,8 @@ button { font: inherit; color: inherit; }
   .stage { height: min(62svh, 560px); min-height: 360px; }
   .url { top: 8px; transform: translate(-50%, 0); font-size: 13px; padding: 4px 10px; z-index: 4; }
   .side { width: 100%; max-width: 480px; gap: var(--s-3); }
-  .caption { font-size: 22px; line-height: 28px; letter-spacing: -0.01em; min-height: 56px; text-align: center; }
+  .caption { font-size: 22px; line-height: 28px; letter-spacing: -0.01em; min-height: 84px; text-align: center; }
+  .caption.long { font-size: 18px; line-height: 24px; }
   .beatno { justify-content: center; }
   .voice { font-size: 14px; line-height: 20px; min-height: 60px; text-align: center; }
   .controls { max-width: none; }
@@ -217,14 +219,14 @@ button { font: inherit; color: inherit; }
       </div>
       <div class="url" id="url">rding.dev/shots</div>
     </div>
-    <section class="card" data-card="title" aria-hidden="true">
+    <section class="card" data-card="title">
       <div class="word">shots.</div>
       <div class="keepers"></div>
       <p class="t-body">You screenshot it. Shots remembers it.</p>
       <div class="proof" data-proof></div>
       <p class="t-caption">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
     </section>
-    <section class="card" data-card="numbers" aria-hidden="true">
+    <section class="card" data-card="numbers">
       <p class="t-label">Built at the YC hackathon, Nov 15, 2026</p>
       <div class="nums">
         <div><b>3</b><span>people</span></div>
@@ -234,7 +236,7 @@ button { font: inherit; color: inherit; }
       </div>
       <p class="t-body" data-tests-now></p>
     </section>
-    <section class="card" data-card="end" aria-hidden="true">
+    <section class="card" data-card="end">
       <div class="word">shots.</div>
       <p class="t-body">You screenshot it. Shots remembers it.</p>
       <div class="keepers" data-smile></div>
@@ -249,7 +251,7 @@ button { font: inherit; color: inherit; }
 
   <div class="side">
     <p class="beatno"><i id="dot"></i><span id="beatno">0:00</span></p>
-    <p class="caption fade" id="caption" aria-live="polite"></p>
+    <p class="caption fade" id="caption" aria-live="off"></p>
     <p class="voice fade" id="voice"></p>
     <div class="controls">
       <button class="icon" type="button" id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
@@ -258,7 +260,7 @@ button { font: inherit; color: inherit; }
       <button class="icon" type="button" data-replay aria-label="Replay from the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
     </div>
     <p class="note"><strong>Storyboard film:</strong> real screens of the app in sample mode, played in order. Not a recording. No sound.</p>
-    <ol class="chapters" id="chapters" aria-label="Beats"></ol>
+    <ol class="chapters" id="chapters" role="list" aria-label="Beats"></ol>
     <p class="note">How it was made: each frame is a real screen of the Shots web app in sample mode (24 made-up screenshots), shown in the order of the 90-second demo script, with a dot where a person taps. The pizza flow is a scripted sample; nothing is sent, ordered or paid. Two beats of the script need a live account (adding a real event to a calendar, choosing your own screenshots), so this film shows what sample mode does there instead.</p>
   </div>
 </main>
@@ -321,6 +323,10 @@ button { font: inherit; color: inherit; }
   grid.className = 'grid';
   grid.innerHTML = '<span class="tag">24 sample screenshots</span><img alt="" src="' + M + 'screenshots-grid.webp">';
   zoomer.appendChild(grid);
+  let gridOver = 0; // how far the grid image reaches below the screen; measured on load and resize, not every frame
+  const measureGrid = () => { gridOver = grid.querySelector('img').offsetHeight - grid.offsetHeight; render(t); };
+  grid.querySelector('img').addEventListener('load', measureGrid);
+  addEventListener('resize', measureGrid);
   const setTheme = () => {
     for (const n of names) imgs[n].src = M + n + '-' + theme() + '.webp';
     $('[data-proof]').style.backgroundImage = 'url(' + M + 'ask-answer-' + theme() + '.webp)';
@@ -364,7 +370,7 @@ button { font: inherit; color: inherit; }
     if (b.grid) {
       const p = Math.min(1, Math.max(0, (t - b.t) / 6));
       const gi = grid.querySelector('img');
-      const over = gi.offsetHeight - grid.offsetHeight;
+      const over = gridOver;
       const eased = reduce.matches ? 0.45 : p < .8 ? (p / .8) : 1; // scroll, then stop on nothing
       gi.style.transform = 'translateY(' + (-Math.max(0, over) * eased * 0.9) + 'px)';
     }
@@ -388,9 +394,8 @@ button { font: inherit; color: inherit; }
     if (i !== shownBeat || cap !== shownCaption) swapWords(i, cap, i !== shownBeat);
     shownBeat = i; shownCaption = cap;
 
-    $('#fill').style.width = (t / END * 100) + '%';
+    $('#fill').style.transform = 'scaleX(' + (t / END) + ')';
     $('#seek').value = t;
-    $('#seek').setAttribute('aria-valuetext', fmt(t) + ', ' + b.title);
     $('#time').textContent = fmt(Math.min(t, END)) + ' / ' + fmt(END);
     $('#end').classList.toggle('on', b.card === 'end');
   }
@@ -398,9 +403,11 @@ button { font: inherit; color: inherit; }
     const b = BEATS[i];
     const set = () => {
       $('#caption').textContent = cap;
+      $('#caption').classList.toggle('long', cap.length > 60);
       if (newBeat) {
         $('#voice').textContent = b.voice;
         $('#beatno').textContent = fmt(b.t) + ' · ' + b.title;
+        $('#seek').setAttribute('aria-valuetext', fmt(b.t) + ', ' + b.title);
         $('#dot').style.setProperty('--dot', 'var(' + b.dot + ')');
         chapters.querySelectorAll('button').forEach((x, k) => x.setAttribute('aria-current', k === i ? 'true' : 'false'));
       }
@@ -416,7 +423,7 @@ button { font: inherit; color: inherit; }
   const icon = $('#playicon');
   function tick(now) {
     if (!playing) return;
-    t = Math.min(END, t + (now - last) / 1000); last = now;
+    t = Math.min(END, t + Math.max(0, now - last) / 1000); last = now;
     render(t);
     if (t >= END) return pause();
     raf = requestAnimationFrame(tick);
@@ -425,21 +432,28 @@ button { font: inherit; color: inherit; }
     if (t >= END) t = 0;
     playing = true; last = performance.now();
     icon.setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z'); $('#play').setAttribute('aria-label', 'Pause');
+    $('#caption').setAttribute('aria-live', 'polite'); // announce captions while it plays, not while someone scrubs
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
   function pause() {
     playing = false; cancelAnimationFrame(raf);
-    icon.setAttribute('d', 'M8 5v14l11-7z'); $('#play').setAttribute('aria-label', 'Play');
+    icon.setAttribute('d', 'M8 5v14l11-7z'); $('#play').setAttribute('aria-label', t >= END ? 'Replay' : 'Play');
+    $('#caption').setAttribute('aria-live', 'off');
   }
   function seek(s) { t = Math.max(0, Math.min(END, s)); render(t); }
-  $('#play').addEventListener('click', () => (playing ? pause() : play()));
-  document.querySelectorAll('[data-replay]').forEach((x) => x.addEventListener('click', () => { seek(0); play(); }));
-  $('#seek').addEventListener('input', (e) => { seek(+e.target.value); });
+  let touched = false; // once someone plays, pauses or seeks, the autoplay below leaves them alone
+  $('#play').addEventListener('click', () => { touched = true; playing ? pause() : play(); });
+  document.querySelectorAll('[data-replay]').forEach((x) => x.addEventListener('click', () => {
+    touched = true; seek(0); play();
+    if (x.closest('#end')) $('#play').focus(); // the end buttons hide as the film restarts; keep keyboard focus on the controls
+  }));
+  $('#seek').addEventListener('input', (e) => { touched = true; seek(+e.target.value); });
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, button, a')) return;
-    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); playing ? pause() : play(); }
-    if (e.key === 'ArrowRight') seek(t + 5);
-    if (e.key === 'ArrowLeft') seek(t - 5);
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); touched = true; playing ? pause() : play(); }
+    if (e.key === 'ArrowRight') { touched = true; seek(t + 5); }
+    if (e.key === 'ArrowLeft') { touched = true; seek(t - 5); }
   });
   // pause when the tab is hidden, so nobody comes back to the last frame
   let wasPlaying = false;
@@ -449,13 +463,16 @@ button { font: inherit; color: inherit; }
   const ready = (im) => (im.complete ? Promise.resolve() : new Promise((r) => { im.onload = im.onerror = r; }));
   const first = [...document.querySelectorAll('[data-card="title"] img'), imgs.ask, imgs['ask-answer']];
   const params = new URLSearchParams(location.search);
-  render(0);
+  render(0); pause();
   Promise.all([
     fetch(M + 'taps.json').then((r) => r.json()).then((j) => { taps = j; }).catch(() => {}),
     Promise.race([Promise.all(first.map(ready)), new Promise((r) => setTimeout(r, 4000))]),
   ]).then(() => {
+    measureGrid();
+    if (touched) return;
     if (params.has('t')) seek(+params.get('t'));
-    if (params.get('autoplay') === '0') pause(); else play();
+    // reduced motion: wait for the play button instead of starting on its own
+    if (params.get('autoplay') !== '0' && !reduce.matches) play();
   });
 })();
 </script>
