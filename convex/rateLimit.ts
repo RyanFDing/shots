@@ -10,6 +10,8 @@ import type { MutationCtx } from "./_generated/server";
 export async function checkRateLimit(ctx: MutationCtx, key: string, limit: number, windowMs: number) {
   const now = Date.now();
   const row = await ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", key)).unique();
+  // A limit of 0 (an env cap set to "0") allows nothing, not one hit per window.
+  if (limit <= 0) return { ok: false, retryAfterMs: row ? Math.max(0, row.windowStart + windowMs - now) : windowMs };
   if (row === null || now - row.windowStart >= windowMs) {
     if (row === null) await ctx.db.insert("rateLimits", { key, windowStart: now, count: 1 });
     else await ctx.db.patch(row._id, { windowStart: now, count: 1 });
@@ -22,6 +24,7 @@ export async function checkRateLimit(ctx: MutationCtx, key: string, limit: numbe
 
 // Would one more hit be allowed? Counts nothing.
 export async function peekRateLimit(ctx: MutationCtx, key: string, limit: number, windowMs: number) {
+  if (limit <= 0) return false;
   const row = await ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", key)).unique();
   return row === null || Date.now() - row.windowStart >= windowMs || row.count < limit;
 }

@@ -41,6 +41,7 @@ describe("question caps", () => {
 
   test("the whole deployment stops at SHOTS_GLOBAL_DAILY_QUESTIONS", async () => {
     vi.stubEnv("SHOTS_GLOBAL_DAILY_QUESTIONS", "1");
+    vi.stubEnv("SHOTS_NEWCOMER_PERCENT", "100"); // both test users are newcomers; half of 1 rounds down to 0, which now allows none
     const t = convexTest(schema, modules);
     await (await user(t)).action(api.ask.ask, { question: "first" });
     const second = await (await user(t)).action(api.ask.ask, { question: "second" });
