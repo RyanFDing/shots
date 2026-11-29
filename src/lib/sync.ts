@@ -103,8 +103,9 @@ export function runSync(opts?: { quick?: boolean }): Promise<SyncResult> {
         const next = again;
         again = null;
         const more = await syncOnce(next.quick);
-        const capped = (result.capped ?? 0) + (more.capped ?? 0);
-        result = { uploaded: result.uploaded + more.uploaded, failed: result.failed + more.failed, skipped: more.skipped, ...(capped > 0 ? { capped, resetsAt: more.resetsAt ?? result.resetsAt } : {}) };
+        // capped comes from the last pass only: a capped screenshot stays unknown to the server, so the next pass
+        // meets (and counts) the same ones again.
+        result = { uploaded: result.uploaded + more.uploaded, failed: result.failed + more.failed, skipped: more.skipped, ...(more.capped ? { capped: more.capped, resetsAt: more.resetsAt } : {}) };
       }
       setState({ status: "idle", last: result });
       return result;

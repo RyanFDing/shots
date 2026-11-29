@@ -54,4 +54,13 @@ describe("iPhone sync and the import cap", () => {
     // Three uploads run at once, so at most the two in flight beside the refused one still go up.
     expect(server.uploads).toBeLessThanOrEqual(5);
   });
+
+  test("a second pass queued during a capped one reports its own count, not the sum", async () => {
+    server.capAfter = 0;
+    const first = runSync();
+    const second = runSync(); // queued while the first runs; resolves with the same combined result
+    const [r] = await Promise.all([first, second]);
+    expect(r.capped).toBe(10);
+    expect(r.resetsAt).toBe(1234);
+  });
 });

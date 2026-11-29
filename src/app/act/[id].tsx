@@ -61,7 +61,8 @@ export default function Act() {
   const confirmIndex = page?.kind === "confirm" || page?.kind === "edit" ? page.step : -1;
 
   useEffect(() => {
-    if (fixture || !confirmStep) return;
+    // The web sample opens nothing (onConfirm below), so no screen there may say Messages, Mail or Calendar will open.
+    if (fixture || SAMPLE_MODE || !confirmStep) return;
     let live = true;
     effectLabel(confirmStep).then((label) => live && setOpenLabels((all) => ({ ...all, [confirmIndex]: label })));
     return () => {
