@@ -23,7 +23,7 @@ export function usePsstFonts() {
 
 // Web: the browser's own text-size setting (the root font size, 16px by default) scales the type scale below, since
 // react-native-web writes sizes in px, which that setting doesn't touch (docs/A11Y-2.md m5). Up only, at most 2x, read
-// once at load. Sizes written inline outside this scale and the tab labels (fixed bar height) don't follow it.
+// once at load. Sizes written inline outside this scale don't follow it (the web tab labels read SCALE themselves).
 // shortcut: a changed setting applies on the next load; switch the scale to rem if live changes ever matter.
 // Exported so a layout can give big text more room (Rooms stacks its tiles above 1.4x).
 export const SCALE =

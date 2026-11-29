@@ -2,7 +2,10 @@ import { Tabs } from "expo-router/tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWindowDimensions } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
-import { fonts, usePalette } from "@/design/psst";
+import { fonts, textScale, usePalette } from "@/design/psst";
+
+// Tab labels follow the browser text size too (lane S3); the bar grows by the extra line height.
+const T = Math.min(textScale, 2);
 
 // Web tabs: a bottom bar like the iPhone's, because NativeTabs on the web draws a pill row at the top that
 // covers screen titles (docs/AUDIT.md W7). SF Symbols do not exist on the web, so the icons are drawn here.
@@ -61,10 +64,10 @@ export default function TabsLayoutWeb() {
         // fontWeight is set to match the family, so the browser doesn't fake a weight.
         // 56 tall plus the home-indicator inset. Each tab already pads itself by 5 on every side, so the bar adds no
         // padding of its own, or the label is squeezed to a few pixels.
-        tabBarStyle: { backgroundColor: pal.paper, borderTopColor: pal.hair, height: 56 + insets.bottom, paddingTop: 0, paddingBottom: insets.bottom },
+        tabBarStyle: { backgroundColor: pal.paper, borderTopColor: pal.hair, height: 56 + Math.round(14 * (T - 1)) + insets.bottom, paddingTop: 0, paddingBottom: insets.bottom },
         tabBarLabelStyle: wide
-          ? { fontFamily: fonts.uiSemi, fontWeight: "600", fontSize: 15, lineHeight: 20, marginTop: 0, marginLeft: 8 }
-          : { fontFamily: fonts.uiSemi, fontWeight: "600", fontSize: 11, lineHeight: 14, marginTop: 2 },
+          ? { fontFamily: fonts.uiSemi, fontWeight: "600", fontSize: Math.round(15 * T), lineHeight: Math.round(20 * T), marginTop: 0, marginLeft: 8 }
+          : { fontFamily: fonts.uiSemi, fontWeight: "600", fontSize: Math.round(11 * T), lineHeight: Math.round(14 * T), marginTop: 2 },
         sceneStyle: { backgroundColor: pal.paper },
       }}
     >
