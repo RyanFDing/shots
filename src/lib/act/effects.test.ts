@@ -82,10 +82,14 @@ describe("text", () => {
 });
 
 describe("email", () => {
-  test("fills subject and body, and counts sent or saved on iOS", async () => {
-    mail.composeAsync.mockResolvedValue({ status: "saved" });
+  test("fills subject and body, and counts only sent on iOS", async () => {
+    mail.composeAsync.mockResolvedValue({ status: "sent" });
     expect(await runEffect(email, { subject: "Edited subject" })).toBe("done");
     expect(mail.composeAsync).toHaveBeenCalledWith({ recipients: [], subject: "Edited subject", body: "Hi." });
+  });
+  test("a draft saved in Mail is not counted as sent", async () => {
+    mail.composeAsync.mockResolvedValue({ status: "saved" });
+    expect(await runEffect(email)).toBe("opened");
   });
   test("uses a real address as the recipient", async () => {
     mail.composeAsync.mockResolvedValue({ status: "sent" });

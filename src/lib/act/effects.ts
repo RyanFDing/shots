@@ -45,7 +45,8 @@ async function sendMail(to: string, subject: string, body: string): Promise<Effe
   const Mail = await import("expo-mail-composer");
   if (await Mail.isAvailableAsync()) {
     const { status } = await Mail.composeAsync({ recipients, subject, body });
-    return onIOS() && (status === Mail.MailComposerStatus.SENT || status === Mail.MailComposerStatus.SAVED) ? "done" : "opened";
+    // Only SENT counts: a draft saved in Mail was not sent, and "done" makes the screen say "Mail says it was sent."
+    return onIOS() && status === Mail.MailComposerStatus.SENT ? "done" : "opened";
   }
   const { openURL } = await import("expo-linking");
   await openURL("mailto:" + recipients.join(",") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
