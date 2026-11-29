@@ -19,7 +19,7 @@ import { actionsFor, buildItems, buildScreen, captionFor, extraReminders, toItem
 import { TodoSection } from "@/components/today/TodoSection";
 import { previewToday, previewTodos } from "@/components/today/preview";
 import { Rise } from "@/components/today/Rise";
-import { DoneView, EmptyView, FailedLine, LoadingView, ReadingView } from "@/components/today/States";
+import { DoneView, EmptyView, FailedLine, LoadingView, NativeEmptyActions, ReadingView } from "@/components/today/States";
 import { rememberCard } from "@/components/today/refocus";
 import { sameMemory, withSkipped } from "@/components/today/focus";
 import { useFocusMemory } from "@/components/today/focusMemory";
@@ -214,8 +214,7 @@ export default function Today() {
           {WEB && me?.libraryClearedAt ? "Your screenshots were cleared because Shots wasn't opened for a while. " : ""}
           {WEB ? "Screenshots go to our server and an AI model to be read. Delete everything anytime in Settings." : "We only read your Screenshots album. Your other photos stay on your phone. Delete everything anytime in Settings."}
         </Text>
-        <PsstButton kind="filled" label={WEB ? "Bring in screenshots" : "Pick screenshots"} onPress={() => router.push("/bring")} />
-        {WEB ? null : <PsstButton kind="text" label="Check for new screenshots" onPress={checkForNew} />}
+        {WEB ? <PsstButton kind="filled" label="Bring in screenshots" onPress={() => router.push("/bring")} /> : <NativeEmptyActions onCheck={checkForNew} />}
       </View>
     ) : null;
 

@@ -1,7 +1,9 @@
+import { router } from "expo-router";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { api } from "../../../convex/_generated/api";
 import { Keeper, KeeperFace, PsstButton, Skeleton, text, usePalette } from "@/design/psst";
+import { usePhotoAccess } from "@/lib/photos";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 import { whenLabel } from "@/lib/web-import-plan";
 
@@ -129,5 +131,27 @@ export function EmptyView() {
           : "Take a screenshot of anything you want to remember: a flyer, a receipt, a plan in a chat. Open Shots to read it and file it into a room."}
       </Text>
     </View>
+  );
+}
+
+// iPhone only (Today's empty state): with Photos access off, "Pick screenshots" led to Bring and Import, which can't
+// see anything, and back to Today, with no pointer to iOS Settings. Same words as the priming screen's denied state.
+export function NativeEmptyActions({ onCheck }: { onCheck: () => void }) {
+  const p = usePalette();
+  const { access, openSettings } = usePhotoAccess();
+  if (access === "denied")
+    return (
+      <>
+        <Text style={[text.caption, { color: p.ink2, textAlign: "center" }]}>
+          {"Shots can't see your screenshots yet. In iOS Settings → Shots → Photos, choose Selected Photos or Full Access, then come back."}
+        </Text>
+        <PsstButton kind="filled" label="Open iOS Settings" onPress={openSettings} />
+      </>
+    );
+  return (
+    <>
+      <PsstButton kind="filled" label="Pick screenshots" onPress={() => router.push("/bring")} />
+      <PsstButton kind="text" label="Check for new screenshots" onPress={onCheck} />
+    </>
   );
 }
