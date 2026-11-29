@@ -14,7 +14,10 @@
         "tinted": "./assets/images/psst-icon-v2-tinted.png"
       },
       "bundleIdentifier": "com.sunnidunni.cmhackathon.rooms",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -42,7 +45,12 @@
           }
         }
       ],
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       [
         "expo-media-library",
         {
@@ -65,7 +73,8 @@
       [
         "expo-calendar",
         {
-          "calendarPermission": "Shots adds an event to your calendar only after you confirm it."
+          "calendarPermission": "Shots adds an event to your calendar only after you confirm it.",
+          "remindersPermission": false
         }
       ],
       [
