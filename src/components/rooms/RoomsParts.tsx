@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import { Keeper, KeeperFace, ShotSticker, Skeleton, SoftCard, usePalette, text, useKeeperColors, KEEPERS, keeperForRoom, space, radius } from "@/design/psst";
 import type { RoomKey } from "@/design/theme";
 import { RoomWash } from "./RoomWash";
@@ -14,6 +14,8 @@ export function RoomCard({ room, count, due = 0, onPress }: { room: RoomKey; cou
   const id = keeperForRoom(room);
   const { main, deep } = useKeeperColors(id);
   const quiet = count === null || count === 0;
+  // On a 320px-wide screen the 72px keeper covered the count line (lane S3, reflow check); a smaller one clears it.
+  const keeperSize = useWindowDimensions().width < 360 ? 56 : 72;
   const countText = count === null ? null : count === 0 ? "Empty for now" : countLabel(count);
   return (
     <Pressable
@@ -39,7 +41,7 @@ export function RoomCard({ room, count, due = 0, onPress }: { room: RoomKey; cou
           </View>
         ) : null}
         <View style={{ position: "absolute", right: space.s, bottom: space.s }}>
-          <Keeper id={id} size={72} muted={quiet} />
+          <Keeper id={id} size={keeperSize} muted={quiet} />
         </View>
       </RoomWash>
     </Pressable>
