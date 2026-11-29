@@ -298,6 +298,7 @@ button { font: inherit; color: inherit; }
       caption: 'rding.dev/shots', voice: 'Shots. You screenshot it, Shots remembers it.' },
   ];
   const END = 90;
+  window.__film = { BEATS, END }; // read by check.cjs
   const TESTS_NOW = '700+ tests now. The web app, sample mode and the caps came after the day.';
   // last checked: 731 tests passing with `npx vitest run` on branch finish at 8914bb5, 2026-11-28 ~17:25 PST (docs/lanes/S6.md)
 
