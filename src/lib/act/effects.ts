@@ -107,7 +107,12 @@ export async function effectLabel(step: ActStep): Promise<string | null> {
       return step.kind === "calendar" ? "Add to Calendar" : null;
     }
     if (step.kind === "draft-message") return (await (await import("expo-sms")).isAvailableAsync()) ? "Open in Messages" : null;
-    if (step.kind === "email-draft") return (await (await import("expo-mail-composer")).isAvailableAsync()) ? "Open in Mail" : null;
+    // With no account in Mail, runEffect opens a mailto: link (the default mail app), as the web does, so the
+    // button is still offered. Null only when the module itself is missing.
+    if (step.kind === "email-draft") {
+      await (await import("expo-mail-composer")).isAvailableAsync(); // throws when the module is missing
+      return "Open in Mail";
+    }
     if (step.kind === "calendar") {
       const { status, canAskAgain } = await (await import("expo-calendar")).getCalendarPermissions();
       return status === "denied" && !canAskAgain ? null : "Add to Calendar";

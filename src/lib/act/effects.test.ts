@@ -145,6 +145,10 @@ describe("effectLabel", () => {
     expect(await effectLabel(email)).toBe("Open in Mail");
     expect(await effectLabel(event)).toBe("Add to Calendar");
   });
+  test("still offers Mail with no mail account, because runEffect falls back to a mailto link", async () => {
+    mail.isAvailableAsync.mockResolvedValue(false);
+    expect(await effectLabel(email)).toBe("Open in Mail");
+  });
   test("is null when unavailable, denied for good, or the module throws", async () => {
     sms.isAvailableAsync.mockResolvedValue(false);
     mail.isAvailableAsync.mockRejectedValue(new Error("no module"));

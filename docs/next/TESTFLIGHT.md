@@ -126,7 +126,7 @@ No analytics or crash-reporting SDK is in `package.json`. Calendar events are wr
 3. Ask: "when is …" about that screenshot. **Expect** an answer with the screenshot attached.
 4. Tap Remind or Add to Calendar. **Expect** the Calendar prompt with "Shots adds an event to your calendar only after you confirm it.", then a confirm step, then the event in Calendar.
 5. Settings: no Upgrade row. "Ask with Siri" shows your key and the steps. Then check that you can get back from "Ask with Siri" and from "What happens to your screenshots" with a back arrow or a Close button, not only by swiping down. Both open on top of the Settings sheet, and that couldn't be checked without a device (`docs/lanes/S5.md`, "Left").
-5b. Sign out of Mail (or use a phone with no Mail account), open a drafted email, and note what the button says. Today it says "Got it" and doesn't try a `mailto:` link.
+5b. Sign out of Mail (or use a phone with no Mail account), open a drafted email and tap "Open in Mail". **Expect** your default mail app (for example Gmail) to open with the draft. With no mail app at all, expect "This iPhone has no app set up to open the draft."
 6. Settings → Delete everything → confirm. **Expect** Today and Rooms to empty within a moment and "Read new screenshots automatically" to be off. Settings shows "Deleting everything now." (the privacy screen shows the same line).
 7. Dark mode and Larger Text (Settings → Accessibility → Display & Text Size): nothing clipped on Today, Rooms, Ask or the screenshot page.
 8. Write anything odd in `docs/DECISIONS.md` under "For Ryan to review".
