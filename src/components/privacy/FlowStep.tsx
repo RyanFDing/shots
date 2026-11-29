@@ -43,7 +43,7 @@ export function FlowStep({ index, symbol, title, caption, last = false, children
             weight="semibold"
             tintColor={pal.ink}
             fallback={
-              <Svg width={22} height={22} viewBox="0 0 24 24">
+              <Svg aria-hidden width={22} height={22} viewBox="0 0 24 24">
                 <Circle cx={12} cy={12} r={6} fill={pal.ink} />
               </Svg>
             }

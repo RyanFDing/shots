@@ -55,7 +55,7 @@ function Header() {
       size={20}
       tintColor={p.ink}
       fallback={
-        <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={p.ink} strokeWidth={1.8} strokeLinecap="round">
+        <Svg aria-hidden width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={p.ink} strokeWidth={1.8} strokeLinecap="round">
           <Path d="M4 8h9M19 8h1M4 16h1M11 16h9" />
           <Circle cx={16} cy={8} r={2.4} />
           <Circle cx={8} cy={16} r={2.4} />
@@ -262,11 +262,15 @@ export default function Today() {
           {budget.week.count > 0 ? (
             // One room: open it. More than one: the Rooms list, where each shows its count.
             <Pressable accessibilityRole="link" onPress={() => router.navigate((budget.week.rooms.length === 1 && WEEK_ROOM[budget.week.rooms[0]!] ? `/room/${WEEK_ROOM[budget.week.rooms[0]!]}` : "/rooms") as never)} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
-              <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.week.count} more due this week · ${budget.week.rooms.join(", ")} →`}</Text>
+              <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.week.count} more due this week · ${budget.week.rooms.join(", ")}`}
+                <Text aria-hidden>{" →"}</Text>
+              </Text>
             </Pressable>
           ) : budget.otherHidden > 0 ? (
             <Pressable accessibilityRole="link" onPress={() => router.navigate("/rooms")} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
-              <Text style={[text.bodyBold, { color: p.ink2 }]}>{`${budget.otherHidden} more waiting in your rooms →`}</Text>
+              <Text style={[text.bodyBold, { color: p.ink2 }]}>{`${budget.otherHidden} more waiting in your rooms`}
+                <Text aria-hidden>{" →"}</Text>
+              </Text>
             </Pressable>
           ) : null}
           <ReminderRows rows={reminderRows} now={now} tz={tz} onOpen={(id) => router.push(`/shot/${id}`)} />

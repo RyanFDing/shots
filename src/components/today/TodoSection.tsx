@@ -24,7 +24,7 @@ function Row({ row, onToggle }: { row: TodoRow; onToggle: () => void }) {
       >
         <View style={{ width: 24, height: 24, borderRadius: 8, borderWidth: 1.5, borderColor: row.done ? main : p.hair2, backgroundColor: row.done ? main : "transparent", alignItems: "center", justifyContent: "center" }}>
           {row.done ? (
-            <Svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke={p.ink} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+            <Svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke={p.ink} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
               <Path d="M5 12.5l4.5 4.5L19 7.5" />
             </Svg>
           ) : null}

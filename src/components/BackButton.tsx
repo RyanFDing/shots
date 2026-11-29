@@ -72,7 +72,7 @@ export function BackButton() {
         weight="semibold"
         tintColor={pal.ink}
         fallback={
-          <Svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={pal.ink} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+          <Svg aria-hidden width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={pal.ink} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
             <Path d="M15 5l-7 7 7 7" />
           </Svg>
         }

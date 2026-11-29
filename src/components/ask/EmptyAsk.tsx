@@ -9,7 +9,7 @@ const WEB = process.env.EXPO_OS === "web";
 
 function Chevron({ color }: { color: string }) {
   return (
-    <Svg width={16} height={16} viewBox="0 0 16 16" fill="none" accessibilityElementsHidden importantForAccessibility="no">
+    <Svg aria-hidden width={16} height={16} viewBox="0 0 16 16" fill="none" accessibilityElementsHidden importantForAccessibility="no">
       <Path d="m6 3.5 4.5 4.5L6 12.5" stroke={color} strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );

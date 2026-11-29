@@ -15,7 +15,7 @@ type IconProps = { color: string; focused: boolean };
 
 function SunIcon({ color, focused }: IconProps) {
   return (
-    <Svg width={24} height={24} viewBox="0 0 24 24" accessibilityElementsHidden>
+    <Svg width={24} height={24} viewBox="0 0 24 24" accessibilityElementsHidden aria-hidden>
       <Circle cx={12} cy={12} r={4.2} stroke={color} strokeWidth={1.8} fill={focused ? color : "none"} />
       {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
         <Path key={a} d="M12 2.6v2.6" stroke={color} strokeWidth={1.8} strokeLinecap="round" transform={`rotate(${a} 12 12)`} />
@@ -26,7 +26,7 @@ function SunIcon({ color, focused }: IconProps) {
 
 function GridIcon({ color, focused }: IconProps) {
   return (
-    <Svg width={24} height={24} viewBox="0 0 24 24" accessibilityElementsHidden>
+    <Svg width={24} height={24} viewBox="0 0 24 24" accessibilityElementsHidden aria-hidden>
       {[
         [3.5, 3.5],
         [13, 3.5],
@@ -41,7 +41,7 @@ function GridIcon({ color, focused }: IconProps) {
 
 function AskIcon({ color, focused }: IconProps) {
   return (
-    <Svg width={24} height={24} viewBox="0 0 24 24" accessibilityElementsHidden>
+    <Svg width={24} height={24} viewBox="0 0 24 24" accessibilityElementsHidden aria-hidden>
       <Path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" stroke={color} strokeWidth={1.8} strokeLinejoin="round" fill={focused ? color : "none"} />
       <Path d="M10 8a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4" stroke={focused ? "transparent" : color} strokeWidth={1.6} strokeLinecap="round" fill="none" />
     </Svg>

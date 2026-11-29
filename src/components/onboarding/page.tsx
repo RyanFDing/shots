@@ -54,7 +54,7 @@ export function Footnote({ children }: { children: React.ReactNode }) {
 export function Tick() {
   const p = usePalette();
   return (
-    <Svg width={20} height={20} viewBox="0 0 20 20">
+    <Svg aria-hidden width={20} height={20} viewBox="0 0 20 20">
       <Path d="M4 10.5 L8.2 14.5 L16 5.5" stroke={p.ink} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );

@@ -22,7 +22,7 @@ function Dial({ running }: { running: boolean }) {
     return () => clearInterval(timer);
   }, [reduce, running]);
   return (
-    <Svg width={28} height={28} viewBox="-14 -14 28 28">
+    <Svg aria-hidden width={28} height={28} viewBox="-14 -14 28 28">
       {Array.from({ length: TICKS }, (_, i) => {
         const a = (i / TICKS) * 2 * Math.PI;
         const bright = !reduce && i === step;

@@ -10,7 +10,7 @@ const TOTAL_MS = 1100;
 
 function Shape({ shape, size, color }: { shape: PieceShape; size: number; color: string }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 12 12">
+    <Svg aria-hidden width={size} height={size} viewBox="0 0 12 12">
       {shape === "tick" ? <Rect x={5} y={0.5} width={2.4} height={11} rx={1.2} fill={color} /> : null}
       {shape === "bubble" ? <Path d="M2.5 1.5h7a2 2 0 0 1 2 2v3.6a2 2 0 0 1-2 2H6.2L3.4 11.6V9.1H2.5a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2Z" fill={color} /> : null}
       {shape === "sparkle" ? <Path d="M6 0.4 7.3 4.7 11.6 6 7.3 7.3 6 11.6 4.7 7.3 0.4 6 4.7 4.7Z" fill={color} /> : null}

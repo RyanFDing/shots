@@ -10,7 +10,7 @@ const PLACEHOLDER = "Ask Murmur anything…";
 // The arrow is drawn, not an SF Symbol, so the web shows it too.
 function ArrowUp({ color }: { color: string }) {
   return (
-    <Svg width={16} height={16} viewBox="0 0 16 16" fill="none" accessibilityElementsHidden importantForAccessibility="no">
+    <Svg aria-hidden width={16} height={16} viewBox="0 0 16 16" fill="none" accessibilityElementsHidden importantForAccessibility="no">
       <Path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );
