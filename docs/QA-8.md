@@ -70,3 +70,5 @@ Run: 390x844 (iPhone UA, touch), 1280x800, 1440x900, each light and dark; every 
 ## Status (17:27 PST, app session)
 
 Fixed: 1 (an opened row menu scrolls into view), 2 (margin wheel aims at the column's middle, so the banner, tab bar and sticky footer heights scroll too), 3 (rows and cards get the hover rule; the app's own buttons are marked and keep their own hover), 6 (Settings link aligned), 8 (demo-22 says "Ask Wren", image re-rendered). For lane S3 (accessibility): 4 (clipped focus ring on the first and last tab), 5 (the loading screen's slow line is in the status region from the start), 7 (two focus stops per Today row).
+
+Update 18:21 PST (main session, lane S3 paused): 4 and 7 fixed in `0c59a09` (tabs draw an inset ring; a draft row's title leaves the Tab order when its chip opens the same place, so Today goes from 14 stops to 12 before the tab bar). 5 was already fixed by lane S3 (`63d0643`: the slow line is `visibility:hidden` until 8 s). Checked with Playwright at 1280x800.
