@@ -229,3 +229,4 @@ Commit and push after each milestone. Update "Progress" below each time. When bl
 4. The lanes' own "next" lists: `docs/lanes/S1.md` (the newcomer-reads High), `S3.md` (lost-focus sweep on real-mode screens), `S4.md`, `S5.md`, `S6.md`, `S7.md`.
 
 **Needs Ryan:** start with `docs/RYAN-CHECKS.md` (the laptop and iPhone checks, then the decisions only you can make, now including every lane's items), then `docs/DECISIONS.md` "For Ryan to review" (defaults taken while you were away, each easy to reverse; the newest is the Today footer wording).
+- 2026-11-28 18:51 PST (relay, slot 1500): stopped. No relay work since the 16:36 handback; nothing unpushed, no subagents running.
