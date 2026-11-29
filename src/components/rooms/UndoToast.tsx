@@ -1,5 +1,5 @@
 import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Platform, Pressable, Text, View } from "react-native";
 import { text, usePalette } from "@/design/psst";
 
@@ -8,6 +8,22 @@ import { text, usePalette } from "@/design/psst";
 export function UndoToast({ message, onUndo }: { message: string; onUndo?: () => void }) {
   const p = usePalette();
   const [reduceTransparency, setReduceTransparency] = useState(false);
+  const undoRef = useRef<React.ComponentRef<typeof Pressable>>(null);
+  const boxRef = useRef<React.ComponentRef<typeof View>>(null);
+  const hadUndo = useRef(false);
+
+  // Keyboard focus on the web (lane S3), only when it was actually lost to the page: the button that showed this toast
+  // ("Mark as done") is gone, so focus goes to Undo; when Undo times out and disappears, to the toast's message.
+  useEffect(() => {
+    const had = hadUndo.current;
+    hadUndo.current = !!onUndo;
+    if (Platform.OS !== "web" || typeof document === "undefined" || (!onUndo && !had)) return;
+    const target = onUndo ? undoRef : boxRef;
+    const id = requestAnimationFrame(() => {
+      if (!document.activeElement || document.activeElement === document.body) (target.current as unknown as HTMLElement | null)?.focus?.();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [onUndo]);
 
   useEffect(() => {
     AccessibilityInfo.announceForAccessibility(message);
@@ -21,7 +37,7 @@ export function UndoToast({ message, onUndo }: { message: string; onUndo?: () =>
     <View style={{ flexDirection: "row", alignItems: "center", minHeight: 56, paddingHorizontal: 20, gap: 12 }}>
       <Text style={[text.body, { color, flex: 1 }]}>{message}</Text>
       {onUndo ? (
-        <Pressable accessibilityRole="button" onPress={onUndo} style={{ minHeight: 44, justifyContent: "center" }}>
+        <Pressable ref={undoRef} accessibilityRole="button" onPress={onUndo} style={{ minHeight: 44, justifyContent: "center" }}>
           <Text style={[text.bodyBold, { color, textDecorationLine: "underline" }]}>Undo</Text>
         </Pressable>
       ) : null}
@@ -31,7 +47,7 @@ export function UndoToast({ message, onUndo }: { message: string; onUndo?: () =>
   return glass ? (
     <GlassView style={{ borderRadius: 28 }}>{row}</GlassView>
   ) : (
-    <View accessibilityLiveRegion="polite" role={Platform.OS === "web" ? "status" : undefined} style={{ borderRadius: 28, backgroundColor: p.ink }}>
+    <View ref={boxRef} tabIndex={-1} accessibilityLiveRegion="polite" role={Platform.OS === "web" ? "status" : undefined} style={{ borderRadius: 28, backgroundColor: p.ink }}>
       {row}
     </View>
   );

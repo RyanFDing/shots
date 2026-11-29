@@ -251,6 +251,8 @@ export default function Detail() {
                     ? () => {
                         if (timer.current) clearTimeout(timer.current);
                         setPhaseBoth("idle");
+                        // Undo is gone; on the web keyboard focus goes back to "Mark as done", which is back (lane S3).
+                        if (WEB) requestAnimationFrame(() => (document.querySelector('[aria-label="Mark as done"]') as HTMLElement | null)?.focus());
                       }
                     : undefined
                 }
