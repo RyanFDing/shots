@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router/tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWindowDimensions } from "react-native";
+import { useEffect } from "react";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { fonts, textScale, usePalette } from "@/design/psst";
 
@@ -49,6 +50,22 @@ function AskIcon({ color, focused }: IconProps) {
 }
 
 export default function TabsLayoutWeb() {
+  // Left and Right arrows move between the tabs, as the ARIA tabs pattern expects (docs/A11Y-2.md m10). Enter or Space
+  // opens one; Tab still reaches each, since they navigate like links.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const tab = document.activeElement as HTMLElement | null;
+      if (tab?.getAttribute("role") !== "tab") return;
+      const tabs = Array.from(tab.parentElement?.closest('[role="tablist"]')?.querySelectorAll<HTMLElement>('[role="tab"]') ?? []);
+      const i = tabs.indexOf(tab);
+      if (i < 0) return;
+      e.preventDefault();
+      tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   const pal = usePalette();
   const insets = useSafeAreaInsets();
   const wide = useWindowDimensions().width > 600;
