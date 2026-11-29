@@ -1,11 +1,8 @@
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect";
-import { SymbolView } from "expo-symbols";
-import { AccessibilityInfo, Alert, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Svg, { Circle, Path } from "react-native-svg";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { ActCards, useActCount, useHasActs } from "@/components/act/ActCards";
@@ -28,6 +25,7 @@ import { useOffline } from "@/lib/offline";
 import { cancelDismissed } from "@/lib/reminders";
 import { runSync } from "@/lib/sync";
 import { WayBack } from "@/components/today/WayBack";
+import { AppHeader as Header } from "@/components/today/AppHeader";
 import { todayBudget } from "@/components/today/budget";
 import { useSafeMutation, useSafeQuery } from "@/lib/useSafeQuery";
 
@@ -40,54 +38,6 @@ const fixtureLine = FIXTURES
   : undefined;
 
 const asId = (id: string) => id as Id<"screenshots">;
-
-function Header() {
-  const p = usePalette();
-  const [solid, setSolid] = useState(false);
-  useEffect(() => {
-    if (Platform.OS !== "ios") return;
-    AccessibilityInfo.isReduceTransparencyEnabled().then(setSolid, () => undefined);
-  }, []);
-  const glass = !solid && isLiquidGlassAvailable() && isGlassEffectAPIAvailable();
-  const icon = (
-    <SymbolView
-      name="gearshape"
-      size={20}
-      tintColor={p.ink}
-      fallback={
-        <Svg aria-hidden width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={p.ink} strokeWidth={1.8} strokeLinecap="round">
-          <Path d="M4 8h9M19 8h1M4 16h1M11 16h9" />
-          <Circle cx={16} cy={8} r={2.4} />
-          <Circle cx={8} cy={16} r={2.4} />
-        </Svg>
-      }
-    />
-  );
-  const button = (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Settings"
-      onPress={() => router.push("/settings")}
-      style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}
-    >
-      {icon}
-    </Pressable>
-  );
-  return (
-    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44 }}>
-      <Text allowFontScaling={false} style={[text.headline, { fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: p.ink }]}>
-        shots.
-      </Text>
-      {glass ? (
-        <GlassView isInteractive style={{ width: 40, height: 40, borderRadius: 20 }}>
-          {button}
-        </GlassView>
-      ) : (
-        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: p.fill }}>{button}</View>
-      )}
-    </View>
-  );
-}
 
 // Room names as Today shows them, to the room page they open.
 const WEEK_ROOM: Record<string, string> = { Deadlines: "deadlines", Chats: "chats", Money: "money", Ideas: "ideas" };

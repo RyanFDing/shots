@@ -16,6 +16,9 @@ import { runSync } from "@/lib/sync";
 import { RECENT_SHOTS } from "@/components/rooms/useRoomPage";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 import { AlbumsSection } from "@/components/albums/AlbumsSection";
+import { AppHeader } from "@/components/today/AppHeader";
+
+const WEB = process.env.EXPO_OS === "web";
 
 export default function Rooms() {
   const p = usePalette();
@@ -45,11 +48,15 @@ export default function Rooms() {
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
-      <ScrollView refreshControl={windUp.control} contentContainerStyle={{ paddingTop: insets.top + space.m, paddingHorizontal: space.l, paddingBottom: space.xxl, gap: space.xxl, flexGrow: 1 }}>
-        {windUp.banner}
-        <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
-          {empty ? "Your rooms are empty for now." : "Four rooms."}
-        </Text>
+      <ScrollView refreshControl={windUp.control} contentContainerStyle={{ paddingTop: WEB ? space.l : insets.top + space.m, paddingHorizontal: space.l, paddingBottom: space.xxl, gap: space.xxl, flexGrow: 1 }}>
+        {/* Web: the same "shots." header as Today, so switching tabs doesn't move the top of the page (CRITIC.md desktop pass 2). */}
+        <View style={{ gap: space.l }}>
+          {WEB ? <AppHeader /> : null}
+          {windUp.banner}
+          <Text maxFontSizeMultiplier={1.67} accessibilityRole="header" aria-level={1} style={[text.headline, { color: p.ink }]}>
+            {empty ? "Your rooms are empty for now." : "Four rooms."}
+          </Text>
+        </View>
         {access === "limited" ? <LimitedAccessCard onPress={() => openLimitedPicker()} /> : null}
         <View style={{ gap: space.m }}>
           {[ROOM_KEYS.slice(0, 2), ROOM_KEYS.slice(2)].map((pair) => (

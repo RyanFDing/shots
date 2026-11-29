@@ -4,6 +4,7 @@ import * as Haptics from "expo-haptics";
 import type { FunctionReturnType } from "convex/server";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { AppHeader } from "@/components/today/AppHeader";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "../../../convex/_generated/api";
 import { AnswerBlock, FailedBlock, LookingBlock, QuestionBubble, type AskResult, type OnAsk, type Shots } from "@/components/ask/AnswerBlock";
@@ -161,11 +162,17 @@ export default function Ask() {
           Ask
         </Text>
       )}
+      {WEB ? (
+        // Web: the same "shots." header as Today and Rooms (CRITIC.md desktop pass 2).
+        <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>
+          <AppHeader />
+        </View>
+      ) : null}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView
           ref={scroll}
           style={wideEmpty ? { flexGrow: 0 } : { flex: 1 }}
-          contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingTop: WEB ? 24 : 0, paddingBottom: 16, gap: 20, justifyContent: empty ? "flex-end" : "flex-start" }}
+          contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingTop: WEB ? 16 : 0, paddingBottom: 16, gap: 20, justifyContent: empty ? "flex-end" : "flex-start" }}
           onContentSizeChange={() => !empty && scroll.current?.scrollToEnd({ animated: true })}
           keyboardShouldPersistTaps="handled"
         >
