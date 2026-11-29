@@ -1,0 +1,72 @@
+{
+ "welcome": {
+  "tap": {
+   "x": 0.5,
+   "y": 0.594
+  }
+ },
+ "today": {},
+ "ask": {
+  "tap": {
+   "x": 0.464,
+   "y": 0.377
+  }
+ },
+ "ask-answer": {
+  "zoom": {
+   "x": 0,
+   "y": 0.156,
+   "w": 1,
+   "h": 0.264
+  }
+ },
+ "rooms-more": {},
+ "rooms": {
+  "tap": {
+   "x": 0.737,
+   "y": 0.155
+  }
+ },
+ "room-chats": {},
+ "room-chats-more": {},
+ "today-top": {
+  "tap": {
+   "x": 0.5,
+   "y": 0.6
+  }
+ },
+ "calendar-sheet": {
+  "tap": {
+   "x": 0.5,
+   "y": 0.277
+  }
+ },
+ "calendar-sample": {},
+ "bring": {},
+ "today-mom": {
+  "tap": {
+   "x": 0.76,
+   "y": 0.877
+  }
+ },
+ "pizza-draft": {
+  "tap": {
+   "x": 0.5,
+   "y": 0.513
+  }
+ },
+ "pizza-confirm": {
+  "tap": {
+   "x": 0.5,
+   "y": 0.515
+  }
+ },
+ "pizza-sent": {},
+ "pizza-order": {
+  "tap": {
+   "x": 0.5,
+   "y": 0.928
+  }
+ },
+ "pizza-placed": {}
+}

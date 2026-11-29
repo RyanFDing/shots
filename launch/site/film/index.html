@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shots storyboard film</title>
+<meta name="description" content="The 90-second Shots demo as a self-playing storyboard film: real screens from the Shots web app in sample mode, with captions. Not a screen recording; no sound.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Shots storyboard film">
+<meta property="og:description" content="The 90-second Shots demo, played from real screens of the web app in sample mode. A storyboard film, not a recording.">
+<link rel="icon" href="../assets/keepers/tock-avatar.svg" type="image/svg+xml">
+<style>
+/* tokens:start */
+/* Shots design tokens for launch/site, from docs/PRO-BAR.md Part 2 (type, spacing, radii, shadows, colour roles, motion).
+   Source of truth for every page under launch/site/. Each page carries an inlined copy between the tokens:start/end markers;
+   run `python3 launch/tools/sync-tokens.py` after editing this file. */
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/Fraunces_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/Figtree_600SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Shantell Sans"; src: url(../assets/fonts/ShantellSans_500Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  /* colour roles (light) */
+  --paper: #FBFAF7; --surface: #FFFFFF; --fill: rgba(33,29,43,.05); --fill-2: rgba(33,29,43,.09);
+  --ink: #211D2B; --ink-2: rgba(33,29,43,.68); --ink-3: rgba(33,29,43,.42);
+  --hair: rgba(33,29,43,.13); --hair-2: rgba(33,29,43,.28); --danger: #A3162B;
+  --tock: #F6B23C; --tock-tint: #FDF0D8; --tock-deep: #704905;
+  --murmur: #F58CA5; --murmur-tint: #FDE8ED; --murmur-deep: #8E1F3D;
+  --penny: #63C598; --penny-tint: #E0F3EA; --penny-deep: #215940;
+  --mote: #9FA8F7; --mote-tint: #ECEEFD; --mote-deep: #2C3794;
+  --focus: rgba(33,29,43,.6);
+  /* spacing (4-based) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+  --gutter: 16px;
+  /* radii */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;
+  /* shadows (ink-tinted, warm) */
+  --sh-hair: 0 0 0 1px rgba(33,29,43,.08);
+  --sh-low: 0 1px 2px rgba(33,29,43,.06), 0 2px 8px rgba(33,29,43,.06);
+  --sh-high: 0 0 0 1px rgba(33,29,43,.06), 0 12px 32px rgba(33,29,43,.14);
+  --ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus);
+  /* motion */
+  --d-press: 100ms; --d-fade: 150ms; --d-layout: 300ms;
+  --e-enter: cubic-bezier(.16,1,.3,1); --e-exit: cubic-bezier(.7,0,.84,0); --e-sheet: cubic-bezier(.32,.72,0,1);
+  /* type (phone) */
+  --fs-display: 40px; --lh-display: 44px; --tr-display: -0.02em;
+  --fs-headline: 28px; --lh-headline: 32px; --tr-headline: -0.015em;
+  --fs-title: 20px; --lh-title: 26px;
+  --fs-body: 16px; --lh-body: 24px;
+  --fs-keeper: 16px; --lh-keeper: 22px;
+  --fs-label: 13px; --lh-label: 18px;
+  --fs-caption: 13px; --lh-caption: 18px;
+}
+@media (min-width: 640px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root {
+  --gutter: 32px;
+  --fs-display: 56px; --lh-display: 60px; --tr-display: -0.022em;
+  --fs-headline: 34px; --lh-headline: 38px; --tr-headline: -0.02em;
+  --fs-body: 15px; --lh-body: 22px; --fs-caption: 12px; --lh-caption: 16px;
+} }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #17151D; --surface: #211E29; --fill: rgba(242,239,233,.06); --fill-2: rgba(242,239,233,.10);
+  --ink: #F2EFE9; --ink-2: rgba(242,239,233,.68); --ink-3: rgba(242,239,233,.42);
+  --hair: rgba(242,239,233,.13); --hair-2: rgba(242,239,233,.28); --danger: #FF8A9A;
+  --tock-tint: #443423; --tock-deep: #F8BF5D; --murmur-tint: #432D38; --murmur-deep: #F8B0C1;
+  --penny-tint: #263836; --penny-deep: #8CD4B3; --mote-tint: #323249; --mote-deep: #BBC1F9;
+  --focus: rgba(242,239,233,.6);
+  --sh-hair: 0 0 0 1px rgba(242,239,233,.10);
+  --sh-low: 0 1px 2px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.30);
+  --sh-high: 0 0 0 1px rgba(242,239,233,.08), 0 12px 32px rgba(0,0,0,.45);
+} }
+:root[data-theme="dark"] {
+  --paper: #17151D; --surface: #211E29; --fill: rgba(242,239,233,.06); --fill-2: rgba(242,239,233,.10);
+  --ink: #F2EFE9; --ink-2: rgba(242,239,233,.68); --ink-3: rgba(242,239,233,.42);
+  --hair: rgba(242,239,233,.13); --hair-2: rgba(242,239,233,.28); --danger: #FF8A9A;
+  --tock-tint: #443423; --tock-deep: #F8BF5D; --murmur-tint: #432D38; --murmur-deep: #F8B0C1;
+  --penny-tint: #263836; --penny-deep: #8CD4B3; --mote-tint: #323249; --mote-deep: #BBC1F9;
+  --focus: rgba(242,239,233,.6);
+  --sh-hair: 0 0 0 1px rgba(242,239,233,.10);
+  --sh-low: 0 1px 2px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.30);
+  --sh-high: 0 0 0 1px rgba(242,239,233,.08), 0 12px 32px rgba(0,0,0,.45);
+}
+/* type roles: one .t-display or .t-headline (Fraunces) per page or slide; everything else is Figtree */
+.t-display { font: 600 var(--fs-display)/var(--lh-display) Fraunces, Georgia, serif; letter-spacing: var(--tr-display); }
+.t-headline { font: 600 var(--fs-headline)/var(--lh-headline) Fraunces, Georgia, serif; letter-spacing: var(--tr-headline); }
+.t-title { font: 600 var(--fs-title)/var(--lh-title) Figtree, system-ui, sans-serif; letter-spacing: -0.01em; }
+.t-body-strong { font: 600 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; }
+.t-body { font: 500 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; }
+.t-keeper { font: 500 var(--fs-keeper)/var(--lh-keeper) "Shantell Sans", Figtree, sans-serif; }
+.t-label { font: 600 var(--fs-label)/var(--lh-label) Figtree, system-ui, sans-serif; letter-spacing: 0.01em; color: var(--ink-2); }
+.t-caption { font: 500 var(--fs-caption)/var(--lh-caption) Figtree, system-ui, sans-serif; color: var(--ink-2); }
+/* buttons: ink primary, fill secondary; 48px tall, radius sm; press 100ms, hover in 0 / out 150 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-5); border-radius: var(--r-sm); border: 0; font: 600 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background-color var(--d-fade) ease-out, transform var(--d-press) ease-out; -webkit-tap-highlight-color: transparent; }
+.btn:hover { transition-duration: 0ms, var(--d-press); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
+.btn-secondary { background: var(--fill); color: var(--ink); }
+.btn-secondary:hover { background: var(--fill-2); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: opacity, color, background-color !important; transition-duration: var(--d-fade) !important; animation: none !important; } .btn:active { transform: none; } }
+/* tokens:end */
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font: 500 var(--fs-body)/var(--lh-body) Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* page */
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); max-width: 1240px; margin: 0 auto; padding: max(env(safe-area-inset-top), var(--s-3)) var(--gutter) var(--s-2); }
+.brand { display: flex; align-items: baseline; gap: var(--s-2); min-width: 0; }
+.brand a { text-decoration: none; font: 600 var(--fs-title)/var(--lh-title) Figtree, sans-serif; letter-spacing: -0.02em; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px var(--s-3); border-radius: var(--r-pill); border: 1.5px dashed var(--hair-2); white-space: nowrap; }
+.film { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) var(--s-6); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-12); align-items: center; align-content: center; min-height: calc(100svh - 72px); }
+
+/* the stage: a phone, or a full card for title, numbers and end */
+.stage { position: relative; height: min(900px, calc(100svh - 120px)); min-height: 420px; aspect-ratio: 390 / 844; }
+.phone { position: absolute; inset: 0; border-radius: 13% / 6%; padding: 3.2%; background: #15131A; box-shadow: var(--sh-high), inset 0 0 0 1.5px rgba(255,255,255,.08); transition: opacity var(--d-layout) var(--e-enter); }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 10.5% / 4.9%; overflow: hidden; background: var(--paper); }
+.zoomer { position: absolute; inset: 0; transform-origin: 6% 27%; transition: transform 900ms var(--e-enter); }
+.zoomer.zoomed { transform: scale(var(--z, 1.35)); }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 260ms ease-out; }
+.frame.on { opacity: 1; }
+.grid { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 260ms ease-out; overflow: hidden; }
+.grid.on { opacity: 1; }
+.grid img { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
+.grid .tag { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); z-index: 1; padding: 2px 10px; border-radius: var(--r-pill); background: rgba(0,0,0,.72); color: #fff; font: 600 12px/18px Figtree, sans-serif; white-space: nowrap; }
+.tap { position: absolute; width: 15%; aspect-ratio: 1; margin: -7.5% 0 0 -7.5%; border-radius: 50%; background: rgba(33,29,43,.22); border: 2px solid rgba(255,255,255,.95); box-shadow: 0 0 0 1.5px rgba(33,29,43,.5), 0 4px 14px rgba(0,0,0,.25); opacity: 0; transform: scale(1.25); transition: opacity 180ms ease-out, transform 260ms var(--e-enter); pointer-events: none; z-index: 2; }
+.tap.on { opacity: 1; transform: scale(1); }
+.tap.press { transform: scale(.82); background: rgba(33,29,43,.38); }
+.url { position: absolute; left: 50%; top: -14px; transform: translate(-50%, -100%); padding: 6px 14px; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--sh-high); font: 600 15px/20px Figtree, sans-serif; white-space: nowrap; opacity: 0; transition: opacity var(--d-layout) ease-out; }
+.url.on { opacity: 1; }
+
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s-5); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--sh-high); text-align: center; opacity: 0; visibility: hidden; transition: opacity var(--d-layout) var(--e-enter), visibility 0s linear var(--d-layout); }
+.card.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.word { font: 600 56px/1 Fraunces, Georgia, serif; letter-spacing: -0.03em; }
+.keepers { display: flex; justify-content: center; gap: var(--s-1); }
+.keepers img { width: 22%; max-width: 72px; height: auto; }
+.proof { width: 100%; aspect-ratio: 390 / 223; border-radius: var(--r-md); background-repeat: no-repeat; background-size: 100% auto; box-shadow: var(--sh-hair); }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-4); text-align: left; width: 100%; }
+.nums b { display: block; font: 600 40px/44px Figtree, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.nums span { font: 500 13px/18px Figtree, sans-serif; color: var(--ink-2); }
+.big-url { font: 600 26px/32px Figtree, sans-serif; letter-spacing: -0.015em; }
+
+/* the words beside (desktop) or under (phone) the stage */
+.side { display: grid; gap: var(--s-5); align-content: center; min-width: 0; }
+.beatno { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--fs-label)/var(--lh-label) Figtree, sans-serif; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.beatno i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--ink-3)); }
+.caption { font: 600 var(--fs-display)/var(--lh-display) Fraunces, Georgia, serif; letter-spacing: var(--tr-display); text-wrap: balance; min-height: calc(var(--lh-display) * 2); }
+.voice { color: var(--ink-2); max-width: 560px; min-height: calc(var(--lh-body) * 3); }
+.voice::before { content: "Narration · "; font-weight: 600; color: var(--ink-3); }
+.note { font: 500 var(--fs-caption)/var(--lh-caption) Figtree, sans-serif; color: var(--ink-2); max-width: 560px; }
+.fade { transition: opacity 200ms ease-out; }
+.fade.out { opacity: 0; }
+
+/* controls */
+.controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--s-3); max-width: 560px; }
+.icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fill); cursor: pointer; }
+.icon:hover { background: var(--fill-2); }
+.icon svg { width: 20px; height: 20px; fill: currentColor; }
+.time { font: 600 var(--fs-label)/var(--lh-label) Figtree, sans-serif; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { position: relative; height: 44px; display: flex; align-items: center; }
+.bar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.track { position: relative; width: 100%; height: 6px; border-radius: 3px; background: var(--fill-2); overflow: hidden; pointer-events: none; }
+.track b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); border-radius: 3px; }
+.track i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--paper); }
+.bar:has(input:focus-visible) .track { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+.chapters { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--s-4); max-width: 560px; }
+.chapters button { width: 100%; display: flex; gap: var(--s-3); align-items: baseline; min-height: 36px; padding: 6px var(--s-2); border: 0; border-radius: var(--r-xs); background: none; text-align: left; cursor: pointer; font: 500 var(--fs-label)/var(--lh-label) Figtree, sans-serif; color: var(--ink-2); }
+.chapters button:hover { background: var(--fill); }
+.chapters button[aria-current="true"] { background: var(--fill-2); color: var(--ink); font-weight: 600; }
+.chapters time { font-variant-numeric: tabular-nums; color: var(--ink-3); min-width: 30px; }
+
+.end { position: absolute; inset: auto 0 6% 0; display: flex; justify-content: center; gap: var(--s-2); z-index: 3; opacity: 0; visibility: hidden; transition: opacity var(--d-layout) ease-out; }
+.end.on { opacity: 1; visibility: visible; }
+.end .btn { box-shadow: var(--sh-high); }
+
+@media (min-width: 1024px) { .card .word { font-size: 64px; } }
+@media (max-width: 860px) {
+  .film { grid-template-columns: 1fr; justify-items: center; gap: var(--s-4); padding-bottom: var(--s-10); min-height: 0; }
+  .stage { height: min(62svh, 560px); min-height: 360px; }
+  .url { top: 8px; transform: translate(-50%, 0); font-size: 13px; padding: 4px 10px; z-index: 4; }
+  .side { width: 100%; max-width: 480px; gap: var(--s-3); }
+  .caption { font-size: 22px; line-height: 28px; letter-spacing: -0.01em; min-height: 56px; text-align: center; }
+  .beatno { justify-content: center; }
+  .voice { font-size: 14px; line-height: 20px; min-height: 60px; text-align: center; }
+  .controls { max-width: none; }
+  .card { padding: var(--s-4); gap: var(--s-3); }
+  .card .word { font-size: 40px; }
+  .nums b { font-size: 28px; line-height: 32px; }
+  .big-url { font-size: 19px; line-height: 24px; }
+  .chapters { grid-template-columns: 1fr; }
+  .top .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .zoomer, .frame, .grid, .tap, .card, .phone { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a href="../">shots.</a><span class="badge t-label" title="Real screens of the web app in sample mode, played in order. Not a screen recording.">Storyboard film · no sound</span></div>
+  <a class="t-label hint" href="../walkthrough/">Frame-by-frame storyboard</a>
+</header>
+<main class="film" id="film">
+  <h1 class="sr">Shots: the 90-second demo as a storyboard film</h1>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="zoomer" id="zoomer"></div>
+        <div class="tap" id="tap"></div>
+      </div>
+      <div class="url" id="url">rding.dev/shots</div>
+    </div>
+    <section class="card" data-card="title">
+      <div class="word">shots.</div>
+      <div class="keepers"></div>
+      <div class="proof" data-proof></div>
+      <p class="t-caption">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
+    </section>
+    <section class="card" data-card="numbers">
+      <p class="t-label">Built at the YC hackathon, Nov 15, 2026</p>
+      <div class="nums">
+        <div><b>3</b><span>people</span></div>
+        <div><b>1</b><span>day for the core</span></div>
+        <div><b>108</b><span>pull requests on the day</span></div>
+        <div><b>474</b><span>tests on the day</span></div>
+      </div>
+      <p class="t-caption" data-tests-now></p>
+    </section>
+    <section class="card" data-card="end">
+      <div class="word">shots.</div>
+      <p class="t-body">You screenshot it. Shots remembers it.</p>
+      <div class="keepers" data-smile></div>
+      <p class="big-url">rding.dev/shots</p>
+      <p class="t-caption">No sign-up, no install.</p>
+    </section>
+    <div class="end" id="end">
+      <button class="btn btn-secondary" type="button" data-replay>Replay</button>
+      <a class="btn btn-primary" href="../../">Open Shots</a>
+    </div>
+  </div>
+
+  <div class="side">
+    <p class="beatno"><i id="dot"></i><span id="beatno">0:00</span></p>
+    <p class="caption fade" id="caption" aria-live="polite"></p>
+    <p class="voice fade" id="voice"></p>
+    <div class="controls">
+      <button class="icon" type="button" id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <label class="bar"><span class="sr">Position in the film</span><input type="range" id="seek" min="0" max="90" step="0.5" value="0"><span class="track"><b id="fill"></b></span></label>
+      <span class="time" id="time">0:00 / 1:30</span>
+      <button class="icon" type="button" data-replay aria-label="Replay from the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+    </div>
+    <ol class="chapters" id="chapters" aria-label="Beats"></ol>
+    <p class="note">A storyboard film, not a recording: each frame is a real screen of the Shots web app in sample mode (24 made-up screenshots), shown in the order of the 90-second demo script, with a dot where a person taps. The pizza flow is a scripted sample; nothing is sent, ordered or paid. Two beats of the script need a live account (adding a real event to a calendar, choosing your own screenshots), so this film shows what sample mode does there instead.</p>
+  </div>
+</main>
+<script>
+(() => {
+  const M = 'media/';
+  // The film. Times in seconds; each beat follows a row of launch/DEMO.md's 90-second table.
+  // frames: [start, name, tap?] — the tap dot shows for the last 0.8 s of that frame, at the spot captured in taps.json.
+  const BEATS = [
+    { t: 0, title: 'Title', card: 'title', dot: '--ink-3',
+      caption: 'You screenshot it. Shots remembers it.', voice: 'This is Shots. You screenshot it, Shots remembers it.' },
+    { t: 3, title: 'Ask, with its source', dot: '--murmur', zoom: [7, 10],
+      frames: [[3, 'ask', true], [5, 'ask-answer']],
+      caption: 'Every answer shows its source.', voice: 'When does the pottery sign-up close? Ask, and Shots answers with the screenshot it came from.' },
+    { t: 10, title: 'The problem', grid: true, dot: '--ink-3',
+      caption: '“I know I screenshotted that.”', voice: 'We all do this. Screenshots saved for later, and later never comes.' },
+    { t: 16, title: 'Four rooms, four keepers', dot: '--tock',
+      frames: [[16, 'rooms'], [21, 'rooms-more'], [25, 'rooms', true], [27.5, 'room-chats'], [31.5, 'room-chats-more']],
+      caption: 'Four rooms. Four keepers.', voice: 'Shots gives each one a home. Tock keeps deadlines, Murmur keeps chats, Penny Pocket keeps money, Mote keeps ideas.' },
+    { t: 36, title: 'Today, first', dot: '--tock',
+      frames: [[36, 'today-top', true], [40, 'calendar-sheet', true], [42.5, 'calendar-sample']],
+      caption: 'What matters today, first.', voice: 'Today puts what matters first, each with its next step.',
+      later: [40, 'Add to Calendar asks where it should go.', 42.5, 'In sample mode nothing is added. With your own screenshot, you get the event.'] },
+    { t: 45, title: 'A friend opens the link', url: true, dot: '--penny',
+      frames: [[45, 'welcome', true], [50, 'today']],
+      caption: 'rding.dev/shots. No sign-up, no install.', voice: 'Try it yourself: rding.dev slash shots.' },
+    { t: 54, title: 'Your own screenshots', dot: '--mote',
+      frames: [[54, 'bring']],
+      caption: 'Screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.',
+      voice: 'With your own, you choose them in the photo picker. Screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.' },
+    { t: 65, title: 'Scripted sample: pizza', dot: '--murmur',
+      frames: [[65, 'today-mom', true], [67, 'pizza-draft', true], [69, 'pizza-confirm', true], [71, 'pizza-sent'], [73.5, 'pizza-order', true], [76, 'pizza-placed']],
+      caption: 'Scripted sample. Nothing is sent, ordered or paid.', voice: 'Next is a scripted sample, to show where this goes: Mom’s text becomes a reply, Mom answers, and a pizza order is ready. Nothing is sent or ordered.' },
+    { t: 78, title: 'Built in a day', card: 'numbers', dot: '--ink-3',
+      caption: 'Built at the YC hackathon. The web app came after.', voice: 'Three of us built the core in one day: 108 pull requests, 474 tests. Then we made it a web app anyone can open.' },
+    { t: 85, title: 'Open it', card: 'end', dot: '--ink-3',
+      caption: 'rding.dev/shots', voice: 'Shots. You screenshot it, Shots remembers it.' },
+  ];
+  const END = 90;
+  const TESTS_NOW = '700+ tests now. The web app, sample mode and the caps came after the day.';
+  // last checked: 731 tests passing with `npx vitest run` on branch finish at 8914bb5, 2026-11-28 ~17:25 PST (docs/lanes/S6.md)
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const darkQ = matchMedia('(prefers-color-scheme: dark)');
+  const theme = () => (darkQ.matches ? 'dark' : 'light');
+  const zoomer = $('#zoomer'), tap = $('#tap'), phone = $('#phone');
+  let taps = {};
+
+  // frames: one <img> per captured screen, stacked; the active one fades in
+  const names = [...new Set(BEATS.flatMap((b) => (b.frames || []).map((f) => f[1])))];
+  const imgs = {};
+  for (const n of names) {
+    const im = document.createElement('img');
+    im.className = 'frame'; im.alt = ''; im.decoding = 'async';
+    zoomer.appendChild(im); imgs[n] = im;
+  }
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  grid.innerHTML = '<span class="tag">24 sample screenshots</span><img alt="" src="' + M + 'screenshots-grid.webp">';
+  zoomer.appendChild(grid);
+  const setTheme = () => {
+    for (const n of names) imgs[n].src = M + n + '-' + theme() + '.webp';
+    $('[data-proof]').style.backgroundImage = 'url(' + M + 'ask-answer-' + theme() + '.webp)';
+  };
+  setTheme();
+  darkQ.addEventListener('change', setTheme);
+  // the title card shows the real Ask answer: the part of the screen the film zooms into
+  $('[data-proof]').style.backgroundPosition = '0 21%';
+
+  for (const [sel, kind] of [['[data-card="title"] .keepers', 'rest'], ['[data-smile]', 'holding-smile']]) {
+    $(sel).innerHTML = ['tock', 'murmur', 'penny', 'mote'].map((k) => '<img alt="" src="../assets/keepers/' + k + '-' + kind + '.svg">').join('');
+  }
+  $('[data-tests-now]').textContent = TESTS_NOW;
+
+  // chapters and ticks
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const chapters = $('#chapters');
+  BEATS.forEach((b, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<button type="button"><time>' + fmt(b.t) + '</time><span></span></button>';
+    li.querySelector('span').textContent = b.title;
+    li.querySelector('button').addEventListener('click', () => { seek(b.t); play(); });
+    chapters.appendChild(li);
+    if (i) { const tick = document.createElement('i'); tick.style.left = (b.t / END * 100) + '%'; $('.track').appendChild(tick); }
+  });
+
+  // render(t) draws the whole film at time t, so seeking and replay are just render(new t)
+  let shownBeat = -1, shownCaption = '';
+  const beatAt = (t) => { let i = 0; BEATS.forEach((b, k) => { if (t >= b.t) i = k; }); return i; };
+  function render(t) {
+    const i = beatAt(t), b = BEATS[i];
+    const cards = b.card || null;
+    document.querySelectorAll('.card').forEach((c) => c.classList.toggle('on', c.dataset.card === cards));
+    phone.style.opacity = cards ? '0' : '1';
+    $('#url').classList.toggle('on', !!b.url);
+
+    let frame = null, f = null;
+    if (b.frames) { for (const fr of b.frames) if (t >= fr[0]) f = fr; frame = f && f[1]; }
+    for (const n of names) imgs[n].classList.toggle('on', n === frame);
+    grid.classList.toggle('on', !!b.grid);
+    if (b.grid) {
+      const p = Math.min(1, Math.max(0, (t - b.t) / 6));
+      const gi = grid.querySelector('img');
+      const over = gi.offsetHeight - grid.offsetHeight;
+      const eased = reduce.matches ? 0.45 : p < .8 ? (p / .8) : 1; // scroll, then stop on nothing
+      gi.style.transform = 'translateY(' + (-Math.max(0, over) * eased * 0.9) + 'px)';
+    }
+
+    // tap dot: shows for the last 0.8 s of a frame whose next step is a tap, presses in the last 0.25 s
+    const fi = b.frames ? b.frames.indexOf(f) : -1;
+    const next = fi >= 0 ? (b.frames[fi + 1] ? b.frames[fi + 1][0] : (BEATS[i + 1] ? BEATS[i + 1].t : END)) : 0;
+    const spot = f && f[2] && taps[f[1]] && taps[f[1]].tap;
+    const tapOn = !!spot && t >= next - 0.8;
+    tap.classList.toggle('on', tapOn);
+    tap.classList.toggle('press', tapOn && t >= next - 0.25);
+    if (spot) { tap.style.left = spot.x * 100 + '%'; tap.style.top = spot.y * 100 + '%'; }
+
+    // zoom on the answer and its source (DEMO.md: 2x on the answer for the last 3 seconds of the Ask beat)
+    const z = b.zoom && t >= b.zoom[0] && t < b.zoom[1];
+    zoomer.classList.toggle('zoomed', !!z);
+
+    // words
+    let cap = b.caption;
+    if (b.later) for (let k = 0; k < b.later.length; k += 2) if (t >= b.later[k]) cap = b.later[k + 1];
+    if (i !== shownBeat || cap !== shownCaption) swapWords(i, cap, i !== shownBeat);
+    shownBeat = i; shownCaption = cap;
+
+    $('#fill').style.width = (t / END * 100) + '%';
+    $('#seek').value = t;
+    $('#seek').setAttribute('aria-valuetext', fmt(t) + ', ' + b.title);
+    $('#time').textContent = fmt(Math.min(t, END)) + ' / ' + fmt(END);
+    $('#end').classList.toggle('on', t >= END);
+  }
+  function swapWords(i, cap, newBeat) {
+    const b = BEATS[i];
+    const set = () => {
+      $('#caption').textContent = cap;
+      if (newBeat) {
+        $('#voice').textContent = b.voice;
+        $('#beatno').textContent = fmt(b.t) + ' · ' + b.title;
+        $('#dot').style.setProperty('--dot', 'var(' + b.dot + ')');
+        chapters.querySelectorAll('button').forEach((x, k) => x.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      }
+    };
+    if (reduce.matches) return set();
+    const els = newBeat ? [$('#caption'), $('#voice')] : [$('#caption')];
+    els.forEach((e) => e.classList.add('out'));
+    setTimeout(() => { set(); els.forEach((e) => e.classList.remove('out')); }, 180);
+  }
+
+  // clock
+  let t = 0, playing = false, last = 0, raf = 0;
+  const icon = $('#playicon');
+  function tick(now) {
+    if (!playing) return;
+    t = Math.min(END, t + (now - last) / 1000); last = now;
+    render(t);
+    if (t >= END) return pause();
+    raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (t >= END) t = 0;
+    playing = true; last = performance.now();
+    icon.setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z'); $('#play').setAttribute('aria-label', 'Pause');
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  }
+  function pause() {
+    playing = false; cancelAnimationFrame(raf);
+    icon.setAttribute('d', 'M8 5v14l11-7z'); $('#play').setAttribute('aria-label', 'Play');
+  }
+  function seek(s) { t = Math.max(0, Math.min(END, s)); render(t); }
+  $('#play').addEventListener('click', () => (playing ? pause() : play()));
+  document.querySelectorAll('[data-replay]').forEach((x) => x.addEventListener('click', () => { seek(0); play(); }));
+  $('#seek').addEventListener('input', (e) => { seek(+e.target.value); });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, button, a')) return;
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); playing ? pause() : play(); }
+    if (e.key === 'ArrowRight') seek(t + 5);
+    if (e.key === 'ArrowLeft') seek(t - 5);
+  });
+  // pause when the tab is hidden, so nobody comes back to the last frame
+  let wasPlaying = false;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { wasPlaying = playing; pause(); } else if (wasPlaying) play(); });
+
+  // start once the first frames are in (or after 4 s regardless), so the film never opens on a blank phone
+  const ready = (im) => (im.complete ? Promise.resolve() : new Promise((r) => { im.onload = im.onerror = r; }));
+  const first = [...document.querySelectorAll('[data-card="title"] img'), imgs.ask, imgs['ask-answer']];
+  const params = new URLSearchParams(location.search);
+  render(0);
+  Promise.all([
+    fetch(M + 'taps.json').then((r) => r.json()).then((j) => { taps = j; }).catch(() => {}),
+    Promise.race([Promise.all(first.map(ready)), new Promise((r) => setTimeout(r, 4000))]),
+  ]).then(() => {
+    if (params.has('t')) seek(+params.get('t'));
+    if (params.get('autoplay') === '0') pause(); else play();
+  });
+})();
+</script>
+</body>
+</html>
