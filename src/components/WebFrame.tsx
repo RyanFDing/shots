@@ -20,7 +20,9 @@ export function WebFrame({ children }: { children: React.ReactNode }) {
       const main = document.querySelector<HTMLElement>('[role="main"]');
       if (!main || main.contains(e.target as Node)) return;
       const box = main.getBoundingClientRect();
-      let el = document.elementFromPoint(box.left + box.width / 2, Math.min(Math.max(e.clientY, box.top + 1), box.bottom - 1)) as HTMLElement | null;
+      // The middle of the column, not the pointer's height: at the banner, the tab bar or a sticky footer the point would
+      // land on something that doesn't scroll (docs/QA-8.md #2).
+      let el = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) as HTMLElement | null;
       while (el && el !== main) {
         const oy = getComputedStyle(el).overflowY;
         if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight) return el.scrollBy({ top: e.deltaY });

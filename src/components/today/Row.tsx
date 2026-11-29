@@ -66,9 +66,12 @@ export function Row({
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
+    // The menu opens under the row: bring it into view when the row sits near the bottom of the screen (docs/QA-8.md #1).
+    const reveal = setTimeout(() => (root.current as HTMLElement | null)?.scrollIntoView?.({ block: "nearest", behavior: "smooth" }), 50);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onDown);
+      clearTimeout(reveal);
     };
   }, [open]);
   useEffect(() => () => setOpenRow(openRow === id ? null : openRow), [id]);

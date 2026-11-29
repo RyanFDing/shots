@@ -24,6 +24,8 @@ export function PsstButton({ kind, label, onPress, keeper, disabled = false, dan
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      // Marks the app's own buttons, which draw their own hover colour, so the page-wide hover rule skips them (docs/QA-8.md #3).
+      {...(process.env.EXPO_OS === "web" ? ({ dataSet: { psst: "button" } } as object) : null)}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
