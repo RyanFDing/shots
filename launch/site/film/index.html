@@ -203,6 +203,8 @@ button { font: inherit; color: inherit; }
 }
 /* ?video=1: a clean frame for rendering film.mp4 (render.cjs); no controls, chapters or links */
 .video .controls, .video .chapters, .video .note-long, .video .hint, .video .dl, .video .end { display: none !important; }
+.vid-only { display: none; }
+.video .vid-only { display: inline; }
 .video .film { max-width: 1640px; }
 .video .caption { font-size: 64px; line-height: 70px; min-height: 210px; }
 .video .caption.long { font-size: 52px; line-height: 58px; }
@@ -214,7 +216,7 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><a href="../">shots.</a><span class="badge t-label">Real app screens · not a recording</span></div>
+  <div class="brand"><a href="../">shots.</a><span class="badge t-label">Real app screens · <span class="vid-only">sample data · </span>not a recording</span></div>
   <a class="t-label hint" href="../walkthrough/">Frame-by-frame storyboard</a>
 </header>
 <main class="film" id="film">
@@ -268,7 +270,7 @@ button { font: inherit; color: inherit; }
       <button class="icon" type="button" data-replay aria-label="Replay from the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
     </div>
     <p class="note"><strong>Storyboard film:</strong> real screens of the app in sample mode, played in order. Not a recording. No sound.</p>
-    <p class="note dl"><a href="media/shots-storyboard-film.mp4" download>Download as a video</a> (MP4, 1080p, 92 s, about 3 MB, same film, light theme)</p>
+    <p class="note dl"><a href="media/shots-storyboard-film.mp4" download>Download the film</a> (MP4, 1080p, about 90 s, about 3 MB, light theme)</p>
     <ol class="chapters" id="chapters" role="list" aria-label="Beats"></ol>
     <p class="note note-long">How it was made: each frame is a real screen of the Shots web app in sample mode (24 made-up screenshots), shown in the order of the 90-second demo script, with a dot where a person taps. The pizza flow is a scripted sample; nothing is sent, ordered or paid. Two beats of the script need a live account (adding a real event to a calendar, choosing your own screenshots), so this film shows what sample mode does there instead.</p>
   </div>
