@@ -21,7 +21,7 @@ export default function PrivacyWeb() {
         <PrivacyLines />
         {/* A question about privacy needs somewhere to go. Issues are public, so the label says nothing about sending data. */}
         <View style={{ alignSelf: "flex-start" }}>
-          <PsstButton kind="text" label="Ask a question" onPress={() => void Linking.openURL("https://github.com/RyanFDing/shots/issues")} />
+          <PsstButton kind="text" label="Ask a question" style={{ paddingHorizontal: 0 }} onPress={() => void Linking.openURL("https://github.com/RyanFDing/shots/issues")} />
         </View>
       </View>
     </Page>
