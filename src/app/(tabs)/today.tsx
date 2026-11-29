@@ -206,7 +206,7 @@ export default function Today() {
           {/* After the first result, not above it: the link is worth keeping once there's something to keep (PSYCH-AUDIT-FINAL M5). */}
           <WayBack />
           </View>
-          {budget.dueSoon > 0 ? <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.dueSoon} due soon. Showing the first 3.`}</Text> : null}
+          {budget.dueSoon > 0 ? <Text style={[text.bodyBold, { color: p.ink }]}>{`${budget.dueSoon} due soon. Showing the first ${budget.dueShown}.`}</Text> : null}
           <HandfulRows rows={rows} now={now} tz={tz} title={rowTitle} onOpen={open} onRemove={(i) => confirmRemove(i, "Delete from Shots?")} onPrimary={(i) => act(i, i.actions.primary)} onSkip={skip} onMenu={menu} />
           <ActCards limit={budget.acts} hide={onToday} />
           {budget.week.count > 0 ? (

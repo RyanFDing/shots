@@ -27,7 +27,8 @@ describe("48-hour rule boundary", () => {
   it("a hero due at exactly 48h counts toward dueSoon, 48h + 1ms does not", () => {
     const rows = [at(1), at(2), at(3)];
     expect(todayBudget({ hero: at(SOON_MS), acts: 0, rows, now }).dueSoon).toBe(4);
-    expect(todayBudget({ hero: at(SOON_MS + 1), acts: 0, rows, now }).dueSoon).toBe(0);
+    // Not counted, but it still takes a slot, so one urgent row is hidden and Today says so: 3 due soon, 2 shown.
+    expect(todayBudget({ hero: at(SOON_MS + 1), acts: 0, rows, now })).toMatchObject({ dueSoon: 3, dueShown: 2 });
   });
 
   it("overdue rows are urgent, come first, and oldest first", () => {
@@ -60,7 +61,7 @@ describe("48-hour rule boundary", () => {
   });
 
   it("a hero with no due date is not due soon", () => {
-    expect(todayBudget({ hero: at(null), acts: 0, rows: [at(1), at(2), at(3)], now }).dueSoon).toBe(0);
+    expect(todayBudget({ hero: at(null), acts: 0, rows: [at(1), at(2), at(3)], now })).toMatchObject({ dueSoon: 3, dueShown: 2 });
   });
 
   it("an overdue hero is due soon", () => {
@@ -75,11 +76,12 @@ describe("room and ordering", () => {
     expect(b.acts).toBe(0);
   });
 
-  // BUG: budget.ts dueSoon compares urgent count (+ hero only if hero is urgent) to max, but a non-urgent hero still takes a slot, so an urgent row can be hidden with no "N due soon" notice
-  it.fails("says so when an urgent row is hidden behind a non-urgent hero", () => {
+  // Was a known bug (it.fails): a non-urgent hero still takes a slot, so an urgent row could be hidden with no notice.
+  it("says so when an urgent row is hidden behind a non-urgent hero", () => {
     const b = todayBudget({ hero: at(10 * 24 * H), acts: 0, rows: [at(3 * H), at(2 * H), at(H)], now });
     expect(b.rows).toHaveLength(2);
-    expect(b.dueSoon).toBeGreaterThan(0);
+    expect(b.dueSoon).toBe(3);
+    expect(b.dueShown).toBe(2);
   });
 
   it("hero keeps its slot even when it is less urgent than hidden rows", () => {
@@ -122,7 +124,7 @@ describe("room and ordering", () => {
   });
 
   it("empty input", () => {
-    expect(todayBudget({ hero: null, acts: 0, rows: [], now })).toEqual({ rows: [], acts: 0, dueSoon: 0, week: { count: 0, rooms: [] }, otherHidden: 0 });
+    expect(todayBudget({ hero: null, acts: 0, rows: [], now })).toEqual({ rows: [], acts: 0, dueSoon: 0, dueShown: 0, week: { count: 0, rooms: [] }, otherHidden: 0 });
   });
 });
 
@@ -203,8 +205,9 @@ describe("properties over random inputs", () => {
         const worstShown = Math.max(...b.rows.map((r) => r.due ?? Infinity), -Infinity);
         for (const h of hiddenUrgent) expect(h.due!, ctx).toBeGreaterThanOrEqual(worstShown);
       }
-      // dueSoon is either 0 or more than the cap
-      if (b.dueSoon !== 0) expect(b.dueSoon, ctx).toBeGreaterThan(max);
+      // dueSoon is shown exactly when an urgent row is hidden, and then it is more than the urgent ones shown
+      expect(b.dueSoon === 0, ctx).toBe(hiddenUrgent.length === 0);
+      if (b.dueSoon !== 0) expect(b.dueSoon, ctx).toBeGreaterThan(b.dueShown);
       expect(b.week.rooms.length === 0, ctx).toBe(b.week.count === 0);
     }
   });

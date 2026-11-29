@@ -3,7 +3,7 @@
 // 1. rows due within 48 hours always come first, soonest first;
 // 2. then drafts, which have work already done;
 // 3. then the other rows, soonest due first.
-// If more are due soon than fit, Today says so. Rows due later this week that don't fit are named in one footer.
+// If more are due soon than are shown, Today says so. Rows due later this week that don't fit are named in one footer.
 // Pure, so it is unit tested.
 export const TODAY_MAX = 3;
 const HOUR = 60 * 60 * 1000;
@@ -26,13 +26,18 @@ export function todayBudget<R extends BudgetRow>(input: { hero: BudgetRow | null
   const shownLater = later.slice(0, room);
   const shown = [...shownUrgent, ...shownLater];
   const hidden = rows.filter((r) => !shown.includes(r));
-  const dueSoon = urgent.length + (hero && soon(hero) ? 1 : 0);
+  // Counted against what is really shown, not against the cap: a main card pinned for the day can be less urgent than
+  // the rows, and then an urgent row can be hidden with only two shown (docs/lanes/S2.md).
+  const heroSoon = hero && soon(hero) ? 1 : 0;
+  const dueSoon = urgent.length + heroSoon;
+  const dueShown = shownUrgent.length + heroSoon;
   const thisWeek = hidden.filter((r) => r.due !== null && r.due - now <= WEEK_MS);
   return {
     rows: shown,
     acts,
     // "4 due soon. Showing the first 3." — only when the urgent ones don't all fit.
-    dueSoon: dueSoon > max ? dueSoon : 0,
+    dueSoon: dueSoon > dueShown ? dueSoon : 0,
+    dueShown,
     // "2 more due this week · Money, Deadlines →" — hidden when there are none.
     week: { count: thisWeek.length, rooms: [...new Set(thisWeek.map((r) => r.room))] },
     // Drafts and undated rows that didn't fit: still reachable from the rooms.
