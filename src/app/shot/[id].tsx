@@ -288,7 +288,8 @@ export default function Detail() {
                         : "Remind me"
                       : "Choose a reminder time"
                 }
-                disabled={WEB ? !calendarable : !primary}
+                // iPhone: a past date or a record has no reminder to set; the sheet would only say so (RemindBody).
+                disabled={WEB ? !calendarable : !suggestion}
                 onPress={() => {
                   // The reminder sheet explains the notification, asks for permission when it is still undecided,
                   // and says so plainly when notifications are off. Today's "Remind me" opens the same sheet.
@@ -310,7 +311,7 @@ export default function Detail() {
                   : suggestion
                     ? `One reminder, ${suggestion.long}. Change it or turn it off later.`
                     : primary
-                      ? "One reminder. Change it or turn it off later."
+                      ? "This screenshot has no upcoming date, so there is nothing to remind you about."
                       : "No date found on this one, so there is nothing to remind you about yet."}
               </Text>
             </>
