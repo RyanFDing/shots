@@ -118,8 +118,8 @@ button { font: inherit; color: inherit; }
 .stage { position: relative; height: min(900px, calc(100svh - 120px)); min-height: 420px; aspect-ratio: 390 / 844; }
 .phone { position: absolute; inset: 0; border-radius: 13% / 6%; padding: 3.2%; background: #15131A; box-shadow: var(--sh-high), inset 0 0 0 1.5px rgba(255,255,255,.08); transition: opacity var(--d-layout) var(--e-enter); }
 .screen { position: relative; width: 100%; height: 100%; border-radius: 10.5% / 4.9%; overflow: hidden; background: var(--paper); }
-.zoomer { position: absolute; inset: 0; transform-origin: 6% 27%; transition: transform 900ms var(--e-enter); }
-.zoomer.zoomed { transform: scale(var(--z, 1.35)); }
+.zoomer { position: absolute; inset: 0; transform-origin: 15% 27%; transition: transform 900ms var(--e-enter); }
+.zoomer.zoomed { transform: scale(var(--z, 1.25)); }
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 260ms ease-out; }
 .frame.on { opacity: 1; }
 .grid { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 260ms ease-out; overflow: hidden; }
@@ -141,7 +141,8 @@ button { font: inherit; color: inherit; }
 .nums { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-4); text-align: left; width: 100%; }
 .nums b { display: block; font: 600 40px/44px Figtree, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .nums span { font: 500 13px/18px Figtree, sans-serif; color: var(--ink-2); }
-.big-url { font: 600 26px/32px Figtree, sans-serif; letter-spacing: -0.015em; }
+.card[data-card="end"] { padding-bottom: 88px; }
+.big-url { text-decoration: none; font: 600 26px/32px Figtree, sans-serif; letter-spacing: -0.015em; }
 
 /* the words beside (desktop) or under (phone) the stage */
 .side { display: grid; gap: var(--s-5); align-content: center; min-width: 0; }
@@ -199,40 +200,41 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><a href="../">shots.</a><span class="badge t-label" title="Real screens of the web app in sample mode, played in order. Not a screen recording.">Storyboard film · no sound</span></div>
+  <div class="brand"><a href="../">shots.</a><span class="badge t-label">Real app screens · not a recording</span></div>
   <a class="t-label hint" href="../walkthrough/">Frame-by-frame storyboard</a>
 </header>
 <main class="film" id="film">
   <h1 class="sr">Shots: the 90-second demo as a storyboard film</h1>
-  <div class="stage" id="stage" aria-hidden="true">
-    <div class="phone" id="phone">
+  <div class="stage" id="stage">
+    <div class="phone" id="phone" aria-hidden="true">
       <div class="screen">
         <div class="zoomer" id="zoomer"></div>
         <div class="tap" id="tap"></div>
       </div>
       <div class="url" id="url">rding.dev/shots</div>
     </div>
-    <section class="card" data-card="title">
+    <section class="card" data-card="title" aria-hidden="true">
       <div class="word">shots.</div>
       <div class="keepers"></div>
+      <p class="t-body">You screenshot it. Shots remembers it.</p>
       <div class="proof" data-proof></div>
       <p class="t-caption">Choose the screenshots you saved for later. Shots files them, finds them, and brings back the ones that matter today.</p>
     </section>
-    <section class="card" data-card="numbers">
+    <section class="card" data-card="numbers" aria-hidden="true">
       <p class="t-label">Built at the YC hackathon, Nov 15, 2026</p>
       <div class="nums">
         <div><b>3</b><span>people</span></div>
-        <div><b>1</b><span>day for the core</span></div>
-        <div><b>108</b><span>pull requests on the day</span></div>
+        <div><b>1</b><span>day to build the core</span></div>
+        <div><b>108</b><span>merged code changes on the day</span></div>
         <div><b>474</b><span>tests on the day</span></div>
       </div>
-      <p class="t-caption" data-tests-now></p>
+      <p class="t-body" data-tests-now></p>
     </section>
-    <section class="card" data-card="end">
+    <section class="card" data-card="end" aria-hidden="true">
       <div class="word">shots.</div>
       <p class="t-body">You screenshot it. Shots remembers it.</p>
       <div class="keepers" data-smile></div>
-      <p class="big-url">rding.dev/shots</p>
+      <a class="big-url" href="../../">rding.dev/shots</a>
       <p class="t-caption">No sign-up, no install.</p>
     </section>
     <div class="end" id="end">
@@ -251,8 +253,9 @@ button { font: inherit; color: inherit; }
       <span class="time" id="time">0:00 / 1:30</span>
       <button class="icon" type="button" data-replay aria-label="Replay from the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
     </div>
+    <p class="note"><strong>Storyboard film:</strong> real screens of the app in sample mode, played in order. Not a recording. No sound.</p>
     <ol class="chapters" id="chapters" aria-label="Beats"></ol>
-    <p class="note">A storyboard film, not a recording: each frame is a real screen of the Shots web app in sample mode (24 made-up screenshots), shown in the order of the 90-second demo script, with a dot where a person taps. The pizza flow is a scripted sample; nothing is sent, ordered or paid. Two beats of the script need a live account (adding a real event to a calendar, choosing your own screenshots), so this film shows what sample mode does there instead.</p>
+    <p class="note">How it was made: each frame is a real screen of the Shots web app in sample mode (24 made-up screenshots), shown in the order of the 90-second demo script, with a dot where a person taps. The pizza flow is a scripted sample; nothing is sent, ordered or paid. Two beats of the script need a live account (adding a real event to a calendar, choosing your own screenshots), so this film shows what sample mode does there instead.</p>
   </div>
 </main>
 <script>
@@ -265,28 +268,28 @@ button { font: inherit; color: inherit; }
       caption: 'You screenshot it. Shots remembers it.', voice: 'This is Shots. You screenshot it, Shots remembers it.' },
     { t: 3, title: 'Ask, with its source', dot: '--murmur', zoom: [7, 10],
       frames: [[3, 'ask', true], [5, 'ask-answer']],
-      caption: 'Every answer shows its source.', voice: 'When does the pottery sign-up close? Ask, and Shots answers with the screenshot it came from.' },
+      caption: 'Every answer shows its source.', voice: 'Ask: when does the pottery sign-up close? Shots answers with the screenshot it came from.' },
     { t: 10, title: 'The problem', grid: true, dot: '--ink-3',
       caption: '“I know I screenshotted that.”', voice: 'We all do this. Screenshots saved for later, and later never comes.' },
     { t: 16, title: 'Four rooms, four keepers', dot: '--tock',
-      frames: [[16, 'rooms'], [21, 'rooms-more'], [25, 'rooms', true], [27.5, 'room-chats'], [31.5, 'room-chats-more']],
+      frames: [[16, 'rooms'], [21, 'rooms-more'], [24.5, 'rooms', true], [27, 'room-chats'], [31, 'room-chats-more']],
       caption: 'Four rooms. Four keepers.', voice: 'Shots gives each one a home. Tock keeps deadlines, Murmur keeps chats, Penny Pocket keeps money, Mote keeps ideas.' },
-    { t: 36, title: 'Today, first', dot: '--tock',
-      frames: [[36, 'today-top', true], [40, 'calendar-sheet', true], [42.5, 'calendar-sample']],
-      caption: 'What matters today, first.', voice: 'Today puts what matters first, each with its next step.',
-      later: [40, 'Add to Calendar asks where it should go.', 42.5, 'In sample mode nothing is added. With your own screenshot, you get the event.'] },
-    { t: 45, title: 'A friend opens the link', url: true, dot: '--penny',
-      frames: [[45, 'welcome', true], [50, 'today']],
+    { t: 35, title: 'Today, first', dot: '--tock',
+      frames: [[35, 'today-top', true], [38.5, 'calendar-sheet', true], [40.5, 'calendar-sample']],
+      caption: 'What matters today, first.', voice: 'Today puts what matters first, each with its next step. With your own screenshot, you’d get the event.',
+      later: [38.5, 'Add to Calendar asks where it should go.', 40.5, 'Sample: nothing is added.'] },
+    { t: 44, title: 'Open the link', url: [44, 49], dot: '--penny',
+      frames: [[44, 'welcome', true], [49, 'today']],
       caption: 'rding.dev/shots. No sign-up, no install.', voice: 'Try it yourself: rding.dev slash shots.' },
-    { t: 54, title: 'Your own screenshots', dot: '--mote',
-      frames: [[54, 'bring']],
+    { t: 53, title: 'Your own screenshots', dot: '--mote',
+      frames: [[53, 'bring']],
       caption: 'Screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.',
-      voice: 'With your own, you choose them in the photo picker. Screenshots go to our server and an AI model to be read. We don’t sell your data. Delete everything anytime.' },
-    { t: 65, title: 'Scripted sample: pizza', dot: '--murmur',
-      frames: [[65, 'today-mom', true], [67, 'pizza-draft', true], [69, 'pizza-confirm', true], [71, 'pizza-sent'], [73.5, 'pizza-order', true], [76, 'pizza-placed']],
+      voice: 'With your own, you choose them in the photo picker.' },
+    { t: 64, title: 'Scripted sample: pizza', dot: '--murmur',
+      frames: [[64, 'today-mom', true], [65.5, 'pizza-draft', true], [67, 'pizza-confirm', true], [69, 'pizza-sent'], [72.5, 'pizza-order', true], [75, 'pizza-placed']],
       caption: 'Scripted sample. Nothing is sent, ordered or paid.', voice: 'Next is a scripted sample, to show where this goes: Mom’s text becomes a reply, Mom answers, and a pizza order is ready. Nothing is sent or ordered.' },
-    { t: 78, title: 'Built in a day', card: 'numbers', dot: '--ink-3',
-      caption: 'Built at the YC hackathon. The web app came after.', voice: 'Three of us built the core in one day: 108 pull requests, 474 tests. Then we made it a web app anyone can open.' },
+    { t: 77, title: 'Built in a day', card: 'numbers', dot: '--ink-3',
+      caption: 'Built at the YC hackathon. The web app came after.', voice: 'Three of us built the core in one day. Then we made it a web app anyone can open.' },
     { t: 85, title: 'Open it', card: 'end', dot: '--ink-3',
       caption: 'rding.dev/shots', voice: 'Shots. You screenshot it, Shots remembers it.' },
   ];
@@ -347,7 +350,7 @@ button { font: inherit; color: inherit; }
     const cards = b.card || null;
     document.querySelectorAll('.card').forEach((c) => c.classList.toggle('on', c.dataset.card === cards));
     phone.style.opacity = cards ? '0' : '1';
-    $('#url').classList.toggle('on', !!b.url);
+    $('#url').classList.toggle('on', !!b.url && t >= b.url[0] && t < b.url[1]); // never over the app's sample banner
 
     let frame = null, f = null;
     if (b.frames) { for (const fr of b.frames) if (t >= fr[0]) f = fr; frame = f && f[1]; }
@@ -384,7 +387,7 @@ button { font: inherit; color: inherit; }
     $('#seek').value = t;
     $('#seek').setAttribute('aria-valuetext', fmt(t) + ', ' + b.title);
     $('#time').textContent = fmt(Math.min(t, END)) + ' / ' + fmt(END);
-    $('#end').classList.toggle('on', t >= END);
+    $('#end').classList.toggle('on', b.card === 'end');
   }
   function swapWords(i, cap, newBeat) {
     const b = BEATS[i];
