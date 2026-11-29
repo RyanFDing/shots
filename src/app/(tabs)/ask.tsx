@@ -3,7 +3,7 @@ import { useAction, useQuery } from "convex/react";
 import * as Haptics from "expo-haptics";
 import type { FunctionReturnType } from "convex/server";
 import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
+import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "../../../convex/_generated/api";
 import { AnswerBlock, FailedBlock, LookingBlock, QuestionBubble, type AskResult, type OnAsk, type Shots } from "@/components/ask/AnswerBlock";
@@ -143,6 +143,10 @@ export default function Ask() {
     if (process.env.EXPO_OS === "ios" && announcement) AccessibilityInfo.announceForAccessibility(announcement);
   }, [announcement]);
   const empty = history !== undefined && exchanges.length === 0 && !shownPending;
+  // On a laptop the empty Ask keeps the field right under its suggestions, not 400px below them (CRITIC.md desktop pass 2),
+  // and the suggestions stay put while typing, so nothing jumps.
+  const windowWidth = useWindowDimensions().width;
+  const wideEmpty = WEB && empty && windowWidth > 600;
   const chips = visibleChips(FIXTURE_SUGGESTIONS, [...exchanges.map((ex) => shownQuestion(ex.question)), ...asked], input, pending?.status === "looking");
   const lastFound = (shownPending?.result ?? exchanges[exchanges.length - 1])?.found === true;
   const lastId = shownPending?.result ? undefined : exchanges[exchanges.length - 1]?._id;
@@ -160,12 +164,12 @@ export default function Ask() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView
           ref={scroll}
-          style={{ flex: 1 }}
+          style={wideEmpty ? { flexGrow: 0 } : { flex: 1 }}
           contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingTop: WEB ? 24 : 0, paddingBottom: 16, gap: 20, justifyContent: empty ? "flex-end" : "flex-start" }}
           onContentSizeChange={() => !empty && scroll.current?.scrollToEnd({ animated: true })}
           keyboardShouldPersistTaps="handled"
         >
-          {empty ? <EmptyAsk starters={starters} onPick={send} showSuggestions={input.length === 0} /> : null}
+          {empty ? <EmptyAsk starters={starters} onPick={send} showSuggestions={wideEmpty || input.length === 0} /> : null}
           {/* Big browser text (A11Y): the count line scrolls with the suggestions instead of sitting over them. */}
           {empty && input.length === 0 && BIG_TEXT ? <CountLine count={progress?.read} /> : null}
           {exchanges.map((ex) => (
@@ -191,7 +195,7 @@ export default function Ask() {
         ) : null}
         {/* The sample not-found answer lists its own three questions, so the chips would only repeat them. */}
         {!empty && FIXTURES && !lastFound && shownPending?.result?.answer !== NOT_IN_SAMPLES ? <SuggestionChips items={chips} onPick={send} /> : null}
-        {empty && input.length === 0 && !BIG_TEXT ? <CountLine count={progress?.read} /> : null}
+        {empty && (wideEmpty || input.length === 0) && !BIG_TEXT ? <CountLine count={progress?.read} /> : null}
         <View style={{ paddingBottom: WEB || keyboardUp ? 0 : Math.max(insets.bottom, 83) - 8 }}>
           <Composer value={input} onChange={setInput} onSend={() => send(input)} busy={pending?.status === "looking"} />
         </View>

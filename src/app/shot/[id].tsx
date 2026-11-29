@@ -71,7 +71,8 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
             accessibilityLabel={title}
             contentFit="cover"
             // Just below a phone screenshot's status bar, so the crop opens on its content (CRITIC.md desktop pass 5).
-            contentPosition={{ top: "6%" }}
+            // A laptop's 280px window opens below the source app's nav bar too, on the screenshot's headline (CRITIC.md desktop pass 2).
+            contentPosition={{ top: windowW > 600 ? "16%" : "6%" }}
             style={{ flex: 1 }}
             onLoad={(e) => {
               const { width, height } = e.source;
@@ -88,7 +89,9 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
 function SavedLine({ takenAt, demo, unknown }: { takenAt: number; demo: boolean; unknown?: boolean }) {
   const p = usePalette();
   const [now] = useState(() => (demo ? demoNow(new Date().getTimezoneOffset()) : Date.now()));
-  return <Text style={[text.caption, { color: p.ink2 }]}>{`${unknown ? "Brought in" : "Saved"} ${filedWhen(takenAt, now, new Date().getTimezoneOffset())} · Tap to see it all`}</Text>;
+  // "Click" with a mouse or trackpad, "Tap" on a touch screen.
+  const [verb] = useState(() => (typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine)").matches ? "Click" : "Tap"));
+  return <Text style={[text.caption, { color: p.ink2 }]}>{`${unknown ? "Brought in" : "Saved"} ${filedWhen(takenAt, now, new Date().getTimezoneOffset())} · ${verb} to see it all`}</Text>;
 }
 
 export default function Detail() {

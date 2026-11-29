@@ -219,3 +219,25 @@ Not raised, because each is a product or layout call: the "shots." header missin
 ### Desktop pass status (16:52 PST)
 
 All five applied and checked in a browser at 1280x800: a mouse wheel in the margins scrolls the column; buttons, rows, tabs and radios have hover states; Welcome sits centred with no column edges; the tab bar puts the label beside the icon at 15px when wide; the screenshot crop opens below the status bar (6%; 9% cut the app's title).
+
+## Desktop pass 2
+
+2026-11-29, live build at 1280×800 and 1440×900, light and dark (Playwright, sample mode), across every tab, a room, a screenshot, Settings and three act flows.
+
+**Desktop: 7.5/10 (was 6.5).** All five fixes hold, and Esc and Enter work. What's left is consistency between screens.
+
+### Measured
+
+- The tab headlines sit at three different heights: Today y=110, Rooms y=46, Ask y=58. The "shots." wordmark and Settings exist only on Today, so they vanish when you click Rooms.
+- On empty Ask, 330px (at 1280×800) to 430px (at 1440×900) of blank space separates the suggestions from the composer.
+- The screenshot crop opens on the source app's nav bar, so "‹ Photos" sits under Shots' own "‹ Deadlines". At 16%, all ten samples I tried opened on their own headline.
+- Under a mouse, the shot caption says "Tap to see it all" while the viewer says "Double-click". The pizza flow says "until you tap".
+
+### Top 4 fixes
+
+1. **One header on every tab.** Move `Header` (`src/app/(tabs)/today.tsx:44-90`) to `src/components/today/AppHeader.tsx`. On the web, render it above the h1 at `rooms.tsx:49`, inside a `gap: space.l` View, and above the ScrollView at `ask.tsx:160`, where `paddingTop` at line 164 becomes 0.
+2. **Composer under the suggestions.** `ask.tsx:163`: `style={wideEmpty ? { flexGrow: 0 } : { flex: 1 }}`, where `wideEmpty = WEB && empty && width > 600`. Lines 168 and 194: show the suggestions and the count line when `wideEmpty ||` the field is empty, so nothing jumps while typing. Checked in the browser.
+3. **Crop below the chrome.** `src/app/shot/[id].tsx:74`: `contentPosition={{ top: windowW > 600 ? "16%" : "6%" }}`. The phone stays unchanged.
+4. **Mouse words.** Export `FINE_POINTER` from `ZoomViewer.tsx:11`. At `shot/[id].tsx:91`, use `${FINE_POINTER ? "Click" : "Tap"} to see it all`. At `PizzaOrderFlow.tsx:70`, change the line to "Nothing is ordered until you say so."
+
+Not raised: on desktop the act sheets are full-height pages with an empty lower half. Fixing that needs a dialog presentation, which takes more than 20 minutes.

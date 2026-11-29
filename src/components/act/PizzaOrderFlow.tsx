@@ -67,7 +67,7 @@ function OrderCard({ keeper, onPlace }: { keeper: ActScenario["keeper"]; onPlace
         <Field label="Arrives" value={`About ${O.etaMinutes} min`} />
         <Field label="Pay with" value={O.payWith} />
       </SoftCard>
-      <Text style={[text.body, { color: p.ink2 }]}>Nothing is ordered until you tap.</Text>
+      <Text style={[text.body, { color: p.ink2 }]}>Nothing is ordered until you say so.</Text>
       <PsstButton
         kind="filled"
         keeper={keeper}
