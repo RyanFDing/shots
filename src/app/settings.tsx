@@ -1,3 +1,4 @@
+import { useQuery } from "convex/react";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, Text, View } from "react-native";
@@ -10,6 +11,7 @@ import { FIXTURES } from "@/lib/fixtures";
 import { useAutoRead } from "@/lib/auto-read";
 import { useSounds } from "@/lib/sfx";
 import { upcomingReminders } from "@/lib/lifecycle";
+import { api } from "../../convex/_generated/api";
 import { ensureNotificationPermission, hasNotificationPermission, syncReminderNotifications } from "@/lib/notifications";
 import { DEV_TOOLS, useLibraryDiagnostics, usePhotoAccess, useReadAllPhotos } from "@/lib/photos";
 import { useSync } from "@/lib/sync";
@@ -63,6 +65,9 @@ export default function Settings() {
   const deleteEverything = useDeleteEverything();
   const { enabled: autoRead, setEnabled: setAutoRead } = useAutoRead();
   const { enabled: sounds, setEnabled: setSounds } = useSounds();
+  // No Whop keys on the deployment means no checkout, so no Upgrade row (HANDOFF D6). Before this, the row always
+  // showed on iPhone and led to a checkout that could only fail.
+  const upgradeAvailable = useQuery(api.plan.upgradeAvailable) === true;
   const [notify, setNotify] = useState(false);
   const [checked, setChecked] = useState<string | null>(null);
   const [readAll, setReadAll] = useReadAllPhotos();
@@ -228,7 +233,7 @@ export default function Settings() {
                 ))}
               </View>
             </View>
-            <ActionRow title="Upgrade" detail="Bring in more than 50 screenshots." onPress={() => router.push("/upgrade")} />
+            {upgradeAvailable ? <ActionRow title="Upgrade" detail="Bring in more than 50 screenshots." onPress={() => router.push("/upgrade")} /> : null}
             <ActionRow title="Ask with Siri" detail="Ask about your screenshots by voice." onPress={() => router.push("/siri")} />
           </Group>
         </View>

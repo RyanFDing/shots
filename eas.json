@@ -25,6 +25,16 @@
       "env": {
         "EXPO_PUBLIC_CONVEX_URL": "https://wandering-salamander-695.convex.cloud"
       }
+    },
+    "production": {
+      "distribution": "store",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_CONVEX_URL": "https://wandering-salamander-695.convex.cloud"
+      }
     }
+  },
+  "submit": {
+    "production": {}
   }
 }
