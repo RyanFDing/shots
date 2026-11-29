@@ -37,8 +37,13 @@ const SCREENS = [
   "/privacy?sample=1",
   "/about?sample=1",
   "/welcome",
+  "/bring?sample=1",
+  "/recover",
   "/nonsense",
 ];
+// Screens off the main paths, walked with E2E_EXTRA=1 (not every one is reachable in the web build).
+// /keeper/<id> has no link on the web and no pre-rendered page, so it is served by 404.html (one expected 404 in the console).
+const EXTRA = ["/import?sample=1", "/keepers?sample=1", "/you?sample=1", "/notes?sample=1", "/activity?sample=1", "/keeper/tock?sample=1", "/notifications?sample=1", "/upgrade?sample=1"];
 
 // Errors that are not the app's fault: the real backend can't be reached from a test box, and the not-found page
 // is served with HTTP 404 on purpose.
@@ -157,6 +162,7 @@ async function tapPath(browser, base, route, path, errors, failures, warnings) {
       const pages = ctx.pages().length;
       let download = false;
       page.on("download", () => (download = true));
+      page.on("filechooser", () => (download = true)); // "Choose screenshots" opens the file picker: a hand-off too
       await page.evaluate((n) => {
         window.__e2e.length = 0;
         window.__e2eAnimated = false;
@@ -208,7 +214,7 @@ async function walk(base) {
   let tapped = 0;
   let screens = 0;
   const only = process.env.E2E_ONLY ? process.env.E2E_ONLY.split(",") : null;
-  for (const route of SCREENS.filter((r) => !only || only.some((o) => r.startsWith(o)))) {
+  for (const route of (process.env.E2E_EXTRA ? EXTRA : SCREENS).filter((r) => !only || only.some((o) => r.startsWith(o)))) {
     const errors = [];
     screens++;
     const first = await openScreen(browser, base, route, errors);
