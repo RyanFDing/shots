@@ -40,6 +40,7 @@ node -e 'const f="app.json",j=require("./"+f);j.expo.ios.bundleIdentifier="dev.r
 npm ci
 npm run typecheck && npx expo lint --max-warnings 0 && npm test
 npx expo export -p ios --output-dir /tmp/ios-check   # worked when it prints "Exported"
+npx expo-doctor        # worked when all checks pass; 3 of its 20 checks need exp.host, so they couldn't run from the cloud
 ```
 
 `eas.json` → `build.production` sends the live backend (`EXPO_PUBLIC_CONVEX_URL`) and nothing else. Never add `EXPO_PUBLIC_DEV_TOOLS` to it: that switches on sample data and the developer panel (`src/lib/dev-flags.ts`).
