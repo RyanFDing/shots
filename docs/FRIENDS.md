@@ -17,7 +17,7 @@ Shots reads your screenshots and brings back what's due: deadlines, bills, repli
 3. When you're ready, tap **Use your own** in the banner at the top (or **Use my own screenshots** on the first screen).
 4. Screenshots go to our server and an AI model to be read. You can delete everything anytime (Settings). Tap **Choose screenshots** and pick about 5 you saved for a reason. Ones with a date work best: a bill, a sign-up, a ticket for this week. On iPhone, Screenshots is under **Albums** or **Collections** in the picker.
 5. Tap **Read 5 screenshots** (the number is how many will be read). You can look around while they're read. Each one goes into a room: Deadlines, Chats, Money or Ideas.
-6. Open **Today** for what needs you, **Rooms** to browse, or **Ask** to ask a question. Answers show the screenshot they came from.
+6. Open **Today** for what needs you, **Rooms** to browse, or **Ask** to ask a question, like "What's due this week?". Answers show the screenshot they came from.
 
 Shots doesn't send notifications on the web. To be reminded, tap **Add to Calendar**, then **Calendar app** or **Google Calendar**: the date goes into your own calendar.
 
@@ -26,6 +26,8 @@ Nothing goes out on its own. A drafted reply or email opens in Messages or Mail 
 ## On your phone
 
 **iPhone.** Before you add Shots to your Home Screen, make your private link. Use the card on **Today**, or the settings button at the top of Today, then **Open Shots on another device → Make a link**. A Home Screen app may start empty, and your link opens your library there. Then, in Safari: **Share** (it may be under •••), **Add to Home Screen**, **Add**. Open the icon and paste your link.
+
+**iPhone Shortcut.** An Apple Shortcut can send new screenshots to Shots without opening the site: [SHORTCUT.md](SHORTCUT.md).
 
 **Android.** Add Shots to your Home Screen from the browser menu. After that, **Share → Shots** works from your gallery.
 
