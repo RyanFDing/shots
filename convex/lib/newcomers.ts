@@ -1,22 +1,29 @@
 import type { MutationCtx } from "../_generated/server";
-import { DAY_MS, envCount, globalDailyCap, nextUtcMidnight, utcDay } from "./importPlan";
+import { DAY_MS, envCount, globalDailyCap, importsUnlimited, nextUtcMidnight, utcDay } from "./importPlan";
 import { checkRateLimit, peekRateLimit } from "../rateLimit";
 
 // docs/SECURITY.md M2: anonymous sign-in is free, so a script can make many accounts and each one gets a full
 // allowance. Per-person caps can't stop that, and the global daily caps would let it use up the day for everyone.
 // So accounts in their first 24 hours share one pool per deployment for each paid thing (reads, questions, album
-// sorts), by default half of that thing's global cap. A sign-up script can use up the newcomers' half; people who
-// joined before today keep the other half.
+// sorts), by default 30% of that thing's global cap. A sign-up script can use up the newcomers' share; people who
+// joined before today keep the rest.
 // shortcut: an attacker who makes accounts and waits a day gets past this (each aged account still has only its
 // own small daily allowance). Closing that needs a scarce identity: a per-IP limit on sign-in, or email sign-in.
 export const NEW_ACCOUNT_MS = 24 * 60 * 60 * 1000;
 
-export const isNewAccount = (user: { _creationTime: number } | null, now: number) =>
-  user !== null && now - user._creationTime < NEW_ACCOUNT_MS;
+// A paid account (or every account on a DEV_UNLIMITED_IMPORT deployment) is never held by a pool: it cost money to make.
+export const isNewAccount = (user: { _creationTime: number; plan?: "free" | "paid" } | null, now: number) =>
+  user !== null && now - user._creationTime < NEW_ACCOUNT_MS && !importsUnlimited(user.plan === "paid" ? "paid" : "free");
 
-// The newcomers' pool for a global cap: SHOTS_NEWCOMER_PERCENT of it (default 50, at most 100), rounded down.
+// The newcomers' pool for a global cap: SHOTS_NEWCOMER_PERCENT of it (default 30, at most 100), rounded down; a cap
+// too small for a share (say 1) leaves newcomers none.
+// Why 30 and not half: the reads pool is counted when a read is queued and the global cap when it starts, so reads
+// queued just before UTC midnight that start after it count toward the day before. On one day newcomers can then
+// start up to twice their share. At 30, people who joined earlier always keep at least 40% of the day's reads.
+// shortcut: count a newcomer's queued read again on the day it starts (a poolDay on the row, checked in kick) to
+// make it exact; that changes how the read queue holds rows, so it was left for a calmer day (docs/lanes/S1.md).
 export function newcomerCap(globalCap: number) {
-  const percent = Math.min(100, envCount(process.env.SHOTS_NEWCOMER_PERCENT, 50));
+  const percent = Math.min(100, envCount(process.env.SHOTS_NEWCOMER_PERCENT, 30));
   return Math.floor((globalCap * percent) / 100);
 }
 

@@ -17,6 +17,8 @@ const T0 = Date.UTC(2026, 10, 28, 17, 0);
 beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(T0);
+  // The tests below are written for half; the default (30) has its own test.
+  vi.stubEnv("SHOTS_NEWCOMER_PERCENT", "50");
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -42,6 +44,10 @@ describe("the newcomers' pool", () => {
     expect(isNewAccount({ _creationTime: T0 - DAY + 1 }, T0)).toBe(true);
     expect(isNewAccount({ _creationTime: T0 - DAY }, T0)).toBe(false);
     expect(isNewAccount(null, T0)).toBe(false);
+    expect(isNewAccount({ _creationTime: T0, plan: "paid" }, T0)).toBe(false);
+    vi.stubEnv("SHOTS_NEWCOMER_PERCENT", "");
+    expect(newcomerCap(1000)).toBe(300);
+    vi.stubEnv("SHOTS_NEWCOMER_PERCENT", "50");
     expect(newcomerCap(1000)).toBe(500);
     vi.stubEnv("SHOTS_NEWCOMER_PERCENT", "10");
     expect(newcomerCap(1000)).toBe(100);
