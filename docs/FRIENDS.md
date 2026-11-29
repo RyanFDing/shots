@@ -6,16 +6,17 @@ Shots reads your screenshots and brings back what's due: deadlines, bills, repli
 
 ## To send in a group chat
 
-> Made this: https://www.rding.dev/shots/
-> It reads your screenshots and shows what's due today (bills, sign-ups, replies you owe). Tap "See it work" to try it on sample screenshots first. Nothing of yours is read until you choose some.
+> Made this, try it:
+> https://www.rding.dev/shots/
+> It pulls what's due out of your screenshots (bills, sign-ups, replies you owe). Tap "See it work" to try it on sample screenshots first. You pick which of your own to add.
 
 ## Use it in 30 seconds
 
 1. Open the link on your phone.
-2. Tap **See it work** to look around with sample screenshots. Nothing of yours is read.
+2. Tap **See it work** to look around with sample screenshots. They're samples, not yours.
 3. When you're ready, tap **Use your own** in the banner at the top (or **Use my own screenshots** on the first screen).
-4. Tap **Choose screenshots** and pick about 5 you saved for a reason. Ones with a date work best: a bill, a sign-up, a ticket for this week. On iPhone, Screenshots is under **Albums** or **Collections** in the picker.
-5. Tap **Read 5 screenshots**. You can look around while they're read. Each one goes into a room: Deadlines, Chats, Money or Ideas.
+4. Screenshots go to our server and an AI model to be read. You can delete everything anytime (Settings). Tap **Choose screenshots** and pick about 5 you saved for a reason. Ones with a date work best: a bill, a sign-up, a ticket for this week. On iPhone, Screenshots is under **Albums** or **Collections** in the picker.
+5. Tap **Read** (the button shows how many you picked). You can look around while they're read. Each one goes into a room: Deadlines, Chats, Money or Ideas.
 6. Open **Today** for what needs you, **Rooms** to browse, or **Ask** to ask a question. Answers show the screenshot they came from.
 
 Shots doesn't send notifications on the web. To be reminded, tap **Add to Calendar**: the date goes into your own calendar, with an alert.
@@ -37,6 +38,7 @@ Your library is tied to the browser you use. If you clear its data, or switch ph
 - Make one: settings button on Today → **Open Shots on another device → Make a link**.
 - Open the link on the other phone or computer to get the same library.
 - Treat it like a password. It works once, and only your newest link works. Don't send it to anyone you don't trust.
+- The link is also how you reach **Delete everything** from another device.
 - If a device you don't recognise is signed in, use **Sign out other devices** in the same place.
 
 ## What happens to your screenshots
@@ -49,7 +51,7 @@ You can also delete one screenshot from its own page.
 
 ## How many you can bring in
 
-Up to 150 screenshots on the first day, then 20 a day. Ask is included. There's nothing to pay.
+Up to 150 screenshots on your first day, then 20 a day.
 
 If you pick more than you have left, Shots reads up to the limit and tells you how many weren't read and when you can bring them in.
 
@@ -62,7 +64,7 @@ If you pick more than you have left, Shots reads up to the limit and tells you h
 | The Home Screen app is empty | It doesn't share Safari's library. | Tap **Already started in Safari? Paste your link**. |
 | "Can't reach Shots." | No connection, or the server is down. | Check your connection and try again. The sample still works. |
 | "Shots is busy right now." | A lot of people are signing in at once. | Try again in a few minutes. |
-| "Your screenshots were cleared because Shots wasn't opened for a while." | The library was cleared after a long time unopened. | Choose screenshots again. |
+| "Your screenshots were cleared because Shots wasn't opened for a while." | Your old library is gone. | Choose screenshots again. |
 | "1 couldn't be opened in this browser." | Some browsers can't open iPhone HEIC photos. | Open Shots in Safari, or save the screenshot as a JPEG or PNG. |
 | A reading is wrong | It was misread. | Open the screenshot and tap **Move** to put it in the right room, or delete it from its page. |
 
