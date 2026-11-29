@@ -7,7 +7,7 @@ const path = require("path");
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".ttf": "font/ttf", ".woff2": "font/woff2", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".txt": "text/plain" };
 
-function serve({ port = 4173, base = "/shots", root = path.resolve(__dirname, "../dist") } = {}) {
+function serve({ port = 4173, base = "/shots", root = path.resolve("dist") /* run from the repo root */ } = {}) {
   const send = (res, file, status = 200) => {
     res.writeHead(status, { "content-type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream" });
     fs.createReadStream(file).pipe(res);
