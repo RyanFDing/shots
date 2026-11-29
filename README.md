@@ -1,33 +1,40 @@
 # Shots
 
-**Shots reads your screenshots, files them into four rooms, and brings back the few that matter today.** Ask it a question and the answer comes with the screenshot it came from. It drafts the reply, email or calendar event, and you send it yourself.
+**[Open Shots → www.rding.dev/shots](https://www.rding.dev/shots/)** · works in any phone or desktop browser · no app to install, no sign-up
 
-**Open it: https://www.rding.dev/shots/** — works in any phone or desktop browser. No app to install, no sign-up. Try it on sample screenshots first.
+**Shots reads your screenshots, files them into four rooms, and brings back the few that matter today.** Ask it a question and the answer comes with the screenshot it came from. It drafts the reply, email or calendar event, and you send it yourself.
 
 <table>
   <tr>
-    <td width="25%"><img src="docs/screens/welcome-phone-light.png" alt="Welcome: Shots. You saved these for a reason." width="100%"></td>
-    <td width="25%"><img src="docs/screens/today-phone-light.png" alt="Today: Tock filed a sign-up that closes Friday, with Add to Calendar" width="100%"></td>
-    <td width="25%"><img src="docs/screens/rooms-phone-light.png" alt="Rooms: Deadlines, Chats, Money and Ideas" width="100%"></td>
-    <td width="25%"><img src="docs/screens/ask-answer-phone-light.png" alt="Ask: an answer with its source screenshot attached" width="100%"></td>
+    <td width="50%"><img src="docs/screens/welcome-phone-light.png" alt="Welcome: Shots. You saved these for a reason." width="100%"></td>
+    <td width="50%"><img src="docs/screens/today-phone-light.png" alt="Today: Tock filed a sign-up that closes Friday, with Add to Calendar" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screens/rooms-phone-light.png" alt="Rooms: Deadlines, Chats, Money and Ideas" width="100%"></td>
+    <td width="50%"><img src="docs/screens/ask-answer-phone-light.png" alt="Ask: an answer with its source screenshot attached" width="100%"></td>
   </tr>
 </table>
 
 <sub>Sample mode, at iPhone size. Every screen in light and dark, phone and desktop: <a href="docs/screens/">docs/screens/</a>.</sub>
 
-Built in one day at the YC Consumer Mobile Hackathon (San Francisco, 2026-11-15) by Ryan Ding, Derek Sun and Bradley Tsou, then finished afterwards so friends can actually use it. Earlier names you will still see in the code: Psst, cmhackathon.
+Built with Expo (React Native) and Convex, with an OpenAI-compatible vision model reading each screenshot: the web app and the iPhone app come from one codebase. Built in one day at the YC Consumer Mobile Hackathon (San Francisco, 2026-11-15) by Ryan Ding, Derek Sun and Bradley Tsou, then finished so friends can use it.
 
 ## Use it (30 seconds)
 
+**Privacy.** Screenshots go to our server and an AI model to be read. We don't sell your data. Delete everything anytime (Settings).
+
 1. Open **https://www.rding.dev/shots/** on your phone.
 2. Tap **See it work** to look around with sample screenshots.
-3. Screenshots go to our server and an AI model to be read. We don't sell your data. Delete everything anytime (Settings).
-4. Tap **Use my own screenshots**, then **Choose screenshots**. Pick about 5 you saved for a reason; ones with a date work best (a bill, a sign-up, a ticket for this week).
-5. Check **Today**, browse **Rooms**, or **Ask**. To be reminded, tap **Add to Calendar**: Shots doesn't send notifications on the web.
+3. Tap **Use my own screenshots**, then **Choose screenshots**. Pick about 5 you saved for a reason; ones with a date work best (a bill, a sign-up, a ticket for this week).
+4. Check **Today**, browse **Rooms**, or **Ask**. To be reminded, tap **Add to Calendar**: Shots doesn't send notifications on the web.
 
-iPhone: before adding Shots to your Home Screen, read "On your phone" in **[the guide for friends](docs/FRIENDS.md)**. It also covers keeping your library on a new phone, the limits, and what each message means. Android: after adding Shots to your Home Screen, **Share → Shots** works from your gallery. iPhone users can also send screenshots with an Apple Shortcut: [docs/SHORTCUT.md](docs/SHORTCUT.md).
+- **iPhone:** before adding Shots to your Home Screen, read "On your phone" in the **[guide for friends](docs/FRIENDS.md)**. It also covers keeping your library on a new phone, the limits, and what each message means.
+- **iPhone Shortcut:** send screenshots to Shots without opening it: [docs/SHORTCUT.md](docs/SHORTCUT.md).
+- **Android:** after adding Shots to your Home Screen, **Share → Shots** works from your gallery.
 
 ## The four keepers
+
+Each room has a keeper that looks after what lands in it.
 
 | Room | Keeper | Looks after |
 |---|---|---|
@@ -62,9 +69,9 @@ npx convex env set --prod OPENAI_ASK_MODEL -- <a model your provider has>      #
 npx convex env set --prod OPENAI_BASE_URL -- https://<resource>.openai.azure.com/openai/v1   # optional, defaults to OpenAI
 ```
 
-The default model name is `gpt-6.1-terra` (`convex/lib/openai.ts`), the name of a deployment on Ryan's Azure resource, so set `OPENAI_VISION_MODEL` unless your provider has a model by that name. Supermemory and Whop are optional: with no `SUPERMEMORY_API_KEY`, Ask searches the readings in Convex; with no Whop keys there is no upgrade screen.
+The default model name is `gpt-6.1-terra` (`convex/lib/openai.ts`), the name of the original deployment on Azure, so set `OPENAI_VISION_MODEL` unless your provider has a model by that name. Supermemory and Whop are optional: with no `SUPERMEMORY_API_KEY`, Ask searches the readings in Convex; with no Whop keys there is no upgrade screen.
 
-**3. Point the app at your backend.** The committed `.env` points at Ryan's deployment. Replace it with your production address (`npx convex deploy` prints it; it is also in the Convex dashboard):
+**3. Point the app at your backend.** The committed `.env` points at the original deployment. Replace it with your production address (`npx convex deploy` prints it; it is also in the Convex dashboard):
 
 ```sh
 echo "EXPO_PUBLIC_CONVEX_URL=https://<name>.convex.cloud" > .env
@@ -106,18 +113,21 @@ The same code still builds the native iPhone app (Expo SDK 58), which reads the 
 ## Working on it
 
 - [docs/DEVELOPING.md](docs/DEVELOPING.md): layout, commands, build flags, backend environment variables.
-- [docs/SPEC.md](docs/SPEC.md): what the web version is and why, as a decision record. [docs/DECISIONS.md](docs/DECISIONS.md): defaults taken and what still needs Ryan.
+- [docs/SPEC.md](docs/SPEC.md): what the web version is and why, as a decision record. [docs/DECISIONS.md](docs/DECISIONS.md): decisions taken and open questions.
 - [docs/AUDIT.md](docs/AUDIT.md), [docs/SECURITY.md](docs/SECURITY.md), [docs/COSTS.md](docs/COSTS.md).
 
 ```sh
+npm ci && npm run web  # run it locally in the browser, against the backend named in .env
 npm test               # vitest: backend (convex-test) and app logic
 npm run typecheck
 npx expo lint --max-warnings 0
 ```
 
+Earlier names you will still see in the code: Psst, cmhackathon.
+
 ## The story
 
-At the hackathon Shots was one of three screenshot apps. It was a hard build (108 merged PRs in a day, and 474 passing tests by the team's count), but it shipped as an iPhone app that only installed from a Mac, so there was no live link anyone could open. This branch is what it took to make it something friends can use from a link: a web build of the same code, a sample mode for a first look, screenshots chosen by hand instead of a Photos permission, caps so one person can't run up the bill, and a way back to your library without signing up.
+At the hackathon Shots was one of three screenshot apps. It was a hard build (108 merged pull requests in a day), but it shipped as an iPhone app that only installed from a Mac, so there was no live link anyone could open. The finished version is what it took to make it something friends can use from a link: a web build of the same code, a sample mode for a first look, screenshots chosen by hand instead of a Photos permission, caps so one person can't run up the bill, and a way back to your library without signing up.
 
 What that took, what broke and what we'd do differently in week one: **[docs/LESSONS.md](docs/LESSONS.md)**.
 
