@@ -55,8 +55,8 @@ export const limitKey = (limit: number | null) => (limit === null ? "all" : Stri
 // A quick sync is only trusted while both are unchanged.
 export const checkpointKey = (limit: number | null, access: string) => `${limitKey(limit)}:${access}`;
 
-// capped and resetsAt are set by the web upload only: how many the server declined for the day's allowance, and
-// when more can come in.
+// capped and resetsAt are set by the upload code (sync.ts, sync.web.ts), not here: how many the server declined for
+// the day's allowance, and when more can come in.
 export type SyncResult = { uploaded: number; failed: number; skipped: number; capped?: number; resetsAt?: number };
 
 // Everything a sync needs from outside, so the logic below runs under test with fakes.

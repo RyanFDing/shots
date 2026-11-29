@@ -155,7 +155,9 @@ function BringIn() {
           <Text maxFontSizeMultiplier={1.67} style={[text.headline, { color: p.ink }]}>{WEB ? "No screenshots were added." : "No screenshots to read yet."}</Text>
           <Text style={[text.body, { color: p.ink2 }]}>
             {!WEB
-              ? "Take a screenshot and Shots reads it."
+              ? capped
+                ? `Nothing was added. That's all for today. More after ${whenLabel(capped.resetsAt ?? now, now)}.`
+                : "Take a screenshot and Shots reads it."
               : capped
                 ? `Nothing was added. Choose them again after ${whenLabel(capped.resetsAt ?? now, now)}.`
                 : "Nothing new to add. Anything you chose before is already in Shots."}

@@ -21,8 +21,16 @@ function subscribe(l: () => void) {
   return () => listeners.delete(l);
 }
 
+// The day's allowance as this pass found it. Once the server says "capped", the rest of the pass uploads nothing:
+// every later one would be refused too, after a full upload the server throws away.
+type CapState = { count: number; resetsAt?: number };
+
 // Uploads one screenshot. Resolves false when the server did not take it.
-async function uploadOne(asset: Awaited<ReturnType<typeof listCandidates>>[number]): Promise<boolean> {
+async function uploadOne(asset: Awaited<ReturnType<typeof listCandidates>>[number], cap: CapState): Promise<boolean> {
+  if (cap.count > 0) {
+    cap.count++;
+    return false;
+  }
   const { uri, takenAt } = await prepareForUpload(asset);
   try {
     const body = await (await fetch(uri)).blob();
@@ -30,8 +38,14 @@ async function uploadOne(asset: Awaited<ReturnType<typeof listCandidates>>[numbe
     const res = await fetch(uploadUrl, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body });
     if (!res.ok) throw new Error(`Upload failed (${res.status})`);
     const { storageId } = await res.json();
-    // null: the server refused it, because the person removed this screenshot from Shots.
-    return (await convex.mutation(api.screenshots.create, { deviceAssetId: asset.id, storageId, takenAt })) !== null;
+    // "removed": the person removed this screenshot from Shots. "capped": over the allowance until resetsAt, which
+    // the import screen says (before, the iPhone called `create`, which hid the cap and said nothing).
+    const added = await convex.mutation(api.screenshots.add, { deviceAssetId: asset.id, storageId, takenAt });
+    if (added.kind === "capped") {
+      cap.count++;
+      cap.resetsAt = added.resetsAt;
+    }
+    return added.kind === "added" || added.kind === "exists";
   } finally {
     discardResized(uri);
   }
@@ -55,13 +69,14 @@ const CHECKPOINT_KEY = "psst.fullSyncFor";
 
 async function syncOnce(wantQuick: boolean): Promise<SyncResult> {
   const [{ limit }, access] = await Promise.all([convex.query(api.sync.importInfo, {}), getPhotoAccess()]);
-  return syncLibrary(
+  const cap: CapState = { count: 0 };
+  const result = await syncLibrary(
     {
       limit,
       access,
       list: (count) => listCandidates(getReadAllPhotos(), count),
       askUnknown: (deviceAssetIds) => convex.query(api.screenshots.unknownDeviceAssetIds, { deviceAssetIds }),
-      upload: uploadOne,
+      upload: (asset) => uploadOne(asset, cap),
       getCheckpoint: () => SecureStore.getItemAsync(CHECKPOINT_KEY).catch(() => null),
       setCheckpoint: async (key) => {
         await (key === null ? SecureStore.deleteItemAsync(CHECKPOINT_KEY) : SecureStore.setItemAsync(CHECKPOINT_KEY, key)).catch(() => undefined);
@@ -69,6 +84,7 @@ async function syncOnce(wantQuick: boolean): Promise<SyncResult> {
     },
     wantQuick,
   );
+  return cap.count > 0 ? { ...result, capped: cap.count, resetsAt: cap.resetsAt } : result;
 }
 
 // Runs one sync at a time. A call while a sync runs queues exactly one more pass, so a screenshot
@@ -87,7 +103,8 @@ export function runSync(opts?: { quick?: boolean }): Promise<SyncResult> {
         const next = again;
         again = null;
         const more = await syncOnce(next.quick);
-        result = { uploaded: result.uploaded + more.uploaded, failed: result.failed + more.failed, skipped: more.skipped };
+        const capped = (result.capped ?? 0) + (more.capped ?? 0);
+        result = { uploaded: result.uploaded + more.uploaded, failed: result.failed + more.failed, skipped: more.skipped, ...(capped > 0 ? { capped, resetsAt: more.resetsAt ?? result.resetsAt } : {}) };
       }
       setState({ status: "idle", last: result });
       return result;
