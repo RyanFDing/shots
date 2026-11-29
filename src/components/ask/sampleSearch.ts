@@ -77,6 +77,8 @@ export function isFlightDelayQuestion(question: string): boolean {
   const w = words(question);
   const delay = w.some((x) => x === "delay" || x === "delayed" || x === "late" || x === "running");
   const flight = w.some((x) => x === "flight" || x === "fly" || x === "plane" || x === "nw");
+  // The Skyloom pass is its own screenshot: "is my Skyloom flight late?" is about that one.
+  if (w.some((x) => x === "skyloom" || x === "sl")) return false;
   return (delay && flight) || w.some((x) => x === "88" || x === "nw88" || x === "lisbon" || x === "261" || x === "compensation");
 }
 

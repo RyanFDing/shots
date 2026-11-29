@@ -28,7 +28,7 @@ describe("sample-mode Ask", () => {
   });
   it("sends questions about the late NW 88 to that flight, not the Skyloom pass", () => {
     for (const q of ["is my flight delayed", "Is the flight running late?", "NW 88", "EU 261 compensation"]) expect(isFlightDelayQuestion(q), q).toBe(true);
-    for (const q of [...DEMO_STARTERS, ...chips, "when do I fly", "What's on my boarding pass?", "is the rent late"]) expect(isFlightDelayQuestion(q), q).toBe(false);
+    for (const q of [...DEMO_STARTERS, ...chips, "when do I fly", "What's on my boarding pass?", "is the rent late", "Is my Skyloom flight late?"]) expect(isFlightDelayQuestion(q), q).toBe(false);
   });
   it("says so when a question is not in the samples, rather than guessing", () => {
     expect(searchSamples("What is my passport number?", rows)).toBeNull();

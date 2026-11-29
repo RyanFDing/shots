@@ -123,9 +123,11 @@ function FoundAnswer({ result, latest, shots, onAsk, asked }: { result: AskResul
   const [sampleNote, setSampleNote] = useState(false);
   const shot = useShot(source?.screenshotId, shots);
   const now = useNow();
-  // A receipt or refund is a record: nothing to add to a calendar (same rule as the screenshot page).
+  // Web: a receipt or refund is a record, so there's nothing to add to a calendar (same rule as the screenshot page's
+  // web button). A reminder someone already set on it still shows, and the iPhone keeps "Remind me" as before.
   const planned = shot ? defaultReminder(shot.dates, now, tz()) : null;
-  const fresh = planned && !isRecordWhat(planned.date.what) ? planned : null;
+  const alreadySet = planned ? shot?.dates.find((d) => d.when === planned.date.when)?.reminder?.state === "scheduled" : false;
+  const fresh = planned && (alreadySet || process.env.EXPO_OS !== "web" || !isRecordWhat(planned.date.what)) ? planned : null;
   const existing = fresh ? shot?.dates.find((d) => d.when === fresh.date.when)?.reminder : null;
   const reminder = fresh && existing?.state === "scheduled" ? { ...fresh, ...dueParts(existing.dueAt, tz()) } : fresh;
   const isSet = existing?.state === "scheduled";
