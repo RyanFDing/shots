@@ -28,8 +28,8 @@ type KeeperProps = Reactive & {
 };
 
 const BOOP_HAPTIC_GAP_MS = 3000;
-// The boop is a touch toy: on the web it has no haptic and no line to show, so a screen reader would hear a button that
-// does nothing (docs/lanes/S2.md). The keeper stays a picture there.
+// The boop: on the web it has no haptic and no line to show, so it stays a click toy (the wiggle) and is no button to
+// the keyboard or a screen reader, which would hear a button that does nothing (docs/lanes/S2.md).
 const WEB = process.env.EXPO_OS === "web";
 
 export function Keeper({ id, size, mood = "rest", muted = false, boop = false, sleeping = false, reaction, reactionKey }: KeeperProps) {
@@ -45,7 +45,7 @@ export function Keeper({ id, size, mood = "rest", muted = false, boop = false, s
     lastHaptic.current = now;
     Haptics.selectionAsync().catch(() => undefined);
   }, []);
-  return <KeeperV2 ref={ref} name={id} size={size} state={muted ? "muted" : sleeping ? "sleeping" : "rest"} onLine={boop && !muted && !WEB ? onBoop : undefined} reaction={reaction} reactionKey={reactionKey} />;
+  return <KeeperV2 ref={ref} name={id} size={size} state={muted ? "muted" : sleeping ? "sleeping" : "rest"} onLine={boop && !muted ? onBoop : undefined} toy={WEB} reaction={reaction} reactionKey={reactionKey} />;
 }
 
 type KeeperFaceProps = Reactive & { id: KeeperId; size: number; mood?: KeeperMood; muted?: boolean; still?: boolean; label?: string };

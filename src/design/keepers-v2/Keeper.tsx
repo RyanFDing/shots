@@ -72,9 +72,11 @@ type Props = {
   reactionKey?: string | number;
   /** Tapping the keeper plays "tap" and hands you one line to show in a bubble. Omit to make it non-interactive. */
   onLine?: (line: string) => void;
+  /** A mouse toy only: the tap still plays, but it is no button to the keyboard or a screen reader (the picture stays). */
+  toy?: boolean;
 };
 
-export const Keeper = forwardRef<KeeperHandle, Props>(function Keeper({ name, state = "rest", size = 120, reaction, reactionKey, onLine }, ref) {
+export const Keeper = forwardRef<KeeperHandle, Props>(function Keeper({ name, state = "rest", size = 120, reaction, reactionKey, onLine, toy = false }, ref) {
   const reduce = useReducedMotion();
   const prefix = usePrefix(name);
   const art = KEEPER_ART[name];
@@ -195,8 +197,9 @@ export const Keeper = forwardRef<KeeperHandle, Props>(function Keeper({ name, st
   if (!onLine) return view;
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={art.name}
+      accessibilityRole={toy ? undefined : "button"}
+      accessibilityLabel={toy ? undefined : art.name}
+      {...(toy ? ({ tabIndex: -1 } as object) : null)}
       onPress={() => {
         const lines = tapLines[name];
         onLine(lines[lineIndex.current++ % lines.length]);
