@@ -135,8 +135,15 @@ export default function RootLayout() {
   usePsstFonts();
   useRouteFocus();
   useEffect(() => {
-    preloadSfx();
     registerShareTarget();
+    if (Platform.OS !== "web") {
+      preloadSfx();
+      return;
+    }
+    // The web loads the nine sounds a few seconds in, so on a slow connection they don't compete with the first screen's
+    // own files (docs/lanes/S4.md). A sound needed sooner loads itself (play() calls preloadSfx).
+    const later = setTimeout(preloadSfx, 5000);
+    return () => clearTimeout(later);
   }, []);
   const pal = usePalette();
   const sheet = useMemo<SheetOptions>(
