@@ -103,7 +103,8 @@ function AnonymousSession({ children }: { children: React.ReactNode }) {
       <MessageView
         title={busy ? "Shots is busy right now." : "Can't reach Shots."}
         body={
-          (busy ? "Try again in a few minutes." : "Check your connection, then try again.") + (Platform.OS === "web" ? " Nothing you chose was sent." : "")
+          // "Nothing you chose was sent" only where the person just chose screenshots; a returning visit chose nothing (QA-6).
+          (busy ? "Try again in a few minutes." : "Check your connection, then try again.") + (Platform.OS === "web" && (pathname === "/import" || pathname === "/bring") ? " Nothing you chose was sent." : "")
         }
         actionLabel="Try again"
         onAction={() => {
