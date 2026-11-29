@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { router } from "expo-router";
@@ -11,10 +11,12 @@ const welcomeTitle = { ...text.headline, fontSize: 38, lineHeight: 41, letterSpa
 // The content scrolls when it is taller than the screen (small phones, larger text); the footer stays in reach.
 export function Page({ children, header, footer }: { children: React.ReactNode; header?: React.ReactNode; footer?: React.ReactNode }) {
   const p = usePalette();
+  const wide = useWindowDimensions().width > 600;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: p.paper, paddingHorizontal: 16, paddingBottom: 8 }}>
       {header}
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={WEB ? { flexGrow: 1, alignItems: "center" } : { flexGrow: 1 }} showsVerticalScrollIndicator={false} bounces={false}>
+      {/* On a laptop the block sits in the middle of the window instead of hanging from the top (CRITIC.md desktop pass 3). */}
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={WEB ? { flexGrow: 1, alignItems: "center", justifyContent: wide ? "center" : "flex-start" } : { flexGrow: 1 }} showsVerticalScrollIndicator={false} bounces={false}>
         {WEB ? (
           // On the web the actions follow the content inside one centred 400px column, so no screen has a hole between them.
           <View style={{ width: "100%", maxWidth: 400, paddingTop: 24, paddingBottom: 24, gap: 24 }}>

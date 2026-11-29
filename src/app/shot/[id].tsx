@@ -70,7 +70,8 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
             source={{ uri }}
             accessibilityLabel={title}
             contentFit="cover"
-            contentPosition="top"
+            // Just below a phone screenshot's status bar, so the crop opens on its content (CRITIC.md desktop pass 5).
+            contentPosition={{ top: "6%" }}
             style={{ flex: 1 }}
             onLoad={(e) => {
               const { width, height } = e.source;

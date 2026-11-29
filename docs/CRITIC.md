@@ -191,3 +191,31 @@ Then recapture all 86 from one build.
 ### Worth doing before a public demo?
 
 Yes for 1 to 3: about an hour, and each one shows in the first minute. Fixes 4 and 5 take minutes each. Then stop polishing. At about 8, further points cost more than a visitor will notice. The real risks are still unverified: 200s and an absolute `og:image` on the deployed site (`DECISIONS.md:34`), picker-to-first-card time on an iPhone (`AUDIT.md:97`), and one real 10-screenshot run through the model. A friend who uploads a bill judges the reading, not the grid.
+
+## Desktop pass
+
+2026-11-29, from the `*-desktop-*` captures and the live build at 1280×800 and 1440×900 (Playwright, sample mode), against PRO-BAR Part 1 (M4: a centred column only).
+
+**Desktop: 6.5/10.** The column holds: nothing stretches and the grid uses three columns. But on a laptop the app behaves like a phone: the margins ignore the scroll wheel, nothing reacts to the mouse, and the first page is a phone outline in an empty browser window.
+
+### Measured
+
+- At 1280 wide, 720px (56%) of the window is margin, and at 1440 it's 880px (61%). A wheel scroll there does nothing: Today stayed at `scrollTop 0` until the cursor was inside the column.
+- No control has a hover state. There's no `hovered` or `onHoverIn` anywhere in `src/`, and on Welcome, Rooms and Ask a hovered card, row, button or tab changed no style.
+- Welcome at 1440×900 ends at y≈640, leaving 260px of nothing below it. Its 400px block also sits 80px inside the 560px hairline frame.
+- The tab bar uses 11px labels under the icons across 186px-wide tabs, as on a phone.
+- On the shot page, the 280px desktop crop of a 526px-wide capture shows the iOS status bar and the "Photos" nav bar. The flyer itself starts at the bottom edge.
+
+### Top 5 fixes, ranked
+
+1. **Wheel scrolling in the margins.** `src/components/WebFrame.tsx`, after line 10: when wide, add a passive `wheel` listener on `window`. If the target is outside `[role=main]`, take `elementFromPoint` at the column's centre, walk up to the first ancestor with `overflowY: auto|scroll` that can scroll, and call `scrollBy({ top: e.deltaY })`. I checked this injected into Today and it scrolls from the margin.
+2. **Hover feedback.** `src/design/psst/components.tsx:30`: read `(state as { hovered?: boolean }).hovered`. On hover, the outline button gets `pal.fill` and the ink button gets `mix(pal.ink, pal.paper, 0.9)`. Pressed keeps today's deeper colour. For cards, rows and tabs, extend the global style at `scripts/web-postbuild.mjs:76` with `@media (hover:hover){[role=button]:hover,[role=link]:hover,[role=tab]:hover{filter:brightness(.96)}}`, and use `1.12` under dark.
+3. **Welcome as a page, not a phone.** `WebFrame.tsx:21`: drop the two hairlines when `usePathname() === "/welcome"`. `src/components/onboarding/page.tsx:17`: add `justifyContent: width > 600 ? "center" : "flex-start"` (from `useWindowDimensions`), so the block sits in the middle of the viewport.
+4. **A desktop tab bar.** `src/app/(tabs)/_layout.web.tsx:55`: `tabBarLabelPosition: width > 600 ? "beside-icon" : "below-icon"`. On line 63, use `fontSize: 15, lineHeight: 20, marginTop: 0, marginLeft: 8` when wide. The phone layout is unchanged.
+5. **Crop below the status bar.** `src/app/shot/[id].tsx:73`: `contentPosition={{ top: "9%" }}`. In object-position terms that skips about 75px of the overflow, which is the status bar, so the 280px window opens on the screenshot's own content. Facts stay above the fold.
+
+Not raised, because each is a product or layout call: the "shots." header missing on Rooms and Ask, Ask's empty middle above a pinned composer, and side margins in a different colour. Then recapture the desktop set at 1440×900 as well as 1280×800.
+
+### Desktop pass status (16:52 PST)
+
+All five applied and checked in a browser at 1280x800: a mouse wheel in the margins scrolls the column; buttons, rows, tabs and radios have hover states; Welcome sits centred with no column edges; the tab bar puts the label beside the icon at 15px when wide; the screenshot crop opens below the status bar (6%; 9% cut the app's title).

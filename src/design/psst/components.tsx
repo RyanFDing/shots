@@ -27,14 +27,17 @@ export function PsstButton({ kind, label, onPress, keeper, disabled = false, dan
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => {
+      style={(state) => {
+        const pressed = state.pressed;
+        // A pointer over a button on the web gets the pressed colour's lighter cousin (CRITIC.md desktop pass 2).
+        const hovered = (state as { hovered?: boolean }).hovered === true && !pressed;
         // One button for the whole app: 48px, radius 10, no border on filled; text on a keeper colour is always ink (pal.kl).
         const shape = { minHeight: kind === "text" ? 44 : 48, borderRadius: 10, paddingHorizontal: 16, alignItems: "center", justifyContent: "center" } as const;
-        if (kind === "text") return [shape, style];
-        if (kind === "outline") return [shape, { borderWidth: 1.5, borderColor: pal.hair2, backgroundColor: pressed ? pal.fill : "transparent" }, style];
+        if (kind === "text") return [shape, hovered ? { opacity: 0.75 } : null, style];
+        if (kind === "outline") return [shape, { borderWidth: 1.5, borderColor: pal.hair2, backgroundColor: pressed || hovered ? pal.fill : "transparent" }, style];
         if (disabled) return [shape, { backgroundColor: pal.fill2 }, style];
-        if (keyed) return [shape, { backgroundColor: pressed ? mix(colors.main, pal.kl, 0.78) : colors.main }, style];
-        return [shape, { backgroundColor: pressed ? mix(pal.ink, pal.paper, 0.82) : pal.ink }, style];
+        if (keyed) return [shape, { backgroundColor: pressed ? mix(colors.main, pal.kl, 0.78) : hovered ? mix(colors.main, pal.kl, 0.9) : colors.main }, style];
+        return [shape, { backgroundColor: pressed ? mix(pal.ink, pal.paper, 0.82) : hovered ? mix(pal.ink, pal.paper, 0.9) : pal.ink }, style];
       }}
     >
       {({ pressed }) => {

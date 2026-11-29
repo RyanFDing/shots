@@ -1,5 +1,6 @@
 import { Tabs } from "expo-router/tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useWindowDimensions } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { fonts, usePalette } from "@/design/psst";
 
@@ -47,12 +48,13 @@ function AskIcon({ color, focused }: IconProps) {
 export default function TabsLayoutWeb() {
   const pal = usePalette();
   const insets = useSafeAreaInsets();
+  const wide = useWindowDimensions().width > 600;
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        // Always under the icon: the bar sits in a phone-width column even on a wide window (WebFrame).
-        tabBarLabelPosition: "below-icon",
+        // On a laptop the label sits beside the icon at a readable size; a phone keeps the iPhone-style bar (CRITIC.md desktop pass 4).
+        tabBarLabelPosition: wide ? "beside-icon" : "below-icon",
         tabBarActiveTintColor: pal.ink,
         tabBarInactiveTintColor: pal.ink2,
         // 56 px plus the home-indicator inset, label 11/14 SemiBold with room under it (docs/PRO-BAR.md gap 7).
@@ -60,7 +62,9 @@ export default function TabsLayoutWeb() {
         // 56 tall plus the home-indicator inset. Each tab already pads itself by 5 on every side, so the bar adds no
         // padding of its own, or the label is squeezed to a few pixels.
         tabBarStyle: { backgroundColor: pal.paper, borderTopColor: pal.hair, height: 56 + insets.bottom, paddingTop: 0, paddingBottom: insets.bottom },
-        tabBarLabelStyle: { fontFamily: fonts.uiSemi, fontWeight: "600", fontSize: 11, lineHeight: 14, marginTop: 2 },
+        tabBarLabelStyle: wide
+          ? { fontFamily: fonts.uiSemi, fontWeight: "600", fontSize: 15, lineHeight: 20, marginTop: 0, marginLeft: 8 }
+          : { fontFamily: fonts.uiSemi, fontWeight: "600", fontSize: 11, lineHeight: 14, marginTop: 2 },
         sceneStyle: { backgroundColor: pal.paper },
       }}
     >
