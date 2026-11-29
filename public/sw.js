@@ -17,6 +17,10 @@ self.addEventListener("install", (event) => {
       .then((r) => (r.ok ? r.json() : []))
       .then((urls) => caches.open(STATIC_CACHE).then((c) => c.addAll(urls)))
       .catch(() => undefined)
+      // The page that loaded the worker isn't intercepted, so keep the app shell now: an offline visit to any screen
+      // then has a page to open (QA-6).
+      .then(() => caches.open(PAGE_CACHE).then((c) => c.add(`${BASE}/`)))
+      .catch(() => undefined)
       .then(() => self.skipWaiting()),
   );
 });
@@ -51,7 +55,9 @@ self.addEventListener("fetch", (event) => {
           if (res.ok) cache.put(url.pathname, res.clone());
           return res;
         } catch (e) {
-          return (await cache.match(url.pathname)) || (await cache.match(`${BASE}/`)) || (await cache.match(`${BASE}/index.html`)) || Response.error();
+          // Every page is the same app shell, so any kept page opens the right screen.
+          const any = (await cache.keys())[0];
+          return (await cache.match(url.pathname)) || (await cache.match(`${BASE}/`)) || (any && (await cache.match(any))) || Response.error();
         }
       })(),
     );

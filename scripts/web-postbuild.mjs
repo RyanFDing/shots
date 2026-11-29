@@ -143,5 +143,15 @@ fs.writeFileSync(path.join(dist, ".nojekyll"), "");
 // so a cached copy is never stale; a new deploy has new names.
 const jsDir = path.join(dist, "_expo", "static", "js", "web");
 const chunks = fs.existsSync(jsDir) ? fs.readdirSync(jsDir).filter((f) => f.endsWith(".js")).map((f) => at(`_expo/static/js/web/${f}`)) : [];
-fs.writeFileSync(path.join(dist, "precache.json"), JSON.stringify(chunks));
+// The fonts too (9 small files, hashed names): they load before the worker controls the first page, so without this an
+// offline visit falls back to system fonts (docs/QA-6.md).
+const fonts = [];
+const walkFonts = (dir, rel) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) walkFonts(path.join(dir, e.name), `${rel}${e.name}/`);
+    else if (e.name.endsWith(".ttf")) fonts.push(at(`assets/${rel}${e.name}`));
+  }
+};
+if (fs.existsSync(path.join(dist, "assets"))) walkFonts(path.join(dist, "assets"), "");
+fs.writeFileSync(path.join(dist, "precache.json"), JSON.stringify([...chunks, ...fonts]));
 console.log(`web-postbuild: base "${base || "/"}", origin ${origin}, manifest, 404.html and ${pages.length} route pages written`);
