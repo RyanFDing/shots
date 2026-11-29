@@ -62,7 +62,7 @@ The model does the reading; we built everything around it: one record per screen
 
 
 **13. Why can't a bigger company copy this in a week?**
-Honestly, the features can be copied, and photo apps already search screenshots. Our bet is a habit, a library that gets more useful the longer you keep it plus a cast people remember, and we'll know if that holds when we measure who's back after a month *(judgment)*.
+Honestly, the features can be copied. Our bet is a habit, a library that gets more useful the longer you keep it plus a cast people remember, and we'll know if that holds when we measure who's back after a month *(judgment)*.
 *Source: README at `c8c3612` ("What we learned"); `HANDOFF.md` rule 8. Judgment, and said as one.*
 
 
