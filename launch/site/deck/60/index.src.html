@@ -258,6 +258,12 @@ th:first-child, td:first-child { padding-left: 0; }
   .keepers.row img { width: 18vw; }
   .hide-portrait { display: none; }
 }
+/* short phones (iPhone SE, 667 tall): smaller pictures so every slide fits without scrolling */
+@media (max-aspect-ratio: 4/5) and (max-height: 700px) {
+  .phone.tall { max-height: 31vh; } .phone.tall.nofade img { width: min(52vw, 200px); }
+  .step img { height: 84px; } .steps { gap: var(--s-2); }
+  .keeperlist { gap: var(--s-2); }
+}
 @media (prefers-reduced-motion: reduce) { .slide, .slide.on { transition: opacity var(--d-fade) linear; } .bar i { transition: none; } }
 @media print {
   body { overflow: visible; } .deck { position: static; } .bar, .nav { display: none; }
