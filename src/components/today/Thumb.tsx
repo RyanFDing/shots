@@ -12,7 +12,7 @@ export function Thumb({ uri, title, width, height, round = radius.sm }: { uri: s
       style={{ width, height, borderRadius: round, overflow: "hidden", backgroundColor: p.white, borderWidth: 1, borderColor: p.hair }}
     >
       {typeof uri === "string" ? (
-        <Image source={{ uri }} contentFit="cover" contentPosition="top" style={{ flex: 1 }} />
+        <Image source={{ uri }} accessibilityLabel="" contentFit="cover" contentPosition="top" style={{ flex: 1 }} />
       ) : uri !== null ? (
         <NativeImage source={uri} resizeMode="cover" style={{ position: "absolute", top: 0, left: 0, width, height: width * 2.17 }} />
       ) : (

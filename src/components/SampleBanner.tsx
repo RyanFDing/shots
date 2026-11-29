@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 import { DEMO_ROWS } from "@/components/rooms/demo";
-import { fonts, usePalette } from "@/design/psst";
+import { fonts, text, usePalette } from "@/design/psst";
 import { leaveSampleMode, NO_BACKEND, SAMPLE_MODE } from "@/lib/sample-mode";
 
 // One thin line above every screen in web sample mode, so nobody mistakes the fictional screenshots for theirs.
@@ -33,13 +33,14 @@ export function SampleBanner() {
   if (!SAMPLE_MODE) return null;
   return (
     <View
-      accessibilityRole="summary"
-      style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 8, backgroundColor: p.fill }}
+      role="region"
+      aria-label="Sample mode"
+      style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 8, backgroundColor: p.fill }}
     >
-      <Text style={{ fontFamily: fonts.ui, fontSize: 13, lineHeight: 18, color: p.ink }}>Sample screenshots · it&apos;s Sun, Nov 15 in here</Text>
+      <Text style={[text.caption, { color: p.ink }]}>Sample screenshots · it&apos;s Sun, Nov 15 in here</Text>
       {NO_BACKEND ? null : (
         <Pressable accessibilityRole="button" onPress={leaveSampleMode} hitSlop={10}>
-          <Text style={{ fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 18, color: p.ink, textDecorationLine: "underline" }}>Use your own</Text>
+          <Text style={[text.caption, { fontFamily: fonts.uiBold, color: p.ink, textDecorationLine: "underline" }]}>Use your own</Text>
         </Pressable>
       )}
     </View>

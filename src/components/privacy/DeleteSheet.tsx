@@ -1,12 +1,14 @@
 import { Modal, ScrollView, Text, View } from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 import { PsstButton, text, usePalette } from "@/design/psst";
 
 type Props = { visible: boolean; onCancel: () => void; onConfirm: () => void };
 
 export function DeleteSheet({ visible, onCancel, onConfirm }: Props) {
+  const reduce = useReducedMotion();
   const pal = usePalette();
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onCancel}>
+    <Modal visible={visible} animationType={reduce ? "none" : "slide"} presentationStyle="pageSheet" onRequestClose={onCancel}>
       <View style={{ flex: 1, backgroundColor: pal.paper }}>
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 24, paddingTop: 36, gap: 16 }}>
           <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.67} style={[text.headline, { color: pal.ink }]}>

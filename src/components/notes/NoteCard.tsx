@@ -47,7 +47,7 @@ export function NoteCard({ note }: { note: NoteRow }) {
         <Text style={[text.caption, { color: p.ink3 }]}>{`Saved ${taken(note.takenAt)}`}</Text>
       </View>
       {note.imageUrl ? (
-        <Image source={{ uri: note.imageUrl }} contentFit="cover" style={{ width: 52, height: 92, borderRadius: 8, backgroundColor: p.fill2 }} accessibilityIgnoresInvertColors />
+        <Image source={{ uri: note.imageUrl }} accessibilityLabel="" contentFit="cover" style={{ width: 52, height: 92, borderRadius: 8, backgroundColor: p.fill2 }} accessibilityIgnoresInvertColors />
       ) : null}
     </Pressable>
   );

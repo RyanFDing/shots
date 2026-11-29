@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withTiming, type SharedValue } from "react-native-reanimated";
 import { KEEPERS, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
 
 function Dot({ v, color }: { v: SharedValue<number>; color: string }) {
@@ -11,16 +11,18 @@ function Dot({ v, color }: { v: SharedValue<number>; color: string }) {
 export function TypingDots({ keeper }: { keeper: KeeperId }) {
   const pal = usePalette();
   const { tint, deep } = useKeeperColors(keeper);
+  const reduce = useReducedMotion();
   const a = useSharedValue(0);
   const b = useSharedValue(0);
   const c = useSharedValue(0);
 
   useEffect(() => {
+    if (reduce) return;
     const pulse = (delay: number) => withDelay(delay, withRepeat(withSequence(withTiming(1, { duration: 280 }), withTiming(0, { duration: 280 })), -1, false));
     a.set(pulse(0));
     b.set(pulse(140));
     c.set(pulse(280));
-  }, [a, b, c]);
+  }, [a, b, c, reduce]);
 
   return (
     <View

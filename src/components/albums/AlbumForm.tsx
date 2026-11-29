@@ -2,6 +2,7 @@ import { useMutation } from "convex/react";
 import { ConvexError } from "convex/values";
 import { useState } from "react";
 import { Modal, Text, TextInput, View } from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { fonts, PsstButton, text, usePalette } from "@/design/psst";
@@ -19,6 +20,7 @@ export const errorText = (e: unknown) => {
 
 // Make or edit an album: a name, and an optional line that tells Shots what belongs in it.
 export function AlbumForm({ visible, album, onClose, onSaved }: { visible: boolean; album?: AlbumDraft; onClose: () => void; onSaved?: (id: Id<"albums">) => void }) {
+  const reduce = useReducedMotion();
   const p = usePalette();
   const create = useMutation(api.albums.create);
   const update = useMutation(api.albums.update);
@@ -50,7 +52,7 @@ export function AlbumForm({ visible, album, onClose, onSaved }: { visible: boole
   };
 
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onShow={reset}>
+    <Modal visible={visible} animationType={reduce ? "none" : "slide"} presentationStyle="pageSheet" onRequestClose={onClose} onShow={reset}>
       <View style={{ flex: 1, backgroundColor: p.paper, padding: 16, paddingTop: 24, paddingBottom: 32, gap: 16 }}>
         <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink }]}>
           {album ? "Edit album" : "New album"}

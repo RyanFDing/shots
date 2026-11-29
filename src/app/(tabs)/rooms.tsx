@@ -4,7 +4,7 @@ import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "../../../convex/_generated/api";
 import { useWindUp } from "@/components/tabs/WindUp";
-import { PsstButton, space, text, usePalette } from "@/design/psst";
+import { PsstButton, space, text, textScale, usePalette } from "@/design/psst";
 import { AllRow, LimitedAccessCard, RoomCard, ROOM_KEYS, UnsortedRow } from "@/components/rooms/RoomsParts";
 import { DEMO_ROWS, demoRoom, useDemoFallback } from "@/components/rooms/demo";
 import { dueSoon, recentlyFiled, type FiledItem } from "@/components/rooms/filed";
@@ -53,7 +53,8 @@ export default function Rooms() {
         {access === "limited" ? <LimitedAccessCard onPress={() => openLimitedPicker()} /> : null}
         <View style={{ gap: space.m }}>
           {[ROOM_KEYS.slice(0, 2), ROOM_KEYS.slice(2)].map((pair) => (
-            <View key={pair[0]} style={{ flexDirection: "row", gap: space.m }}>
+            // Big browser text (A11Y): one tile per row, so "Deadlines" fits instead of being cut off.
+            <View key={pair[0]} style={{ flexDirection: textScale > 1.4 ? "column" : "row", gap: space.m }}>
               {pair.map((room) => (
                 <RoomCard key={room} room={room} count={countOf(room)} due={due[room as Category] ?? 0} onPress={() => router.push(`/room/${room}`)} />
               ))}

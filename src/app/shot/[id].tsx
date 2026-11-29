@@ -9,7 +9,7 @@ import { lineFor, type Room } from "@/components/tabs/helpers";
 import { ZoomViewer } from "@/components/tabs/ZoomViewer";
 import { dateLabel, daysFromToday, defaultReminder, isBillWhat, isRecordWhat, monthDay, reminderLabel } from "@/components/rooms/format";
 import { calendarCaption } from "@/components/today/model";
-import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
+import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, textScale, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
 import { FIXTURES } from "@/lib/fixtures";
 import { demoNow } from "@/components/remind/plan";
 import { filedWhen } from "@/components/rooms/filed";
@@ -96,7 +96,8 @@ export default function Detail() {
   const shotId = id as Id<"screenshots">;
   const p = usePalette();
   const insets = useSafeAreaInsets();
-  const short = useWindowDimensions().height < 560;
+  // Also with big browser text (A11Y): the sticky footer would take about half the screen.
+  const short = useWindowDimensions().height < 560 || textScale > 1.4;
   const demoOn = useDemoFallback();
   const demoRow = demoOn && isDemoId(id) ? demoById(id) : null;
   const isDemo = demoOn && isDemoId(id);

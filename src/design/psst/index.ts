@@ -1,5 +1,5 @@
 export * from "./tokens";
-export { fonts, text, usePsstFonts } from "./fonts";
+export { fonts, text, usePsstFonts, SCALE as textScale } from "./fonts";
 export { Keeper, KeeperFace } from "./Keeper";
 export type { KeeperMood } from "./Keeper";
 export { PsstButton, Wash, SoftCard, Skeleton, KeeperLine } from "./components";

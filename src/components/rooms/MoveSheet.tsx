@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 import { KEEPERS, KeeperFace, keeperForRoom, PsstButton, text, usePalette } from "@/design/psst";
 import { ROOM_KEYS, ROOM_LABEL } from "./RoomsParts";
 import type { RoomKey } from "@/design/theme";
@@ -8,6 +9,7 @@ const BLURB: Record<RoomKey, string> = { deadlines: "keeps your deadlines", chat
 
 // A quick choice, so a sheet: the native page sheet on iOS, a plain modal elsewhere.
 export function MoveSheet({ visible, current, onClose, onMove }: { visible: boolean; current: string; onClose: () => void; onMove: (room: RoomKey) => void }) {
+  const reduce = useReducedMotion();
   const p = usePalette();
   const [picked, setPicked] = useState<RoomKey | null>(null);
   const target = picked && picked !== current ? picked : null;
@@ -24,7 +26,7 @@ export function MoveSheet({ visible, current, onClose, onMove }: { visible: bool
     (radios.current[next] as { focus?: () => void } | null | undefined)?.focus?.();
   };
   return (
-    <Modal aria-label="Move to another room" aria-modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onDismiss={() => setPicked(null)}>
+    <Modal aria-label="Move to another room" aria-modal visible={visible} animationType={reduce ? "none" : "slide"} presentationStyle="pageSheet" onRequestClose={onClose} onDismiss={() => setPicked(null)}>
       <View style={{ flex: 1, backgroundColor: p.paper }}>
       <View style={{ flex: 1, width: "100%", maxWidth: 560, alignSelf: "center", padding: 16, paddingTop: 24, paddingBottom: 32, gap: 8 }}>
         <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink, marginBottom: 8 }]}>

@@ -95,7 +95,7 @@ export function PhotoGrid({
           <>
             <View style={{ width: cell, height: Math.round((cell * 4) / 3), borderRadius: radius.sm, overflow: "hidden", backgroundColor: p.fill2, borderWidth: 1, borderColor: p.hair }}>
               {i.imageUrl ? (
-                <Image source={{ uri: i.imageUrl }} style={{ width: cell, height: Math.round((cell * 4) / 3) }} contentFit="cover" contentPosition="top" recyclingKey={i.id} />
+                <Image source={{ uri: i.imageUrl }} accessibilityLabel="" style={{ width: cell, height: Math.round((cell * 4) / 3) }} contentFit="cover" contentPosition="top" recyclingKey={i.id} />
               ) : (
                 <Text numberOfLines={4} style={[text.caption, { color: p.ink, padding: space.s }]}>
                   {i.title}
@@ -128,7 +128,7 @@ export function PhotoGrid({
         {open(
           i,
           <View style={{ width: cell, height: Math.round(cell * 1.7), borderRadius: radius.xs, overflow: "hidden", backgroundColor: p.fill2, borderWidth: 1, borderColor: p.hair }}>
-            {i.imageUrl ? <Image source={{ uri: i.imageUrl }} style={{ width: cell, height: Math.round(cell * 1.7) }} contentFit="cover" recyclingKey={i.id} /> : null}
+            {i.imageUrl ? <Image source={{ uri: i.imageUrl }} accessibilityLabel="" style={{ width: cell, height: Math.round(cell * 1.7) }} contentFit="cover" recyclingKey={i.id} /> : null}
           </View>,
         )}
       </View>

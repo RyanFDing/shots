@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { Modal, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, spacing } from "@/design";
 import { fonts } from "@/design/psst";
@@ -12,6 +12,7 @@ const FINE_POINTER = process.env.EXPO_OS === "web" && typeof matchMedia === "fun
 
 export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: boolean; onClose: () => void }) {
   const { width, height } = useWindowDimensions();
+  const reduce = useReducedMotion();
   const scale = useSharedValue(1);
   const savedScale = useSharedValue(1);
   const x = useSharedValue(0);
@@ -72,7 +73,7 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
   }));
 
   return (
-    <Modal aria-label="Full-size screenshot" aria-modal visible={visible} animationType="fade" onRequestClose={onClose} onShow={() => reset()}>
+    <Modal aria-label="Full-size screenshot" aria-modal visible={visible} animationType={reduce ? "none" : "fade"} onRequestClose={onClose} onShow={() => reset()}>
       <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.ink }}>
         <GestureDetector gesture={gesture}>
           <Animated.View style={[{ flex: 1 }, style]}>

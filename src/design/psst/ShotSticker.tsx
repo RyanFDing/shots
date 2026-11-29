@@ -34,7 +34,7 @@ export function ShotSticker({ uri, title, tilt = false, size = 120 }: Props) {
       }}
     >
       {typeof uri === "string" ? (
-        <Image source={{ uri }} contentFit="cover" contentPosition="top" style={{ flex: 1 }} />
+        <Image source={{ uri }} accessibilityLabel="" contentFit="cover" contentPosition="top" style={{ flex: 1 }} />
       ) : uri !== null ? (
         <NativeImage source={uri} resizeMode="cover" style={{ position: "absolute", top: 0, left: 0, width: size, height: size * 2.17 }} />
       ) : (

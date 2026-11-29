@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { PsstButton, Skeleton, text, usePalette } from "@/design/psst";
@@ -8,6 +9,7 @@ import { AlbumForm } from "./AlbumForm";
 
 // Put one screenshot in or take it out of the person's albums. Each tap saves at once.
 export function AlbumPickSheet({ visible, screenshotId, onClose }: { visible: boolean; screenshotId: Id<"screenshots">; onClose: () => void }) {
+  const reduce = useReducedMotion();
   const p = usePalette();
   const albums = useQuery(api.albums.forShot, visible ? { screenshotId } : "skip");
   const setShot = useMutation(api.albums.setShot).withOptimisticUpdate((store, { albumId, inAlbum }) => {
@@ -22,7 +24,7 @@ export function AlbumPickSheet({ visible, screenshotId, onClose }: { visible: bo
   };
 
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+    <Modal visible={visible} animationType={reduce ? "none" : "slide"} presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: p.paper, padding: 16, paddingTop: 24, paddingBottom: 32, gap: 8 }}>
         <Text maxFontSizeMultiplier={1.84} accessibilityRole="header" aria-level={2} style={[text.headlineCard, { color: p.ink, marginBottom: 8 }]}>
           Albums
