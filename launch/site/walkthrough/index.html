@@ -152,6 +152,9 @@ header { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
 .dots button:hover { background: var(--fill-2); transition-duration: 0ms; }
 .dots button[aria-current="true"] { background: var(--ink); color: var(--paper); }
 .dots button:focus-visible { box-shadow: var(--ring); border-radius: var(--r-pill); }
+.capture { margin-top: var(--s-12); display: grid; gap: var(--s-3); max-width: 640px; }
+.capture video { display: block; width: min(100%, 320px); height: auto; border-radius: var(--r-lg); box-shadow: var(--sh-high); background: var(--surface); }
+.capture code { font: inherit; }
 footer { margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
 @media (prefers-reduced-motion: no-preference) { .screen > * { animation: in var(--d-fade) var(--e-enter) both; } @keyframes in { from { opacity: 0; transform: translateY(4px); } } }
 </style>
@@ -188,6 +191,12 @@ footer { margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid 
       <nav class="dots" id="dots" aria-label="Jump to frame"></nav>
     </div>
   </div>
+
+  <section class="capture" aria-labelledby="cap-h">
+    <h2 class="t-title" id="cap-h">The sample beats, captured from the real app</h2>
+    <p class="t-caption">A silent screen recording of the web app in sample mode, 48 seconds: See it work, Today, the pottery question, Rooms and Murmur’s room, then Mom’s scripted pizza flow. Recorded from a local build of commit <code>bf5ec5c</code> at 390×844; the captions sit under the app, not in it. It is not the narrated video, which is written but not filmed.</p>
+    <video controls playsinline muted preload="none" poster="media/sample-run-poster.jpg" width="390" height="964"><source src="media/sample-run.mp4" type="video/mp4"><a href="media/sample-run.mp4">Download the recording (MP4, 1.1 MB)</a></video>
+  </section>
 
   <footer class="t-caption">
     <a href="../">Shots launch kit</a><a href="../deck/">Pitch deck</a><a href="../verdict/">The verdict</a>
