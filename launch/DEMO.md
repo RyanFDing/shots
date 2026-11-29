@@ -63,7 +63,7 @@ One presenter talks; a driver works two phones. Phone A is mirrored on the proje
 
 | Time | Spoken | On screen |
 |---|---|---|
-| 0:00–0:08 | "This is Shots. You screenshot it, Shots remembers it." | Slide 1: name, tagline, subhead, keepers. |
+| 0:00–0:08 | "This is Shots. You screenshot it, Shots remembers it." | Slide 1: name, tagline, subhead, keepers, and the real Ask answer beside them. |
 | 0:08–0:25 | "Think of the last time you scrolled for a screenshot you knew you took. The party address. The sign-up that closes Friday. The text from Mom you still owe a reply. The screenshot did its job. Then it sank." | Slide 2: the faded wall, the party address in front. |
 | 0:25–0:40 | "Shots reads each screenshot you give it and files it into one of four rooms. Each room has a keeper: Tock, Murmur, Penny Pocket and Mote. Search finds a screenshot; Shots answers from it." | Slide 3, then phone A: Rooms tab in sample mode, tap Chats, Murmur's room, back. |
 | 0:40–0:57 ⚠ **(demo moment)** | "Ask it something. When does the pottery sign-up close?" *(wait for the answer)* "Friday, November 20, and here is the flyer it came from, with Add to Calendar under it. Every answer carries its source." | Phone A: Ask tab, tap the pottery starter question, the answer with the flyer under it. Slide 4 behind it shows the same screen. |
