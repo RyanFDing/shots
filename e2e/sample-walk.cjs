@@ -5,7 +5,9 @@
 // It fails on any console error or page error, and on any control that does nothing ("dead button").
 // Usage: npm run build:web, then  node e2e/sample-walk.cjs  (serves dist/ under /shots itself), or
 //        node e2e/sample-walk.cjs http://localhost:4173/shots  against a server you started.
-// Options: E2E_ONLY=/today,/ask to walk some screens; E2E_VERBOSE=1 to print every control.
+// Options: E2E_ONLY=/today,/ask to walk some screens; E2E_VERBOSE=1 to print every control; E2E_DEPTH=1 for the
+// top level only (default 3: also every control a tap reveals, two levels down, on the same screen, such as a sheet or the next step).
+// E2E_SELFTEST=1 adds a button that does nothing to every screen, and the walk must report it.
 // Needs Playwright with Chromium (preinstalled in the cloud sandbox; locally `npx playwright install chromium`).
 const { chromium } = require("playwright");
 const { serve } = require("./serve.cjs");
@@ -81,7 +83,9 @@ const SIGNATURE = () => {
     .map((e) => ["aria-pressed", "aria-checked", "aria-expanded", "aria-selected"].map((a) => e.getAttribute(a)).join(""))
     .join("|");
   const a = document.activeElement;
-  const focus = a && a !== document.body ? `${a.tagName}:${a.getAttribute("aria-label") || (a.textContent || "").slice(0, 30)}` : "";
+  // Focus landing on the control that was tapped is just the tap itself, not something happening.
+  const tappedSelf = a && a.closest && a.closest("[data-e2e-tapped]");
+  const focus = a && a !== document.body && !tappedSelf ? `${a.tagName}:${a.getAttribute("aria-label") || (a.textContent || "").slice(0, 30)}` : "";
   const inputs = [...document.querySelectorAll("input,textarea")].map((i) => i.value).join("|");
   return [location.href, document.body.innerText, states, focus, inputs, document.querySelectorAll('[role="dialog"]').length].join("\u0001");
 };
@@ -121,8 +125,65 @@ async function openScreen(browser, base, route, errors) {
   });
   await page.goto(base + route, { waitUntil: "load" });
   await page.waitForTimeout(SETTLE_MS);
+  if (SELFTEST) await page.evaluate(() => document.querySelector("main, #root, body").appendChild(Object.assign(document.createElement("button"), { textContent: "e2e selftest: does nothing" })));
   return { ctx, page };
 }
+
+// Opens the screen fresh and taps the controls in `path` one after another ({ i, label } each, as listed after the
+// tap before it). Checks the last tap did something. Returns the controls listed after it when the address didn't
+// change (a sheet, a menu or the next step of a flow opened), so the walk can go one level deeper.
+async function tapPath(browser, base, route, path, errors, failures) {
+  const { ctx, page } = await openScreen(browser, base, route, errors);
+  const name = path.map((p) => `"${p.label}"`).join(" > ");
+  try {
+    let listed = await page.evaluate(LIST, CONTROLS);
+    for (let k = 0; k < path.length; k++) {
+      const { i, label } = path[k];
+      if (!listed[i] || listed[i].label !== label) {
+        failures.push(`${route}: ${name}: "${label}" not there on a fresh open (screen differs between opens)`);
+        return null;
+      }
+      const last = k === path.length - 1;
+      const startPath = new URL(page.url()).pathname;
+      const pages = ctx.pages().length;
+      let download = false;
+      page.on("download", () => (download = true));
+      await page.evaluate((n) => {
+        window.__e2e.length = 0;
+        document.querySelectorAll("[data-e2e-tapped]").forEach((e) => e.removeAttribute("data-e2e-tapped"));
+        document.querySelector(`[data-e2e="${n}"]`)?.setAttribute("data-e2e-tapped", "");
+      }, i).catch(() => {});
+      const before = await page.evaluate(SIGNATURE);
+      page.__e2eDialog = null;
+      await page.locator(`[data-e2e="${i}"]`).click({ timeout: 4000 });
+      await page.waitForTimeout(AFTER_CLICK_MS);
+      const handoffs = await page.evaluate(() => window.__e2e || []).catch(() => ["navigated"]);
+      const after = await page.evaluate(SIGNATURE).catch(() => "navigated");
+      if (!last) {
+        listed = await page.evaluate(LIST, CONTROLS);
+        continue;
+      }
+      const alive = after !== before || handoffs.length > 0 || download || ctx.pages().length > pages || page.__e2eDialog;
+      if (process.env.E2E_VERBOSE) console.log(`  ${route} ${name} ${alive ? "ok" : "DEAD"} ${handoffs.join(", ")}${page.__e2eDialog ? " dialog: " + page.__e2eDialog : ""}`);
+      if (!alive) failures.push(`${route}: dead control ${name} (tapping it changes nothing)`);
+      // A tap in the sample must never end on an error or a sample question with no answer.
+      const body = await page.locator("body").innerText().catch(() => "");
+      for (const bad of AFTER_TAP_NEVER) if (bad.test(body)) failures.push(`${route}: tapping ${name} shows ${bad}`);
+      const samePage = after !== "navigated" && new URL(page.url()).pathname === startPath && handoffs.length === 0;
+      return samePage ? await page.evaluate(LIST, CONTROLS) : null;
+    }
+  } catch (e) {
+    failures.push(`${route}: ${name} could not be tapped: ${String(e.message || e).split("\n")[0].slice(0, 160)}`);
+    return null;
+  } finally {
+    await ctx.close();
+  }
+  return null;
+}
+
+const SELFTEST = !!process.env.E2E_SELFTEST;
+const DEPTH = Number(process.env.E2E_DEPTH || 3);
+const MAX_CHILDREN = 12;
 
 async function walk(base) {
   const browser = await chromium.launch();
@@ -135,42 +196,23 @@ async function walk(base) {
     const controls = await first.page.evaluate(LIST, CONTROLS);
     await first.ctx.close();
     if (controls.length === 0 && route !== "/nonsense") failures.push(`${route}: no controls at all`);
-    for (let i = 0; i < controls.length; i++) {
-      const c = controls[i];
-      if (c.disabled || c.current) {
-        if (process.env.E2E_VERBOSE) console.log(`  ${route} #${i} "${c.label}" skipped (${c.disabled ? "disabled" : "current"})`);
-        continue;
-      }
-      const { ctx, page } = await openScreen(browser, base, route, errors);
-      try {
-        const now = await page.evaluate(LIST, CONTROLS);
-        if (!now[i] || now[i].label !== c.label) {
-          failures.push(`${route}: control #${i} "${c.label}" not there on a fresh open (screen differs between opens)`);
-          continue;
-        }
-        const before = await page.evaluate(SIGNATURE);
-        const pages = ctx.pages().length;
-        let download = false;
-        page.on("download", () => (download = true));
-        await page.locator(`[data-e2e="${i}"]`).click({ timeout: 4000 });
-        await page.waitForTimeout(AFTER_CLICK_MS);
+    // Breadth first: every control on the screen, then the controls each tap revealed on the same screen.
+    const queue = [{ path: [], shown: controls }];
+    let count = 0;
+    while (queue.length) {
+      const { path, shown } = queue.shift();
+      const parentLabels = new Set(path.length ? path.at(-1).parentLabels : []);
+      const fresh = shown.map((c, i) => ({ ...c, i })).filter((c) => !c.disabled && !c.current && !parentLabels.has(c.label));
+      for (const c of path.length ? fresh.slice(0, MAX_CHILDREN) : fresh) {
+        const step = { i: c.i, label: c.label, parentLabels: shown.map((x) => x.label) };
+        const next = await tapPath(browser, base, route, [...path, step], errors, failures);
         tapped++;
-        const handoffs = await page.evaluate(() => window.__e2e || []).catch(() => ["navigated"]);
-        const after = await page.evaluate(SIGNATURE).catch(() => "navigated");
-        const alive = after !== before || handoffs.length > 0 || download || ctx.pages().length > pages || page.__e2eDialog;
-        if (process.env.E2E_VERBOSE) console.log(`  ${route} #${i} "${c.label}" ${alive ? "ok" : "DEAD"} ${handoffs.join(", ")}${page.__e2eDialog ? " dialog: " + page.__e2eDialog : ""}`);
-        if (!alive) failures.push(`${route}: dead control #${i} "${c.label}" (tapping it changes nothing)`);
-        // A tap in the sample must never end on an error or a sample question with no answer.
-        const body = await page.locator("body").innerText().catch(() => "");
-        for (const bad of AFTER_TAP_NEVER) if (bad.test(body)) failures.push(`${route}: tapping #${i} "${c.label}" shows ${bad}`);
-      } catch (e) {
-        failures.push(`${route}: control #${i} "${c.label}" could not be tapped: ${String(e.message || e).split("\n")[0].slice(0, 160)}`);
-      } finally {
-        await ctx.close();
+        count++;
+        if (next && path.length + 1 < DEPTH) queue.push({ path: [...path, step], shown: next });
       }
     }
     for (const e of [...new Set(errors)]) failures.push(`${route}: ${e}`);
-    console.log(`${route}: ${controls.length} controls, ${new Set(errors).size} errors`);
+    console.log(`${route}: ${controls.length} controls, ${count} taps, ${new Set(errors).size} errors`);
   }
   await browser.close();
   return { failures, tapped };
@@ -186,6 +228,12 @@ if (require.main === module) {
     }
     const { failures, tapped } = await walk(base.replace(/\/+$/, ""));
     if (server) server.close();
+    if (SELFTEST) {
+      const caught = failures.filter((f) => /dead control .*e2e selftest/.test(f)).length;
+      const other = failures.filter((f) => !/e2e selftest/.test(f));
+      console.log(`selftest: the planted dead button was reported ${caught} time(s); ${other.length} other problem(s)`);
+      process.exit(caught > 0 ? 0 : 1);
+    }
     if (failures.length) {
       console.error(`\n${failures.length} problem(s):\n` + failures.join("\n"));
       process.exit(1);
