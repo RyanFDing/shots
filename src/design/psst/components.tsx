@@ -18,7 +18,8 @@ export function PsstButton({ kind, label, onPress, keeper, disabled = false, dan
   const pal = usePalette();
   const colors = useKeeperColors(keeper ?? "tock");
   const keyed = kind === "filled" && keeper !== undefined;
-  const font = { fontFamily: fonts.uiBold, fontSize: 16, lineHeight: 22, textAlign: "center" } as const;
+  // text.bodyBold carries the browser text-size scale (16px at 1x), so button labels grow with the rest (lane S3).
+  const font = { fontFamily: fonts.uiBold, fontSize: text.bodyBold.fontSize, lineHeight: Math.round(text.bodyBold.fontSize * 1.375), textAlign: "center" } as const;
 
   return (
     <Pressable

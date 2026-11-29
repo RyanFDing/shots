@@ -17,11 +17,13 @@ import { SuggestionChips } from "@/components/ask/SuggestionChips";
 import { visibleChips } from "@/components/ask/suggestions";
 import { useFocusMemory } from "@/components/today/focusMemory";
 import { buildScreen } from "@/components/today/model";
-import { text, usePalette } from "@/design/psst";
+import { text, textScale, usePalette } from "@/design/psst";
 import { DEMO_FLYER, DEMO_PROGRESS, FIXTURES } from "@/lib/fixtures";
 import { isOffline } from "@/lib/offline";
 import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useSafeQuery } from "@/lib/useSafeQuery";
+
+const BIG_TEXT = textScale > 1.4;
 
 type Exchange = FunctionReturnType<typeof api.ask.history>[number];
 type About = Parameters<OnAsk>[1];
@@ -164,6 +166,8 @@ export default function Ask() {
           keyboardShouldPersistTaps="handled"
         >
           {empty ? <EmptyAsk starters={starters} onPick={send} showSuggestions={input.length === 0} /> : null}
+          {/* Big browser text (A11Y): the count line scrolls with the suggestions instead of sitting over them. */}
+          {empty && input.length === 0 && BIG_TEXT ? <CountLine count={progress?.read} /> : null}
           {exchanges.map((ex) => (
             <View key={ex._id} style={{ gap: 14 }}>
               <QuestionBubble question={shownQuestion(ex.question)} />
@@ -187,7 +191,7 @@ export default function Ask() {
         ) : null}
         {/* The sample not-found answer lists its own three questions, so the chips would only repeat them. */}
         {!empty && FIXTURES && !lastFound && shownPending?.result?.answer !== NOT_IN_SAMPLES ? <SuggestionChips items={chips} onPick={send} /> : null}
-        {empty && input.length === 0 ? <CountLine count={progress?.read} /> : null}
+        {empty && input.length === 0 && !BIG_TEXT ? <CountLine count={progress?.read} /> : null}
         <View style={{ paddingBottom: WEB || keyboardUp ? 0 : Math.max(insets.bottom, 83) - 8 }}>
           <Composer value={input} onChange={setInput} onSend={() => send(input)} busy={pending?.status === "looking"} />
         </View>
