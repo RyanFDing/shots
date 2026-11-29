@@ -166,7 +166,7 @@ export function PizzaOrderFlow({ scenario, sent, onPlaced, onClose }: { scenario
             ? "Sample order. Nothing was ordered or paid."
             : phase === "order"
               ? `Sample reply: a large pepperoni.`
-              : `Sample: ${O.replyFrom} would get this. Nothing was sent.`
+              : `Sample: Messages would open with this reply for ${O.replyFrom}. Nothing was sent.`
           : placed
             ? "Order placed"
             : phase === "order"

@@ -1,4 +1,5 @@
 import type { ActScenario, ActStep } from "@/lib/act/types";
+import { SAMPLE_MODE } from "../../lib/sample-mode";
 
 export type ReminderStep = Extract<ActStep, { kind: "move-reminder" | "set-reminder" }>;
 
@@ -55,7 +56,8 @@ export function confirmFor(scenario: ActScenario, step: ActStep, final: boolean)
   if (final) return scenario.confirm;
   // The confirm under "Message, exactly as it will go" names what the person is doing, not "draft" again
   // (launch/reviews/1500-review.md minor 6). Never "Send": in the sample nothing is sent, and the note after says so.
-  if (step.kind === "draft-message") return { title: `Reply to ${step.to}?`, lines: [], button: `Reply to ${step.to}` };
+  // In the web sample nothing opens, so the button says what it does there (docs/PSYCH-REVIEW-AFTERNOON.md).
+  if (step.kind === "draft-message") return { title: `Reply to ${step.to}?`, lines: [], button: SAMPLE_MODE ? "Show the sample reply" : `Reply to ${step.to}` };
   return scenario.confirm;
 }
 
@@ -84,7 +86,7 @@ export function realEnd(step: ActStep | undefined) {
 // On the public web sample, a finished flow says what would have happened, never that it did (HANDOFF rule 8;
 // docs/QA.md): the banner at the top is too easy to miss at the moment something seems to be sent or paid.
 export function sampleDone(step: ActStep | undefined) {
-  if (step?.kind === "draft-message") return `Sample: Messages would open with this for ${firstName(step.to)}. Nothing was sent.`;
+  if (step?.kind === "draft-message") return `Sample: Messages would open with this reply for ${firstName(step.to)}. Nothing was sent.`;
   if (step?.kind === "order") return "Sample: this is how ordering would look. Nothing was ordered or paid.";
   if (step?.kind === "calendar") return "Sample: nothing was added to your calendar.";
   return "Sample: Mail would open with this draft. Nothing was sent.";

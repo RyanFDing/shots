@@ -109,7 +109,7 @@ export default function Settings() {
           onPress: async () => {
             const { deleted, autoReadOffSaved } = await deleteEverything();
             if (!deleted) Alert.alert("Couldn't delete", "Nothing was deleted. Check your connection and try again.");
-            else if (!autoReadOffSaved) Alert.alert("Couldn't save this", AUTO_READ_NOT_SAVED);
+            else if (!autoReadOffSaved) Alert.alert("Deleting, but one setting didn't save", AUTO_READ_NOT_SAVED);
           },
         },
       ],
