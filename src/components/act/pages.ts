@@ -78,9 +78,13 @@ export function stepDone(step: ActStep) {
 export const isFixtureAct = (scenario: ActScenario, fixtures: boolean) => fixtures && !scenario.id.startsWith("real:");
 
 // How a detected act ends. Nothing is sent, added or bought, and the copy says so plainly.
+// On iPhone these are connected (src/lib/act/effects.ts), so this end means it couldn't happen on this phone:
+// calendar access is off, or no app is set up to open the draft. "Not connected" would read as a missing feature.
 export function realEnd(step: ActStep | undefined) {
-  if (step?.kind === "calendar") return { title: "Nothing was added.", body: "Adding to your calendar isn't connected in this version." };
-  return { title: "Nothing was sent.", body: "Sending isn't connected in this version." };
+  const ios = process.env.EXPO_OS === "ios";
+  if (step?.kind === "calendar")
+    return { title: "Nothing was added.", body: ios ? "Shots couldn't add this to your calendar. If Calendars is off for Shots, turn it on in the Settings app, then try again." : "Adding to your calendar isn't connected in this version." };
+  return { title: "Nothing was sent.", body: ios ? "This iPhone has no app set up to open the draft." : "Sending isn't connected in this version." };
 }
 
 // On the public web sample, a finished flow says what would have happened, never that it did (HANDOFF rule 8;

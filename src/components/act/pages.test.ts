@@ -77,6 +77,16 @@ describe("act pages", () => {
     expect(realEnd({ kind: "calendar", title: "t", when: "w" }).title).toBe("Nothing was added.");
     expect(realLine({ kind: "draft-message", to: "Sam", via: "Messages", body: "x" })).toBe("Shots can't send this yet.");
   });
+  it("on iPhone a fallback end gives the phone's reason, never 'not connected' (App Review reads that as unfinished)", () => {
+    process.env.EXPO_OS = "ios";
+    try {
+      expect(realEnd({ kind: "calendar", title: "t", when: "w" })).toEqual({ title: "Nothing was added.", body: expect.stringContaining("turn it on in the Settings app") });
+      expect(realEnd({ kind: "draft-message", to: "Sam", via: "Messages", body: "x" })).toEqual({ title: "Nothing was sent.", body: "This iPhone has no app set up to open the draft." });
+      expect(JSON.stringify(realEnd(undefined))).not.toContain("connected");
+    } finally {
+      delete process.env.EXPO_OS;
+    }
+  });
   it("bill confirm has no demo-address line, and its fixture end says the email was sent", () => {
     expect(act("bill-willow-grid").confirm.lines.join(" ")).not.toMatch(/demo/i);
   });

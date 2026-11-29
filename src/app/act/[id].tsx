@@ -56,8 +56,9 @@ export default function Act() {
   const [openLabels, setOpenLabels] = useState<Record<number, string | null>>({});
   const page = pages[index];
   const fixture = scenario ? isFixtureAct(scenario, FIXTURES) : false;
-  const confirmStep = scenario && page?.kind === "confirm" ? scenario.steps[page.step] : undefined;
-  const confirmIndex = page?.kind === "confirm" ? page.step : -1;
+  // Also on the edit page, so it can say what the next screen will open instead of "can't yet".
+  const confirmStep = scenario && (page?.kind === "confirm" || page?.kind === "edit") ? scenario.steps[page.step] : undefined;
+  const confirmIndex = page?.kind === "confirm" || page?.kind === "edit" ? page.step : -1;
 
   useEffect(() => {
     if (fixture || !confirmStep) return;
@@ -121,7 +122,7 @@ export default function Act() {
         />
       );
     if (page.kind === "edit")
-      return <EditPage scenario={scenario} step={step} edit={editFor(page.step)} fixture={fixture} onChange={(e) => setEdits((all) => ({ ...all, [page.step]: e }))} onNext={() => go(index + 1)} />;
+      return <EditPage scenario={scenario} step={step} edit={editFor(page.step)} fixture={fixture} openLabel={openLabels[page.step] ?? null} onChange={(e) => setEdits((all) => ({ ...all, [page.step]: e }))} onNext={() => go(index + 1)} />;
     if (page.kind === "confirm") {
       const before = scenario.steps[page.step - 1];
       const reply = step.kind === "order" && before?.kind === "draft-message" && before.reply ? { to: before.to, text: before.reply } : undefined;

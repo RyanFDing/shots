@@ -134,7 +134,7 @@ export function MovePage({ scenario, step, moved, nextLabel, onToggle, onNext }:
   );
 }
 
-export function EditPage({ scenario, step, edit, fixture, onChange, onNext }: { scenario: ActScenario; step: ActStep; edit: Edit; fixture: boolean; onChange: (e: Edit) => void; onNext: () => void }) {
+export function EditPage({ scenario, step, edit, fixture, openLabel = null, onChange, onNext }: { scenario: ActScenario; step: ActStep; edit: Edit; fixture: boolean; openLabel?: string | null; onChange: (e: Edit) => void; onNext: () => void }) {
   const p = usePalette();
   const field = { fontFamily: fonts.ui, fontSize: Math.round(16 * textScale), lineHeight: Math.round(22 * textScale), color: p.ink, backgroundColor: p.white, borderWidth: 1, borderColor: p.hair2, borderRadius: 12, padding: 12 } as const;
   const message = step.kind === "draft-message" || step.kind === "email-draft";
@@ -171,7 +171,10 @@ export function EditPage({ scenario, step, edit, fixture, onChange, onNext }: { 
             : step.kind === "order"
               ? "Nothing is bought until you confirm on the next screen."
               : "Nothing is added until you confirm on the next screen."
-          : message
+          : openLabel && confirmNote(step)
+            ? // This phone can open it (Messages, Mail, Calendar), so say what the next screen does, not "can't yet".
+              (message ? "You can change the words. " : "") + confirmNote(step)
+            : message
             ? "You can change the words. Shots can't send this yet."
             : step.kind === "calendar"
               ? "Shots can't add this to your calendar yet."
