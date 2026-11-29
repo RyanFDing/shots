@@ -66,6 +66,7 @@
     "convex:deploy": "convex deploy -y",
     "test": "vitest run",
     "smoke:web": "node scripts/smoke-web.cjs",
+    "e2e:web": "node e2e/sample-walk.cjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p convex"
   },
   "private": true
