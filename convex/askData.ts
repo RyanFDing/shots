@@ -6,7 +6,7 @@ import type { MemoryHit } from "./lib/memoryClient";
 import { readText } from "./lib/shotText";
 import { DAY_MS, envCount } from "./lib/importPlan";
 import { checkRateLimit, peekRateLimit } from "./rateLimit";
-import { isNewAccount, newcomerCap } from "./lib/newcomers";
+import { globalWindowStart, isNewAccount, newcomerCap } from "./lib/newcomers";
 
 export type Source = { screenshotId: Doc<"screenshots">["_id"]; title: string | null; imageUrl: string | null };
 
@@ -134,11 +134,15 @@ export const allowQuestion = internalMutation({
     if (!(await peekRateLimit(ctx, mine, myLimit, DAY_MS))) return false;
     const globalCap = envCount(process.env.SHOTS_GLOBAL_DAILY_QUESTIONS, GLOBAL_DAILY_QUESTIONS);
     // Accounts under a day old also share a pool (lib/newcomers.ts), checked before anything is counted.
-    const newcomer = isNewAccount(await ctx.db.get(userId), Date.now());
-    if (newcomer && !(await peekRateLimit(ctx, "ask:new", newcomerCap(globalCap), DAY_MS))) return false;
+    // Its key names the window of ask:all it belongs to, so the pool turns over with the global cap.
+    const now = Date.now();
+    const newcomer = isNewAccount(await ctx.db.get(userId), now);
+    const poolKey = `ask:new:${await globalWindowStart(ctx, "ask:all", DAY_MS, now)}`;
+    if (newcomer && !(await peekRateLimit(ctx, poolKey, newcomerCap(globalCap), DAY_MS))) return false;
     const all = await checkRateLimit(ctx, "ask:all", globalCap, DAY_MS);
     if (!all.ok) return false;
-    if (newcomer) await checkRateLimit(ctx, "ask:new", newcomerCap(globalCap), DAY_MS);
+    // Counted under the window ask:all is in now (the same one, unless this call just started a new window).
+    if (newcomer) await checkRateLimit(ctx, `ask:new:${await globalWindowStart(ctx, "ask:all", DAY_MS, Date.now())}`, newcomerCap(globalCap), DAY_MS);
     return (await checkRateLimit(ctx, mine, myLimit, DAY_MS)).ok;
   },
 });

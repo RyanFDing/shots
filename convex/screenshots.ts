@@ -5,7 +5,7 @@ import { internalMutation, mutation, query } from "./_generated/server";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
 import { DAY_MS, countImport, globalDailyCap, importsUnlimited } from "./lib/importPlan";
-import { NEWCOMER_IMPORTS, isNewAccount, newcomerCap, windowEnd } from "./lib/newcomers";
+import { countNewcomerRead, newcomerReadAllowed, readsPoolResetsAt } from "./lib/newcomers";
 import { checkRateLimit, peekRateLimit } from "./rateLimit";
 
 // The largest file a screenshot may be, the same as POST /upload's limit. The app sends about 150 KB.
@@ -161,11 +161,9 @@ export async function addScreenshot(
     const now = Date.now();
     // Accounts under a day old share one pool of imports (lib/newcomers.ts). A full pool refuses before the
     // person's own allowance is counted, and is counted only once the person's own allowance allows.
-    const newcomer = isNewAccount(user, now);
-    const pool = newcomerCap(globalDailyCap());
-    if (newcomer && !(await peekRateLimit(ctx, NEWCOMER_IMPORTS, pool, DAY_MS))) {
+    if (!(await newcomerReadAllowed(ctx, user, now))) {
       await discardUpload(ctx, storageId);
-      return { kind: "capped", resetsAt: await windowEnd(ctx, NEWCOMER_IMPORTS, DAY_MS, now) };
+      return { kind: "capped", resetsAt: readsPoolResetsAt(now) };
     }
     const { allowed, resetsAt, counter } = countImport(user ?? {}, now);
     await ctx.db.patch(userId, counter);
@@ -173,7 +171,7 @@ export async function addScreenshot(
       await discardUpload(ctx, storageId);
       return { kind: "capped", resetsAt };
     }
-    if (newcomer) await checkRateLimit(ctx, NEWCOMER_IMPORTS, pool, DAY_MS);
+    await countNewcomerRead(ctx, user, now);
   }
   const id = await ctx.db.insert("screenshots", {
     userId,

@@ -46,8 +46,9 @@ export const set = mutation({
   args: { screenshotId: v.id("screenshots"), tzOffsetMinutes: v.number(), when: v.optional(v.string()), timeZone: v.optional(v.string()) },
   handler: async (ctx, { screenshotId, tzOffsetMinutes, when: whenArg, timeZone }) => {
     const tz = cleanOffset(tzOffsetMinutes);
-    // A value that is too long cannot match a stored date, so it is ignored.
-    const when = whenArg && whenArg.length <= 40 ? whenArg : undefined;
+    // A stored date is at most about 20 characters; a longer value can't match one.
+    if (whenArg !== undefined && whenArg.length > 40) throw new Error("No confident date");
+    const when = whenArg;
     const { userId, row } = await ownedScreenshot(ctx, screenshotId);
     const now = Date.now();
     const date = when

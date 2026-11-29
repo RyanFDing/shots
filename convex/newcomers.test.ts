@@ -61,10 +61,9 @@ describe("the newcomers' pool", () => {
     expect(added).toBe(5);
     const late = await user(t, 0);
     const refused = await addOne(t, late.as);
-    // resetsAt: when the pool's day ends, 24 hours after the first newcomer import (a millisecond or two after T0).
-    expect(refused).toMatchObject({ kind: "capped" });
-    const resetsAt = (refused as { resetsAt: number }).resetsAt;
-    expect(Math.abs(resetsAt - (T0 + DAY))).toBeLessThan(1000);
+    // The reads pool runs per UTC day, like the global read cap.
+    const resetsAt = Date.UTC(2026, 10, 29);
+    expect(refused).toEqual({ kind: "capped", resetsAt });
     // The refusal didn't spend the new person's own allowance, and the upload was deleted.
     expect((await t.run((ctx) => ctx.db.get(late.id)))?.importCount ?? 0).toBe(0);
     expect(await t.run((ctx) => ctx.db.system.query("_storage").collect())).toHaveLength(5);
@@ -81,7 +80,7 @@ describe("the newcomers' pool", () => {
     const t = convexTest(schema, modules);
     const bot = await user(t, 0);
     for (let j = 0; j < 4; j++) await addOne(t, bot.as);
-    const pool = await t.run((ctx) => ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", "imports:new")).unique());
+    const pool = await t.run((ctx) => ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", "imports:new:2026-11-28")).unique());
     expect(pool?.count).toBe(1);
   });
 
@@ -123,5 +122,49 @@ describe("retries by new accounts", () => {
     expect(await bot.as.mutation(api.extract.retryAllFailed, {})).toMatchObject({ queued: 2, limited: true });
     const left = await t.run(async (ctx) => (await Promise.all(ids.map((id) => ctx.db.get(id)))).find((r) => r?.status === "failed")!._id);
     expect(await bot.as.mutation(api.extract.retry, { screenshotId: left })).toMatchObject({ queued: 0, limited: true });
+  });
+});
+
+describe("pools turn over with the global caps (review finding 1)", () => {
+  test("reads: the pool is per UTC day, so spending it before and after one reset never passes the day's half", async () => {
+    vi.stubEnv("SHOTS_GLOBAL_DAILY_CAP", "10"); // pool of 5
+    vi.setSystemTime(Date.UTC(2026, 10, 28, 23, 30));
+    const t = convexTest(schema, modules);
+    const as = t.withIdentity({ subject: `${await t.run((ctx) => ctx.db.insert("users", { isAnonymous: true }))}|s` });
+    let before = 0;
+    for (let j = 0; j < 8; j++) if ((await addOne(t, as)).kind === "added") before++;
+    expect(before).toBe(5);
+    // Just after UTC midnight a new day starts for the pool and for dailyReads together.
+    vi.setSystemTime(Date.UTC(2026, 10, 29, 0, 5));
+    const fresh = t.withIdentity({ subject: `${await t.run((ctx) => ctx.db.insert("users", { isAnonymous: true }))}|s` });
+    let after = 0;
+    for (let j = 0; j < 8; j++) if ((await addOne(t, fresh)).kind === "added") after++;
+    expect(after).toBe(5);
+  });
+
+  test("questions: the pool's key names the ask:all window it belongs to", async () => {
+    vi.stubEnv("SHOTS_GLOBAL_DAILY_QUESTIONS", "4"); // pool of 2
+    const t = convexTest(schema, modules);
+    const bot = await user(t, 0);
+    const allow = () => t.mutation(internal.askData.allowQuestion, { userId: bot.id });
+    expect([await allow(), await allow(), await allow()]).toEqual([true, true, false]);
+    const keys = await t.run(async (ctx) => (await ctx.db.query("rateLimits").collect()).map((r) => r.key));
+    const all = await t.run((ctx) => ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", "ask:all")).unique());
+    expect(keys).toContain(`ask:new:${all!.windowStart}`);
+  });
+
+  test("an automatic re-read of a newcomer's failing upload counts, and with the pool used up it is marked failed", async () => {
+    vi.stubEnv("SHOTS_GLOBAL_DAILY_CAP", "4"); // pool of 2
+    const t = convexTest(schema, modules);
+    const bot = await user(t, 0);
+    expect((await addOne(t, bot.as)).kind).toBe("added");
+    const row = await t.run(async (ctx) => (await ctx.db.query("screenshots").first())!);
+    const failOnce = async () => {
+      await t.run((ctx) => ctx.db.patch(row._id, { status: "processing" }));
+      await t.mutation(internal.extract.fail, { screenshotId: row._id, error: "bad image" });
+      return (await t.run((ctx) => ctx.db.get(row._id)))!.status;
+    };
+    expect(await failOnce()).toBe("uploaded"); // second read: the pool's 2nd
+    expect(await failOnce()).toBe("failed"); // a third would pass the pool
   });
 });

@@ -103,7 +103,8 @@ export const eraseAccount = internalMutation({
   args: { userId: v.id("users"), before: v.number() },
   handler: async (ctx, { userId, before }) => {
     const user = await ctx.db.get(userId);
-    if (user === null || !deletable(user) || (user.lastOpenedAt ?? 0) > before) return null;
+    // Any sign of life since the delete began (an open, an import, a question, a new sign-in) keeps the account.
+    if (user === null || !deletable(user) || (await lastTouched(ctx, user)) > before) return null;
     let left = ERASE_BATCH;
     const sessions = await ctx.db.query("authSessions").withIndex("userId", (q) => q.eq("userId", userId)).collect();
     for (const s of sessions) {

@@ -8,7 +8,7 @@ import { matchAlbum } from "./lib/albumModel";
 import { readText } from "./lib/shotText";
 import { envCount } from "./lib/importPlan";
 import { checkRateLimit } from "./rateLimit";
-import { isNewAccount, newcomerCap } from "./lib/newcomers";
+import { globalWindowStart, isNewAccount, newcomerCap } from "./lib/newcomers";
 
 export const MAX_ALBUMS = 20;
 export const NAME_MAX = 40;
@@ -90,9 +90,11 @@ async function startSort(ctx: MutationCtx, album: Doc<"albums">) {
   const globalCap = envCount(process.env.SHOTS_GLOBAL_DAILY_ALBUM_SORTS, GLOBAL_DAILY_ALBUM_SORTS);
   const everyone = await checkRateLimit(ctx, "albumSort:global", globalCap, 24 * 60 * 60 * 1000);
   if (!everyone.ok) throw new ConvexError(SORTS_PAUSED);
-  // Accounts under a day old also share a pool (lib/newcomers.ts).
+  // Accounts under a day old also share a pool (lib/newcomers.ts). Its key names the global window just counted,
+  // so it turns over with it. A refusal throws, which takes back the global count too.
   if (isNewAccount(await ctx.db.get(album.userId), Date.now())) {
-    const newcomers = await checkRateLimit(ctx, "albumSort:new", newcomerCap(globalCap), 24 * 60 * 60 * 1000);
+    const poolKey = `albumSort:new:${await globalWindowStart(ctx, "albumSort:global", 24 * 60 * 60 * 1000, Date.now())}`;
+    const newcomers = await checkRateLimit(ctx, poolKey, newcomerCap(globalCap), 24 * 60 * 60 * 1000);
     if (!newcomers.ok) throw new ConvexError(SORTS_PAUSED);
   }
   const run = album.sortRun + 1;

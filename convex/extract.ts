@@ -15,7 +15,7 @@ import { isRateLimit, respond, visionModel } from "./lib/openai";
 import { fairOrder } from "./lib/queue";
 import { DAY_MS, envCount, globalDailyCap, nextUtcMidnight, utcDay } from "./lib/importPlan";
 import { checkRateLimit, peekRateLimit } from "./rateLimit";
-import { NEWCOMER_IMPORTS, isNewAccount, newcomerCap, windowEnd } from "./lib/newcomers";
+import { countNewcomerRead, newcomerReadAllowed, readsPoolResetsAt } from "./lib/newcomers";
 import { memoryEnabled } from "./lib/memoryConfig";
 import { category } from "./schema";
 import { writeText } from "./lib/shotText";
@@ -192,10 +192,16 @@ export const fail = internalMutation({
       return;
     }
     const attempts = (row.attempts ?? 0) + 1;
-    if (attempts >= MAX_ATTEMPTS) {
+    // Another attempt is another paid read. A newcomer's comes from the newcomers' pool (lib/newcomers.ts), so an
+    // upload made to fail can't cost three reads for one; with the pool used up it is marked failed instead.
+    const now = Date.now();
+    const user = await ctx.db.get(row.userId);
+    const poolAllows = await newcomerReadAllowed(ctx, user, now);
+    if (attempts >= MAX_ATTEMPTS || !poolAllows) {
       await ctx.db.patch(screenshotId, { status: "failed", attempts, error });
       return;
     }
+    await countNewcomerRead(ctx, user, now);
     await ctx.db.patch(screenshotId, {
       status: "uploaded",
       attempts,
@@ -223,12 +229,10 @@ export const DAILY_RETRIES = 30;
 // new accounts could retry failing uploads to use up the global cap. The pool is checked before anything is counted.
 async function allowRetry(ctx: MutationCtx, userId: Id<"users">) {
   const now = Date.now();
-  const newcomer = isNewAccount(await ctx.db.get(userId), now);
-  const pool = newcomerCap(globalDailyCap());
-  if (newcomer && !(await peekRateLimit(ctx, NEWCOMER_IMPORTS, pool, DAY_MS)))
-    return { ok: false, retryAfterMs: (await windowEnd(ctx, NEWCOMER_IMPORTS, DAY_MS, now)) - now };
+  const user = await ctx.db.get(userId);
+  if (!(await newcomerReadAllowed(ctx, user, now))) return { ok: false, retryAfterMs: readsPoolResetsAt(now) - now };
   const mine = await checkRateLimit(ctx, `retry:${userId}`, envCount(process.env.SHOTS_DAILY_RETRIES, DAILY_RETRIES), DAY_MS);
-  if (mine.ok && newcomer) await checkRateLimit(ctx, NEWCOMER_IMPORTS, pool, DAY_MS);
+  if (mine.ok) await countNewcomerRead(ctx, user, now);
   return mine;
 }
 
