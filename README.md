@@ -6,12 +6,12 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screens/welcome-phone-light.png" alt="Welcome: Shots. You saved these for a reason." width="100%"></td>
-    <td width="50%"><img src="docs/screens/today-phone-light.png" alt="Today: Tock filed a sign-up that closes Friday, with Add to Calendar" width="100%"></td>
+    <td align="center"><img src="docs/screens/welcome-phone-light.png" alt="Welcome: Shots. You saved these for a reason." width="240"></td>
+    <td align="center"><img src="docs/screens/today-phone-light.png" alt="Today: Tock filed a sign-up that closes Friday, with Add to Calendar" width="240"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screens/rooms-phone-light.png" alt="Rooms: Deadlines, Chats, Money and Ideas" width="100%"></td>
-    <td width="50%"><img src="docs/screens/ask-answer-phone-light.png" alt="Ask: an answer with its source screenshot attached" width="100%"></td>
+    <td align="center"><img src="docs/screens/rooms-phone-light.png" alt="Rooms: Deadlines, Chats, Money and Ideas" width="240"></td>
+    <td align="center"><img src="docs/screens/ask-answer-phone-light.png" alt="Ask: an answer with its source screenshot attached" width="240"></td>
   </tr>
 </table>
 
