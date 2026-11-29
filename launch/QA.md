@@ -12,7 +12,7 @@ On that promise, honestly, not by much: Captr's headline is close to our Today, 
 *Source: Captr facts only from `docs/PRO-BAR.md` line 11; Shots facts from `HANDOFF.md` D1 to D3 and `docs/SPEC.md`. We say nothing else about Captr, and never that it lacks something.*
 
 **3. There are two other screenshot apps here today. Why yours?**
-We can't speak for theirs; what's different about ours is that answers show the screenshot they came from, and anything that would send a message waits for your tap. And you can try it right now on your phone at rding.dev/shots, without an account.
+We can't speak for theirs; what we'd show you is that answers show the screenshot they came from, and anything that would send a message waits for your tap. And you can try it right now on your phone at rding.dev/shots, without an account.
 *Source: `HANDOFF-LAUNCH.md` "What we know about the day" (we know nothing about the other two, so we say nothing about them); `HANDOFF.md` rule 8, D1 to D3.*
 
 
@@ -27,13 +27,13 @@ Your screenshots go to our server and an AI model to be read. We don't sell your
 
 
 **6. Can you, the team, see my screenshots?**
-Pending Ryan's decision, and say so plainly: "I can't give you a clean answer yet. It's the one privacy question still open on our list, and it's Ryan's call."
-*Source: `docs/DECISIONS.md` "Needs Ryan" and `docs/SPEC.md` "Open questions": whoever runs the Convex deployment can open stored files, and the copy says nothing about it until Ryan decides.*
+"That's the one privacy answer we haven't settled, and I won't guess at it on stage. What I can promise is what the app says: screenshots go to our server and an AI model to be read, we don't sell your data, and you can delete everything anytime."
+*Source: `docs/DECISIONS.md` "Needs Ryan" and `docs/SPEC.md` "Open questions": whoever runs the Convex deployment can open stored files, and the copy says nothing about it until Ryan decides. If Ryan approves saying more, a critic's suggested candid line is: "Technically yes: whoever runs our server can open the files stored on it, and I'd rather tell you than dodge it." It goes beyond rule 9's three facts, so it is not to be said until he does.*
 
 
 **7. What does a user cost you?**
-By our estimate from list prices, about $0.004 to read one screenshot and about $0.005 per question, so ten light users cost about $7.50 in model fees in their first month. That's an estimate we still have to check against a real bill, so we cap it: 150 screenshots read in your first day, then 20 a day, plus daily caps across all users on reads, questions and album sorts, which hold even a worst-case month, every cap hit every day, to about $630 to $990.
-*Source: `docs/COSTS.md` (prices from search summaries, marked "re-check"; worst case on its "every global cap hit" row); `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps"; global caps in `convex/lib/importPlan.ts` (1,000 reads), `convex/askData.ts` (2,000 questions), `convex/albums.ts` (100 sorts).*
+By our estimate from list prices, a light user costs about 75 cents in model fees in their first month: about $0.004 a read and $0.005 a question. We haven't checked that against a real bill, so per-person and global daily caps hold even the worst month, every cap hit every day, to about $630 to $990.
+*Source: `docs/COSTS.md` (prices from search summaries, marked "re-check"; "10 light, month 1" is $7.5, so about $0.75 each; worst case on its "every global cap hit" row); `HANDOFF.md` D6; `docs/SPEC.md` "Costs and caps"; global caps in `convex/lib/importPlan.ts` (1,000 reads), `convex/askData.ts` (2,000 questions), `convex/albums.ts` (100 sorts).*
 
 
 **8. Why would anyone come back tomorrow?**
@@ -51,24 +51,24 @@ We don't have an accuracy number yet, because it hasn't been tested on real peop
 *Source: README at `c8c3612` ("We haven't tested it on real users yet"); `docs/SPEC.md` "The central contract" (`unsorted`); `src/app/shot/[id].tsx` filters out unsure dates.*
 
 
-**11. This is a mobile hackathon. Why is it a website?**
-Because the hackathon entry had no link a judge could open: it only installed from a Mac with Xcode or through Expo Go. The same code still builds the iPhone app; the web version is how a friend is using it seconds after the link lands, with no App Store in the way.
-*Source: `HANDOFF-LAUNCH.md` "What we know about the day" bullet 2; `HANDOFF.md` "Where things stand", D1.*
+**11. This is a mobile hackathon. Why a website, and do I have to pick my screenshots by hand?**
+A link opens on any phone with no install, and the same code still builds the iPhone app. On the web, yes, you choose them, since a browser can't see your photo library; the iPhone app we built on the day reads the Screenshots album by itself, but nobody can install it yet: that's next.
+*Source: `HANDOFF.md` "Where things stand", D1, D4, D10; `docs/SPEC.md` "First run: real mode"; README at `c8c3612` (the hackathon iPhone build read the album); deck slide 11.*
 
 
-**12. So I have to pick my screenshots by hand?**
-On the web, yes: no browser can see your photo library, so you choose them, newest first, up to 150 on the first day. The iPhone app reads the Screenshots album by itself; a TestFlight build of it is a later option that needs a paid Apple account, and it isn't built now.
-*Source: `HANDOFF.md` D1, D4, D10; `docs/SPEC.md` "First run: real mode"; README at `c8c3612` (the hackathon iPhone build read the album).*
+**12. Isn't this just a wrapper around an AI model?**
+The model does the reading; we built everything around it: one record per screenshot with its dates and a reason, four rooms, a Today of a few things, Ask that brings back the source, and a confirm tap before anything goes out. A better model makes Shots better, not unnecessary *(judgment)*.
+*Source: `docs/SPEC.md` "The central contract"; `HANDOFF.md` "Where things stand", rule 8. Names no model provider (rule 9 keeps it to "an AI model").*
 
 
 **13. Why can't a bigger company copy this in a week?**
-They can copy the features; Apple could ship screenshot search tomorrow. What's harder to copy is the stance, a choice an engagement-driven product is unlikely to make: a short list, every answer with its source, nothing sent without your tap, and four characters of our own.
+Honestly, the features can be copied, and photo apps already search screenshots. Our bet is a habit, a library that gets more useful the longer you keep it plus a cast people remember, and we'll know if that holds when we measure who's back after a month *(judgment)*.
 *Source: README at `c8c3612` ("What we learned"); `HANDOFF.md` rule 8. Judgment, and said as one.*
 
 
 **14. Who pays, and why would they?**
-Nobody yet: everyone is free under a cap, and a paid tier for people who screenshot a lot is an idea, not a decision; nothing is priced or built. We won't charge before we've measured what a read really costs us.
-*Source: `HANDOFF.md` D6, D10; deck slide 9.*
+Nobody yet: on the web everyone is free under a cap, and payments aren't switched on. Our code has a $9 upgrade screen from the hackathon, but we'll set a real price only after we've seen a real bill.
+*Source: `HANDOFF.md` D6, D10; deck slide 9; `src/app/upgrade.tsx` (`PRICE = "$9"`, Whop checkout, off without keys per `docs/SPEC.md`).*
 
 
 **15. What did you actually build in one day, and what did you add after?**
