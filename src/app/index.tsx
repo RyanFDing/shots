@@ -10,7 +10,9 @@ export default function Entry() {
   const offline = useOffline();
   if (offline) return <Redirect href="/today" />;
   if (access === null || started === null) return <LoadingView label="Loading…" />;
-  if (started) return <Redirect href="/today" />;
+  // The keychain (and so `started`) survives deleting the app; the Photos permission doesn't. After a reinstall,
+  // access is back to "undetermined", so go through Welcome and the Photos explainer again instead of an empty Today.
+  if (started && access !== "undetermined") return <Redirect href="/today" />;
   if (hasPhotoAccess(access)) return <Redirect href="/bring" />;
   return <Redirect href="/welcome" />;
 }

@@ -49,7 +49,7 @@ export default function Bring() {
             <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
               <KeeperFace id="murmur" size={36} />
               <View style={{ flex: 1 }}>
-                <Text style={[text.bodyBold, { color: p.ink }]}>{`We only read the ${count} you picked. Your other photos stay on your phone.`}</Text>
+                <Text style={[text.bodyBold, { color: p.ink }]}>{count === 0 ? "You haven't picked any screenshots yet. Your other photos stay on your phone." : `We only read the ${count} you picked. Your other photos stay on your phone.`}</Text>
                 <Text style={[text.caption, { color: p.ink2 }]} onPress={async () => { await openLimitedPicker(); recount(); }} accessibilityRole="button">
                   Pick more screenshots
                 </Text>
