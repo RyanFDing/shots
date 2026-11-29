@@ -26,7 +26,7 @@ function SampleCard() {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="See it work: open Today with sample screenshots"
+      accessibilityLabel={`See it work: open Today with sample screenshots. Sample card: ${DEMO_FLYER.title}, sign-up closes ${DEMO_FLYER.closes}.`}
       onPress={enterSampleMode}
       style={({ pressed }) => ({ backgroundColor: c.tint, borderRadius: 24, padding: 16, gap: 14, opacity: pressed ? 0.9 : 1 })}
     >

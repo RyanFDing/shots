@@ -2,8 +2,10 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-nati
 
 export function LoadingView({ label }: { label: string }) {
   return (
-    <View style={styles.center}>
-      <ActivityIndicator />
+    <View style={styles.center} accessibilityLiveRegion="polite">
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+        <ActivityIndicator />
+      </View>
       <Text style={styles.muted}>{label}</Text>
     </View>
   );
@@ -25,8 +27,11 @@ export function MessageView({
   onSecondary?: () => void;
 }) {
   return (
-    <View style={styles.center}>
-      <Text style={styles.title}>{title}</Text>
+    // Full-screen and replaces whatever was there, so announce it and make the title the screen's heading (lane S3).
+    <View style={styles.center} accessibilityRole="alert">
+      <Text style={styles.title} accessibilityRole="header" aria-level={1}>
+        {title}
+      </Text>
       {body ? <Text style={styles.muted}>{body}</Text> : null}
       {actionLabel && onAction ? <Button label={actionLabel} onPress={onAction} /> : null}
       {secondaryLabel && onSecondary ? (
