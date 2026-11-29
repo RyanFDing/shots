@@ -36,7 +36,7 @@ Or run every scripted beat in one go from a laptop: `node launch/tools/dryrun.js
 | Friend landing page | `site/index.html` → `/shots/launch/` |
 | Pitch deck, 12 slides (arrows, swipe; `N` notes, `D` dark) | `site/deck/` · PDF: `site/deck/shots-deck.pdf` |
 | 60-second deck, 3 slides | `site/deck/60/` |
-| Demo storyboard, 11 frames | `site/walkthrough/` |
+| Demo storyboard, 11 frames, and a 48-second silent capture of the sample beats from the real app | `site/walkthrough/` · video: `site/walkthrough/media/sample-run.mp4` |
 | The verdict | `site/verdict/` |
 
 ## Rebuild
@@ -49,10 +49,13 @@ python3 launch/tools/build-verdict.py    # verdict page from verdict.tpl.html an
 node launch/tools/keepers-svg.mjs        # keeper SVGs from src/design/keepers-v2/keeperArt.ts
 node launch/tools/render-extras.js       # og.png link preview and the deck PDF (needs Playwright)
 python3 launch/tools/qr.py <url>         # prints an inline SVG QR code (needs: python3 -m pip install qrcode)
+sh launch/tools/crops.sh                 # the deck's crops, from the 2x captures in site/assets/screens/ (ImageMagick)
+node launch/tools/dryrun.js [base-url]   # checks every scripted sample beat on the live site (default) or a local build
+node launch/tools/film/film.js <outdir>  # re-records the silent sample capture (see the comments in it)
 ```
 
 Edit `site/deck/index.src.html`, not `index.html`. The 60-second deck takes its styles from the 12-slide deck; edit only its `<main>`. App pictures live in `site/assets/screens/`: 2x captures from a local build of the app (see the README there).
 
 ## Rules this kit follows
 
-From `HANDOFF.md`: rule 8 (real data never claims what it didn't do; scripted flows only in sample mode, announced before they play) and rule 9 (the only privacy facts: our server and an AI model read them; we don't sell your data; delete everything anytime). From `HANDOFF-LAUNCH.md`: facts about the day only from "What we know about the day", and nothing negative about other teams. The positioning, deck, scripts, landing page, posts, write-up, Q&A and storyboard were reviewed by the psychologist agent; the deck was attacked by a tired-judge critic and the verdict by a second critic; the whole kit was fact-checked twice. See Progress in `HANDOFF-LAUNCH.md`.
+From `HANDOFF.md`: rule 8 (real data never claims what it didn't do; scripted flows only in sample mode, announced before they play) and rule 9 (the only privacy facts, word for word: screenshots go to our server and an AI model to be read; we don't sell your data; delete everything anytime). From `HANDOFF-LAUNCH.md`: facts about the day only from "What we know about the day", and nothing negative about other teams. The positioning, deck, scripts, landing page, posts, write-up, Q&A and storyboard were reviewed by the psychologist agent; the deck was attacked by a tired-judge critic and the verdict by a second critic; the whole kit was fact-checked four times. See Progress in `HANDOFF-LAUNCH.md`.
