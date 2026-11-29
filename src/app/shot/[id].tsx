@@ -9,7 +9,8 @@ import { lineFor, type Room } from "@/components/tabs/helpers";
 import { ZoomViewer } from "@/components/tabs/ZoomViewer";
 import { dateLabel, daysFromToday, defaultReminder, isBillWhat, isRecordWhat, monthDay, reminderLabel } from "@/components/rooms/format";
 import { calendarCaption } from "@/components/today/model";
-import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, useTextScale, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
+import { KeeperFace, KeeperLine, PsstButton, radius, Skeleton, SoftCard, space, text, useKeeperColors, usePalette, keeperForRoom, type KeeperId } from "@/design/psst";
+import { useBigLayout } from "@/lib/bigText";
 import { FIXTURES } from "@/lib/fixtures";
 import { demoNow } from "@/components/remind/plan";
 import { filedWhen } from "@/components/rooms/filed";
@@ -72,7 +73,7 @@ function ShotImage({ uri, title, onOpen }: { uri: string | null; title: string; 
             contentFit="cover"
             // Just below a phone screenshot's status bar, so the crop opens on its content (CRITIC.md desktop pass 5).
             // A laptop's 280px window opens below the source app's nav bar too, on the screenshot's headline (CRITIC.md desktop pass 2).
-            contentPosition={{ top: windowW > 600 ? "16%" : "6%" }}
+            contentPosition={{ top: process.env.EXPO_OS === "web" && windowW > 600 ? "16%" : "6%" }}
             style={{ flex: 1 }}
             onLoad={(e) => {
               const { width, height } = e.source;
@@ -100,7 +101,7 @@ export default function Detail() {
   const p = usePalette();
   const insets = useSafeAreaInsets();
   // Also with big browser text (A11Y): the sticky footer would take about half the screen.
-  const bigText = useTextScale() > 1.4;
+  const bigText = useBigLayout();
   const short = useWindowDimensions().height < 560 || bigText;
   const demoOn = useDemoFallback();
   const demoRow = demoOn && isDemoId(id) ? demoById(id) : null;

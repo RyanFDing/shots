@@ -18,7 +18,8 @@ import { SuggestionChips } from "@/components/ask/SuggestionChips";
 import { visibleChips } from "@/components/ask/suggestions";
 import { useFocusMemory } from "@/components/today/focusMemory";
 import { buildScreen } from "@/components/today/model";
-import { text, usePalette, useTextScale } from "@/design/psst";
+import { text, usePalette } from "@/design/psst";
+import { useBigLayout } from "@/lib/bigText";
 import { DEMO_FLYER, DEMO_PROGRESS, FIXTURES } from "@/lib/fixtures";
 import { isOffline } from "@/lib/offline";
 import { SAMPLE_MODE } from "@/lib/sample-mode";
@@ -146,7 +147,7 @@ export default function Ask() {
   // On a laptop the empty Ask keeps the field right under its suggestions, not 400px below them (CRITIC.md desktop pass 2),
   // and the suggestions stay put while typing, so nothing jumps.
   const windowWidth = useWindowDimensions().width;
-  const BIG_TEXT = useTextScale() > 1.4;
+  const BIG_TEXT = useBigLayout();
   const wideEmpty = WEB && empty && windowWidth > 600;
   const chips = visibleChips(FIXTURE_SUGGESTIONS, [...exchanges.map((ex) => shownQuestion(ex.question)), ...asked], input, pending?.status === "looking");
   const lastFound = (shownPending?.result ?? exchanges[exchanges.length - 1])?.found === true;
@@ -178,7 +179,7 @@ export default function Ask() {
         >
           {empty ? <EmptyAsk starters={starters} onPick={send} showSuggestions={wideEmpty || input.length === 0} /> : null}
           {/* Big browser text (A11Y): the count line scrolls with the suggestions instead of sitting over them. */}
-          {empty && input.length === 0 && BIG_TEXT ? <CountLine count={progress?.read} /> : null}
+          {empty && (wideEmpty || input.length === 0) && BIG_TEXT ? <CountLine count={progress?.read} /> : null}
           {exchanges.map((ex) => (
             <View key={ex._id} style={{ gap: 14 }}>
               <QuestionBubble question={shownQuestion(ex.question)} />

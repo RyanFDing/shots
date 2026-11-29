@@ -1,5 +1,6 @@
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
-import { Keeper, KeeperFace, ShotSticker, Skeleton, SoftCard, usePalette, text, useKeeperColors, KEEPERS, keeperForRoom, space, radius, useTextScale } from "@/design/psst";
+import { Keeper, KeeperFace, ShotSticker, Skeleton, SoftCard, usePalette, text, useKeeperColors, KEEPERS, keeperForRoom, space, radius } from "@/design/psst";
+import { useBigLayout } from "@/lib/bigText";
 import type { RoomKey } from "@/design/theme";
 import { RoomWash } from "./RoomWash";
 import { countLabel } from "./format";
@@ -18,7 +19,7 @@ export function RoomCard({ room, count, due = 0, onPress }: { room: RoomKey; cou
   const keeperSize = useWindowDimensions().width < 360 ? 56 : 72;
   // Big text stacks the tiles full width (rooms.tsx), so the count can use the width up to the keeper instead of breaking
   // "screenshots" mid-word at 104px.
-  const bigText = useTextScale() > 1.4;
+  const bigText = useBigLayout();
   const countText = count === null ? null : count === 0 ? "Empty for now" : countLabel(count);
   return (
     <Pressable

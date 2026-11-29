@@ -4,7 +4,8 @@ import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "../../../convex/_generated/api";
 import { useWindUp } from "@/components/tabs/WindUp";
-import { PsstButton, space, text, usePalette, useTextScale } from "@/design/psst";
+import { PsstButton, space, text, usePalette } from "@/design/psst";
+import { useBigLayout } from "@/lib/bigText";
 import { AllRow, LimitedAccessCard, RoomCard, ROOM_KEYS, UnsortedRow } from "@/components/rooms/RoomsParts";
 import { DEMO_ROWS, demoRoom, useDemoFallback } from "@/components/rooms/demo";
 import { dueSoon, recentlyFiled, type FiledItem } from "@/components/rooms/filed";
@@ -23,7 +24,7 @@ const WEB = process.env.EXPO_OS === "web";
 export default function Rooms() {
   const p = usePalette();
   const insets = useSafeAreaInsets();
-  const bigText = useTextScale() > 1.4;
+  const bigText = useBigLayout();
   const list = useSafeQuery(api.rooms.list, {}, []);
   const tz = new Date().getTimezoneOffset();
   const recent = useSafeQuery(api.rooms.recent, { limit: RECENT_SHOTS }, undefined);
