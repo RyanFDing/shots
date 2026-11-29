@@ -28,7 +28,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => { document.getElementById('app').src = '/shots/today'; }); await W(4500);
   await f.getByText('See reply').first().evaluate((e) => e.click()); await W(2500);
   await f.getByText('Review text to Mom').last().evaluate((e) => e.click()); await W(2500);
-  await f.getByRole('button', { name: 'Reply to Mom', exact: true }).last().evaluate((e) => e.click()); await W(5000);
+  await f.getByRole('button', { name: 'Show the sample reply', exact: true }).last().evaluate((e) => e.click()); await W(5000);
   await f.getByText('Preview the order').last().evaluate((e) => e.click()); await W(6000);
   await cap('rding.dev/shots'); await W(2500);
   const v = p.video(); await ctx.close(); console.log(await v.path()); await b.close();
