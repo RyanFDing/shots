@@ -52,6 +52,8 @@ node launch/tools/render-extras.js       # og.png link preview and the deck PDF 
 python3 launch/tools/qr.py <url>         # prints an inline SVG QR code (needs: python3 -m pip install qrcode)
 sh launch/tools/crops.sh                 # the deck's crops, from the 2x captures in site/assets/screens/ (ImageMagick)
 node launch/tools/dryrun.js [base-url]   # checks every scripted sample beat on the live site (default) or a local build
+node launch/tools/serve.js <dir> 8787    # serves a local web build the way GitHub Pages does (usage in its first lines)
+node launch/tools/recapture.js [base]    # recaptures the app pictures in site/assets/screens/ from that build
 node launch/tools/film/film.js <outdir>  # re-records the silent sample capture (see the comments in it)
 ```
 
