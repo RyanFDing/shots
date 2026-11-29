@@ -18,6 +18,8 @@ const PAPER_DARK = "#17151D";
 const manifest = {
   name: "Shots",
   short_name: "Shots",
+  lang: "en",
+  dir: "ltr",
   description: "Shots reads your screenshots and brings back the few that matter today.",
   id: at(""),
   start_url: at(""),
@@ -45,6 +47,7 @@ const origin = (
   process.env.SHOTS_SITE_ORIGIN?.trim() ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://www.rding.dev")
 ).replace(/\/+$/, "");
+const OG_ALT = "Shots: You saved these for a reason. It brings back what's due in them: deadlines, bills, replies you owe. Four cartoon keepers.";
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const head = (title, route) =>
@@ -67,10 +70,13 @@ const head = (title, route) =>
     `<meta property="og:image" content="${origin}${at("og.png")}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
+    // What og.png says, for people who can't see the preview card (lane S3).
+    `<meta property="og:image:alt" content="${esc(OG_ALT)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(route === "" ? "Shots: what's due in your screenshots" : title)}">`,
     `<meta name="twitter:description" content="${manifest.description}">`,
     `<meta name="twitter:image" content="${origin}${at("og.png")}">`,
+    `<meta name="twitter:image:alt" content="${esc(OG_ALT)}">`,
     // A visible keyboard focus ring everywhere (docs/A11Y-2.md: the default was 1px and clipped in lists).
     // Not on a screen heading that route focus moved to (a ring around the Welcome headline on first open looked broken).
     `<style>html,body{background:${PAPER}}@media (prefers-color-scheme: dark){html,body{background:${PAPER_DARK}}}:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}@media (hover:hover){[role=link]:hover,[role=tab]:hover,[role=radio]:hover{filter:brightness(.96)}}@media (hover:hover) and (prefers-color-scheme: dark){[role=link]:hover,[role=tab]:hover,[role=radio]:hover{filter:brightness(1.12)}}.boot{min-height:100vh;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:-apple-system,system-ui,sans-serif;color:#211D2B}.boot p{margin:0}.boot-mark{font:600 32px/1.1 Georgia,serif;letter-spacing:-0.5px}.boot-line{font-size:15px;color:#5C5868}.boot-slow{opacity:0;animation:boot-slow 0s 8s forwards}@keyframes boot-slow{to{opacity:1}}@media (prefers-color-scheme: dark){.boot{color:#F4F2EE}.boot-line{color:#B5B2BD}}h1[tabindex=\"-1\"]:focus,[role=heading][tabindex=\"-1\"]:focus{outline:none}</style>`,

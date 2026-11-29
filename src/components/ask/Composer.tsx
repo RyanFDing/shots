@@ -29,7 +29,7 @@ export function Composer({ value, onChange, onSend, busy }: { value: string; onC
       {...(glass ? { glassEffectStyle: "regular" as const, isInteractive: true } : {})}
       style={[
         { marginHorizontal: 16, marginBottom: 8, height: 48, borderRadius: radius.lg, flexDirection: "row", alignItems: "center", paddingLeft: 16, paddingRight: 8, gap: 8 },
-        glass ? null : { backgroundColor: p.white, borderWidth: 1, borderColor: focused ? p.ink2 : p.hair2, boxShadow: focused ? "0 0 0 3px " + p.fill2 : shadow.low },
+        glass ? null : { backgroundColor: p.white, borderWidth: 1, borderColor: focused ? p.ink2 : p.hair2, boxShadow: focused ? "0 0 0 2px " + p.ink2 : shadow.low },
       ]}
     >
       <View style={{ flex: 1, height: 48, justifyContent: "center" }}>
