@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { todayBudget } from "./budget";
+import { todayBudget, weekLine } from "./budget";
 
 const H = 60 * 60 * 1000;
 const now = Date.UTC(2026, 10, 15, 17);
@@ -31,5 +31,24 @@ describe("Today shows at most three things, and never hides something urgent", (
     expect(b.rows).toHaveLength(1);
     expect(b.week.count).toBe(0);
     expect(b.otherHidden).toBe(0);
+  });
+});
+
+describe("weekLine", () => {
+  const H = 60 * 60 * 1000;
+  const now = 1_000_000_000_000;
+  const at = (h: number) => ({ due: now + h * H, room: "Deadlines" });
+  it("names urgent rows that didn't fit first, then the rest of the week", () => {
+    // A non-urgent main card takes a slot: 3 due soon, 2 shown, 1 more due soon; plus one later this week.
+    const b = todayBudget({ hero: at(10 * 24), acts: 0, rows: [at(1), at(2), at(3), at(5 * 24)], now });
+    expect(weekLine(b)).toBe("1 more due soon, 1 later this week");
+  });
+  it("only urgent ones hidden", () => {
+    const b = todayBudget({ hero: at(10 * 24), acts: 0, rows: [at(1), at(2), at(3)], now });
+    expect(weekLine(b)).toBe("1 more due soon");
+  });
+  it("nothing urgent hidden keeps the plain line", () => {
+    const b = todayBudget({ hero: null, acts: 0, rows: [at(1), at(2), at(3 * 24), at(5 * 24)], now });
+    expect(weekLine(b)).toBe("1 more due this week");
   });
 });

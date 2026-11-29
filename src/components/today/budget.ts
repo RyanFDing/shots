@@ -3,7 +3,7 @@
 // 1. rows due within 48 hours always come first, soonest first;
 // 2. then drafts, which have work already done;
 // 3. then the other rows, soonest due first.
-// If more are due soon than are shown, Today says so. Rows due later this week that don't fit are named in one footer.
+// If more are due soon than are shown, Today says so, in the footer that leads to them (weekLine). Rows due later this week that don't fit are named in one footer.
 // Pure, so it is unit tested.
 export const TODAY_MAX = 3;
 const HOUR = 60 * 60 * 1000;
@@ -43,4 +43,14 @@ export function todayBudget<R extends BudgetRow>(input: { hero: BudgetRow | null
     // Drafts and undated rows that didn't fit: still reachable from the rooms.
     otherHidden: input.acts - acts + hidden.length - thisWeek.length,
   };
+}
+
+// The rows Today couldn't fit, said once, under the rows and as the way to them. Urgent ones that didn't fit come first:
+// "1 more due soon · Deadlines", "2 more due soon, 1 later this week · Money, Deadlines". A line above the rows ("3 due
+// soon. Showing the first 2.") read as a miscount next to a main card that isn't urgent (psychologist review, 18:30).
+export function weekLine(b: { dueSoon: number; dueShown: number; week: { count: number } }) {
+  const soon = b.dueSoon > 0 ? b.dueSoon - b.dueShown : 0;
+  const later = b.week.count - soon;
+  if (soon === 0) return `${b.week.count} more due this week`;
+  return later > 0 ? `${soon} more due soon, ${later} later this week` : `${soon} more due soon`;
 }
