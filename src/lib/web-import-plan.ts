@@ -54,6 +54,8 @@ export function whenLabel(at: number, now: number, locale?: string): string {
   const time = new Date(at).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
   const day = (t: number) => new Date(t).toDateString();
   if (day(at) === day(now)) return `${time} today`;
-  if (day(at) === day(now + 24 * 60 * 60 * 1000)) return `${time} tomorrow`;
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1); // the next calendar day, not now + 24 h (a daylight-saving day has 23 or 25 hours)
+  if (day(at) === tomorrow.toDateString()) return `${time} tomorrow`;
   return `${new Date(at).toLocaleDateString(locale, { weekday: "short", month: "short", day: "numeric" })}, ${time}`;
 }

@@ -101,7 +101,8 @@ export async function syncLibrary<A extends { id: string }>(deps: SyncDeps<A>, w
   const ids = assets.map((a) => a.id);
   const unknown = await findUnknown(ids, deps.askUnknown, quick);
   const plan = new Set(planUploads(ids, unknown, deps.limit));
-  const queue = assets.filter((a) => plan.has(a.id));
+  const queued = new Set<string>(); // an id listed twice uploads once, as planUploads intends
+  const queue = assets.filter((a) => plan.has(a.id) && !queued.has(a.id) && !!queued.add(a.id));
   if (queue.length > 0) await deps.setCheckpoint(null);
   let uploaded = 0;
   let failed = 0;

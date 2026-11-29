@@ -45,6 +45,8 @@ export function eventAt(when: string, dueAt: number): Pick<IcsEvent, "start" | "
   const [y, mo, d] = [Number(m[1]), Number(m[2]) - 1, Number(m[3])];
   const allDay = m[4] === undefined;
   const start = allDay ? new Date(y, mo, d) : new Date(y, mo, d, Number(m[4]), Number(m[5]));
+  // A day or time that doesn't exist ("2026-02-30", "25:00") would roll over to another date: no event instead.
+  if (start.getMonth() !== mo || start.getDate() !== d || (!allDay && (start.getHours() !== Number(m[4]) || start.getMinutes() !== Number(m[5])))) return null;
   const end = allDay ? new Date(y, mo, d + 1) : new Date(start.getTime() + 60 * 60 * 1000);
   return { start, end, allDay, alarmMinutesBefore: Math.max(0, Math.round((start.getTime() - dueAt) / 60000)) };
 }
@@ -90,6 +92,6 @@ export const mailtoUrl = (to: string, subject: string, body: string) => `mailto:
 export function safeEventTitle(title: string, room?: string | null): string {
   if (room === "chats") return "A message to answer";
   // Capped first: the money pattern is quadratic on very long input (docs/SECURITY.md pass 2).
-  const clean = title.slice(0, 200).replace(MONEY(), "").replace(/\s+/g, " ").trim();
+  const clean = title.slice(0, 200).replace(/[\uD800-\uDBFF]$/, "").replace(MONEY(), "").replace(/\s+/g, " ").trim();
   return clean || "From your screenshots";
 }
