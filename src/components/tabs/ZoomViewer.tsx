@@ -7,6 +7,9 @@ import { colors, spacing } from "@/design";
 import { fonts } from "@/design/psst";
 import { clampOffset, clampScale, nextTapScale } from "./zoom";
 
+// A mouse or trackpad can't pinch: the hint names what works there (double-click zooms, as double tap does).
+const FINE_POINTER = process.env.EXPO_OS === "web" && typeof matchMedia === "function" && matchMedia("(pointer: fine)").matches;
+
 export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: boolean; onClose: () => void }) {
   const { width, height } = useWindowDimensions();
   const scale = useSharedValue(1);
@@ -89,7 +92,7 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
         </SafeAreaView>
         <View pointerEvents="none" style={{ position: "absolute", bottom: spacing.xl, left: 0, right: 0, alignItems: "center" }}>
           <Text style={{ fontFamily: fonts.ui, fontSize: 13, lineHeight: 18, color: colors.white, backgroundColor: "rgba(20,18,26,0.72)", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, overflow: "hidden" }}>
-            Pinch to zoom, double tap to jump in
+            {FINE_POINTER ? "Double-click to zoom in" : "Pinch to zoom, double tap to jump in"}
           </Text>
         </View>
       </GestureHandlerRootView>

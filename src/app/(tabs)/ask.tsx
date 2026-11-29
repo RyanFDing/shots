@@ -76,6 +76,13 @@ export default function Ask() {
     const q = question.trim();
     if (!q || pending?.status === "looking") return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+    // Web with a keyboard and mouse: a pressed chip disappears with its question, so focus would fall to <body>; put it
+    // back in the Ask field (QA-7 #1). Not on touch screens, where focusing the field would open the keyboard.
+    if (process.env.EXPO_OS === "web" && typeof matchMedia === "function" && matchMedia("(pointer: fine)").matches) {
+      setTimeout(() => {
+        if (document.activeElement === document.body) document.querySelector<HTMLInputElement>('input[aria-label="Ask about a screenshot"]')?.focus();
+      }, 100);
+    }
     setInput("");
     setAsked((a) => [...a, q]);
     const sentAt = Date.now();

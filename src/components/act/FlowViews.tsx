@@ -158,7 +158,8 @@ export function EditPage({ scenario, step, edit, fixture, onChange, onNext }: { 
           multiline
           value={edit.body}
           onChangeText={(body) => onChange({ ...edit, body })}
-          style={[field, { minHeight: 96, textAlignVertical: "top" }]}
+          // The web's multiline field doesn't grow with its text, so an email draft starts tall enough to read.
+          style={[field, { minHeight: step.kind === "email-draft" && process.env.EXPO_OS === "web" ? 300 : 96, textAlignVertical: "top" }]}
         />
       ) : (
         <Receipt step={step} edit={edit} fixture={fixture} />
