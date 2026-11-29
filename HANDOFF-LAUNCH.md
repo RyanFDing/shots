@@ -49,6 +49,12 @@ Run the psychologist agent on the deck, the landing page and every script before
 
 ## Progress
 
+**Start here (Ryan), kept current by the launch session:**
+- **State:** every deliverable and every "after" item is done and reviewed (psychologist, tired-judge and verdict critics, five fact-checks). Index: `launch/README.md`. Published at `rding.dev/shots/launch/` (Pages runs succeed).
+- **Before sharing the link (1 minute):** this session can never reach `www.rding.dev`, so nobody has opened the live site. Run `node launch/tools/dryrun.js` from a laptop (it must print "all ok"), or do the 60-second check at the top of `launch/README.md`. Local builds pass it at every sync, the latest `a91f08e`.
+- **Your decisions:** QA.md 6 (can the team see my screenshots): a candid line is parked in its source note, beyond rule 9, until you approve it. The paid tier: the kit says payments aren't switched on and nothing is priced.
+- **Still to do by people:** film the narrated 90-second video (`launch/DEMO.md`; a silent capture of the sample beats is on the storyboard page as a reference), and test with real users; the verdict's answer stays "no" either way.
+
 - 2026-11-28: file written; nothing built yet.
 - 2026-11-28 03:45 PST (launch session start): push to `finish` works, so no fallback branch. Rule-4 notes (I cannot write `docs/DECISIONS.md`, so they live here): (1) `.claude/agents/psychologist.md` asks for model `fable`, which rule 11 forbids, and the cloud session does not register it as an agent type; I run it as a general-purpose subagent on `opus` with that file as its instructions, reply inline, no vault copy. (2) `docs/readme/*` is not on `finish`; I copied the four images from Ryan's old `main` (`c8c3612`) into `launch/site/assets/app/`.
 - Shared assets in `launch/site/assets/`: subset WOFF2 fonts (Fraunces, Figtree, Shantell Sans), keeper SVGs generated from the app's art by `launch/tools/keepers-svg.mjs`, the 24 sample screenshots as 600 px JPEGs.
