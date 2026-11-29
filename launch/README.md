@@ -36,7 +36,7 @@ Or run every scripted beat in one go from a laptop: `node launch/tools/dryrun.js
 | Friend landing page | `site/index.html` → `/shots/launch/` |
 | Pitch deck, 12 slides (arrows, swipe; `N` notes, `D` dark) | `site/deck/` · PDF: `site/deck/shots-deck.pdf` |
 | 60-second deck, 3 slides | `site/deck/60/` |
-| Demo storyboard, 11 frames, and a 48-second silent capture of the sample beats from the real app | `site/walkthrough/` · video: `site/walkthrough/media/sample-run.mp4` |
+| Demo storyboard, 11 frames, and a 47-second silent capture of the sample beats from the real app | `site/walkthrough/` · video: `site/walkthrough/media/sample-run.mp4` |
 | The verdict | `site/verdict/` |
 
 ## Rebuild
