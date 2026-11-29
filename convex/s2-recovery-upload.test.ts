@@ -142,17 +142,18 @@ describe("recovery code edges", () => {
     expect(await t.run((ctx) => ctx.db.query("recoveryCodes").collect())).toEqual([]);
   });
 
-  test("a good redeem counts as one try; the next after the limit is refused, and a refused try does not use the code up", async () => {
+  // Changed by lane S1 (docs/SECURITY.md L1): only wrong codes count, so a full limit never blocks a real code.
+  test("a good redeem doesn't count as a try; past the limit a wrong code is refused and a real one still works", async () => {
     const { t, me, userId } = await setup();
     const { code } = await me.action(api.recovery.create, {});
     for (let i = 0; i < RECOVERY_LIMIT.limit - 1; i++) await expect(signInWith(t, `g${i}`)).rejects.toThrow(USED_OR_REPLACED);
     expect(await signInWith(t, code)).toBe(userId);
-    const { code: next } = await me.action(api.recovery.create, {});
-    await expect(signInWith(t, next)).rejects.toThrow("Too many tries");
+    await expect(signInWith(t, "y")).rejects.toThrow(USED_OR_REPLACED);
     await expect(signInWith(t, "x")).rejects.toThrow("Too many tries");
-    expect((await me.query(api.recovery.status, {})).exists).toBe(true);
-    vi.setSystemTime(Date.now() + RECOVERY_LIMIT.windowMs + 1000);
+    const { code: next } = await me.action(api.recovery.create, {});
     expect(await signInWith(t, next)).toBe(userId);
+    vi.setSystemTime(Date.now() + RECOVERY_LIMIT.windowMs + 1000);
+    await expect(signInWith(t, "z")).rejects.toThrow(USED_OR_REPLACED);
   });
 });
 

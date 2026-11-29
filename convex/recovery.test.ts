@@ -94,15 +94,17 @@ describe("the other-device link", () => {
     expect((await me.query(api.recovery.status, {})).exists).toBe(true);
   });
 
-  test("tries are limited per minute across the deployment, and the limit lifts after a minute", async () => {
+  test("wrong codes are limited per minute across the deployment, the limit lifts after a minute, and a real code always works", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(Date.UTC(2026, 10, 28, 12));
     const { t, me, userId } = await setup();
     const { code } = await me.action(api.recovery.create, {});
     for (let i = 0; i < RECOVERY_LIMIT.limit; i++) await expect(signInWith(t, `guess-${i}`)).rejects.toThrow(USED_OR_REPLACED);
-    await expect(signInWith(t, code)).rejects.toThrow("Too many tries. Wait a minute and try again.");
-    vi.setSystemTime(Date.now() + RECOVERY_LIMIT.windowMs + 1000);
+    await expect(signInWith(t, "guess-again")).rejects.toThrow("Too many tries. Wait a minute and try again.");
+    // docs/SECURITY.md L1: a flood of junk doesn't stop a real link.
     expect(await signInWith(t, code)).toBe(userId);
+    vi.setSystemTime(Date.now() + RECOVERY_LIMIT.windowMs + 1000);
+    await expect(signInWith(t, "guess-later")).rejects.toThrow(USED_OR_REPLACED);
   });
 
   test("signed out, a code cannot be made, read or revoked", async () => {

@@ -16,10 +16,9 @@ import { checkRateLimit } from "./rateLimit";
 export const USED_OR_REPLACED = "This link has already been used or replaced.";
 export const TOO_MANY_TRIES = "Too many tries. Wait a minute and try again.";
 // The sign-in is a Convex action called over the app's connection, which carries no client IP. So the limit is
-// one bucket for the whole deployment, per minute. With 256-bit codes guessing is hopeless anyway; this only
-// stops a flood from costing database writes.
-// shortcut: one busy caller can make everyone wait up to a minute to use a link; move the sign-in behind an
-// HTTP route that sees x-forwarded-for if that ever happens.
+// one bucket for the whole deployment, per minute, and it counts only wrong codes (docs/SECURITY.md L1): a flood of
+// junk can't stop a real link from working. With 256-bit codes guessing is hopeless anyway; the limit only stops a
+// flood from costing database writes.
 export const RECOVERY_LIMIT = { key: "recovery:global", limit: 30, windowMs: 60_000 };
 
 const base64url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -101,9 +100,8 @@ export const redeem = internalMutation({
   args: { codeHash: v.string() },
   handler: async (ctx, { codeHash }) => {
     const { key, limit, windowMs } = RECOVERY_LIMIT;
-    if (!(await checkRateLimit(ctx, key, limit, windowMs)).ok) return { limited: true, userId: null };
     const row = codeHash === "" ? null : await ctx.db.query("recoveryCodes").withIndex("by_codeHash", (q) => q.eq("codeHash", codeHash)).unique();
-    if (row === null) return { limited: false, userId: null };
+    if (row === null) return { limited: !(await checkRateLimit(ctx, key, limit, windowMs)).ok, userId: null };
     await ctx.db.delete(row._id);
     const user = await ctx.db.get(row.userId);
     return { limited: false, userId: user === null ? null : row.userId };

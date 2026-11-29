@@ -45,7 +45,7 @@ None.
 
 ## Low (not fixed)
 
-- **L1.** `convex/recovery.ts:23`. The recovery limit is one global bucket of 30 tries a minute, so anyone can stop everyone's links from working by sending 30 junk tries a minute. Guessing a code is hopeless either way (256 bits). Fix: an HTTP route that limits per IP.
+- **L1 (fixed by lane S1, 2026-11-28: only wrong codes count toward the bucket, so a real link always works; test in `convex/recovery.test.ts`).** `convex/recovery.ts:23`. The recovery limit is one global bucket of 30 tries a minute, so anyone can stop everyone's links from working by sending 30 junk tries a minute. Guessing a code is hopeless either way (256 bits). Fix: an HTTP route that limits per IP.
 - **L2.** Recovery codes never expire. A link saved in a note works years later. Fix: refuse codes older than, say, 7 days in `redeem`.
 - **L3 (fixed after the review: the code leaves the address bar as soon as the page reads it).** `src/app/recover.web.tsx:19/34`. The code stays in the address bar and history until a sign-in succeeds, and forever if the person never taps. The fragment never reaches a server. Fix: `history.replaceState` straight after reading it.
 - **L4.** `convex/upload.ts:59-72`. `/upload` trusts the declared content type and does not check magic bytes. The file is stored as `image/*`, so the browser will not run it as a page. The cost is one failed read. The size limit is applied before the read (Content-Length) and while reading.
