@@ -140,9 +140,12 @@ export default function Act() {
           onConfirm={async () => {
             // The web sample never opens the person's real Messages or Mail (docs/reviews/0700-review.md M1, rule 8):
             // its done line already says what would have happened, and nothing leaves the page.
-            const live = !SAMPLE_MODE && (fixture || openLabels[page.step]);
             feedback("light");
             playSfx("confirm");
+            // A fast tap can come before the step's open label has loaded: look it up now instead of ending on "can't".
+            let label = openLabels[page.step];
+            if (!SAMPLE_MODE && !fixture && label === undefined) label = await effectLabel(step).catch(() => null);
+            const live = !SAMPLE_MODE && (fixture || label);
             // A detected (non-sample) act opened by URL in the sample has nothing to open either: "fallback" keeps its end
             // honest ("Shots can't send this yet"), never "Messages says it was sent" (docs/REVIEW-5.md).
             const result: EffectResult = SAMPLE_MODE ? (fixture ? "done" : "fallback") : live ? await runEffect(step, editFor(page.step)) : "fallback";
