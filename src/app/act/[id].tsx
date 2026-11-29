@@ -141,7 +141,9 @@ export default function Act() {
             const live = !SAMPLE_MODE && (fixture || openLabels[page.step]);
             feedback("light");
             playSfx("confirm");
-            const result: EffectResult = SAMPLE_MODE ? "done" : live ? await runEffect(step, editFor(page.step)) : "fallback";
+            // A detected (non-sample) act opened by URL in the sample has nothing to open either: "fallback" keeps its end
+            // honest ("Shots can't send this yet"), never "Messages says it was sent" (docs/REVIEW-5.md).
+            const result: EffectResult = SAMPLE_MODE ? (fixture ? "done" : "fallback") : live ? await runEffect(step, editFor(page.step)) : "fallback";
             setResults((all) => ({ ...all, [page.step]: result }));
             if (result === "done" || result === "opened") playSfx("sent");
             feedback(fixture || result === "done" ? "success" : "light");

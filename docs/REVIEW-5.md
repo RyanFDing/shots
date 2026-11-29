@@ -90,3 +90,7 @@ There is also a smaller race. `cache.add(BASE + "/")` can store an HTTP-cached i
 ## Status (16:37 PST)
 
 H1 fixed (the navigation branch is GET only; checked: a POST share lands on /bring?shared=1). M1 fixed (web-postbuild stamps a build id into sw.js, so each deploy reinstalls the worker; pages are kept per build and older builds' pages are dropped; the shell is fetched with cache: reload). Low copy fixed ("Nothing is sent from Shots", "Shots never sends it for you", the delete line). Other Lows left as described.
+
+## Main session follow-up (17:28 PST)
+
+Low fixed: a detected act opened by URL in the sample ends with "Shots can't send this yet", never "Messages says it was sent". The IP-header and refresh-token Lows are lane S1's (convex/); the flow-image prefetch is left (the flows' images are the same sample screenshots, already fetched).
