@@ -38,7 +38,7 @@ iPhone: before adding Shots to your Home Screen, read "On your phone" in **[the 
 
 ## Run your own copy for free
 
-You need Node 22.13 or newer, a GitHub account, a free [Convex](https://www.convex.dev) account, and one key for an OpenAI-compatible model API (OpenAI, Azure OpenAI, or any provider with the Responses API). Without the Convex part you still get a working sample-only site.
+You need Node 22.13+ or 24.3+, a GitHub account, a free [Convex](https://www.convex.dev) account, and one key for an OpenAI-compatible model API (OpenAI, Azure OpenAI, or any provider with the Responses API). Without the Convex part you still get a working sample-only site.
 
 **1. Fork.** On GitHub, fork this repo, keep the name `shots` (the site is built for the `/shots` path), and **untick "Copy the `main` branch only"**: the app lives on the `finish` branch. In your fork, set `finish` as the default branch (Settings → General) and turn on Actions (the Actions tab; forks start with them off).
 
@@ -117,7 +117,7 @@ npx expo lint --max-warnings 0
 
 ## The story
 
-At the hackathon Shots was one of three screenshot apps. It was a hard build (108 merged PRs in a day, and 474 passing tests by the team's count), but it shipped as an iPhone app that only installed from a Mac, so there was no live link anyone could open. This branch is what it took to make it something friends can use from a link: a web build of the same code, a sample mode for a first look, screenshots chosen by hand instead of a Photos permission, caps so one person can't run up the bill, and a way back to your library without an account.
+At the hackathon Shots was one of three screenshot apps. It was a hard build (108 merged PRs in a day, and 474 passing tests by the team's count), but it shipped as an iPhone app that only installed from a Mac, so there was no live link anyone could open. This branch is what it took to make it something friends can use from a link: a web build of the same code, a sample mode for a first look, screenshots chosen by hand instead of a Photos permission, caps so one person can't run up the bill, and a way back to your library without signing up.
 
 What that took, what broke and what we'd do differently in week one: **[docs/LESSONS.md](docs/LESSONS.md)**.
 

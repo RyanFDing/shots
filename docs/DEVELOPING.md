@@ -123,7 +123,7 @@ Both are safe to run more than once.
 
 ### Real iPhone from your Mac (free Apple ID, no paid account)
 
-You need Xcode from the App Store, opened once, with your Apple ID added in Xcode → Settings → Accounts. You also need Node 22.13 or newer.
+You need Xcode from the App Store, opened once, with your Apple ID added in Xcode → Settings → Accounts. You also need Node 22.13+ or 24.3+.
 
 1. On the iPhone, turn on Settings → Privacy & Security → Developer Mode and restart it. Connect it to the Mac by cable and tap **Trust**.
 2. Get the code and install dependencies:

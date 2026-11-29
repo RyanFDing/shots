@@ -16,10 +16,10 @@ Shots reads your screenshots and brings back what's due: deadlines, bills, repli
 2. Tap **See it work** to look around with sample screenshots. They're samples, not yours.
 3. When you're ready, tap **Use your own** in the banner at the top (or **Use my own screenshots** on the first screen).
 4. Screenshots go to our server and an AI model to be read. You can delete everything anytime (Settings). Tap **Choose screenshots** and pick about 5 you saved for a reason. Ones with a date work best: a bill, a sign-up, a ticket for this week. On iPhone, Screenshots is under **Albums** or **Collections** in the picker.
-5. Tap **Read** (the button shows how many you picked). You can look around while they're read. Each one goes into a room: Deadlines, Chats, Money or Ideas.
+5. Tap **Read 5 screenshots** (the number is how many will be read). You can look around while they're read. Each one goes into a room: Deadlines, Chats, Money or Ideas.
 6. Open **Today** for what needs you, **Rooms** to browse, or **Ask** to ask a question. Answers show the screenshot they came from.
 
-Shots doesn't send notifications on the web. To be reminded, tap **Add to Calendar**: the date goes into your own calendar, with an alert.
+Shots doesn't send notifications on the web. To be reminded, tap **Add to Calendar**, then **Calendar app** or **Google Calendar**: the date goes into your own calendar.
 
 Nothing goes out on its own. A drafted reply or email opens in Messages or Mail with the text filled in, and you send it yourself. Shots never pays or moves money.
 
@@ -61,7 +61,7 @@ If you pick more than you have left, Shots reads up to the limit and tells you h
 |---|---|---|
 | "Shots has read all it can for today." | Everyone's reading for the day has run out. | Screenshots you choose now are saved and read after the day resets. |
 | "That's all for now." | You've used your own limit for today. | Your screenshots stay and keep working. The page says when you can bring in more. |
-| The Home Screen app is empty | It doesn't share Safari's library. | Tap **Already started in Safari? Paste your link**. |
+| The Home Screen app is empty | It may not share Safari's library. | Tap **Already started in Safari? Paste your link**. |
 | "Can't reach Shots." | No connection, or the server is down. | Check your connection and try again. The sample still works. |
 | "Shots is busy right now." | A lot of people are signing in at once. | Try again in a few minutes. |
 | "Your screenshots were cleared because Shots wasn't opened for a while." | Your old library is gone. | Choose screenshots again. |
