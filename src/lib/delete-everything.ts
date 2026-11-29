@@ -9,7 +9,7 @@ import { cancelAllReminderNotifications } from "./notifications";
 // after a restart and bring the same screenshots in again, so the caller must tell the person.
 export type DeleteEverythingResult = { deleted: boolean; autoReadOffSaved: boolean };
 
-export const AUTO_READ_NOT_SAVED = "Everything was deleted, but Shots couldn't save that automatic reading is off. It may turn back on after a restart. Turn it off in Settings if it does.";
+export const AUTO_READ_NOT_SAVED = "Shots is deleting everything, but couldn't save that automatic reading is off. It may turn back on after a restart. Turn it off in Settings if it does.";
 
 // "Delete everything", for Settings and the privacy screen. The reminders go on the server, and their notifications on this phone.
 // Automatic reading goes off first, so a sync that starts meanwhile can't bring the same screenshots straight back in.

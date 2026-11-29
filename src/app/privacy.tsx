@@ -40,7 +40,8 @@ export default function Privacy() {
     const { deleted, autoReadOffSaved } = await deleteEverything();
     void Haptics.notificationAsync(deleted ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error);
     if (deleted && !autoReadOffSaved) return Alert.alert("Couldn't save this", AUTO_READ_NOT_SAVED);
-    setToast(deleted ? "Deleting everything. It's cleared from this screen now; our server is deleting the rest in the background." : "Couldn't delete. Check your connection and try again.");
+    // Short enough to read before the toast goes (2.8 s): the server deletes in passes, so it says it has started (REVIEW-NATIVE pass 3).
+    setToast(deleted ? "Deleting everything now." : "Couldn't delete. Check your connection and try again.");
   }
 
   return (

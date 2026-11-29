@@ -182,3 +182,74 @@ Scope: `git diff 8090f6d..HEAD -- src` (33 commits, 52 files), native iOS only. 
 ### Pass 2 status (09:48 PST)
 
 Fixed: M1 (hidden drafts aren't counted), L1 (the shot page's live-region lines mount on iPhone only when they have text), L2 (Move rooms read as checked, not also selected), L3 (the iPhone keeps its keepers card after reading, with its own button label), L4 (the not-found line mentions a browser only on the web). L5 is intended. iOS bundle exports.
+
+## Pass 3
+
+Scope: `git diff b547745..HEAD -- src` (16 commits that touch `src`, 27 files), native iOS only, plus the `convex` changes those commits rely on (sign-up cap, refused questions, Delete everything). Read-only review. Nothing was run on a device. Checks run:
+- `npm run typecheck`: clean.
+- `npm test`: 86 files, 731 tests, all pass.
+- `npx expo export --platform ios --output-dir /tmp/ios-r3`: bundles, and the Hermes bytecode builds.
+
+No High or Medium findings. Everything below is Low.
+
+### L1. After Delete everything, the iPhone toast says "cleared from this screen" and is gone before it can be read
+`src/app/privacy.tsx:43` with `src/components/privacy/Toast.tsx:12`
+
+- **What happened:** the toast changed from "Everything was deleted." (4 words) to "Deleting everything. It's cleared from this screen now; our server is deleting the rest in the background." (18 words). The toast still hides after 2.8 s. The sentence was written for the web's PrivacyLines, which sits on pages that list the library.
+- **What an iPhone user sees:**
+  - On the privacy explainer, a dark pill at the bottom talks about "this screen", but nothing on the screen was cleared. The screen is prose.
+  - The pill fades out at about the halfway point of reading it. At larger Dynamic Type (`maxFontSizeMultiplier={2}`) it wraps to 4–5 lines and is gone even sooner, relative to its length.
+- **Fix:**
+  - Give native its own shorter line: `WEB ? "…" : "Deleting everything from Shots. The photos stay on your phone."`.
+  - Or scale the timeout with length: `Math.max(2800, message.length * 45)`.
+
+### L2. "Couldn't save this" still says "Everything was deleted"
+`src/lib/delete-everything.ts:12`, shown from `src/app/privacy.tsx:42` and `src/app/settings.tsx:112`
+
+- **What happened:** the success copy now says the delete has started, not that it is finished (1100-review #6). `AUTO_READ_NOT_SAVED` was not updated, and only the iPhone shows it.
+- **What an iPhone user sees:** when the auto-read setting fails to save, the Alert says "Everything was deleted, but Shots couldn't save…". That is the claim the other copy was changed to avoid.
+- **Fix:** start the sentence with "Shots is deleting everything, but it couldn't save that automatic reading is off. …".
+
+### L3. Demo builds: any Ask question with "mom", "pizza" or a late-flight word gets the scripted answer
+`src/components/ask/sampleSearch.ts:71-83`, reached first through `src/components/ask/fixtureAsk.ts:55-74` and `src/app/(tabs)/ask.tsx:94`
+
+- **Where it applies:** DEV_TOOLS and TestFlight demo builds only, because `fixtureFor` returns `null` when `!FIXTURES`. Production iPhones are unaffected.
+- **What happened:** `instant` answers from fixtures before it asks the server.
+- **What the user sees:** a tester with a real library asks "When is Mom's birthday?" or "Is my train running late? Flight after?". The answer is "Mom asked which pizza you want tonight…" or "NW 88 to San Francisco is running late…", and their own screenshots are never searched.
+- **Fix:** match these two questions only when `SAMPLE_MODE` is on, or only when the library is empty or offline. Doing either keeps them out of the `instant` path on native.
+
+### Checked and clean (pass 3)
+
+- **Type scale (`src/design/psst/fonts.ts:28-31, 62`).**
+  - `SCALE` is `1` on iOS: `EXPO_OS === "web"` is inlined, so `getComputedStyle` and `document` never run.
+  - `getComputedStyle` is absent from the iOS bundle. The two `documentElement` strings there belong to RN and React.
+  - With `SCALE === 1`, `scaled` returns each style object unchanged, so every native `fontSize` and `lineHeight` is exactly as before. `text.tab` is skipped either way.
+  - `Object.fromEntries` is supported on Hermes. The `typeof BASE` cast keeps the key set.
+- **Back pill (`src/components/BackButton.tsx:61-64`).**
+  - On native: `marginLeft: -4`, `paddingLeft: 0` (the default) and `backgroundColor: undefined`, the same as before.
+  - The new `borderRadius: 22` has no fill on iOS, so nothing shows. The iOS 26 bar-button capsule is unchanged.
+  - `_layout.tsx` still passes the bare `<BackButton />` on iOS.
+- **Can't-reach screen (`src/app/_layout.tsx:104-116`).**
+  - The iPhone keeps "Can't reach Shots." and "Check your connection, then try again." "Nothing you chose was sent" sits behind `Platform.OS === "web"` and is absent from the iOS bundle. So is "Look around with sample screenshots".
+  - The new "Shots is busy right now." / "Try again in a few minutes." (the server's SIGNUPS_BUSY cap) is correct on the iPhone too. "Try again" clears it.
+- **Remind, notifications, menus and labels are unchanged on native.**
+  - `remind/[id].tsx` and `components/remind/*` are untouched. Only `remind/[id].web.tsx` changed.
+  - In AnswerBlock, `fresh` is `planned` whenever `EXPO_OS !== "web"`, so the iPhone keeps "Remind me …" and `reminderNote`. `askNext` gets the same date it got before.
+  - The native verb in HandfulRows is still "Remind me" / "Remind".
+  - Today's Alert menu and `nativeMenu` are untouched.
+  - The bundle still has 3 "Remind me " strings. `window.confirm` is absent, and on the shot page it stays inside the `WEB ?` block (`shot/[id].tsx:422-436`).
+- **isBillWhat on native, by design.** `actionsFor` (`model.ts:204-227`) and the shot page's `isBill` (`shot/[id].tsx:203`) now treat a Money boarding pass, delivery or receipt as a date, not a bill. The iPhone then shows "Already done" and "You can turn the reminder off anytime." instead of "I already paid" and "Shots never pays or moves money". Rent, autopay and payment dates gain the bill keeper line. This is correct on iPhone too.
+- **Act screen.**
+  - `SAMPLE_MODE` is the constant `false` in `src/lib/sample-mode.ts`, so `live` and `result` reduce to the old expressions.
+  - Moving the `ordering` state above the effect keeps the hook order stable.
+  - `focusScreenHeading` is the native no-op in `route-focus.ts`, both in the effect deps and in PizzaOrderFlow's `setTimeout`.
+  - The EU 261 claim is hidden from Today in FIXTURES builds only. It is still reached from FlightStatusView's "Start an EU 261 claim", which has no platform guard.
+  - "Reply to Mom" is shown only in fixture builds, and the Messages composer it opens still needs Send.
+- **Albums.** `errorText` shows the server's ConvexError sentences: TOO_MANY_SORTS and SORTS_PAUSED. Both are platform-neutral.
+- **Ask with a null `questionId`.** A refused question (the cap) is not saved, so the answer stays as the pending row until the next question. Nothing dereferences the id on native.
+- **Delete everything.** `endOtherSessions` leaves the current device signed in, so an iPhone that deletes does not fall into a new anonymous account.
+- **Sample takenAt.** `preview.ts` and `fixtureAsk.ts` now read `demoById(...).takenAt`. `rooms/demo` pulls in only `expo-asset`, `expo-router` and app modules, with no web APIs. They are used in FIXTURES only.
+
+### Pass 3 status (16:21 PST)
+
+L1 and L2 fixed (a short iPhone toast; the auto-read alert says the delete is under way). L3 left: it affects demo/TestFlight fixture builds only, never the public site or a real iPhone library.
