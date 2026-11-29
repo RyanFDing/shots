@@ -83,8 +83,8 @@ export const isFixtureAct = (scenario: ActScenario, fixtures: boolean) => fixtur
 export function realEnd(step: ActStep | undefined) {
   const ios = process.env.EXPO_OS === "ios";
   if (step?.kind === "calendar")
-    return { title: "Nothing was added.", body: ios ? "Shots couldn't add this to your calendar. If Calendars is off for Shots, turn it on in the Settings app, then try again." : "Adding to your calendar isn't connected in this version." };
-  return { title: "Nothing was sent.", body: ios ? "This iPhone has no app set up to open the draft." : "Sending isn't connected in this version." };
+    return { title: "Nothing was added.", body: ios ? "Shots couldn't add this to your calendar. Calendar access may be off for Shots in the Settings app, or the date couldn't be read." : "Adding to your calendar isn't connected in this version." };
+  return { title: "Nothing was sent.", body: ios ? "This iPhone has no app set up to open the draft. Set up Mail or Messages, then try again." : "Sending isn't connected in this version." };
 }
 
 // On the public web sample, a finished flow says what would have happened, never that it did (HANDOFF rule 8;

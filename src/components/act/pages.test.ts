@@ -80,8 +80,8 @@ describe("act pages", () => {
   it("on iPhone a fallback end gives the phone's reason, never 'not connected' (App Review reads that as unfinished)", () => {
     process.env.EXPO_OS = "ios";
     try {
-      expect(realEnd({ kind: "calendar", title: "t", when: "w" })).toEqual({ title: "Nothing was added.", body: expect.stringContaining("turn it on in the Settings app") });
-      expect(realEnd({ kind: "draft-message", to: "Sam", via: "Messages", body: "x" })).toEqual({ title: "Nothing was sent.", body: "This iPhone has no app set up to open the draft." });
+      expect(realEnd({ kind: "calendar", title: "t", when: "w" })).toEqual({ title: "Nothing was added.", body: expect.stringContaining("Calendar access may be off") });
+      expect(realEnd({ kind: "draft-message", to: "Sam", via: "Messages", body: "x" })).toEqual({ title: "Nothing was sent.", body: "This iPhone has no app set up to open the draft. Set up Mail or Messages, then try again." });
       expect(JSON.stringify(realEnd(undefined))).not.toContain("connected");
     } finally {
       delete process.env.EXPO_OS;

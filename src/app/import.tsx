@@ -156,7 +156,7 @@ function BringIn() {
           <Text style={[text.body, { color: p.ink2 }]}>
             {!WEB
               ? capped
-                ? `Nothing was added. That's all for today. More after ${whenLabel(capped.resetsAt ?? now, now)}.`
+                ? `Nothing was added. Shots has hit its daily limit. More after ${whenLabel(capped.resetsAt ?? now, now)}.`
                 : "Take a screenshot and Shots reads it."
               : capped
                 ? `Nothing was added. Choose them again after ${whenLabel(capped.resetsAt ?? now, now)}.`

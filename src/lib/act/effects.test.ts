@@ -164,7 +164,7 @@ describe("simulated steps", () => {
   test("the confirm note tells the truth for the three real effects only", () => {
     expect(confirmNote(text)).toContain("Nothing is sent until you press Send");
     expect(confirmNote(email)).toContain("Nothing is sent until you press Send");
-    expect(confirmNote(event)).toBe("Shots asks for calendar access, then adds this event.");
+    expect(confirmNote(event)).toBe("Shots asks for calendar access first. If you allow it, this event is added.");
     expect(confirmNote({ kind: "move-reminder", from: "a", to: "b" })).toBeNull();
   });
   test("an event the calendar did not confirm with an id does not count", async () => {
