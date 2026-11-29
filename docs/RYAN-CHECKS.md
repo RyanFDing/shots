@@ -49,7 +49,6 @@ Everything here needs your phone, your laptop or your accounts, so the cloud ses
 
 - **What to say to "can Ryan see my screenshots?"** Whoever runs the Convex deployment can open stored files from the dashboard. The app says nothing about this until you decide. Options are in `docs/PSYCH-REVIEW-ACCOUNT.md`.
 - **A contact route without GitHub.** "Report a problem" and "Ask a question" open GitHub issues. Give a support address or form, but not your personal email, because the repo is public.
-- **Cancelled deploys.** `.github/workflows/web.yml` cancels a running deploy when a newer push arrives, which can stop `convex deploy` part-way. Consider `cancel-in-progress: false`.
 - **A signed-out device** quietly becomes a new empty library (`docs/REVIEW-3.md` L4). Should it say so instead?
 - **Many anonymous accounts** can get around the per-person caps (`docs/SECURITY.md` M2). New accounts are now capped at 200 an hour for everyone (`SHOTS_HOURLY_SIGNUPS`), and the global daily caps bound the cost. Change the number if real use needs more.
 - **The shared rding.dev origin.** The Shots sign-in token is readable by any other project on `www.rding.dev`. Serve Shots from its own subdomain, or add a Content-Security-Policy on a host that can set headers (`docs/DECISIONS.md`).
