@@ -76,7 +76,10 @@ export function Row({
   }, [open]);
   useEffect(() => () => setOpenRow(openRow === id ? null : openRow), [id]);
   const webProps = WEB ? ({ dataSet: { cardRow: "" } } as object) : null;
-  const titleProps = WEB ? ({ dataSet: { cardTitle: "" } } as object) : null;
+  // When the chip opens the same place as the title (a draft's "See reply"), the title leaves the Tab order so the row
+  // costs one stop, not two; it still opens on click and stays readable to a screen reader (docs/QA-8.md #7).
+  const sameAsChip = !!chip && !big && chip.onPress === onOpen;
+  const titleProps = WEB ? ({ dataSet: { cardTitle: "" }, ...(sameAsChip ? { tabIndex: -1 } : null) } as object) : null;
   return (
     <View ref={root as never} {...webProps} style={{ borderTopWidth: 1, borderTopColor: p.hair }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 64, paddingVertical: 8 }}>
