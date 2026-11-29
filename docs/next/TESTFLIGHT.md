@@ -126,7 +126,7 @@ No analytics or crash-reporting SDK is in `package.json`. Calendar events are wr
 3. Ask: "when is …" about that screenshot. **Expect** an answer with the screenshot attached.
 4. Tap Remind or Add to Calendar. **Expect** the Calendar prompt with "Shots adds an event to your calendar only after you confirm it.", then a confirm step, then the event in Calendar.
 5. Settings: no Upgrade row. "Ask with Siri" shows your key and the steps.
-6. Settings → Delete everything → confirm. **Expect** Today and Rooms to empty within a moment and "Read new screenshots automatically" to be off. On success, Settings shows no message; only a failure gets an alert. The privacy screen's Delete everything shows "Deleting everything now." instead.
+6. Settings → Delete everything → confirm. **Expect** Today and Rooms to empty within a moment and "Read new screenshots automatically" to be off. Settings shows "Deleting everything now." (the privacy screen shows the same line).
 7. Dark mode and Larger Text (Settings → Accessibility → Display & Text Size): nothing clipped on Today, Rooms, Ask or the screenshot page.
 8. Write anything odd in `docs/DECISIONS.md` under "For Ryan to review".
 

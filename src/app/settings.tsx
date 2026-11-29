@@ -115,6 +115,8 @@ export default function Settings() {
             const { deleted, autoReadOffSaved } = await deleteEverything();
             if (!deleted) Alert.alert("Couldn't delete", "Nothing was deleted. Check your connection and try again.");
             else if (!autoReadOffSaved) Alert.alert("Deleting, but one setting didn't save", AUTO_READ_NOT_SAVED);
+            // Success said nothing here, so the iPhone gave no sign the tap worked. Same words as the privacy screen.
+            else Alert.alert("Deleting everything now.", "Our server deletes the rest in the background.");
           },
         },
       ],
