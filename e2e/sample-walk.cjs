@@ -7,6 +7,7 @@
 //        node e2e/sample-walk.cjs http://localhost:4173/shots  against a server you started.
 // Options: E2E_ONLY=/today,/ask to walk some screens; E2E_VERBOSE=1 to print every control; E2E_DEPTH=1 for the
 // top level only (default 3: also every control a tap reveals, two levels down, on the same screen, such as a sheet or the next step).
+// E2E_VIEWPORT=1280x800 and E2E_COLOR=dark walk another size or the dark theme (default 390x844, light, touch below 700 px).
 // E2E_SELFTEST=1 adds a button that does nothing to every screen, and the walk must report it.
 // Needs Playwright with Chromium (preinstalled in the cloud sandbox; locally `npx playwright install chromium`).
 const { chromium } = require("playwright");
@@ -44,6 +45,9 @@ const SCREENS = [
 const IGNORED_CONSOLE = [/WebSocket/, /convex\.cloud/];
 const AFTER_TAP_NEVER = [/isn't in these sample screenshots/, /Couldn't reach Shots/, /Something went wrong/i, /\bPay now\b/, /Reminder set/, /never leaves your phone/i];
 const CONTROLS ='button, a[href], [role="button"], [role="link"], [role="tab"], [role="radio"], [role="switch"], [role="checkbox"], [role="menuitem"], input[type="checkbox"]';
+const [vw, vh] = (process.env.E2E_VIEWPORT || "390x844").split("x").map(Number);
+const VIEWPORT = { width: vw || 390, height: vh || 844 };
+const COLOR = process.env.E2E_COLOR === "dark" ? "dark" : "light";
 const SETTLE_MS = Number(process.env.E2E_SETTLE_MS || 1800);
 const AFTER_CLICK_MS = Number(process.env.E2E_AFTER_MS || 900);
 
@@ -113,7 +117,7 @@ const LIST = (sel) => {
 };
 
 async function openScreen(browser, base, route, errors) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, serviceWorkers: "block" });
+  const ctx = await browser.newContext({ viewport: VIEWPORT, hasTouch: VIEWPORT.width < 700, colorScheme: COLOR, serviceWorkers: "block" });
   const page = await ctx.newPage();
   await page.addInitScript(INSTRUMENT);
   const expected404 = route === "/nonsense" ? /status of 404/ : /$^/;
@@ -202,9 +206,11 @@ async function walk(base) {
   const failures = [];
   const warnings = [];
   let tapped = 0;
+  let screens = 0;
   const only = process.env.E2E_ONLY ? process.env.E2E_ONLY.split(",") : null;
   for (const route of SCREENS.filter((r) => !only || only.some((o) => r.startsWith(o)))) {
     const errors = [];
+    screens++;
     const first = await openScreen(browser, base, route, errors);
     const controls = await first.page.evaluate(LIST, CONTROLS);
     await first.ctx.close();
@@ -228,7 +234,7 @@ async function walk(base) {
     console.log(`${route}: ${controls.length} controls, ${count} taps, ${new Set(errors).size} errors`);
   }
   await browser.close();
-  return { failures, warnings, tapped };
+  return { failures, warnings, tapped, screens };
 }
 
 if (require.main === module) {
@@ -239,7 +245,7 @@ if (require.main === module) {
       server = await serve({ port: Number(process.env.E2E_PORT || 4173) });
       base = `http://localhost:${process.env.E2E_PORT || 4173}/shots`;
     }
-    const { failures, warnings, tapped } = await walk(base.replace(/\/+$/, ""));
+    const { failures, warnings, tapped, screens } = await walk(base.replace(/\/+$/, ""));
     if (server) server.close();
     if (warnings.length) console.log(`\n${warnings.length} warning(s):\n` + warnings.join("\n"));
     if (SELFTEST) {
@@ -252,7 +258,7 @@ if (require.main === module) {
       console.error(`\n${failures.length} problem(s):\n` + failures.join("\n"));
       process.exit(1);
     }
-    console.log(`\nsample walk ok: ${SCREENS.length} screens, ${tapped} controls tapped, no dead controls, no console errors`);
+    console.log(`\nsample walk ok: ${screens} screens, ${tapped} controls tapped, no dead controls, no console errors`);
   })();
 }
 module.exports = { walk, SCREENS };
