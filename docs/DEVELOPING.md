@@ -82,9 +82,9 @@ It serves the client API at `http://127.0.0.1:3210` and HTTP routes at `:3211`, 
 
 | Name | Needed for | Notes |
 |---|---|---|
-| `JWT_PRIVATE_KEY`, `JWKS`, `SITE_URL` | Sign-in | Regenerating them on a deployment signs everyone out, and an anonymous user cannot sign back in. |
+| `JWT_PRIVATE_KEY`, `JWKS` | Sign-in | Set by `npx @convex-dev/auth --prod`. Regenerating them on a deployment signs everyone out, and an anonymous user cannot sign back in. `SITE_URL` is only read by OAuth and email sign-in, which Shots doesn't have. |
 | `OPENAI_API_KEY` | Reading screenshots, Ask, album sorting | |
-| `OPENAI_VISION_MODEL`, `OPENAI_ASK_MODEL` | Optional | Model names. A default is used when unset (`convex/lib/openai.ts`). |
+| `OPENAI_VISION_MODEL`, `OPENAI_ASK_MODEL` | Optional | Model names. Unset means `gpt-6.1-terra` (`convex/lib/openai.ts`), the name of the original Azure deployment: set it for any other provider. |
 | `OPENAI_BASE_URL` | Optional | Any OpenAI-compatible endpoint with the Responses API, such as an Azure resource's `/openai/v1`. Unset means OpenAI. |
 | `SUPERMEMORY_API_KEY` | Optional | Ask's memory. Without it, Ask uses Convex full-text search over the stored text. One namespace per user id. |
 | `SHOTS_FIRST_IMPORT_CAP`, `SHOTS_DAILY_CAP` | Optional | Screenshots a person may add: in the first 24 hours (150), then per 24 hours (20). |
@@ -93,6 +93,8 @@ It serves the client API at `http://127.0.0.1:3210` and HTTP routes at `:3211`, 
 | `SHOTS_DAILY_RETRIES`, `SHOTS_HOURLY_ALBUM_SORTS` | Optional | Failed screenshots a person may send back for reading per 24 hours (30); album sorts a person may start per hour (10). Both are paid model calls. |
 | `SHOTS_GLOBAL_DAILY_ALBUM_SORTS` | Optional | Album sorts for everyone per 24 hours (100), the circuit breaker for album sorting. |
 | `SHOTS_HOURLY_SIGNUPS` | Optional | New accounts the whole deployment accepts per hour (200). Past it, sign-in shows "Shots is busy right now. Try again in a few minutes." |
+| `SHOTS_NEWCOMER_PERCENT` | Optional | Share of each for-everyone daily cap (reads, questions, album sorts) that accounts in their first 24 hours can use between them (50), so a sign-up script can't use up the day for everyone (`convex/lib/newcomers.ts`). |
+| `SHOTS_CLIENT_IP_ENTRY` | Optional | `last` makes the per-IP limits on `/upload` and `/siri/ask` use the last `X-Forwarded-For` entry instead of the first (`convex/lib/http.ts`). See `docs/lanes/S1.md` for the check before switching. |
 | `SHOTS_ANON_RETENTION_DAYS` | Optional | Days of no use after which an anonymous, unpaid account's screenshots and readings are deleted by a daily job (30). 0, blank or not a number means 30. |
 | `SHOTS_ANON_ERASE_ACCOUNT` | Optional | `1` makes the retention sweep delete the whole account (sign-in records and user row), not only its screenshots and readings. |
 | `WHOP_API_KEY`, `WHOP_ACCOUNT_ID`, `WHOP_WEBHOOK_SECRET` | Optional: Upgrade | Without them there is no upgrade (`plan.upgradeAvailable`). |
