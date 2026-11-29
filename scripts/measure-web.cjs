@@ -63,6 +63,8 @@ async function measure(browser, origin, [label, route, must], slow) {
   cdp.on("Network.loadingFinished", (e) => bytes.set(e.requestId, e.encodedDataLength));
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
+  const unusedPreloads = [];
+  page.on("console", (m) => /preloaded using link preload but not used/.test(m.text()) && unusedPreloads.push(m.text().slice(0, 200)));
   const t0 = Date.now();
   await page.goto(origin + route, { waitUntil: "commit" });
   let shown = null;
@@ -80,6 +82,10 @@ async function measure(browser, origin, [label, route, must], slow) {
     if (u.origin !== origin) continue;
     rows.push({ path: u.pathname, type, bytes: bytes.get(id) || 0 });
   }
+  // Every chunk the page preloads (scripts/web-postbuild.mjs) must be one it then uses: a wrong one is wasted bytes.
+  // Chrome warns about a preload not used within a few seconds of load, so wait that long and watch for it.
+  await page.waitForTimeout(3500);
+  for (const w of unusedPreloads) errors.push(w);
   await ctx.close();
   const sum = (f) => rows.filter(f).reduce((a, r) => a + r.bytes, 0);
   return {

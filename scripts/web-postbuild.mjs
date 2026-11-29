@@ -87,6 +87,7 @@ const head = (title, route) =>
     // A visible keyboard focus ring everywhere (docs/A11Y-2.md: the default was 1px and clipped in lists).
     // In Windows High Contrast (forced colours) filled buttons lose their background, so they get a system-colour outline (lane S3).
     // Not on a screen heading that route focus moved to (a ring around the Welcome headline on first open looked broken).
+    ...preloadLinks(route),
     `<style>html,body{background:${PAPER}}@media (prefers-color-scheme: dark){html,body{background:${PAPER_DARK}}}:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}@media (forced-colors: active){[role=button]:not(:focus-visible),[role=radio]:not(:focus-visible){outline:1px solid ButtonText;outline-offset:-1px}}@media (hover:hover){[role=link]:hover,[role=tab]:hover,[role=radio]:hover,[role=button]:not([data-psst]):hover{filter:brightness(.96)}}@media (hover:hover) and (prefers-color-scheme: dark){[role=link]:hover,[role=tab]:hover,[role=radio]:hover,[role=button]:not([data-psst]):hover{filter:brightness(1.12)}}.boot{min-height:100vh;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:-apple-system,system-ui,sans-serif;color:#211D2B}.boot p{margin:0}.boot-mark{font:600 32px/1.1 Georgia,serif;letter-spacing:-0.5px}.boot-line{font-size:15px;color:#5C5868}.boot-slow{visibility:hidden;animation:boot-slow 0s 8s forwards}@keyframes boot-slow{to{visibility:visible}}@media (prefers-color-scheme: dark){.boot{color:#F4F2EE}.boot-line{color:#B5B2BD}}h1[tabindex=\"-1\"]:focus,[role=heading][tabindex=\"-1\"]:focus{outline:none}</style>`,
   ].join("\n    ");
 
@@ -120,6 +121,71 @@ demos.forEach((d, i) => {
   pages.push({ route: `remind/${num(i)}`, title: `Remind me: ${d.title}` });
 });
 for (const id of ["mom-pizza", "flight-status", "flight-eu261", "bill-willow-grid", "concert-calendar"]) pages.push({ route: `act/${id}`, title: titleCase(id) });
+
+// ---- preload: each page names its own screen's and layouts' JavaScript chunks (docs/lanes/S4.md) ----
+// expo-router fetches a screen's chunk only after the main bundle has run, then its layouts' chunks, one round trip each.
+// A <link rel="preload"> per chunk lets the browser fetch them alongside the main bundle instead. The route -> chunk map
+// is read from the built entry bundle; if its shape ever changes, pages simply get no preload links (and a warning).
+const APP = path.resolve("src/app");
+const pick = (rel) => [".web.tsx", ".tsx", ".web.ts", ".ts"].map((x) => rel + x).find((f) => fs.existsSync(path.join(APP, f))) ?? null;
+const isDir = (rel) => fs.existsSync(path.join(APP, rel)) && fs.statSync(path.join(APP, rel)).isDirectory();
+// The file expo-router renders for a route: groups like (tabs) are see-through, and a fixed name wins over [param].
+const findFile = (segs, dir = "") => {
+  if (segs.length === 0) return pick(path.posix.join(dir, "index"));
+  const [first, ...rest] = segs;
+  const entries = fs.readdirSync(path.join(APP, dir), { withFileTypes: true });
+  if (rest.length === 0 && pick(path.posix.join(dir, first))) return pick(path.posix.join(dir, first));
+  if (isDir(path.posix.join(dir, first))) {
+    const f = findFile(rest, path.posix.join(dir, first));
+    if (f) return f;
+  }
+  for (const e of entries) {
+    if (!e.isDirectory() || !/^\(.*\)$/.test(e.name)) continue;
+    const f = findFile(segs, path.posix.join(dir, e.name));
+    if (f) return f;
+  }
+  for (const e of entries) {
+    const param = e.name.match(/^(\[[^\]]+\])(\.web)?\.tsx?$/);
+    if (rest.length === 0 && e.isFile() && param) return pick(path.posix.join(dir, param[1]));
+    if (e.isDirectory() && /^\[[^\]]+\]$/.test(e.name)) {
+      const f = findFile(rest, path.posix.join(dir, e.name));
+      if (f) return f;
+    }
+  }
+  return null;
+};
+const chunkOfFile = (() => {
+  const dir = path.join(dist, "_expo", "static", "js", "web");
+  const entry = fs.existsSync(dir) ? fs.readdirSync(dir).find((f) => /^entry-.*\.js$/.test(f)) : null;
+  const src = entry ? fs.readFileSync(path.join(dir, entry), "utf8") : "";
+  const deps = src.match(/\{((?:"\d+":\d+,)+)"paths":\{([^}]*)\}/);
+  const files = [...src.matchAll(/"\.\/([^"]+\.tsx?)":\{enumerable:!0,get:\(\)=>[\w$]+\([\w$]+\[\d+\]\)\([\w$]+\[(\d+)\],[\w$]+\.paths\)\}/g)];
+  if (!deps || files.length === 0) {
+    console.warn("web-postbuild: couldn't read the route chunk map from the entry bundle; pages get no preload links");
+    return () => null;
+  }
+  const idOf = Object.fromEntries([...deps[1].matchAll(/"(\d+)":(\d+)/g)].map((m) => [m[1], m[2]]));
+  const pathOf = Object.fromEntries([...deps[2].matchAll(/"(\d+)":"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const byFile = Object.fromEntries(files.map((m) => [m[1], pathOf[idOf[m[2]]]]));
+  return (file) => byFile[file] ?? null;
+})();
+// The root also preloads Welcome: a first visit (the link a friend sends) goes there.
+const ALSO = { "": ["welcome"] };
+const preloadLinks = (route) => {
+  const urls = [];
+  for (const r of [route, ...(ALSO[route] ?? [])]) {
+    const file = findFile(r === "" ? [] : r.split("/"));
+    if (!file) continue;
+    const dirs = path.posix.dirname(file).split("/").filter((d) => d !== ".");
+    const layouts = dirs.map((_, i) => pick(path.posix.join(...dirs.slice(0, i + 1), "_layout")));
+    for (const f of [pick("_layout"), ...layouts, file]) {
+      const url = f && chunkOfFile(f);
+      if (url && !urls.includes(url)) urls.push(url);
+    }
+  }
+  // The map's paths already start with the base path the bundle was built for.
+  return urls.map((u) => `<link rel="preload" href="${u}" as="script">`);
+};
 
 const indexPath = path.join(dist, "index.html");
 let html = fs.readFileSync(indexPath, "utf8");
