@@ -62,7 +62,9 @@ Then the review round (runs while you render):
 7. **Never let a time claim cover more than it should.** "Built in one day" was true of the hackathon numbers and false of the web app judges would open, and the repo history shows the difference. Say which numbers belong to the day and which came after ("the core in one day, the web app since").
 8. **Copies of the app's pictures go stale.** The app re-rendered its sample screenshots (weekdays fixed) and the kit's copies kept the old ones, so a slide's "the screenshot it came from" didn't match the app. Regenerate copies from the app's source files on every sync and check for drift (Shots: `launch/tools/crops.sh`, plus a byte-compare of `assets/shots/` against `demo-screenshots/png/`).
 9. **Show the proof at the size of the claim.** A slide that says "with the flyer right under it" needs the flyer big enough to read from the back of the room, not a thumbnail inside a phone picture.
-10. **Keep everything static and self-contained:** inline CSS and JS, assets beside the page, no CDN. It then deploys by copying `launch/site/` into the app's static site (see `.github/workflows/web.yml`).
+10. **Script the dry run.** One command that walks every scripted beat against the live site and prints "all ok" or the misses (Shots: `launch/tools/dryrun.js`). It turns "re-check every claim before recording" from a chore nobody does into a minute, and it catches app changes between syncs.
+11. **Check what a reviewer says before you apply it.** Reviewers are right most of the time and confidently wrong some of the time. For Shots, a critic said nothing answered "why can't someone copy it?" (Q&A 13 did), and a fact-check found "payments aren't built" when a checkout screen existed but was switched off. Open the file it cites before changing a line.
+12. **Keep everything static and self-contained:** inline CSS and JS, assets beside the page, no CDN. It then deploys by copying `launch/site/` into the app's static site (see `.github/workflows/web.yml`).
 
 ## Checklist before sharing
 
