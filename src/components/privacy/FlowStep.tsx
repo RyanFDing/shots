@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";
 import Svg, { Circle } from "react-native-svg";
-import { fonts, text, usePalette } from "@/design/psst";
+import { fonts, text, textScale, usePalette } from "@/design/psst";
 
 type Props = {
   index: number;
@@ -52,7 +52,7 @@ export function FlowStep({ index, symbol, title, caption, last = false, children
         {!last && <View style={{ flex: 1, width: 2, minHeight: 28, marginVertical: 6, borderRadius: 1, backgroundColor: pal.hair2 }} />}
       </View>
       <View style={{ flex: 1, paddingTop: 4, paddingBottom: last ? 0 : 28, gap: 4 }}>
-        <Text maxFontSizeMultiplier={2} style={{ fontFamily: fonts.uiBold, fontSize: 12, letterSpacing: 0.6, color: pal.ink3 }}>
+        <Text maxFontSizeMultiplier={2} style={{ fontFamily: fonts.uiBold, fontSize: Math.round(12 * textScale), letterSpacing: 0.6, color: pal.ink3 }}>
           STEP {index + 1}
         </Text>
         <Text maxFontSizeMultiplier={2} style={[text.bodyBold, { color: pal.ink }]}>

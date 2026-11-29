@@ -38,7 +38,7 @@ export function SampleBanner() {
   return (
     <View
       role="region"
-      aria-label="Sample mode"
+      aria-label="Sample screenshots, not yours"
       style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 8, backgroundColor: p.fill }}
     >
       <Text style={[text.caption, { color: p.ink }]}>Sample screenshots · it&apos;s Sun, Nov 15 in here</Text>

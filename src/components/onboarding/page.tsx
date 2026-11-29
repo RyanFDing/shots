@@ -2,11 +2,11 @@ import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-na
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { router } from "expo-router";
-import { Keeper, KEEPER_IDS, radius, text, usePalette } from "@/design/psst";
+import { Keeper, KEEPER_IDS, radius, text, textScale, usePalette } from "@/design/psst";
 
 const WEB = process.env.EXPO_OS === "web";
 
-const welcomeTitle = { ...text.headline, fontSize: 38, lineHeight: 41, letterSpacing: -0.76 };
+const welcomeTitle = { ...text.headline, fontSize: Math.round(38 * textScale), lineHeight: Math.round(41 * textScale), letterSpacing: -0.76 };
 
 // The content scrolls when it is taller than the screen (small phones, larger text); the footer stays in reach.
 export function Page({ children, header, footer }: { children: React.ReactNode; header?: React.ReactNode; footer?: React.ReactNode }) {

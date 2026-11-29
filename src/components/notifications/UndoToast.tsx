@@ -1,6 +1,6 @@
 import { Pressable, Text } from "react-native";
 import Animated, { FadeInUp, FadeOutUp, useReducedMotion } from "react-native-reanimated";
-import { fonts, text, usePalette } from "@/design/psst";
+import { fonts, text, textScale, usePalette } from "@/design/psst";
 
 export function UndoToast({ label, onUndo }: { label: string; onUndo: () => void }) {
   const pal = usePalette();
@@ -35,7 +35,7 @@ export function UndoToast({ label, onUndo }: { label: string; onUndo: () => void
         hitSlop={6}
         style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 14, borderRadius: 12, justifyContent: "center", opacity: pressed ? 0.7 : 1 })}
       >
-        <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: fonts.uiBold, fontSize: 16, color: pal.paper, textDecorationLine: "underline" }}>
+        <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: fonts.uiBold, fontSize: Math.round(16 * textScale), color: pal.paper, textDecorationLine: "underline" }}>
           Undo
         </Text>
       </Pressable>

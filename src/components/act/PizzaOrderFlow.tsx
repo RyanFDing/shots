@@ -3,7 +3,7 @@ import * as Haptics from "expo-haptics";
 import { FIXTURES as SAMPLE_MODE } from "@/lib/fixtures";
 import { useEffect, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Text, View } from "react-native";
-import { PsstButton, SoftCard, text, useKeeperColors, usePalette } from "@/design/psst";
+import { PsstButton, SoftCard, text, textScale, useKeeperColors, usePalette } from "@/design/psst";
 import { play as playSfx } from "@/lib/sfx";
 import { focusScreenHeading } from "@/lib/route-focus";
 import { arrivalTime, PIZZA_ORDER as O } from "@/lib/act/scenarios/pizzaOrder";
@@ -53,7 +53,7 @@ function OrderCard({ keeper, onPlace }: { keeper: ActScenario["keeper"]; onPlace
     <View style={{ gap: 12 }}>
       <SoftCard style={{ gap: 12 }}>
         <View style={{ gap: 2 }}>
-          <Text style={[text.bodyBold, { color: p.ink, fontSize: 18 }]}>{O.merchant}</Text>
+          <Text style={[text.bodyBold, { color: p.ink, fontSize: Math.round(18 * textScale) }]}>{O.merchant}</Text>
           <Text style={[text.caption, { color: p.ink2 }]}>{O.merchantNote}</Text>
         </View>
         <View style={{ gap: 6 }}>
@@ -94,7 +94,7 @@ function Tracker({ keeper, stage, eta }: { keeper: ActScenario["keeper"]; stage:
     <SoftCard style={{ gap: 14 }}>
       <View style={{ gap: 2 }}>
         <Text style={[text.caption, { color: p.ink2 }]}>{O.merchant}</Text>
-        <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink, fontSize: 18 }]}>{SAMPLE_MODE ? "Sample only. Shots doesn't place real orders." : `Arrives around ${eta}`}</Text>
+        <Text accessibilityLiveRegion="polite" style={[text.bodyBold, { color: p.ink, fontSize: Math.round(18 * textScale) }]}>{SAMPLE_MODE ? "Sample only. Shots doesn't place real orders." : `Arrives around ${eta}`}</Text>
       </View>
       <View style={{ flexDirection: "row", gap: 6 }}>
         {O.stages.map((s, i) => (

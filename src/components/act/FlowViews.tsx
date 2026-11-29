@@ -3,7 +3,7 @@ import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useEffect, useState, type ReactNode } from "react";
 import { Text, TextInput, View } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
-import { fonts, Keeper, KEEPERS, KeeperFace, PsstButton, SoftCard, text, usePalette } from "@/design/psst";
+import { fonts, Keeper, KEEPERS, KeeperFace, PsstButton, SoftCard, text, textScale, usePalette } from "@/design/psst";
 import { confirmNote } from "@/lib/act/effects";
 import { Confetti } from "@/components/delight/Confetti";
 import { useBigText } from "@/lib/bigText";
@@ -71,7 +71,7 @@ export function Receipt({ step, edit, fixture }: { step: ActStep; edit: Edit; fi
   if (step.kind === "order")
     return (
       <SoftCard style={{ gap: 12 }}>
-        <Text style={[text.bodyBold, { color: p.ink, fontSize: 18 }]}>{step.merchant}</Text>
+        <Text style={[text.bodyBold, { color: p.ink, fontSize: Math.round(18 * textScale) }]}>{step.merchant}</Text>
         <View style={{ gap: 6 }}>
           {step.items.map((i) => (
             <View key={i.name} style={{ flexDirection: "row", justifyContent: "space-between", gap: 12 }}>
@@ -99,7 +99,7 @@ export function Receipt({ step, edit, fixture }: { step: ActStep; edit: Edit; fi
   if (step.kind === "calendar")
     return (
       <SoftCard style={{ gap: 12 }}>
-        <Text style={[text.bodyBold, { color: p.ink, fontSize: 18 }]}>{step.title}</Text>
+        <Text style={[text.bodyBold, { color: p.ink, fontSize: Math.round(18 * textScale) }]}>{step.title}</Text>
         <Row label="When">
           <Text style={[text.body, { color: p.ink }]}>{step.when}</Text>
         </Row>
@@ -136,7 +136,7 @@ export function MovePage({ scenario, step, moved, nextLabel, onToggle, onNext }:
 
 export function EditPage({ scenario, step, edit, fixture, onChange, onNext }: { scenario: ActScenario; step: ActStep; edit: Edit; fixture: boolean; onChange: (e: Edit) => void; onNext: () => void }) {
   const p = usePalette();
-  const field = { fontFamily: fonts.ui, fontSize: 16, lineHeight: 22, color: p.ink, backgroundColor: p.white, borderWidth: 1, borderColor: p.hair2, borderRadius: 12, padding: 12 } as const;
+  const field = { fontFamily: fonts.ui, fontSize: Math.round(16 * textScale), lineHeight: Math.round(22 * textScale), color: p.ink, backgroundColor: p.white, borderWidth: 1, borderColor: p.hair2, borderRadius: 12, padding: 12 } as const;
   const message = step.kind === "draft-message" || step.kind === "email-draft";
   const label =
     step.kind === "draft-message" ? `Review text to ${step.to.split(" (")[0]}` : step.kind === "email-draft" ? "Review email" : step.kind === "order" ? "Review order" : "Review event";
@@ -146,7 +146,7 @@ export function EditPage({ scenario, step, edit, fixture, onChange, onNext }: { 
     <View style={{ gap: 16 }}>
       <Text accessibilityRole="header" aria-level={2} accessibilityLabel={step.kind === "email-draft" ? `Email to ${step.to}` : undefined} style={[text.headlineCard, { color: p.ink }]}>
         {title}
-        {step.kind === "email-draft" ? <Text style={{ fontSize: 18, lineHeight: 24 }}>{`\n${step.to}`}</Text> : null}
+        {step.kind === "email-draft" ? <Text style={{ fontSize: Math.round(18 * textScale), lineHeight: Math.round(24 * textScale) }}>{`\n${step.to}`}</Text> : null}
       </Text>
       <WhyRow scenario={scenario} />
       {step.kind === "email-draft" ? (

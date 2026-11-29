@@ -3,7 +3,7 @@ import { SymbolView } from "expo-symbols";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Animated, { FadeIn, FadeOut, LinearTransition, useReducedMotion } from "react-native-reanimated";
 import { KeeperAvatar } from "@/design/keepers-v2";
-import { fonts, KEEPERS, KeeperLine, text, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
+import { fonts, KEEPERS, KeeperLine, text, textScale, useKeeperColors, usePalette, type KeeperId } from "@/design/psst";
 import { EMPTY, FILTERS, type ActivityFilter, type ActivityItem, type ActivityKind } from "./data";
 
 const KIND_SYMBOL: Record<ActivityKind, "tray.and.arrow.down.fill" | "bell.fill" | "bubble.left.fill" | "sparkles"> = {
@@ -42,7 +42,7 @@ function Pill({ label, selected, keeper, onPress }: { label: string; selected: b
         opacity: pressed ? 0.8 : 1,
       })}
     >
-      <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: fonts.uiBold, fontSize: 14, lineHeight: 18, color: fg }}>
+      <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: fonts.uiBold, fontSize: Math.round(14 * textScale), lineHeight: Math.round(18 * textScale), color: fg }}>
         {label}
       </Text>
     </Pressable>
@@ -84,7 +84,7 @@ function ResultChip({ item }: { item: ActivityItem }) {
         tintColor={colors.deep}
         fallback={<View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: colors.deep }} />}
       />
-      <Text maxFontSizeMultiplier={1.8} style={{ fontFamily: fonts.uiBold, fontSize: 12, lineHeight: 16, color: colors.deep }}>
+      <Text maxFontSizeMultiplier={1.8} style={{ fontFamily: fonts.uiBold, fontSize: Math.round(12 * textScale), lineHeight: Math.round(16 * textScale), color: colors.deep }}>
         {item.result}
       </Text>
     </View>
@@ -122,7 +122,7 @@ export function DaySection({ label, items }: { label: string; items: ActivityIte
   const motion = useMotion();
   return (
     <Animated.View {...motion} style={{ marginHorizontal: 20, marginTop: 20 }}>
-      <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.8} style={{ fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 18, letterSpacing: 0.4, textTransform: "uppercase", color: pal.ink3, marginBottom: 4 }}>
+      <Text accessibilityRole="header" aria-level={2} maxFontSizeMultiplier={1.8} style={{ fontFamily: fonts.uiBold, fontSize: Math.round(13 * textScale), lineHeight: Math.round(18 * textScale), letterSpacing: 0.4, textTransform: "uppercase", color: pal.ink3, marginBottom: 4 }}>
         {label}
       </Text>
       <View style={{ backgroundColor: pal.white, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1, borderColor: pal.hair }}>

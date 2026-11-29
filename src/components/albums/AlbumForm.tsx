@@ -5,7 +5,7 @@ import { Modal, Text, TextInput, View } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
-import { fonts, PsstButton, text, usePalette } from "@/design/psst";
+import { fonts, PsstButton, text, textScale, usePalette } from "@/design/psst";
 
 export type AlbumDraft = { _id: Id<"albums">; name: string; description: string };
 
@@ -28,7 +28,7 @@ export function AlbumForm({ visible, album, onClose, onSaved }: { visible: boole
   const [description, setDescription] = useState(album?.description ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const field = { fontFamily: fonts.ui, fontSize: 16, lineHeight: 22, color: p.ink, backgroundColor: p.white, borderWidth: 1, borderColor: p.hair2, borderRadius: 12, padding: 12 } as const;
+  const field = { fontFamily: fonts.ui, fontSize: Math.round(16 * textScale), lineHeight: Math.round(22 * textScale), color: p.ink, backgroundColor: p.white, borderWidth: 1, borderColor: p.hair2, borderRadius: 12, padding: 12 } as const;
 
   const reset = () => {
     setName(album?.name ?? "");

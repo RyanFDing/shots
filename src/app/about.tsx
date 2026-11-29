@@ -6,7 +6,7 @@ import { CreditsRoll } from "@/components/about/CreditsRoll";
 import { KeeperLineup } from "@/components/about/KeeperLineup";
 import { CloseButton } from "@/components/onboarding/page";
 import { useEscapeClose } from "@/lib/useEscapeClose";
-import { fonts, SoftCard, text, usePalette } from "@/design/psst";
+import { fonts, SoftCard, text, textScale, usePalette } from "@/design/psst";
 
 const WEB = process.env.EXPO_OS === "web";
 
@@ -55,8 +55,8 @@ export default function About() {
             aria-level={1}
             style={{
               fontFamily: fonts.display,
-              fontSize: 56,
-              lineHeight: 62,
+              fontSize: Math.round(56 * textScale),
+              lineHeight: Math.round(62 * textScale),
               letterSpacing: -1.4,
               color: pal.ink,
             }}

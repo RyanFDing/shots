@@ -34,6 +34,13 @@ const manifest = {
     enctype: "multipart/form-data",
     params: { files: [{ name: "shots", accept: ["image/*"] }] },
   },
+  // Install dialog pictures on Android and desktop Chrome (lane S3). The sample, labelled as such on screen.
+  screenshots: [
+    { src: at("screens/today-phone.webp"), sizes: "390x844", type: "image/webp", form_factor: "narrow", label: "Today: the few sample screenshots that matter today" },
+    { src: at("screens/rooms-phone.webp"), sizes: "390x844", type: "image/webp", form_factor: "narrow", label: "Rooms: sample screenshots filed by four keepers" },
+    { src: at("screens/ask-phone.webp"), sizes: "390x844", type: "image/webp", form_factor: "narrow", label: "Ask: an answer with the sample screenshot it came from" },
+    { src: at("screens/today-desktop.webp"), sizes: "1280x800", type: "image/webp", form_factor: "wide", label: "Today on a laptop: the few sample screenshots that matter today" },
+  ],
   icons: [
     { src: at("icons/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
     { src: at("icons/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
@@ -47,7 +54,7 @@ const origin = (
   process.env.SHOTS_SITE_ORIGIN?.trim() ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://www.rding.dev")
 ).replace(/\/+$/, "");
-const OG_ALT = "Shots: You saved these for a reason. It brings back what's due in them: deadlines, bills, replies you owe. Four cartoon keepers.";
+const OG_ALT = "Shots. You saved these for a reason. It brings back what's due in your screenshots: deadlines, bills, replies you owe. Four cartoon keepers.";
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const head = (title, route) =>

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { api } from "../../convex/_generated/api";
 import { Headline, KeeperRow, Lead, Page } from "@/components/onboarding/page";
-import { fonts, PsstButton, text, usePalette } from "@/design/psst";
+import { fonts, PsstButton, text, textScale, usePalette } from "@/design/psst";
 import { markImportStarted, useImportStarted } from "@/lib/import-started";
 import { useEscapeClose } from "@/lib/useEscapeClose";
 import { codeFromLink } from "@/lib/recovery-link";
@@ -125,7 +125,7 @@ export default function RecoverWeb() {
               autoCapitalize="none"
               autoCorrect={false}
               accessibilityLabel="Your Shots link"
-              style={{ fontFamily: fonts.ui, fontSize: 16, color: p.ink, borderWidth: 1, borderColor: p.hair2, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 12 }}
+              style={{ fontFamily: fonts.ui, fontSize: Math.round(16 * textScale), color: p.ink, borderWidth: 1, borderColor: p.hair2, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 12 }}
             />
           </View>
         )}

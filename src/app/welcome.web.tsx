@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { Footnote, KeeperRow, Page } from "@/components/onboarding/page";
-import { fonts, KEEPER_IDS, PsstButton, ShotSticker, text, useKeeperColors, usePalette } from "@/design/psst";
+import { fonts, KEEPER_IDS, PsstButton, ShotSticker, text, textScale, useKeeperColors, usePalette } from "@/design/psst";
 import { DEMO_FLYER } from "@/lib/fixtures";
 import { enterSampleMode, NO_BACKEND } from "@/lib/sample-mode";
 
@@ -26,7 +26,8 @@ function SampleCard() {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`See it work: open Today with sample screenshots. Sample card: ${DEMO_FLYER.title}, sign-up closes ${DEMO_FLYER.closes}.`}
+      accessibilityLabel="See it work: open Today with sample screenshots"
+      accessibilityHint={`Sample card: ${DEMO_FLYER.title}, sign-up closes ${DEMO_FLYER.closes}.`}
       onPress={enterSampleMode}
       style={({ pressed }) => ({ backgroundColor: c.tint, borderRadius: 24, padding: 16, gap: 14, opacity: pressed ? 0.9 : 1 })}
     >
@@ -34,13 +35,13 @@ function SampleCard() {
         <ShotSticker uri={DEMO_FLYER.image} title={DEMO_FLYER.title} size={96} tilt />
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={[text.caption, { color: p.ink2 }]}>Sample · from a screenshot</Text>
-          <Text style={{ fontFamily: fonts.uiBold, fontSize: 20, lineHeight: 26, color: p.ink }}>{DEMO_FLYER.title}</Text>
+          <Text style={{ fontFamily: fonts.uiBold, fontSize: Math.round(20 * textScale), lineHeight: Math.round(26 * textScale), color: p.ink }}>{DEMO_FLYER.title}</Text>
           <Text style={[text.bodyBold, { color: c.deep }]}>{`Sign-up closes ${DEMO_FLYER.closes}`}</Text>
           <Text style={[text.voice, { color: c.deep }]}>Closes Friday. I already started worrying for you.</Text>
         </View>
       </View>
       <View pointerEvents="none" style={{ minHeight: 48, borderRadius: 10, backgroundColor: p.ink, alignItems: "center", justifyContent: "center" }}>
-        <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: p.paper }}>See it work</Text>
+        <Text style={{ fontFamily: fonts.uiBold, fontSize: Math.round(16 * textScale), color: p.paper }}>See it work</Text>
       </View>
     </Pressable>
   );
@@ -66,7 +67,7 @@ export default function WelcomeWeb() {
       <View style={{ gap: 24, width: "100%" }}>
         <KeeperRow size={64} />
         <View style={{ gap: 12 }}>
-          <Text accessibilityRole="header" aria-level={1} style={{ fontFamily: fonts.display, fontSize: 40, lineHeight: 44, letterSpacing: -0.8, color: p.ink }}>
+          <Text accessibilityRole="header" aria-level={1} style={{ ...text.display, color: p.ink }}>
             Shots. You saved these for a reason.
           </Text>
           <Text style={[text.lead, { color: p.ink2 }]}>Shots reads your screenshots and brings back what&apos;s due: deadlines, bills, replies you owe.</Text>

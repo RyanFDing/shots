@@ -84,7 +84,7 @@ export function Skeleton({ w, h, style }: { w: number | `${number}%`; h: number;
     pulse.value = withRepeat(withTiming(0.55, { duration: 900 }), -1, true);
   }, [reduce, pulse]);
   const animated = useAnimatedStyle(() => ({ opacity: pulse.value }));
-  return <Animated.View accessibilityLabel="Loading" style={[{ width: w, height: h, borderRadius: 8, backgroundColor: pal.fill2 }, animated, style]} />;
+  return <Animated.View accessibilityRole="progressbar" accessibilityLabel="Loading" style={[{ width: w, height: h, borderRadius: 8, backgroundColor: pal.fill2 }, animated, style]} />;
 }
 
 export function KeeperLine({ id, row = false, children, style }: { id: KeeperId; row?: boolean; children: ReactNode; style?: StyleProp<TextStyle> }) {
