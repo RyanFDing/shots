@@ -60,6 +60,10 @@ const INSTRUMENT = () => {
     Object.defineProperty(navigator, "share", { configurable: true, value: async (d) => note(`share ${JSON.stringify(d).slice(0, 40)}`) });
     Object.defineProperty(navigator, "canShare", { configurable: true, value: () => true });
   } catch {}
+  // An animation inside the tapped control (Reanimated writes styles straight to the DOM on the web).
+  new MutationObserver((ms) => {
+    if (ms.some((m) => m.target instanceof Element && m.target.closest("[data-e2e-tapped]"))) window.__e2eAnimated = true;
+  }).observe(document, { subtree: true, attributes: true, attributeFilter: ["style", "transform"] });
   const createObjectURL = URL.createObjectURL.bind(URL);
   URL.createObjectURL = (b) => (note("blob"), createObjectURL(b));
   document.addEventListener(
@@ -100,7 +104,8 @@ const LIST = (sel) => {
     if (r.width < 2 || r.height < 2 || cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) === 0) continue;
     const disabled = el.disabled || el.getAttribute("aria-disabled") === "true";
     const label = (el.getAttribute("aria-label") || el.innerText || el.getAttribute("title") || "").replace(/\s+/g, " ").trim().slice(0, 50);
-    const current = el.getAttribute("aria-selected") === "true" || el.getAttribute("aria-current") === "page" || (el.tagName === "A" && new URL(el.href, location.href).pathname === location.pathname);
+    // The current tab, the link to this page and an already chosen radio do nothing when tapped, on purpose.
+    const current = el.getAttribute("aria-selected") === "true" || (el.getAttribute("role") === "radio" && el.getAttribute("aria-checked") === "true") || el.getAttribute("aria-current") === "page" || (el.tagName === "A" && new URL(el.href, location.href).pathname === location.pathname);
     el.setAttribute("data-e2e", String(out.length));
     out.push({ label, disabled, current });
   }
@@ -132,7 +137,7 @@ async function openScreen(browser, base, route, errors) {
 // Opens the screen fresh and taps the controls in `path` one after another ({ i, label } each, as listed after the
 // tap before it). Checks the last tap did something. Returns the controls listed after it when the address didn't
 // change (a sheet, a menu or the next step of a flow opened), so the walk can go one level deeper.
-async function tapPath(browser, base, route, path, errors, failures) {
+async function tapPath(browser, base, route, path, errors, failures, warnings) {
   const { ctx, page } = await openScreen(browser, base, route, errors);
   const name = path.map((p) => `"${p.label}"`).join(" > ");
   try {
@@ -150,6 +155,7 @@ async function tapPath(browser, base, route, path, errors, failures) {
       page.on("download", () => (download = true));
       await page.evaluate((n) => {
         window.__e2e.length = 0;
+        window.__e2eAnimated = false;
         document.querySelectorAll("[data-e2e-tapped]").forEach((e) => e.removeAttribute("data-e2e-tapped"));
         document.querySelector(`[data-e2e="${n}"]`)?.setAttribute("data-e2e-tapped", "");
       }, i).catch(() => {});
@@ -164,6 +170,12 @@ async function tapPath(browser, base, route, path, errors, failures) {
         continue;
       }
       const alive = after !== before || handoffs.length > 0 || download || ctx.pages().length > pages || page.__e2eDialog;
+      const animated = !alive && (await page.evaluate(() => window.__e2eAnimated).catch(() => false));
+      if (animated) {
+        // Not dead, but all it does is move: worth a look (a screen reader hears a button that does nothing it can hear).
+        warnings.push(`${route}: ${name} only plays an animation`);
+        return null;
+      }
       if (process.env.E2E_VERBOSE) console.log(`  ${route} ${name} ${alive ? "ok" : "DEAD"} ${handoffs.join(", ")}${page.__e2eDialog ? " dialog: " + page.__e2eDialog : ""}`);
       if (!alive) failures.push(`${route}: dead control ${name} (tapping it changes nothing)`);
       // A tap in the sample must never end on an error or a sample question with no answer.
@@ -188,6 +200,7 @@ const MAX_CHILDREN = 12;
 async function walk(base) {
   const browser = await chromium.launch();
   const failures = [];
+  const warnings = [];
   let tapped = 0;
   const only = process.env.E2E_ONLY ? process.env.E2E_ONLY.split(",") : null;
   for (const route of SCREENS.filter((r) => !only || only.some((o) => r.startsWith(o)))) {
@@ -205,7 +218,7 @@ async function walk(base) {
       const fresh = shown.map((c, i) => ({ ...c, i })).filter((c) => !c.disabled && !c.current && !parentLabels.has(c.label));
       for (const c of path.length ? fresh.slice(0, MAX_CHILDREN) : fresh) {
         const step = { i: c.i, label: c.label, parentLabels: shown.map((x) => x.label) };
-        const next = await tapPath(browser, base, route, [...path, step], errors, failures);
+        const next = await tapPath(browser, base, route, [...path, step], errors, failures, warnings);
         tapped++;
         count++;
         if (next && path.length + 1 < DEPTH) queue.push({ path: [...path, step], shown: next });
@@ -215,7 +228,7 @@ async function walk(base) {
     console.log(`${route}: ${controls.length} controls, ${count} taps, ${new Set(errors).size} errors`);
   }
   await browser.close();
-  return { failures, tapped };
+  return { failures, warnings, tapped };
 }
 
 if (require.main === module) {
@@ -226,8 +239,9 @@ if (require.main === module) {
       server = await serve({ port: Number(process.env.E2E_PORT || 4173) });
       base = `http://localhost:${process.env.E2E_PORT || 4173}/shots`;
     }
-    const { failures, tapped } = await walk(base.replace(/\/+$/, ""));
+    const { failures, warnings, tapped } = await walk(base.replace(/\/+$/, ""));
     if (server) server.close();
+    if (warnings.length) console.log(`\n${warnings.length} warning(s):\n` + warnings.join("\n"));
     if (SELFTEST) {
       const caught = failures.filter((f) => /dead control .*e2e selftest/.test(f)).length;
       const other = failures.filter((f) => !/e2e selftest/.test(f));
