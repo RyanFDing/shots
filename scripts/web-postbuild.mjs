@@ -5,6 +5,7 @@
 // Usage: node scripts/web-postbuild.mjs [dir]   (default "dist"). EXPO_BASE_URL is the same variable app.config.js reads.
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const dist = path.resolve(process.argv[2] ?? "dist");
 const raw = (process.env.EXPO_BASE_URL ?? "").trim().replace(/\/+$/, "");
@@ -154,4 +155,13 @@ const walkFonts = (dir, rel) => {
 };
 if (fs.existsSync(path.join(dist, "assets"))) walkFonts(path.join(dist, "assets"), "");
 fs.writeFileSync(path.join(dist, "precache.json"), JSON.stringify([...chunks, ...fonts]));
+// Stamp the build into the service worker (public/sw.js BUILD): its bytes change with every deploy, so browsers install it
+// again and it refreshes its caches. The stamp is a hash of the hashed file names, so an unchanged build keeps its worker.
+const swPath = path.join(dist, "sw.js");
+if (fs.existsSync(swPath)) {
+  const stamp = crypto.createHash("sha256").update(JSON.stringify([...chunks, ...fonts])).digest("hex").slice(0, 12);
+  const sw = fs.readFileSync(swPath, "utf8");
+  if (!sw.includes("__SHOTS_BUILD__")) throw new Error("web-postbuild: dist/sw.js has no build placeholder (already stamped?); run expo export first");
+  fs.writeFileSync(swPath, sw.replace("__SHOTS_BUILD__", stamp));
+}
 console.log(`web-postbuild: base "${base || "/"}", origin ${origin}, manifest, 404.html and ${pages.length} route pages written`);

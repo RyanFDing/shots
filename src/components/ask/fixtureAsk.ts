@@ -55,7 +55,7 @@ export function fixtureAnswer(question: string): { result: AskResult; shots: Sho
   if (isMomPizzaQuestion(question)) {
     return {
       result: {
-        answer: "Mom asked which pizza you want tonight. A reply is drafted. Nothing is sent until you confirm.",
+        answer: "Mom asked which pizza you want tonight. A reply is drafted. Nothing is sent from Shots.",
         found: true,
         sources: [{ screenshotId: "mom-pizza" as never, title: "Text from Mom", imageUrl: assetUri(MOM_PIZZA_IMAGE), href: "/act/mom-pizza" }],
       },

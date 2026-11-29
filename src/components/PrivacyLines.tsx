@@ -25,7 +25,7 @@ export function PrivacyLines() {
     setBusy(false);
     setAsking(false);
     // The delete runs in passes on the server, so the line says it has started, not that it is finished (1100-review #6).
-    setResult(deleted ? "Deleting everything. It's cleared from this screen now; our server is deleting the rest in the background." : "Nothing was deleted. Check your connection and try again.");
+    setResult(deleted ? "Deleting everything now. Our server deletes the rest in the background." : "Nothing was deleted. Check your connection and try again.");
   }
 
   return (

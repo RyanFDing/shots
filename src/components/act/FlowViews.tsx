@@ -167,7 +167,7 @@ export function EditPage({ scenario, step, edit, fixture, onChange, onNext }: { 
       <Text style={[text.body, { color: p.ink2 }]}>
         {fixture
           ? message
-            ? "You can change the words. Nothing is sent until you confirm on the next screen."
+            ? "You can change the words. Shots never sends it for you."
             : step.kind === "order"
               ? "Nothing is bought until you confirm on the next screen."
               : "Nothing is added until you confirm on the next screen."

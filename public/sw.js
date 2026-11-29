@@ -7,8 +7,12 @@
 //    hidden behind an old copy: the page itself always comes from the network.
 const SHARE_CACHE = "shots-share";
 const STATIC_CACHE = "shots-static-v1";
+// The build this worker came with. web-postbuild.mjs writes it into dist/sw.js, so every deploy is a new worker: it
+// installs, refreshes the precache and drops the pages of the old build (docs/REVIEW-5.md M1).
+const BUILD = "__SHOTS_BUILD__";
 // The pages themselves (the app shell), kept only as an offline fallback: online, a page always comes from the network.
-const PAGE_CACHE = "shots-pages-v1";
+// One cache per build, so an offline page never points at JavaScript files an older build had.
+const PAGE_CACHE = `shots-pages-${BUILD}`;
 const BASE = self.location.pathname.replace(/\/sw\.js$/, "");
 
 self.addEventListener("install", (event) => {
@@ -19,7 +23,7 @@ self.addEventListener("install", (event) => {
       .catch(() => undefined)
       // The page that loaded the worker isn't intercepted, so keep the app shell now: an offline visit to any screen
       // then has a page to open (QA-6).
-      .then(() => caches.open(PAGE_CACHE).then((c) => c.add(`${BASE}/`)))
+      .then(() => caches.open(PAGE_CACHE).then((c) => c.add(new Request(`${BASE}/`, { cache: "reload" }))))
       .catch(() => undefined)
       .then(() => self.skipWaiting()),
   );
@@ -32,6 +36,8 @@ self.addEventListener("activate", (event) => {
         const keep = new Set((await (await fetch(`${BASE}/precache.json`)).json()).map((u) => new URL(u, self.location.origin).href));
         const cache = await caches.open(STATIC_CACHE);
         for (const req of await cache.keys()) if (req.url.includes("/_expo/static/js/") && !keep.has(req.url)) await cache.delete(req);
+        // Pages kept by an older build point at its JavaScript, which is gone: keep only this build's.
+        for (const name of await caches.keys()) if (name.startsWith("shots-pages-") && name !== PAGE_CACHE) await caches.delete(name);
       } catch {
         // Offline or no list: keep what is there.
       }
@@ -46,7 +52,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   // Opening or reloading a page: the network first, so a new deploy shows at once. Offline, the last copy of that page,
   // or of the start page, which is the same app shell (docs/QA-5.md: an offline reload showed the browser's error page).
-  if (event.request.mode === "navigate" && url.origin === self.location.origin && url.pathname.startsWith(BASE)) {
+  // GET only: Android's "Share → Shots" is a POST navigation, handled below (docs/REVIEW-5.md H1).
+  if (event.request.method === "GET" && event.request.mode === "navigate" && url.origin === self.location.origin && url.pathname.startsWith(BASE)) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(PAGE_CACHE);
