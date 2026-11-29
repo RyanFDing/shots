@@ -66,11 +66,15 @@ export const kick = internalMutation({
         continue;
       }
       const attempts = (row.attempts ?? 0) + 1;
+      // Another attempt is another paid read: a newcomer's comes from the newcomers' pool, as in fail below.
+      const user = await ctx.db.get(row.userId);
+      const again = attempts < MAX_ATTEMPTS && (await newcomerReadAllowed(ctx, user, now));
+      if (again) await countNewcomerRead(ctx, user, now);
       await ctx.db.patch(
         row._id,
-        attempts >= MAX_ATTEMPTS
-          ? { status: "failed", attempts, error: "Timed out" }
-          : { status: "uploaded", attempts, retryAt: now + backoffMs(attempts) },
+        again
+          ? { status: "uploaded", attempts, retryAt: now + backoffMs(attempts) }
+          : { status: "failed", attempts, error: "Timed out" },
       );
     }
     const oldest = await ctx.db
