@@ -170,13 +170,13 @@ footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid
     <div class="copy">
       <p class="t-label">YC Consumer Mobile Hackathon · Nov 15, 2026 · a post-mortem</p>
       <h1 class="t-display">Would the finished Shots have won?</h1>
-      <p class="verdict">No. It would not have dominated, it would not have won, and whether it would even have placed is a coin flip. <span class="j">judgment</span></p>
+      <p class="verdict">No. It would not have dominated, it would not have won, and nothing we know says it would even have placed: it still trails Dreamsy, the one entry we know placed. <span class="j">judgment</span></p>
       <figure class="crop-m"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-crop-dark.png"><img src="../assets/screens/ask-crop-light.png" alt="The finished Shots in sample mode: Ask answering with the screenshot it came from."></picture></figure>
       <p class="t-body lede">Finishing fixes the missing live link, scripts a narrated demo to replace the wordless film (written, not filmed) and adds numbers and a money slide, which were Dreamsy’s strengths. Terrarium won without a live link, numbers or a business model, on taste, a feeling and one moment that worked on a real phone, and Captr already ships a promise close to Shots’ Today; the scorecard and the list below say why.</p>
       <p class="t-caption">Facts carry their source: “Day, bullet N” is <a href="https://github.com/RyanFDing/shots/blob/finish/HANDOFF-LAUNCH.md">HANDOFF-LAUNCH.md</a> → “What we know about the day”, bullet N; a few come from HANDOFF.md or the hackathon README and say so. Everything else is marked judgment. We know nothing about the judges’ rubric, how many places there were, or the other teams beyond those bullets. Long version: <a href="https://github.com/RyanFDing/shots/blob/finish/launch/VERDICT.md">launch/VERDICT.md</a>.</p>
     </div>
     <figure style="margin:0">
-      <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/today-phone-dark.png"><img src="../assets/screens/today-phone-light.png" alt="The finished Shots: the Today screen in sample mode."></picture></div>
+      <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/ask-answer-phone-dark.png"><img src="../assets/screens/ask-answer-phone-light.png" alt="The finished Shots in sample mode: Ask answers When does the pottery sign-up close? with the flyer it came from."></picture></div>
       <figcaption class="t-caption">The finished Shots, sample mode</figcaption>
     </figure>
   </header>
@@ -202,9 +202,10 @@ footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid
       <li><b>A competitor on the App Store.</b> Captr is a screenshot organiser rated 4.8 from 156 App Store ratings, headlined “Your screenshots, now today’s list” (docs/PRO-BAR.md). On the Today promise the difference is thin. What Shots can show is Ask with the source screenshot attached, and a link that opens without an install. Whether that matters, nobody has tested. Captr has 156 App Store ratings; Shots has no users yet. <span class="j">judgment</span></li>
       <li><b>The magic moved.</b> The hackathon iPhone build read the Screenshots album on its own (README at c8c3612). On the web you choose your screenshots (HANDOFF D4): easier to try, less magical to watch. <span class="j">judgment</span></li>
       <li><b>A web app at a mobile hackathon.</b> A link fixes “nothing to open”, and may cost points at an event called Consumer <i>Mobile</i>. <span class="j">inference</span></li>
-      <li><b>No users.</b> “Not tested with real users yet” is honest, and exactly the gap a YC-style judge is likely to probe. Ten friends’ real numbers would beat every build number. <span class="j">judgment</span></li>
+      <li><b>No users.</b> “Not tested with real users yet” is honest, and exactly the gap a YC-style judge is likely to probe. Ten friends’ real numbers would beat the one build number on slide 7. <span class="j">judgment</span></li>
       <li><b>Return without a nudge.</b> “Add to Calendar” hands the reminding to your calendar; web push is “Next” (HANDOFF D7, D10). <span class="j">judgment</span></li>
-      <li><b>The live demo’s weakest point.</b> When the live site was captured, Ask failed on its own suggested question (docs/PRO-BAR.md gap 1). A local build (latest checked: ba95873) answers free-form sample questions; the live site has not been checked from here. <span class="j">judgment</span></li>
+      <li><b>The live demo’s weakest point.</b> When the live site was captured, Ask failed on its own suggested question (docs/PRO-BAR.md gap 1). A local build (latest checked: 12bf740) answers free-form sample questions and passes every scripted sample beat (launch/tools/dryrun.js); the live site has not been checked from here. <span class="j">judgment</span></li>
+      <li><b>The film still isn’t made, and nothing answers “why can’t someone copy it?”</b> The narrated video is written, not filmed; only a silent 48-second capture of the sample beats exists. The judges’ question “why can’t someone copy it?” (Day, bullet 7) has no answer in the kit, with Captr already on the App Store. <span class="j">judgment</span></li>
     </ul>
   </section>
 
@@ -212,11 +213,11 @@ footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid
     <h2 class="t-title" id="oc">The one change that would have mattered most</h2>
     <div class="one">
       <h3 class="t-title">The idea: make it social. <span class="j">inference, unproven</span></h3>
-      <p>By this verdict’s own argument, completeness did not decide first place, and the entry that beat everything was the social one (Day, bullet 3). A shared room for one group chat (the trip, the house, the party), where everyone’s screenshots of the same plan land together and Tock reminds the whole group, makes a different promise from the other screenshot apps and answers “why come back”: your friends’ screenshots arrive. It is not built and not in the plan. It is the change most likely to have moved the ranking, and the least proven.</p>
+      <p>By this verdict’s own argument, completeness did not decide first place, and the entry that beat everything was the social one (Day, bullet 3). A shared room for one group chat (the trip, the house, the party), where everyone’s screenshots of the same plan land together and Tock reminds the whole group, answers “why come back”: your friends’ screenshots arrive. Nothing we know says the other two screenshot apps were social. It also shows your screenshots to friends, the very fear docs/PRO-BAR.md names, and group reminders need web push and sign-in, both Next (HANDOFF.md D7, D10). It is not built and not in the plan. It is the change most likely to have moved the ranking, and the least proven.</p>
     </div>
     <div class="one">
       <h3 class="t-title">The cheapest fix: the demo. <span class="j">judgment</span></h3>
-      <p>Two of the day’s last hours on a narrated 90-second video and a live link, instead of more PRs. 108 merged PRs between 10:00 and 18:30 is about one every five minutes (Day, bullets 1, 2), and none of it showed in a 49-second wordless film. Shots had a build the judges never saw, so on the day it counted for nothing. This fix reaches Dreamsy’s level; on its own it does not beat Terrarium.</p>
+      <p>Two of the day’s last hours on a narrated 90-second video and a live link, instead of more PRs. 108 merged PRs between 10:00 and 18:30 is about one every five minutes (Day, bullets 1, 2), and none of it showed in a 49-second wordless film. Shots had a build the judges never saw, so on the day it counted for nothing. This fix closes the gap to Dreamsy on the demo and the link, not on numbers or money. On its own it does not beat Terrarium. <span class="j">judgment</span></p>
       <p class="src t-caption">Ryan’s own first lesson: the demo and the write-up mattered most and got too little time (Day, bullet 6).</p>
       <p><a href="../walkthrough/">See that demo as a storyboard →</a></p>
     </div>
@@ -227,7 +228,7 @@ footer { margin-top: var(--s-12); padding-top: var(--s-4); border-top: 1px solid
     <ul class="points t-body">
       <li><b>The name</b> changed an hour before the deadline (Day, bullet 6), against the first lesson from the winners: say the name and what it does in the first two seconds (Day, bullet 7). <span class="j">judgment</span></li>
       <li><b>Sponsors.</b> Capy, Revyl and Convex were required (Day, bullet 1); Shots used all three (README at c8c3612). Nothing we know says this was scored.</li>
-      <li><b>Why this team</b> (the prize was a YC interview, Day, bullet 1): three people shipped a working app in a day with the honesty rules written down first (README at c8c3612). That is the strongest “why you”, and the deck gives it one slide. <span class="j">judgment</span></li>
+      <li><b>Why this team</b> (the prize was a YC interview, Day, bullet 1): three people built a working app in a day with the honesty rules written down first (README at c8c3612). That is the strongest “why you”, and the deck gives it one slide. <span class="j">judgment</span></li>
     </ul>
   </section>
 

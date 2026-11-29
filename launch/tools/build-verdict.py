@@ -12,7 +12,7 @@ ROWS = [
     (None, f"Not described ({D} 4).")]),
   ("The demo moment", None, [
     (1, f"No narration, and no moment a judge could try for themselves ({D}s 2, 6)."),
-    (2, "Strong on paper (the Ask answer with its source, a second phone opening the link; launch/DEMO.md), but not filmed. The capture of the live site failed on Ask\u2019s own suggestion (docs/PRO-BAR.md gap 1); a local build (latest checked: ba95873) answers it, the live site is unchecked."),
+    (2, "Strong on paper (the Ask answer with its source, a second phone opening the link; launch/DEMO.md), but the narrated video is not filmed; a silent capture of the sample beats exists. The capture of the live site failed on Ask\u2019s own suggestion (docs/PRO-BAR.md gap 1); a local build (latest checked: 12bf740) answers it, the live site is unchecked."),
     (3, f"One cause-and-effect moment that worked on a real phone ({D} 3)."),
     (2, f"A narrated 80-second video that said the name and the verb in the first two seconds ({D} 4).")]),
   ("A live link", None, [
@@ -27,7 +27,7 @@ ROWS = [
     (None, "Not described.")]),
   ("Numbers", None, [
     (1, f"108 merged PRs, 474 tests and about 20k lines existed ({D} 2). Nothing we know says the submission led with them."),
-    (2, "It states build numbers (deck slide 7, video 1:18) and says plainly that it has no user numbers yet."),
+    (2, "It leads with one build number (deck slide 7, video 1:18) and says plainly that it has no user numbers yet."),
     (0, f"None ({D} 3)."),
     (3, f"36 games live, about 490 tests ({D} 4). “36 live” is an output number; Shots has nothing like it.")]),
   ("Money", None, [
