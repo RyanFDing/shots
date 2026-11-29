@@ -3,6 +3,7 @@ import { Stack } from "expo-router";
 import { useCallback, useState } from "react";
 import { Alert, ScrollView, Text, View } from "react-native";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
+import { CloseButton } from "@/components/onboarding/page";
 import { DeleteSheet } from "@/components/privacy/DeleteSheet";
 import { FlowStep } from "@/components/privacy/FlowStep";
 import { Toast } from "@/components/privacy/Toast";
@@ -58,6 +59,9 @@ export default function Privacy() {
           headerStyle: { backgroundColor: pal.paper },
           headerLargeStyle: { backgroundColor: pal.paper },
           headerTitleStyle: { fontFamily: fonts.uiBold, color: pal.ink },
+          // Opened from the Settings sheet, so iOS shows this as its own modal, whose header has no back arrow
+          // (expo-router gives a route with no presentation above a sheet presentation "modal"). Close is the way back.
+          headerRight: () => <CloseButton />,
           headerLargeTitleStyle: { fontFamily: fonts.uiBold, color: pal.ink },
         }}
       />

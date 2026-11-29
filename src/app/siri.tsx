@@ -4,6 +4,7 @@ import { Stack } from "expo-router";
 import { useState } from "react";
 import { Alert, Linking, ScrollView, Share, Text, View } from "react-native";
 import { api } from "../../convex/_generated/api";
+import { CloseButton } from "@/components/onboarding/page";
 import { PsstButton, SoftCard, fonts, text, usePalette } from "@/design/psst";
 import { SIRI_SHORTCUT_URL, siriAddress } from "@/lib/siri";
 
@@ -94,6 +95,9 @@ export default function Siri() {
           headerStyle: { backgroundColor: pal.paper },
           headerTintColor: pal.ink,
           headerTitleStyle: { fontFamily: fonts.uiBold, color: pal.ink },
+          // Opened from the Settings sheet, so iOS shows this as its own modal, whose header has no back arrow
+          // (expo-router gives a route with no presentation above a sheet presentation "modal"). Close is the way back.
+          headerRight: () => <CloseButton />,
           headerLargeTitleStyle: { fontFamily: fonts.uiBold, color: pal.ink },
         }}
       />
