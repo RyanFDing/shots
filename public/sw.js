@@ -7,6 +7,8 @@
 //    hidden behind an old copy: the page itself always comes from the network.
 const SHARE_CACHE = "shots-share";
 const STATIC_CACHE = "shots-static-v1";
+// The pages themselves (the app shell), kept only as an offline fallback: online, a page always comes from the network.
+const PAGE_CACHE = "shots-pages-v1";
 const BASE = self.location.pathname.replace(/\/sw\.js$/, "");
 
 self.addEventListener("install", (event) => {
@@ -38,6 +40,23 @@ const hashed = (url) => url.origin === self.location.origin && (url.pathname.sta
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
+  // Opening or reloading a page: the network first, so a new deploy shows at once. Offline, the last copy of that page,
+  // or of the start page, which is the same app shell (docs/QA-5.md: an offline reload showed the browser's error page).
+  if (event.request.mode === "navigate" && url.origin === self.location.origin && url.pathname.startsWith(BASE)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(PAGE_CACHE);
+        try {
+          const res = await fetch(event.request);
+          if (res.ok) cache.put(url.pathname, res.clone());
+          return res;
+        } catch (e) {
+          return (await cache.match(url.pathname)) || (await cache.match(`${BASE}/`)) || (await cache.match(`${BASE}/index.html`)) || Response.error();
+        }
+      })(),
+    );
+    return;
+  }
   if (event.request.method === "GET" && hashed(url)) {
     event.respondWith(
       caches.open(STATIC_CACHE).then(async (cache) => {
