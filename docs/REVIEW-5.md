@@ -93,4 +93,4 @@ H1 fixed (the navigation branch is GET only; checked: a POST share lands on /bri
 
 ## Main session follow-up (17:28 PST)
 
-Low fixed: a detected act opened by URL in the sample ends with "Shots can't send this yet", never "Messages says it was sent". The IP-header and refresh-token Lows are lane S1's (convex/); the flow-image prefetch is left (the flows' images are the same sample screenshots, already fetched).
+Low fixed: a detected act opened by URL in the sample ends with "Shots can't send this yet", never "Messages says it was sent". The IP-header and refresh-token Lows are lane S1's (convex/); the flow-image prefetch is fixed too (the two act-flow images, Mom's text and the late flight, are now fetched with the sample screenshots).

@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
+import { Asset } from "expo-asset";
 import { DEMO_ROWS } from "@/components/rooms/demo";
+import { FLIGHT_LATE_IMAGE, MOM_PIZZA_IMAGE } from "@/lib/act/scenarios/images";
 import { fonts, text, usePalette } from "@/design/psst";
 import { leaveSampleMode, NO_BACKEND, SAMPLE_MODE } from "@/lib/sample-mode";
 
@@ -15,7 +17,9 @@ function usePrefetchSampleImages() {
     let cancelled = false;
     const run = () => {
       if (cancelled) return;
-      for (const row of DEMO_ROWS) if (row.imageUrl) fetch(row.imageUrl).catch(() => undefined);
+      // The 24 sample screenshots, plus the two only the act flows show (Mom's text, the late flight).
+      const urls = [...DEMO_ROWS.map((r) => r.imageUrl), ...[MOM_PIZZA_IMAGE, FLIGHT_LATE_IMAGE].map((m) => Asset.fromModule(m).uri)];
+      for (const url of urls) if (url) fetch(url).catch(() => undefined);
     };
     // Only once the worker controls this page: a fetch before that goes straight to the network and isn't kept.
     const sw = navigator.serviceWorker;
