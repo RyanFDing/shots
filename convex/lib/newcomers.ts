@@ -1,3 +1,4 @@
+import type { MutationCtx } from "../_generated/server";
 import { envCount } from "./importPlan";
 
 // docs/SECURITY.md M2: anonymous sign-in is free, so a script can make many accounts and each one gets a full
@@ -16,4 +17,13 @@ export const isNewAccount = (user: { _creationTime: number } | null, now: number
 export function newcomerCap(globalCap: number) {
   const percent = Math.min(100, envCount(process.env.SHOTS_NEWCOMER_PERCENT, 50));
   return Math.floor((globalCap * percent) / 100);
+}
+
+// The pool for reads: imports, and retries of failed reads (each is another paid read).
+export const NEWCOMER_IMPORTS = "imports:new";
+
+// When the window of a rateLimits key ends (now, when it has no row).
+export async function windowEnd(ctx: MutationCtx, key: string, windowMs: number, now: number) {
+  const row = await ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", key)).unique();
+  return row === null ? now : row.windowStart + windowMs;
 }

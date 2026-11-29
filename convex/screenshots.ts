@@ -5,7 +5,7 @@ import { internalMutation, mutation, query } from "./_generated/server";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
 import { DAY_MS, countImport, globalDailyCap, importsUnlimited } from "./lib/importPlan";
-import { isNewAccount, newcomerCap } from "./lib/newcomers";
+import { NEWCOMER_IMPORTS, isNewAccount, newcomerCap, windowEnd } from "./lib/newcomers";
 import { checkRateLimit, peekRateLimit } from "./rateLimit";
 
 // The largest file a screenshot may be, the same as POST /upload's limit. The app sends about 150 KB.
@@ -118,14 +118,6 @@ async function usableUpload(ctx: MutationCtx, storageId: Id<"_storage">) {
     .withIndex("by_storageId", (q) => q.eq("storageId", storageId))
     .first();
   return used === null;
-}
-
-export const NEWCOMER_IMPORTS = "imports:new";
-
-// When the window of a rateLimits key ends (now, when it has no row).
-async function windowEnd(ctx: MutationCtx, key: string, windowMs: number, now: number) {
-  const row = await ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", key)).unique();
-  return row === null ? now : row.windowStart + windowMs;
 }
 
 // The one way a screenshot comes into Shots, from the app or from /upload: skips one already here or removed by

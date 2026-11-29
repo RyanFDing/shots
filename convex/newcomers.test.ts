@@ -109,3 +109,19 @@ describe("the newcomers' pool", () => {
     expect(await t.run((ctx) => ctx.db.query("albums").collect())).toHaveLength(2);
   });
 });
+
+describe("retries by new accounts", () => {
+  test("draw from the newcomers' pool, so failing uploads can't be retried past it", async () => {
+    vi.stubEnv("SHOTS_GLOBAL_DAILY_CAP", "4"); // pool of 2
+    const t = convexTest(schema, modules);
+    const bot = await user(t, 0);
+    const failed = () =>
+      t.run(async (ctx) =>
+        ctx.db.insert("screenshots", { userId: bot.id, deviceAssetId: crypto.randomUUID(), storageId: await ctx.storage.store(new Blob(["x"])), takenAt: 1, status: "failed" }),
+      );
+    const ids = [await failed(), await failed(), await failed()];
+    expect(await bot.as.mutation(api.extract.retryAllFailed, {})).toMatchObject({ queued: 2, limited: true });
+    const left = await t.run(async (ctx) => (await Promise.all(ids.map((id) => ctx.db.get(id)))).find((r) => r?.status === "failed")!._id);
+    expect(await bot.as.mutation(api.extract.retry, { screenshotId: left })).toMatchObject({ queued: 0, limited: true });
+  });
+});

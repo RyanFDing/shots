@@ -6,6 +6,7 @@ import {
   internalQuery,
   mutation,
 } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { EXTRACTION_SCHEMA, albumKey, buildPrompt, parseExtraction } from "./lib/extraction";
 import type { AlbumBrief } from "./lib/albumModel";
@@ -13,7 +14,8 @@ import { requireUserId } from "./lib/auth";
 import { isRateLimit, respond, visionModel } from "./lib/openai";
 import { fairOrder } from "./lib/queue";
 import { DAY_MS, envCount, globalDailyCap, nextUtcMidnight, utcDay } from "./lib/importPlan";
-import { checkRateLimit } from "./rateLimit";
+import { checkRateLimit, peekRateLimit } from "./rateLimit";
+import { NEWCOMER_IMPORTS, isNewAccount, newcomerCap, windowEnd } from "./lib/newcomers";
 import { memoryEnabled } from "./lib/memoryConfig";
 import { category } from "./schema";
 import { writeText } from "./lib/shotText";
@@ -217,8 +219,18 @@ export const markMemoryStored = internalMutation({
 // Every retry is another paid read that the per-person import cap never saw, so retries have their own
 // allowance: SHOTS_DAILY_RETRIES (30) screenshots a person may send back for reading per 24 hours.
 export const DAILY_RETRIES = 30;
-const allowRetry = (ctx: MutationCtx, userId: string) =>
-  checkRateLimit(ctx, `retry:${userId}`, envCount(process.env.SHOTS_DAILY_RETRIES, DAILY_RETRIES), DAY_MS);
+// An account under a day old also draws its retries from the newcomers' pool of reads (lib/newcomers.ts): otherwise
+// new accounts could retry failing uploads to use up the global cap. The pool is checked before anything is counted.
+async function allowRetry(ctx: MutationCtx, userId: Id<"users">) {
+  const now = Date.now();
+  const newcomer = isNewAccount(await ctx.db.get(userId), now);
+  const pool = newcomerCap(globalDailyCap());
+  if (newcomer && !(await peekRateLimit(ctx, NEWCOMER_IMPORTS, pool, DAY_MS)))
+    return { ok: false, retryAfterMs: (await windowEnd(ctx, NEWCOMER_IMPORTS, DAY_MS, now)) - now };
+  const mine = await checkRateLimit(ctx, `retry:${userId}`, envCount(process.env.SHOTS_DAILY_RETRIES, DAILY_RETRIES), DAY_MS);
+  if (mine.ok && newcomer) await checkRateLimit(ctx, NEWCOMER_IMPORTS, pool, DAY_MS);
+  return mine;
+}
 
 // What a retry tells the app: how many went back in the line, whether the day's allowance stopped it, and when
 // the allowance starts again (null unless limited).

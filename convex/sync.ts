@@ -1,7 +1,6 @@
 import { query } from "./_generated/server";
 import { DAY_MS, FREE_IMPORT_LIMIT, globalDailyCap, importAllowance, importsUnlimited, nextUtcMidnight } from "./lib/importPlan";
-import { isNewAccount, newcomerCap } from "./lib/newcomers";
-import { NEWCOMER_IMPORTS } from "./screenshots";
+import { NEWCOMER_IMPORTS, isNewAccount, newcomerCap } from "./lib/newcomers";
 import { requireUserId } from "./lib/auth";
 import { getPlan } from "./lib/plan";
 import { readsToday } from "./extract";
