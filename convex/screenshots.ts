@@ -4,8 +4,9 @@ import type { Id } from "./_generated/dataModel";
 import { internalMutation, mutation, query } from "./_generated/server";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
-import { countImport, importsUnlimited } from "./lib/importPlan";
-import { checkRateLimit } from "./rateLimit";
+import { DAY_MS, countImport, globalDailyCap, importsUnlimited } from "./lib/importPlan";
+import { isNewAccount, newcomerCap } from "./lib/newcomers";
+import { checkRateLimit, peekRateLimit } from "./rateLimit";
 
 // The largest file a screenshot may be, the same as POST /upload's limit. The app sends about 150 KB.
 export const MAX_SCREENSHOT_BYTES = 10 * 1024 * 1024;
@@ -72,11 +73,17 @@ async function discardUpload(ctx: MutationCtx, storageId: Id<"_storage">) {
   if (used === null) await ctx.storage.delete(storageId).catch(() => undefined);
 }
 
+// Bounds on what the client names. A web id is "web:" and a 64-character hash; an iPhone asset id is shorter.
+export const MAX_ASSET_IDS = 500;
+export const MAX_ASSET_ID_LENGTH = 200;
+
 // The ids the phone should upload: not already in Shots, and not removed from it by the person.
 export const unknownDeviceAssetIds = query({
   args: { deviceAssetIds: v.array(v.string()) },
   handler: async (ctx, { deviceAssetIds }) => {
     const userId = await requireUserId(ctx);
+    // The app asks 100 at a time (src/lib/sync-plan.ts chunk); a much longer list would only run into read limits.
+    if (deviceAssetIds.length > MAX_ASSET_IDS) throw new Error(`At most ${MAX_ASSET_IDS} ids at a time`);
     const unknown: string[] = [];
     for (const deviceAssetId of deviceAssetIds) {
       const existing = await ctx.db
@@ -85,6 +92,7 @@ export const unknownDeviceAssetIds = query({
           q.eq("userId", userId).eq("deviceAssetId", deviceAssetId),
         )
         .first();
+      if (deviceAssetId.length > MAX_ASSET_ID_LENGTH) continue;
       if (existing === null && !(await wasRemoved(ctx, userId, deviceAssetId))) unknown.push(deviceAssetId);
     }
     return unknown;
@@ -112,6 +120,14 @@ async function usableUpload(ctx: MutationCtx, storageId: Id<"_storage">) {
   return used === null;
 }
 
+export const NEWCOMER_IMPORTS = "imports:new";
+
+// When the window of a rateLimits key ends (now, when it has no row).
+async function windowEnd(ctx: MutationCtx, key: string, windowMs: number, now: number) {
+  const row = await ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", key)).unique();
+  return row === null ? now : row.windowStart + windowMs;
+}
+
 // The one way a screenshot comes into Shots, from the app or from /upload: skips one already here or removed by
 // the person, counts it against their allowance, and queues it to be read. Every refusal deletes the upload.
 export async function addScreenshot(
@@ -119,6 +135,15 @@ export async function addScreenshot(
   userId: Id<"users">,
   { deviceAssetId, storageId, takenAt, takenAtUnknown }: { deviceAssetId: string; storageId: Id<"_storage">; takenAt: number; takenAtUnknown?: boolean },
 ): Promise<AddResult> {
+  if (deviceAssetId.length === 0 || deviceAssetId.length > MAX_ASSET_ID_LENGTH) {
+    await discardUpload(ctx, storageId);
+    return { kind: "refused" };
+  }
+  // takenAt orders the library and becomes dates on screen: a value that isn't a real time becomes now, unknown.
+  if (!Number.isFinite(takenAt) || takenAt < 0 || takenAt > Date.now() + DAY_MS) {
+    takenAt = Date.now();
+    takenAtUnknown = true;
+  }
   const existing = await ctx.db
     .query("screenshots")
     .withIndex("by_user_deviceAssetId", (q) =>
@@ -141,12 +166,22 @@ export async function addScreenshot(
   // Over the free allowance (see lib/importPlan.ts): nothing is imported.
   const user = await ctx.db.get(userId);
   if (!importsUnlimited(user?.plan === "paid" ? "paid" : "free")) {
-    const { allowed, resetsAt, counter } = countImport(user ?? {}, Date.now());
+    const now = Date.now();
+    // Accounts under a day old share one pool of imports (lib/newcomers.ts). A full pool refuses before the
+    // person's own allowance is counted, and is counted only once the person's own allowance allows.
+    const newcomer = isNewAccount(user, now);
+    const pool = newcomerCap(globalDailyCap());
+    if (newcomer && !(await peekRateLimit(ctx, NEWCOMER_IMPORTS, pool, DAY_MS))) {
+      await discardUpload(ctx, storageId);
+      return { kind: "capped", resetsAt: await windowEnd(ctx, NEWCOMER_IMPORTS, DAY_MS, now) };
+    }
+    const { allowed, resetsAt, counter } = countImport(user ?? {}, now);
     await ctx.db.patch(userId, counter);
     if (!allowed) {
       await discardUpload(ctx, storageId);
       return { kind: "capped", resetsAt };
     }
+    if (newcomer) await checkRateLimit(ctx, NEWCOMER_IMPORTS, pool, DAY_MS);
   }
   const id = await ctx.db.insert("screenshots", {
     userId,

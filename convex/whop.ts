@@ -1,6 +1,7 @@
 import { v } from "convex/values";
 import { action, httpAction } from "./_generated/server";
 import { internal } from "./_generated/api";
+import { readLimited, text } from "./lib/http";
 import { verifyWhopSignature } from "./lib/whop_signature";
 
 const PRICE_USD = 9;
@@ -20,6 +21,8 @@ export const createCheckout = action({
   handler: async (ctx, { redirectUrl }): Promise<{ purchaseUrl: string }> => {
     const { userId, plan } = await ctx.runQuery(internal.plan.currentUser, {});
     if (plan === "paid") throw new Error("Already upgraded");
+    // Only a short https link or the app's own link is used; anything else gets the default page.
+    const okRedirect = redirectUrl !== undefined && redirectUrl.length <= 2000 && /^(https:\/\/|cmhackathon:)/.test(redirectUrl);
     const apiKey = process.env.WHOP_API_KEY;
     const accountId = process.env.WHOP_ACCOUNT_ID;
     const base = whopApiBase();
@@ -30,7 +33,7 @@ export const createCheckout = action({
       body: JSON.stringify({
         account_id: accountId,
         metadata: { convexUserId: userId },
-        redirect_url: redirectUrl ?? `${process.env.CONVEX_SITE_URL}/whop/done`,
+        redirect_url: okRedirect ? redirectUrl : `${process.env.CONVEX_SITE_URL}/whop/done`,
         variant: { billing_type: "one_time", initial_price: PRICE_USD, currency: "usd", title: "Shots Full Library" },
       }),
     });
@@ -47,7 +50,9 @@ export const done = httpAction(async () => {
 });
 
 export const webhook = httpAction(async (ctx, request) => {
-  const rawBody = await request.text();
+  const bytes = await readLimited(request, 64 * 1024);
+  if (bytes === null) return text("Too large", 413);
+  const rawBody = new TextDecoder().decode(bytes);
   const valid = await verifyWhopSignature(
     process.env.WHOP_WEBHOOK_SECRET ?? "",
     {

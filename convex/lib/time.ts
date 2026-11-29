@@ -1,6 +1,9 @@
 // tzOffsetMinutes is Date.getTimezoneOffset() from the phone: UTC minus local, in minutes.
 export const localDay = (ms: number, tz: number) => new Date(ms - tz * 60000).toISOString().slice(0, 10);
 
+// A phone's offset kept to a sane size and number, in minutes. Real offsets run from -720 to +840.
+export const cleanOffset = (t: number) => (Number.isFinite(t) ? Math.max(-840, Math.min(840, Math.round(t))) : 0);
+
 // A phone's time zone by name, such as "America/Los_Angeles". Unlike an offset, it knows about clock changes.
 export function isTimeZone(zone: string) {
   try {

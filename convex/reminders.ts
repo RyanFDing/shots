@@ -6,7 +6,7 @@ import type { MutationCtx } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
 import { nextConfidentDate } from "./lib/handful";
 import { notificationText } from "./lib/notificationText";
-import { computeDueAt, isFutureWhen, isTimeZone } from "./lib/time";
+import { cleanOffset, computeDueAt, isFutureWhen, isTimeZone } from "./lib/time";
 
 async function ownedScreenshot(ctx: MutationCtx, id: Id<"screenshots">) {
   const userId = await requireUserId(ctx);
@@ -44,7 +44,10 @@ const text = (row: Doc<"screenshots">, when: string | null, at: number, tz: numb
 // timeZone is the phone's time zone name. With it the reminder keeps its wall-clock time across a clock change.
 export const set = mutation({
   args: { screenshotId: v.id("screenshots"), tzOffsetMinutes: v.number(), when: v.optional(v.string()), timeZone: v.optional(v.string()) },
-  handler: async (ctx, { screenshotId, tzOffsetMinutes: tz, when, timeZone }) => {
+  handler: async (ctx, { screenshotId, tzOffsetMinutes, when: whenArg, timeZone }) => {
+    const tz = cleanOffset(tzOffsetMinutes);
+    // A value that is too long cannot match a stored date, so it is ignored.
+    const when = whenArg && whenArg.length <= 40 ? whenArg : undefined;
     const { userId, row } = await ownedScreenshot(ctx, screenshotId);
     const now = Date.now();
     const date = when
@@ -52,7 +55,7 @@ export const set = mutation({
       : nextConfidentDate(row, now, tz);
     if (!date) throw new Error("No confident date");
     if (!isFutureWhen(date.when, now, tz)) throw new Error("That date has passed");
-    const dueAt = computeDueAt(date.when, now, tz, timeZone && isTimeZone(timeZone) ? timeZone : undefined);
+    const dueAt = computeDueAt(date.when, now, tz, timeZone && timeZone.length <= 64 && isTimeZone(timeZone) ? timeZone : undefined);
     const replacedReminderIds = await dismissActive(ctx, screenshotId);
     const message = text(row, date.when, dueAt, tz);
     const reminderId = await ctx.db.insert("reminders", {
@@ -94,7 +97,8 @@ export const fire = internalMutation({
 // Demo control: make this screenshot's reminder due now and mark it sent.
 export const fireNow = mutation({
   args: { screenshotId: v.id("screenshots"), tzOffsetMinutes: v.number() },
-  handler: async (ctx, { screenshotId, tzOffsetMinutes: tz }) => {
+  handler: async (ctx, { screenshotId, tzOffsetMinutes }) => {
+    const tz = cleanOffset(tzOffsetMinutes);
     const { userId, row } = await ownedScreenshot(ctx, screenshotId);
     const now = Date.now();
     const active = (
@@ -120,8 +124,9 @@ export const fireNow = mutation({
 // `after` is the phone's clock, passed in so the answer is never an old cached one.
 export const upcoming = query({
   args: { after: v.number() },
-  handler: async (ctx, { after }) => {
+  handler: async (ctx, { after: afterArg }) => {
     const userId = await requireUserId(ctx);
+    const after = Number.isFinite(afterArg) ? afterArg : Date.now();
     // Only scheduled reminders are read. Turned-off and replaced ones keep their future date, and enough of them
     // would otherwise fill the limit and push a live reminder out of the answer.
     const rows = await ctx.db

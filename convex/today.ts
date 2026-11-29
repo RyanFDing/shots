@@ -4,7 +4,7 @@ import { mutation, query } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
 import { toCard } from "./lib/cards";
 import { computePick, pickIsStale } from "./lib/handful";
-import { isTimeZone, localDay } from "./lib/time";
+import { cleanOffset, isTimeZone, localDay } from "./lib/time";
 
 function dayHash(s: string) {
   let h = 2166136261;
@@ -14,7 +14,8 @@ function dayHash(s: string) {
 
 export const get = query({
   args: { tzOffsetMinutes: v.number() },
-  handler: async (ctx, { tzOffsetMinutes: tz }) => {
+  handler: async (ctx, { tzOffsetMinutes }) => {
+    const tz = cleanOffset(tzOffsetMinutes);
     const userId = await requireUserId(ctx);
     const now = Date.now();
     const day = localDay(now, tz);
@@ -119,10 +120,11 @@ export const get = query({
 // (reading a screenshot, answering a question) knows the person's day.
 export const appOpened = mutation({
   args: { tzOffsetMinutes: v.number(), timeZone: v.optional(v.string()) },
-  handler: async (ctx, { tzOffsetMinutes: tz, timeZone }) => {
+  handler: async (ctx, { tzOffsetMinutes, timeZone }) => {
+    const tz = cleanOffset(tzOffsetMinutes);
     const userId = await requireUserId(ctx);
     const now = Date.now();
-    await ctx.db.patch(userId, { lastOpenedAt: now, ...(timeZone && isTimeZone(timeZone) ? { timeZone } : {}) });
+    await ctx.db.patch(userId, { lastOpenedAt: now, ...(timeZone && timeZone.length <= 64 && isTimeZone(timeZone) ? { timeZone } : {}) });
     const day = localDay(now, tz);
     const existing = await ctx.db
       .query("dailyPicks")

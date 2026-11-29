@@ -97,7 +97,7 @@ export const recent = query({
   args: { limit: v.number() },
   handler: async (ctx, { limit }) => {
     const userId = await requireUserId(ctx);
-    const want = Math.max(0, Math.min(100, Math.floor(limit)));
+    const want = Number.isFinite(limit) ? Math.max(0, Math.min(100, Math.floor(limit))) : 0;
     // The filter runs before the limit. The newest screenshots are often still being read (or failed), and
     // taking the newest few and filtering afterwards could leave nothing even with ready ones just behind them.
     const ready = await ctx.db
@@ -122,7 +122,7 @@ export const page = query({
     const result = await rows
       .order("desc")
       .filter((q) => q.and(q.eq(q.field("status"), "ready"), q.neq(q.field("hidden"), true)))
-      .paginate(paginationOpts);
+      .paginate({ ...paginationOpts, numItems: Math.max(1, Math.min(100, paginationOpts.numItems || 1)) });
     return { ...result, page: await Promise.all(result.page.map((r) => shape(ctx, r))) };
   },
 });

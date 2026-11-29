@@ -1,5 +1,7 @@
 import { query } from "./_generated/server";
-import { FREE_IMPORT_LIMIT, globalDailyCap, importAllowance, importsUnlimited, nextUtcMidnight } from "./lib/importPlan";
+import { DAY_MS, FREE_IMPORT_LIMIT, globalDailyCap, importAllowance, importsUnlimited, nextUtcMidnight } from "./lib/importPlan";
+import { isNewAccount, newcomerCap } from "./lib/newcomers";
+import { NEWCOMER_IMPORTS } from "./screenshots";
 import { requireUserId } from "./lib/auth";
 import { getPlan } from "./lib/plan";
 import { readsToday } from "./extract";
@@ -18,7 +20,18 @@ export const importInfo = query({
     const now = Date.now();
     const unlimited = importsUnlimited(plan);
     const user = await ctx.db.get(userId);
-    const allowance = unlimited ? { remaining: null, resetsAt: null } : importAllowance(user ?? {}, now);
+    let allowance: { remaining: number | null; resetsAt: number | null } = unlimited
+      ? { remaining: null, resetsAt: null }
+      : importAllowance(user ?? {}, now);
+    // An account under a day old can also be held by the newcomers' shared pool (lib/newcomers.ts).
+    if (!unlimited && isNewAccount(user, now)) {
+      const pool = await ctx.db.query("rateLimits").withIndex("by_key", (q) => q.eq("key", NEWCOMER_IMPORTS)).unique();
+      if (pool !== null && now - pool.windowStart < DAY_MS) {
+        const left = Math.max(0, newcomerCap(globalDailyCap()) - pool.count);
+        if (left < (allowance.remaining ?? Infinity))
+          allowance = { remaining: left, resetsAt: left === 0 ? pool.windowStart + DAY_MS : allowance.resetsAt };
+      }
+    }
     const globalPaused = (await readsToday(ctx, now)) >= globalDailyCap();
     return { plan, limit: unlimited ? null : FREE_IMPORT_LIMIT, ...allowance, globalPaused };
   },

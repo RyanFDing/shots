@@ -6,6 +6,7 @@ import type { MemoryHit } from "./lib/memoryClient";
 import { readText } from "./lib/shotText";
 import { DAY_MS, envCount } from "./lib/importPlan";
 import { checkRateLimit, peekRateLimit } from "./rateLimit";
+import { isNewAccount, newcomerCap } from "./lib/newcomers";
 
 export type Source = { screenshotId: Doc<"screenshots">["_id"]; title: string | null; imageUrl: string | null };
 
@@ -131,8 +132,13 @@ export const allowQuestion = internalMutation({
     const mine = `ask:${userId}`;
     const myLimit = envCount(process.env.SHOTS_DAILY_QUESTIONS, DAILY_QUESTIONS);
     if (!(await peekRateLimit(ctx, mine, myLimit, DAY_MS))) return false;
-    const all = await checkRateLimit(ctx, "ask:all", envCount(process.env.SHOTS_GLOBAL_DAILY_QUESTIONS, GLOBAL_DAILY_QUESTIONS), DAY_MS);
+    const globalCap = envCount(process.env.SHOTS_GLOBAL_DAILY_QUESTIONS, GLOBAL_DAILY_QUESTIONS);
+    // Accounts under a day old also share a pool (lib/newcomers.ts), checked before anything is counted.
+    const newcomer = isNewAccount(await ctx.db.get(userId), Date.now());
+    if (newcomer && !(await peekRateLimit(ctx, "ask:new", newcomerCap(globalCap), DAY_MS))) return false;
+    const all = await checkRateLimit(ctx, "ask:all", globalCap, DAY_MS);
     if (!all.ok) return false;
+    if (newcomer) await checkRateLimit(ctx, "ask:new", newcomerCap(globalCap), DAY_MS);
     return (await checkRateLimit(ctx, mine, myLimit, DAY_MS)).ok;
   },
 });

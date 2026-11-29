@@ -50,6 +50,8 @@ describe("question caps", () => {
   test("a person past their own limit doesn't use up everyone's (docs/SECURITY.md pass 2)", async () => {
     vi.stubEnv("SHOTS_DAILY_QUESTIONS", "1");
     vi.stubEnv("SHOTS_GLOBAL_DAILY_QUESTIONS", "3");
+    // Every account here is under a day old; give newcomers the whole cap so this tests the global one (newcomers.test.ts).
+    vi.stubEnv("SHOTS_NEWCOMER_PERCENT", "100");
     const t = convexTest(schema, modules);
     const greedy = await user(t);
     for (let i = 0; i < 10; i++) await greedy.action(api.ask.ask, { question: `q${i}` });

@@ -72,6 +72,8 @@ describe("album sort allowance", () => {
 
   test("SHOTS_GLOBAL_DAILY_ALBUM_SORTS caps sorts across everyone, with its own message", async () => {
     vi.stubEnv("SHOTS_GLOBAL_DAILY_ALBUM_SORTS", "2");
+    // Every account here is under a day old; give newcomers the whole cap so this tests the global one (newcomers.test.ts).
+    vi.stubEnv("SHOTS_NEWCOMER_PERCENT", "100");
     const { t, me } = await setup();
     const other = await t.run((ctx) => ctx.db.insert("users", { isAnonymous: true }));
     const them = t.withIdentity({ subject: `${other}|s` });
