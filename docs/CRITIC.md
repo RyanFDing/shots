@@ -241,3 +241,9 @@ All five applied and checked in a browser at 1280x800: a mouse wheel in the marg
 4. **Mouse words.** Export `FINE_POINTER` from `ZoomViewer.tsx:11`. At `shot/[id].tsx:91`, use `${FINE_POINTER ? "Click" : "Tap"} to see it all`. At `PizzaOrderFlow.tsx:70`, change the line to "Nothing is ordered until you say so."
 
 Not raised: on desktop the act sheets are full-height pages with an empty lower half. Fixing that needs a dialog presentation, which takes more than 20 minutes.
+
+### Applied (main session, 18:08 PST)
+
+All four, checked in a browser at 1280×800 and 390×844: the "shots." header and Settings sit at y=60 on Today, Rooms and Ask (`src/components/today/AppHeader.tsx`, web only); the empty Ask composer sits under its suggestions; the crop is 16% when wide; "Click"/"Tap" follows the pointer, and the pizza flow says "until you say so". `docs/screens/` recaptured for the three tabs.
+
+Act sheets stay top-aligned on desktop. Each step is a short form read top to bottom, and centring it would move the heading every time a step changes height. A dialog presentation is the real fix and is left for later.
