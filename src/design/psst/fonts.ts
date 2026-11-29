@@ -5,6 +5,7 @@ import { useFonts } from "expo-font";
 import type { TextStyle } from "react-native";
 
 import { ShantellSans_500Medium } from "./shantell";
+import { webTextScale } from "./textScale";
 
 export const fonts = {
   display: "Fraunces_600SemiBold",
@@ -20,9 +21,18 @@ export function usePsstFonts() {
   return loaded;
 }
 
+// Web: the browser's own text-size setting (the root font size, 16px by default) scales the type scale below, since
+// react-native-web writes sizes in px, which that setting doesn't touch (docs/A11Y-2.md m5). Up only, at most 2x, read
+// once at load. Sizes written inline outside this scale and the tab labels (fixed bar height) don't follow it.
+// shortcut: a changed setting applies on the next load; switch the scale to rem if live changes ever matter.
+const SCALE =
+  process.env.EXPO_OS === "web" && typeof document !== "undefined" ? webTextScale(parseFloat(getComputedStyle(document.documentElement).fontSize)) : 1;
+const scaled = <T extends TextStyle>(t: T): T =>
+  SCALE === 1 ? t : { ...t, fontSize: Math.round((t.fontSize ?? 16) * SCALE), lineHeight: t.lineHeight ? Math.round(t.lineHeight * SCALE) : undefined };
+
 // The type scale (docs/PRO-BAR.md, "Design-token proposal"). One Fraunces headline per screen; Figtree for UI at 500
 // and 600 only (700 is retired); Shantell Sans only for a keeper's own line. Phone sizes; the web column keeps them.
-export const text = {
+const BASE = {
   display: { fontFamily: fonts.display, fontSize: 40, lineHeight: 44, letterSpacing: -0.8 },
   headline: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, letterSpacing: -0.42 },
   // Retired size (was 25): card headlines use the one headline size now.
@@ -39,3 +49,5 @@ export const text = {
   voice: { fontFamily: fonts.voice, fontSize: 16, lineHeight: 22 },
   voiceRow: { fontFamily: fonts.voice, fontSize: 14, lineHeight: 19 },
 } satisfies Record<string, TextStyle>;
+
+export const text = Object.fromEntries(Object.entries(BASE).map(([k, v]) => [k, k === "tab" ? v : scaled(v)])) as typeof BASE;
