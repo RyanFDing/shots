@@ -32,7 +32,7 @@ ROWS = [
     (3, f"36 games live, about 490 tests ({D} 4). “36 live” is an output number; Shots has nothing like it.")]),
   ("Money", None, [
     (1, "Whop was in the stack (HANDOFF “Where things stand”). Nothing we know says it was pitched."),
-    (1, "Free with caps. docs/COSTS.md estimates about $0.004 to read one screenshot; a paid tier is not decided and payments are not built (D10). It is honest, and it is thin."),
+    (1, "Free with caps. docs/COSTS.md estimates about $0.004 to read one screenshot; a paid tier is not decided and payments are not switched on (D10; the hackathon's Whop checkout needs keys, docs/SPEC.md). It is honest, and it is thin."),
     (0, f"No business model ({D} 3)."),
     (3, f"A money loop ({D} 4).")]),
   ("Originality", f"Three screenshot apps in the field ({D} 2)", [

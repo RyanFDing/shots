@@ -33,7 +33,7 @@ Shots is **your camera roll, where you ask a question and the answer comes with 
 
 ### Where we are, honestly
 
-On the day, Shots was an iPhone app that only installed from a Mac with Xcode or through Expo Go, and our "Live app" link pointed at GitHub. The finished version is a web app anyone can open from a link and add to their home screen. It's built from the same Expo code, which is kept compiling for iPhone; it has not been rebuilt on a phone since the web work. Sample mode works for anyone. Real mode reads your own screenshots, within caps, because every read costs us money: 150 in your first day, then 20 a day, plus a daily cap across all users. Not built yet: web push reminders, email sign-in, payments, and the native app on TestFlight.
+On the day, Shots was an iPhone app that only installed from a Mac with Xcode or through Expo Go, and our "Live app" link pointed at GitHub. The finished version is a web app anyone can open from a link and add to their home screen. It's built from the same Expo code, which is kept compiling for iPhone; it has not been rebuilt on a phone since the web work. Sample mode works for anyone. Real mode reads your own screenshots, within caps, because every read costs us money: 150 in your first day, then 20 a day, plus a daily cap across all users. Not built yet: web push reminders, email sign-in and the native app on TestFlight; payments are not switched on.
 
 ### What is scripted
 

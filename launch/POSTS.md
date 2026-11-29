@@ -47,7 +47,7 @@ Words left out on purpose: revolutionary, game-changing, AI-powered, magic, effo
 **X**
 > Would our hackathon app have won if we'd had time to finish it?
 >
-> Our honest scorecard says no. Finishing fixes the link and the numbers; the narrated demo isn't filmed yet. The winner's strengths were a feeling and a social idea.
+> Our honest scorecard says no. Finishing fixes the link; the narrated demo isn't filmed yet. The winner's strengths were a feeling and a social idea.
 >
 > rding.dev/shots/launch/verdict
 
