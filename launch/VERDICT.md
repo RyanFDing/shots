@@ -1,6 +1,6 @@
 # The verdict: would the finished Shots have won?
 
-Written 2026-11-28 by the launch session for Ryan. Draft 4: a third `opus` critic (16:10) found it right and fixed six lines (below). Draft 3: an `opus` critic's attack on draft 1 as too generous; draft 3 adds Captr, the direct competitor found in Ryan's teardown (`docs/PRO-BAR.md`). Blunt on purpose.
+Written 2026-11-28 by the launch session for Ryan. Draft 4: a third `opus` critic (about 16:05) found the verdict right, and six lines were fixed (listed in `HANDOFF-LAUNCH.md` Progress). Draft 3: an `opus` critic's attack on draft 1 as too generous; draft 3 adds Captr, the direct competitor found in Ryan's teardown (`docs/PRO-BAR.md`). Blunt on purpose.
 
 ## Verdict
 
