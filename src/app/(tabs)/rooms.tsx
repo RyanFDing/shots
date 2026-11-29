@@ -4,7 +4,7 @@ import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "../../../convex/_generated/api";
 import { useWindUp } from "@/components/tabs/WindUp";
-import { PsstButton, space, text, textScale, usePalette } from "@/design/psst";
+import { PsstButton, space, text, usePalette, useTextScale } from "@/design/psst";
 import { AllRow, LimitedAccessCard, RoomCard, ROOM_KEYS, UnsortedRow } from "@/components/rooms/RoomsParts";
 import { DEMO_ROWS, demoRoom, useDemoFallback } from "@/components/rooms/demo";
 import { dueSoon, recentlyFiled, type FiledItem } from "@/components/rooms/filed";
@@ -23,6 +23,7 @@ const WEB = process.env.EXPO_OS === "web";
 export default function Rooms() {
   const p = usePalette();
   const insets = useSafeAreaInsets();
+  const bigText = useTextScale() > 1.4;
   const list = useSafeQuery(api.rooms.list, {}, []);
   const tz = new Date().getTimezoneOffset();
   const recent = useSafeQuery(api.rooms.recent, { limit: RECENT_SHOTS }, undefined);
@@ -61,7 +62,7 @@ export default function Rooms() {
         <View style={{ gap: space.m }}>
           {[ROOM_KEYS.slice(0, 2), ROOM_KEYS.slice(2)].map((pair) => (
             // Big browser text (A11Y): one tile per row, so "Deadlines" fits instead of being cut off.
-            <View key={pair[0]} style={{ flexDirection: textScale > 1.4 ? "column" : "row", gap: space.m }}>
+            <View key={pair[0]} style={{ flexDirection: bigText ? "column" : "row", gap: space.m }}>
               {pair.map((room) => (
                 <RoomCard key={room} room={room} count={countOf(room)} due={due[room as Category] ?? 0} onPress={() => router.push(`/room/${room}`)} />
               ))}

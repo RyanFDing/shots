@@ -1,5 +1,5 @@
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
-import { Keeper, KeeperFace, ShotSticker, Skeleton, SoftCard, usePalette, text, useKeeperColors, KEEPERS, keeperForRoom, space, radius } from "@/design/psst";
+import { Keeper, KeeperFace, ShotSticker, Skeleton, SoftCard, usePalette, text, useKeeperColors, KEEPERS, keeperForRoom, space, radius, useTextScale } from "@/design/psst";
 import type { RoomKey } from "@/design/theme";
 import { RoomWash } from "./RoomWash";
 import { countLabel } from "./format";
@@ -16,6 +16,9 @@ export function RoomCard({ room, count, due = 0, onPress }: { room: RoomKey; cou
   const quiet = count === null || count === 0;
   // On a 320px-wide screen the 72px keeper covered the count line (lane S3, reflow check); a smaller one clears it.
   const keeperSize = useWindowDimensions().width < 360 ? 56 : 72;
+  // Big text stacks the tiles full width (rooms.tsx), so the count can use the width up to the keeper instead of breaking
+  // "screenshots" mid-word at 104px.
+  const bigText = useTextScale() > 1.4;
   const countText = count === null ? null : count === 0 ? "Empty for now" : countLabel(count);
   return (
     <Pressable
@@ -30,7 +33,7 @@ export function RoomCard({ room, count, due = 0, onPress }: { room: RoomKey; cou
         {countText === null ? (
           <Skeleton w={72} h={14} style={{ marginTop: space.s }} />
         ) : (
-          <Text style={[text.bodyBold, { color: quiet ? p.ink2 : p.ink, marginTop: space.s, maxWidth: 104 }]}>{countText}</Text>
+          <Text style={[text.bodyBold, { color: quiet ? p.ink2 : p.ink, marginTop: space.s, ...(bigText ? { paddingRight: keeperSize } : { maxWidth: 104 }) }]}>{countText}</Text>
         )}
         {due > 0 ? (
           <View

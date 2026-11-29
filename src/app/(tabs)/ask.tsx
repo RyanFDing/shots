@@ -18,13 +18,12 @@ import { SuggestionChips } from "@/components/ask/SuggestionChips";
 import { visibleChips } from "@/components/ask/suggestions";
 import { useFocusMemory } from "@/components/today/focusMemory";
 import { buildScreen } from "@/components/today/model";
-import { text, textScale, usePalette } from "@/design/psst";
+import { text, usePalette, useTextScale } from "@/design/psst";
 import { DEMO_FLYER, DEMO_PROGRESS, FIXTURES } from "@/lib/fixtures";
 import { isOffline } from "@/lib/offline";
 import { SAMPLE_MODE } from "@/lib/sample-mode";
 import { useSafeQuery } from "@/lib/useSafeQuery";
 
-const BIG_TEXT = textScale > 1.4;
 
 type Exchange = FunctionReturnType<typeof api.ask.history>[number];
 type About = Parameters<OnAsk>[1];
@@ -147,6 +146,7 @@ export default function Ask() {
   // On a laptop the empty Ask keeps the field right under its suggestions, not 400px below them (CRITIC.md desktop pass 2),
   // and the suggestions stay put while typing, so nothing jumps.
   const windowWidth = useWindowDimensions().width;
+  const BIG_TEXT = useTextScale() > 1.4;
   const wideEmpty = WEB && empty && windowWidth > 600;
   const chips = visibleChips(FIXTURE_SUGGESTIONS, [...exchanges.map((ex) => shownQuestion(ex.question)), ...asked], input, pending?.status === "looking");
   const lastFound = (shownPending?.result ?? exchanges[exchanges.length - 1])?.found === true;

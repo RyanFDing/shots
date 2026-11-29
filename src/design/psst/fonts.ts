@@ -2,7 +2,7 @@ import { Figtree_500Medium } from "@expo-google-fonts/figtree/500Medium";
 import { Figtree_600SemiBold } from "@expo-google-fonts/figtree/600SemiBold";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
 import { useFonts } from "expo-font";
-import type { TextStyle } from "react-native";
+import { useWindowDimensions, type TextStyle } from "react-native";
 
 import { ShantellSans_500Medium } from "./shantell";
 import { webTextScale } from "./textScale";
@@ -28,6 +28,13 @@ export function usePsstFonts() {
 // Exported so a layout can give big text more room (Rooms stacks its tiles above 1.4x).
 export const SCALE =
   process.env.EXPO_OS === "web" && typeof document !== "undefined" ? webTextScale(parseFloat(getComputedStyle(document.documentElement).fontSize)) : 1;
+// How big the person's text is, for layouts that give big text more room (1.4x and up stacks or simplifies them): the
+// browser setting above on the web, the system text size on iPhone and Android, live. Font sizes don't use the native
+// value: the OS scales those itself (docs/lanes/S5.md).
+export function useTextScale() {
+  const { fontScale } = useWindowDimensions();
+  return process.env.EXPO_OS === "web" ? SCALE : fontScale;
+}
 const scaled = <T extends TextStyle>(t: T): T =>
   SCALE === 1 ? t : { ...t, fontSize: Math.round((t.fontSize ?? 16) * SCALE), lineHeight: t.lineHeight ? Math.round(t.lineHeight * SCALE) : undefined };
 
