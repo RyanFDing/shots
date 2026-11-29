@@ -52,3 +52,12 @@ Everything here needs your phone, your laptop or your accounts, so the cloud ses
 - **A signed-out device** quietly becomes a new empty library (`docs/REVIEW-3.md` L4). Should it say so instead?
 - **Many anonymous accounts** can get around the per-person caps (`docs/SECURITY.md` M2). New accounts are now capped at 200 an hour for everyone (`SHOTS_HOURLY_SIGNUPS`), and the global daily caps bound the cost. Change the number if real use needs more.
 - **The shared rding.dev origin.** The Shots sign-in token is readable by any other project on `www.rding.dev`. Serve Shots from its own subdomain, or add a Content-Security-Policy on a host that can set headers (`docs/DECISIONS.md`).
+
+## From the lane sessions (17:05–17:52 PST; details in `docs/lanes/`)
+
+- **One-minute backend check (S1, M5).** Whether a caller can choose their own IP for the per-IP limits. Exact `curl` and what to look for: `docs/lanes/S1.md` §3. If the key it writes is the IP you sent, run `npx convex env set --prod SHOTS_CLIENT_IP_ENTRY last`.
+- **Newcomer share (S1).** `SHOTS_NEWCOMER_PERCENT` defaults to 30; raise it to 50 on a launch day. The hourly sign-up cap (200) can be raised too.
+- **If real mode on the web looks broken after today's deploys (S4),** remove the two tree-shaking variables from `build:web` in `package.json` first. Tree shaking was checked on every sample page, but no live backend was reachable from the cloud.
+- **Input outlines (S3).** Field borders are about 1.8:1 against white; 3:1 needs a darker line, which changes the look. Your call.
+- **VoiceOver on iPhone Safari (S3).** A real screen-reader pass can't be done from the cloud.
+- **Before the first TestFlight upload (S5):** the bundle ID (the current one is in a teammate's namespace), the slug, the App Store name, and `npx expo-doctor@latest` once with a network connection. Checklist: `docs/next/TESTFLIGHT.md`.
