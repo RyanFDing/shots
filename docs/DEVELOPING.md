@@ -76,7 +76,7 @@ You can run a real Convex backend on your own machine, with no account and witho
 CONVEX_AGENT_MODE=anonymous npx convex dev
 ```
 
-It serves the client API at `http://127.0.0.1:3210` and HTTP routes at `:3211`, and writes `.env.local` (ignored by git), which overrides `EXPO_PUBLIC_CONVEX_URL` for local builds. Delete `.env.local` to point local builds back at the shared deployment. Sign-in needs `JWT_PRIVATE_KEY`, `JWKS` and `SITE_URL` set on it with `npx convex env set`; any freshly generated key pair works locally.
+It serves the client API at `http://127.0.0.1:3210` and HTTP routes at `:3211`, and writes `.env.local` (ignored by git), which overrides `EXPO_PUBLIC_CONVEX_URL` for local builds. Delete `.env.local` to point local builds back at the shared deployment. Sign-in needs `JWT_PRIVATE_KEY` and `JWKS` set on it (`npx @convex-dev/auth` does it; `SITE_URL` is only used by OAuth and email sign-in, which Shots does not have); any freshly generated key pair works locally.
 
 ### Environment variables (set with `npx convex env set NAME -- value`)
 
@@ -123,7 +123,7 @@ Both are safe to run more than once.
 
 ### Real iPhone from your Mac (free Apple ID, no paid account)
 
-You need Xcode from the App Store, opened once, with your Apple ID added in Xcode → Settings → Accounts. You also need Node 20 or newer.
+You need Xcode from the App Store, opened once, with your Apple ID added in Xcode → Settings → Accounts. You also need Node 22.13 or newer.
 
 1. On the iPhone, turn on Settings → Privacy & Security → Developer Mode and restart it. Connect it to the Mac by cable and tap **Trust**.
 2. Get the code and install dependencies:
