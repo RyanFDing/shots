@@ -3,7 +3,8 @@
 //   EXPO_BASE_URL=/shots npm run build:web
 //   serve the repo's dist/ at http://localhost:8787/shots/ (e.g. a folder with a `shots` link to dist, then python3 -m http.server 8787)
 //   node launch/site/film/capture.cjs [http://localhost:8787] [out-dir]
-//   then: for f in out/*.png; do convert "$f" -resize 780x -quality 76 -define webp:method=6 "launch/site/film/media/$(basename "${f%.png}").webp"; done
+//   then: for f in out/*.png; do convert "$f" -quality 74 -define webp:method=6 "launch/site/film/media/$(basename "${f%.png}").webp"; done; cp out/taps.json launch/site/film/media/
+//   then check (check.cjs) and re-render the video (render.cjs).
 // Writes <name>-light.png and <name>-dark.png per frame (390x844 at device scale 2) and taps.json:
 // for each frame, where the next tap lands and the box the film zooms into, as fractions of the screen.
 // Run from the repo root. Needs Playwright (preinstalled in Claude Code cloud sessions).
