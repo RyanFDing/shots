@@ -43,6 +43,15 @@ export async function lastTouched(ctx: MutationCtx, user: Doc<"users">): Promise
   );
 }
 
+// An account that never brought in a screenshot has nothing to lose, so the sweep deletes it whole, whatever
+// SHOTS_ANON_ERASE_ACCOUNT says: otherwise every account a script makes and leaves (docs/SECURITY.md M2, P2-L2)
+// would be kept, and read by every daily run, forever. A device that comes back just signs in again.
+// An account cleared before this rule (libraryClearedAt) is left as it is: its emptiness says nothing.
+async function neverImported(ctx: MutationCtx, u: Doc<"users">) {
+  if (u.firstImportAt !== undefined || u.importWindowStart !== undefined || u.libraryClearedAt !== undefined) return false;
+  return (await ctx.db.query("screenshots").withIndex("by_user", (q) => q.eq("userId", u._id)).first()) === null;
+}
+
 // Only anonymous, unpaid accounts are ever deleted. An account with an email or phone was upgraded on purpose.
 const deletable = (u: Doc<"users">) => u.isAnonymous === true && u.plan !== "paid" && u.email === undefined && u.phone === undefined;
 
@@ -81,7 +90,7 @@ export const startErase = internalMutation({
     if (user === null || !deletable(user)) return null;
     const touched = await lastTouched(ctx, user);
     if (touched >= cutoff || cleared(user, touched)) return null;
-    const erase = eraseAccounts();
+    const erase = eraseAccounts() || (await neverImported(ctx, user));
     if (!erase) await ctx.db.patch(userId, { libraryClearedAt: Date.now() });
     await startDeleteEverything(ctx, userId, erase);
     return null;

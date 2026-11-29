@@ -167,4 +167,34 @@ describe("abandoned anonymous accounts", () => {
     await sweep();
     expect(await t.run(async (ctx) => (await ctx.db.get(id))?.libraryClearedAt)).toBe(clearedAt);
   });
+
+  test("by default, an account that never brought in a screenshot is deleted whole; one that did keeps its account", async () => {
+    vi.stubEnv("SHOTS_ANON_ERASE_ACCOUNT", "");
+    const { t, make, sweep, exists, rows } = await setup();
+    const used = await make({ isAnonymous: true, firstImportAt: START });
+    const empty = await make();
+    // make() gives every account a screenshot; this one never had any.
+    await t.run(async (ctx) => {
+      for (const s of await ctx.db.query("screenshots").collect()) if (s.userId === empty) await ctx.db.delete(s._id);
+    });
+    vi.setSystemTime(START + 31 * DAY);
+    await sweep();
+    expect(await exists(empty)).toBe(false);
+    expect(await exists(used)).toBe(true);
+    expect(await rows("authSessions")).toBe(1);
+    expect(await rows("authAccounts")).toBe(1);
+  });
+
+  test("an empty account that was touched recently is kept", async () => {
+    vi.stubEnv("SHOTS_ANON_ERASE_ACCOUNT", "");
+    const { t, make, sweep, exists } = await setup();
+    const empty = await make();
+    await t.run(async (ctx) => {
+      for (const s of await ctx.db.query("screenshots").collect()) await ctx.db.delete(s._id);
+    });
+    vi.setSystemTime(START + 31 * DAY);
+    await t.run((ctx) => ctx.db.patch(empty, { lastOpenedAt: Date.now() - 2 * DAY }));
+    await sweep();
+    expect(await exists(empty)).toBe(true);
+  });
 });

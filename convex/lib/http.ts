@@ -3,13 +3,18 @@
 export const text = (body: string, status = 200, headers: Record<string, string> = {}) =>
   new Response(body, { status, headers: { "Content-Type": "text/plain; charset=utf-8", ...headers } });
 
-// The caller's address as the first entry of x-forwarded-for, or "unknown" when there is none.
+// The caller's address from x-forwarded-for, or "unknown" when there is none.
+// Which entry: the first by default. Convex doesn't document whether its edge replaces the header or appends the
+// real address to whatever the caller sent (docs/SECURITY.md M5). If it appends, a caller can choose the first
+// entry, and SHOTS_CLIENT_IP_ENTRY=last makes the limits use the one the edge added. Check before switching
+// (docs/lanes/S1.md): if the edge adds more than one hop, the last entry is Convex's own and everyone shares it.
 // It becomes part of a rateLimits key, so only something shaped like an IPv4 or IPv6 address is kept: at most 45
 // characters of hex digits, colons and dots. Anything else (a header of several KB, say) counts as "unknown".
 const IP_SHAPE = /^[0-9a-fA-F:.]+$/;
 export const clientIp = (req: Request) => {
-  const first = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
-  return first.length <= 45 && IP_SHAPE.test(first) ? first : "unknown";
+  const entries = (req.headers.get("x-forwarded-for") ?? "").split(",");
+  const ip = (process.env.SHOTS_CLIENT_IP_ENTRY === "last" ? entries[entries.length - 1] : entries[0]).trim();
+  return ip.length <= 45 && IP_SHAPE.test(ip) ? ip : "unknown";
 };
 
 // A key as a Shortcut may send it: with spaces, a newline or quotes around it.

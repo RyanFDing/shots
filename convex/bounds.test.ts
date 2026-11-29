@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { api } from "./_generated/api";
 import schema from "./schema";
 import { cleanOffset } from "./lib/time";
+import { clientIp } from "./lib/http";
 
 const modules = import.meta.glob("./**/*.ts");
 
@@ -89,5 +90,17 @@ describe("screenshot ids and times", () => {
     }
     const rows = await t.run((ctx) => ctx.db.query("screenshots").collect());
     expect(rows.every((r) => Number.isFinite(r.takenAt) && r.takenAt >= 0 && r.takenAtUnknown === true)).toBe(true);
+  });
+});
+
+describe("client address", () => {
+  const req = (xff: string) => new Request("https://x.test/upload", { headers: { "x-forwarded-for": xff } });
+  test("the first x-forwarded-for entry by default; SHOTS_CLIENT_IP_ENTRY=last takes the one the edge added", () => {
+    expect(clientIp(req("1.2.3.4, 203.0.113.7"))).toBe("1.2.3.4");
+    vi.stubEnv("SHOTS_CLIENT_IP_ENTRY", "last");
+    expect(clientIp(req("1.2.3.4, 203.0.113.7"))).toBe("203.0.113.7");
+    expect(clientIp(req("203.0.113.7"))).toBe("203.0.113.7");
+    expect(clientIp(req("1.2.3.4, <script>"))).toBe("unknown");
+    vi.unstubAllEnvs();
   });
 });
