@@ -261,3 +261,18 @@ describe("safeEventTitle", () => {
     expect(() => encodeURIComponent(out)).not.toThrow();
   });
 });
+
+describe("eventAt keeps a real time in the spring-forward gap", () => {
+  it("02:30 on the day clocks go forward still makes an event (the Date moves it to 03:30)", () => {
+    const original = process.env.TZ;
+    process.env.TZ = "America/Los_Angeles";
+    try {
+      const ev = eventAt("2026-03-08T02:30", Date.UTC(2026, 2, 7));
+      expect(ev).not.toBeNull();
+      expect(ev!.allDay).toBe(false);
+    } finally {
+      if (original === undefined) delete process.env.TZ;
+      else process.env.TZ = original;
+    }
+  });
+});

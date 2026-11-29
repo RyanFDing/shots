@@ -46,7 +46,9 @@ export function eventAt(when: string, dueAt: number): Pick<IcsEvent, "start" | "
   const allDay = m[4] === undefined;
   const start = allDay ? new Date(y, mo, d) : new Date(y, mo, d, Number(m[4]), Number(m[5]));
   // A day or time that doesn't exist ("2026-02-30", "25:00") would roll over to another date: no event instead.
-  if (start.getMonth() !== mo || start.getDate() !== d || (!allDay && (start.getHours() !== Number(m[4]) || start.getMinutes() !== Number(m[5])))) return null;
+  // The time is checked as numbers, not on the Date: 02:30 on a spring-forward day is a real reading the Date moves to 03:30.
+  const day = new Date(y, mo, d);
+  if (day.getMonth() !== mo || day.getDate() !== d || (!allDay && (Number(m[4]) > 23 || Number(m[5]) > 59))) return null;
   const end = allDay ? new Date(y, mo, d + 1) : new Date(start.getTime() + 60 * 60 * 1000);
   return { start, end, allDay, alarmMinutesBefore: Math.max(0, Math.round((start.getTime() - dueAt) / 60000)) };
 }
